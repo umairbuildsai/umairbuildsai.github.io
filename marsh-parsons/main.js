@@ -492,8 +492,11 @@
         ? "Photograph: Marsh &amp; Parsons."
         : "Photograph: a representative London home.";
       var officePhone = (p.area === "Little Venice") ? "020 7993 3050" : PHONE_MAIN;
+      var crumb = p.tenure === "rent"
+        ? '<a href="rent.html">Rent</a>'
+        : (p.type === "New home" ? '<a href="new-homes.html">New Homes</a>' : '<a href="buy.html">Buy</a>');
       detailEl.innerHTML =
-        '<p class="crumbs"><a href="buy.html">Buy</a> / <a href="rent.html">Rent</a> / ' + esc(p.area) + "</p>" +
+        '<p class="crumbs">' + crumb + ' / ' + esc(p.area) + "</p>" +
         "<h1>" + esc(p.name) + "</h1>" +
         '<div class="detail-grid"><div class="detail-media"><img src="' + esc(p.img) + '" alt="' + esc(p.alt) + '">' +
         '<p class="photo-note">' + photoNote + "</p></div>" +
