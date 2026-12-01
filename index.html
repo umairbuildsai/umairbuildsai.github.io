@@ -890,6 +890,17 @@
         var message = document.getElementById('fMessage').value.trim();
         btn.disabled = true;
         btn.textContent = 'Sending\u2026';
+        /* Backup: also save to Google Form (fire-and-forget, never blocks the main send) */
+        try {
+          var backup = new URLSearchParams();
+          backup.append('entry.1388716641', name);
+          backup.append('entry.840622098', business);
+          backup.append('entry.1965116402', email);
+          backup.append('entry.123829745', message);
+          backup.append('fvv', '1');
+          backup.append('pageHistory', '0');
+          fetch('https://docs.google.com/forms/d/e/1FAIpQLSefCmckN9GE0GS1CAaxdILXLW4WQ3c7A9P0DzocaxUxn5jLYw/formResponse', { method: 'POST', mode: 'no-cors', body: backup }).catch(function () {});
+        } catch (err) {}
         fetch('https://formsubmit.co/ajax/muhammadumair212009@gmail.com', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
