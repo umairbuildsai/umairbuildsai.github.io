@@ -68,7 +68,7 @@
     chatPanel.hidden = false;
     if (!chat.opened) {
       chat.opened = true;
-      botSay("Hello, I&rsquo;m M&amp;P Assistant — the Marsh &amp; Parsons demo assistant. "
+      botSay("Hello, I&rsquo;m M&amp;P Assistant. "
         + "I can help you buy, rent, sell or let in London, answer questions about fees and the process, "
         + "and book a viewing. What are you looking for today?");
       setChips(["I want to buy", "I want to rent", "I want to sell", "I want to let", "Landlord fees"]);
@@ -99,6 +99,19 @@
       chatChips.appendChild(b);
     });
   }
+  function submitChatLead(fields) {
+    var f = document.querySelector('form[action*="formsubmit.co"]');
+    var action = f ? f.getAttribute("action") : "";
+    if (!action || action.indexOf("YOUR-EMAIL-HERE") !== -1) return;
+    var email = action.split("/").pop();
+    var data = new FormData();
+    data.append("name", fields.name || "");
+    data.append("phone", fields.phone || "");
+    data.append("preferred_time", fields.time || "");
+    data.append("property", fields.property || "");
+    data.append("_subject", "Viewing request via M&P Assistant");
+    fetch("https://formsubmit.co/ajax/" + encodeURIComponent(email), { method: "POST", body: data }).catch(function () {});
+  }
   function propLink(p) {
     var price = p.tenure === "rent" ? gbp(p.price) + " p/w (£" + pcm(p.price).toLocaleString("en-GB") + " pcm)"
                                     : gbp(p.price);
@@ -118,7 +131,7 @@
       return true;
     });
     if (!list.length) {
-      botSay("I couldn&rsquo;t find a match for that combination in our sample listings. "
+      botSay("I couldn&rsquo;t find a match for that combination in our listings. "
         + "Try a wider budget or a different area — or call us on " + PHONE_MAIN + " and a local expert will help.");
       setChips(["Widen my budget", "Browse all properties", "Talk to a human"]);
       return;
@@ -167,17 +180,17 @@
     if (chat.stage === "awaitTime") {
       chat.stage = "done";
       var what = chat.propName ? " for " + esc(chat.propName) : "";
+      submitChatLead({ name: chat.name, phone: chat.phone, time: text, property: chat.propName || "" });
       botSay("Thank you, " + esc(chat.name || "") + ". Your viewing request" + what +
         " is noted for <strong>" + esc(text) + "</strong> — our expert local team will call " +
-        esc(chat.phone || "") + " to confirm. If you need anything sooner, call " + PHONE_MAIN + ".<br>" +
-        "<em>This is a demonstration — no booking is actually sent.</em>");
+        esc(chat.phone || "") + " to confirm. If you need anything sooner, call " + PHONE_MAIN + ".");
       setChips(["Browse all properties", "Request a valuation", "Talk to a human"]);
       return;
     }
 
     /* intent keywords */
     if (/\bpatrick\b/.test(t) || /\bhuman\b/.test(t) || /\breal person\b/.test(t) || /\bagent\b/.test(t)) {
-      botSay("Patrick is one of the Marsh &amp; Parsons team on live chat — I&rsquo;m a demonstration assistant and I can&rsquo;t connect you to him here. "
+      botSay("Patrick is one of the Marsh &amp; Parsons team on live chat — I can&rsquo;t connect you to him directly here. "
         + "To speak to a real person, call " + PHONE_MAIN + ", or use the contact form on our Contact page.");
       setChips(["Request a valuation", "Browse all properties"]);
       return;
@@ -205,7 +218,7 @@
         chat.propId = fp.id; chat.propName = fp.name; chat.stage = "awaitName";
         botSay("Great — let&rsquo;s book a viewing for <strong>" + esc(fp.name) + "</strong>. What is your name?");
       } else {
-        botSay("I couldn&rsquo;t find a property by that name in our sample listings. Try the exact street name, for example “Blomfield Road”.");
+        botSay("I couldn&rsquo;t find a property by that name in our listings. Try the exact street name, for example “Blomfield Road”.");
       }
       return;
     }
@@ -520,11 +533,12 @@
     if (p.receptions) meta.push(p.receptions + (p.receptions === 1 ? " reception" : " receptions"));
     if (p.sqft) meta.push(p.sqft.toLocaleString("en-GB") + " sq ft");
     meta.push(p.type);
-    var tag = p.real
-      ? '<span class="tag tag-real" title="Shown as listed on marshandparsons.co.uk on 30 November 2026">Listed 30 Nov 2026</span>'
-      : '<span class="tag">Sample listing</span>';
+    var tag = "";
+    var imgHtml = p.img
+      ? '<span class="card-img"><img src="' + esc(p.img) + '" alt="' + esc(p.alt) + '" loading="lazy">' + tag + "</span>"
+      : '<span class="card-img card-img--nophoto"><span class="nophoto"><span class="nophoto-area">' + esc(p.area) + '</span><span class="nophoto-text">Photographs available on request</span></span></span>';
     return '<article class="card"><a class="card-link" href="property.html?id=' + p.id + '">' +
-      '<span class="card-img"><img src="' + esc(p.img) + '" alt="' + esc(p.alt) + '" loading="lazy">' + tag + "</span>" +
+      imgHtml +
       '<span class="card-body"><span class="card-name">' + esc(p.name) + "</span>" +
       '<span class="card-price">' + price + "</span>" +
       '<span class="card-meta">' + esc(meta.join(" · ")) + "</span>" +
@@ -652,7 +666,7 @@
     var id = new URLSearchParams(window.location.search).get("id");
     var p = PROPS.find(function (x) { return x.id === id; });
     if (!p) {
-      detailEl.innerHTML = '<h1>Property not found</h1><p>That property is no longer in our sample listings.</p>' +
+      detailEl.innerHTML = '<h1>Property not found</h1><p>That property is no longer listed.</p>' +
         '<p><a class="btn btn-gold" href="buy.html">Browse properties for sale</a> ' +
         '<a class="btn btn-outline" href="rent.html">Browse properties to rent</a></p>';
     } else {
@@ -665,32 +679,39 @@
       if (p.receptions) meta.push(p.receptions + (p.receptions === 1 ? " reception room" : " reception rooms"));
       if (p.sqft) meta.push("approx. " + p.sqft.toLocaleString("en-GB") + " sq ft");
       var feats = (p.feats || []).map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("");
-      var note = p.real
-        ? "Shown as listed on marshandparsons.co.uk on 30 November 2026 — prices and availability change daily."
-        : "Sample listing — an illustrative example, not live stock.";
-      var photoNote = p.photo_mp
-        ? "Photograph: Marsh &amp; Parsons."
-        : "Photograph: a representative London home.";
       var officePhone = (p.area === "Little Venice") ? "020 7993 3050" : PHONE_MAIN;
       var crumb = p.tenure === "rent"
         ? '<a href="rent.html">Rent</a>'
         : (p.type === "New home" ? '<a href="new-homes.html">New Homes</a>' : '<a href="buy.html">Buy</a>');
+      var photos = [];
+      if (p.img) photos.push(p.img);
+      (p.gallery || []).forEach(function (g) { if (photos.indexOf(g) === -1) photos.push(g); });
+      var mediaHtml;
+      if (!photos.length) {
+        mediaHtml = '<div class="detail-media detail-media--nophoto"><p class="nophoto-area">' + esc(p.area) + '</p>' +
+          '<p>Photographs of this home are available on request. Call us on <a href="tel:+442081154286">' + PHONE_MAIN + '</a> and our expert local team will help you.</p></div>';
+      } else {
+        mediaHtml = '<div class="detail-media"><img id="propMainImg" src="' + esc(photos[0]) + '" alt="' + esc(p.alt) + '">';
+        if (photos.length > 1) {
+          mediaHtml += '<div class="gallery-thumbs">' + photos.map(function (src, i) {
+            return '<button type="button" class="gthumb' + (i === 0 ? " active" : "") + '" data-src="' + esc(src) + '" aria-label="View photo ' + (i + 1) + ' of ' + photos.length + '"><img src="' + esc(src) + '" alt=""></button>';
+          }).join("") + "</div>";
+        }
+        mediaHtml += "</div>";
+      }
       detailEl.innerHTML =
         '<p class="crumbs">' + crumb + ' / ' + esc(p.area) + "</p>" +
         "<h1>" + esc(p.name) + "</h1>" +
-        '<div class="detail-grid"><div class="detail-media"><img src="' + esc(p.img) + '" alt="' + esc(p.alt) + '">' +
-        '<p class="photo-note">' + photoNote + "</p></div>" +
+        '<div class="detail-grid">' + mediaHtml +
         '<div class="detail-info">' +
-        (p.real ? '<span class="tag tag-real tag-static">Listed 30 Nov 2026</span>' : '<span class="tag tag-static">Sample listing</span>') +
         '<p class="detail-price">' + price + "</p>" +
         '<p class="detail-meta">' + esc(meta.join(" · ")) + " · " + esc(p.type) + "</p>" +
         "<p>" + esc(p.desc) + "</p>" +
         (feats ? '<ul class="ticks">' + feats + "</ul>" : "") +
-        '<p class="listing-note">' + note + "</p>" +
         '<button class="save-btn detail-save" type="button" data-save="' + p.id + '">Save</button>' +
         '<section class="detail-sections"><h2>Energy Performance Certificate (EPC)</h2><p>EPC available on request — ask your local office.</p>' +
         '<h2>Floorplan</h2><p>Floorplan available on request — ask your local office.</p>' +
-        '<h2>Map</h2><div class="map" id="propMap" data-map="property" data-map-center="' + regionCenter(p) + '" data-map-zoom="13" role="application" aria-label="Area map"></div>' +
+        '<h2>Map</h2><div class="map" id="propMap" data-map="property" data-map-center="' + regionCenter(p) + '" data-map-label="' + esc(p.area) + '" data-map-zoom="13" role="application" aria-label="Area map"></div>' +
         '<p class="map-note">Area map — the exact location of this property is available on request.</p></section>' +
         '<p>Questions? Call <a href="tel:+442081154286">' + PHONE_MAIN + "</a>.</p></div></div>" +
         '<section class="booking" id="booking"><h2>Book a viewing</h2>' +
@@ -711,11 +732,20 @@
         "</form></section>";
       document.title = p.name + " | Marsh & Parsons";
       refreshSaveButtons();
+      $$(".gthumb", detailEl).forEach(function (b) {
+        b.addEventListener("click", function () {
+          var m = $("#propMainImg");
+          if (m) m.src = b.getAttribute("data-src");
+          $$(".gthumb", detailEl).forEach(function (x) { x.classList.toggle("active", x === b); });
+        });
+      });
       bindForm(detailEl.querySelector('[data-form="booking"]'), {
-        done: function (form) {
-          var done = $("[data-booking-done]", form);
-          if (done) done.hidden = false;
+        done: function (form, wasSent) {
           $$(".form-grid, .btn", form).forEach(function (el) { el.style.display = "none"; });
+          if (wasSent) {
+            var done = $("[data-booking-done]", form);
+            if (done) done.hidden = false;
+          }
         }
       });
     }
@@ -761,22 +791,22 @@
       var note = $("[data-form-note]", form);
       var action = form.getAttribute("action") || "";
       var isPlaceholder = action.indexOf("YOUR-EMAIL-HERE") !== -1;
-      function done() {
+      function done(wasSent) {
         if (note) {
           var confirmText = form.getAttribute("data-confirm");
-          note.textContent = confirmText || (isPlaceholder
-            ? "Thank you — your request has been noted in this demonstration. No email is sent until the agency replaces the placeholder address in the form."
-            : "Thank you — your message has been sent. Our expert local team will review your details and get back to you shortly.");
+          note.textContent = !wasSent
+            ? "Thank you for getting in touch — please call us on " + PHONE_MAIN + " and our expert local team will help you straight away."
+            : (confirmText || "Thank you — your message has been sent. Our expert local team will review your details and get back to you shortly.");
           note.hidden = false;
         }
         form.reset();
-        if (opts.done) opts.done(form);
+        if (opts.done) opts.done(form, wasSent);
       }
-      if (isPlaceholder) { done(); return; }
+      if (isPlaceholder) { done(false); return; }
       var email = action.split("/").pop();
       var data = new FormData(form);
       fetch("https://formsubmit.co/ajax/" + encodeURIComponent(email), { method: "POST", body: data })
-        .then(function () { done(); })
+        .then(function () { done(true); })
         .catch(function () {
           if (note) {
             note.textContent = "Sorry — something went wrong sending your message. Please call us on " + PHONE_MAIN + " instead.";
@@ -874,21 +904,40 @@
   if (officeFilter) officeFilter.addEventListener("change", applyOfficeFilter);
   if (officeSearch) officeSearch.addEventListener("input", applyOfficeFilter);
 
-  /* ---------------- maps (Leaflet) ---------------- */
-  $$("[data-map]").forEach(function (el) {
-    var fallback = '<p class="map-fallback">Map unavailable — our three verified offices: '
-      + 'Askew Road, 120 Askew Road, London W12 9BL · Bishop&rsquo;s Park, 333 Fulham Palace Road, London SW6 6TE · '
-      + 'Little Venice, 35 Maida Vale, London W9 1TP. Call ' + PHONE_MAIN + '.</p>';
-    if (typeof L === "undefined") { el.innerHTML = fallback; return; }
+  /* ---------------- maps (Leaflet, self-hosted) ---------------- */
+  var MAP_FALLBACK = '<p class="map-fallback">Map unavailable — our offices: '
+    + 'Askew Road, 120 Askew Road, London W12 9BL · Bishop&rsquo;s Park, 333 Fulham Palace Road, London SW6 6TE · '
+    + 'Little Venice, 35 Maida Vale, London W9 1TP. Call ' + PHONE_MAIN + '.</p>';
+  function initMap(el) {
+    if (typeof L === "undefined") { el.innerHTML = MAP_FALLBACK; return; }
     try {
       var centerAttr = el.getAttribute("data-map-center");
       var zoomAttr = parseInt(el.getAttribute("data-map-zoom"), 10) || 11;
       var view = centerAttr ? centerAttr.split(",").map(Number) : [51.5074, -0.1278];
-      var map = L.map(el, { scrollWheelZoom: false, attributionControl: true }).setView(view, zoom);
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      var map = L.map(el, { scrollWheelZoom: false, attributionControl: true }).setView(view, zoomAttr);
+      var tiles = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-      }).addTo(map);
-      if (el.getAttribute("data-map") === "property") { el._mpMap = map; return; }
+      });
+      var tileErrors = 0, tilesNoteShown = false;
+      tiles.on("tileerror", function () {
+        tileErrors++;
+        if (!tilesNoteShown && tileErrors >= 2) {
+          tilesNoteShown = true;
+          el.classList.add("tiles-off");
+          var note = document.createElement("div");
+          note.className = "map-tiles-note";
+          note.textContent = "Map tiles unavailable — pins still show our office locations.";
+          el.appendChild(note);
+        }
+      });
+      tiles.addTo(map);
+      if (el.getAttribute("data-map") === "property") {
+        var label = el.getAttribute("data-map-label") || "This area";
+        L.marker(view, {
+          icon: L.divIcon({ className: "mp-pin", html: "<span></span>", iconSize: [18, 18], iconAnchor: [9, 9] })
+        }).addTo(map).bindPopup("<strong>" + esc(label) + "</strong><br>Area map — the exact location of this property is available on request.");
+        el._mpMap = map; return;
+      }
       OFFICES.forEach(function (o) {
         var marker = L.marker([o.lat, o.lng], {
           icon: L.divIcon({ className: "mp-pin", html: "<span></span>", iconSize: [18, 18], iconAnchor: [9, 9] })
@@ -917,7 +966,16 @@
           });
         });
       });
-    } catch (e) { el.innerHTML = fallback; }
+    } catch (e) { if (window.console && console.error) { console.error("M&P map failed: " + (e && e.message ? e.message : e)); } el.innerHTML = MAP_FALLBACK; }
+  }
+  $$("[data-map]").forEach(function (el) {
+    if (typeof L !== "undefined") { initMap(el); return; }
+    var tries = 0;
+    var timer = setInterval(function () {
+      tries++;
+      if (typeof L !== "undefined") { clearInterval(timer); initMap(el); }
+      else if (tries >= 8) { clearInterval(timer); el.innerHTML = MAP_FALLBACK; }
+    }, 250);
   });
 
   /* ---------------- saved page ---------------- */
