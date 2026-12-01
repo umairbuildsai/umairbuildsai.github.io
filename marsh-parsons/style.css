@@ -141,6 +141,7 @@ section[id], [id] { scroll-margin-top: 96px; }
 .tag { position: absolute; top: 10px; left: 10px; background: rgba(28, 26, 23, 0.85); color: #fff;
   font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; padding: 4px 9px; border-radius: 4px; }
 .tag-real { background: var(--blue); }
+.tag--sold { background: #a31e22; }
 .tag-static { position: static; display: inline-block; margin-bottom: 10px; }
 .card-body { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px 18px; }
 .card-name { font-family: "Playfair Display", Georgia, serif; font-size: 1.15rem; font-weight: 600; color: var(--ink); }

@@ -533,10 +533,12 @@
     if (p.receptions) meta.push(p.receptions + (p.receptions === 1 ? " reception" : " receptions"));
     if (p.sqft) meta.push(p.sqft.toLocaleString("en-GB") + " sq ft");
     meta.push(p.type);
-    var tag = "";
+    var tag = p.status === "sold"
+      ? '<span class="tag tag--sold">SOLD</span>'
+      : (p.status === "let" ? '<span class="tag tag--sold">LET</span>' : "");
     var imgHtml = p.img
       ? '<span class="card-img"><img src="' + esc(p.img) + '" alt="' + esc(p.alt) + '" loading="lazy">' + tag + "</span>"
-      : '<span class="card-img card-img--nophoto"><span class="nophoto"><span class="nophoto-area">' + esc(p.area) + '</span><span class="nophoto-text">Photographs available on request</span></span></span>';
+      : '<span class="card-img card-img--nophoto">' + tag + '<span class="nophoto"><span class="nophoto-area">' + esc(p.area) + '</span><span class="nophoto-text">Photographs available on request</span></span></span>';
     return '<article class="card"><a class="card-link" href="property.html?id=' + p.id + '">' +
       imgHtml +
       '<span class="card-body"><span class="card-name">' + esc(p.name) + "</span>" +
@@ -702,6 +704,8 @@
       detailEl.innerHTML =
         '<p class="crumbs">' + crumb + ' / ' + esc(p.area) + "</p>" +
         "<h1>" + esc(p.name) + "</h1>" +
+        (p.status === "sold" ? '<p><span class="tag tag--sold tag-static">SOLD</span></p>'
+          : (p.status === "let" ? '<p><span class="tag tag--sold tag-static">LET</span></p>' : "")) +
         '<div class="detail-grid">' + mediaHtml +
         '<div class="detail-info">' +
         '<p class="detail-price">' + price + "</p>" +
