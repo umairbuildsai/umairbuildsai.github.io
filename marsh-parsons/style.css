@@ -146,7 +146,7 @@ section[id], [id] { scroll-margin-top: 96px; }
   border-radius: 20px; padding: 6px 12px; font-size: 0.85rem; font-weight: 600; color: var(--blue); }
 .save-btn.saved { background: var(--blue); color: #fff; border-color: var(--blue); }
 .empty-state { text-align: center; padding: 48px 20px; border: 1px dashed var(--line); border-radius: var(--radius); background: #fff; }
-.empty-big { font-family: "Playfair Display", Georgia, serif; font-size: 1.6rem; color: var(--ink); margin: 0 0 8px; }
+.empty-big { font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 1.6rem; color: var(--ink); margin: 0 0 8px; }
 .empty-state .btn { margin: 6px 4px 0; }
 
 /* ---------- carousel ---------- */

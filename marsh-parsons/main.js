@@ -620,6 +620,9 @@
       b.addEventListener("click", function () {
         form.reset();
         setTabLabels(form, tenure);
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", window.location.pathname);
+        }
         renderResults();
       });
     });
