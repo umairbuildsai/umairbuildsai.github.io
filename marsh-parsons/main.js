@@ -5,8 +5,11 @@
   var AREAS = window.MP_AREAS || [];
   var OFFICES = window.MP_OFFICES || [];
   var REGIONS = window.MP_REGIONS || [];
+  var OFFICE_LIST = window.MP_OFFICE_LIST || [];
+  var GUIDE_AREAS = window.MP_GUIDE_AREAS || [];
+  function slugJS(s) { return String(s).toLowerCase().replace(/'/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
   var PHONE_MAIN = "020 8115 4286";
-  var PHONE_VAL = "020 7368 4458";
+  var PHONE_VAL = "020 8742 4182";
 
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -174,7 +177,7 @@
 
     /* intent keywords */
     if (/\bpatrick\b/.test(t) || /\bhuman\b/.test(t) || /\breal person\b/.test(t) || /\bagent\b/.test(t)) {
-      botSay("I&rsquo;m a demo assistant, not a person — I can&rsquo;t connect you to a human here. "
+      botSay("Patrick is one of the Marsh &amp; Parsons team on live chat — I&rsquo;m a demonstration assistant and I can&rsquo;t connect you to him here. "
         + "To speak to a real person, call " + PHONE_MAIN + ", or use the contact form on our Contact page.");
       setChips(["Request a valuation", "Browse all properties"]);
       return;
@@ -207,23 +210,180 @@
       return;
     }
     if (/valuat/.test(t)) {
-      botSay("A valuation is free. You can request one on our <a href=\"valuation.html\">valuation page</a> — it takes three steps: property details, your details, then confirmation. Or call the valuations line on " + PHONE_VAL + ".");
+      botSay("A valuation is free. You can request one on our <a href=\"valuation.html\">valuation page</a> — a single form — or call the valuations line on " + PHONE_VAL + ".");
       setChips(["Request a valuation", "I want to sell", "I want to let"]);
       return;
     }
     if (/fee|commission|charge/.test(t)) {
-      botSay("Our landlord fees are: Premium Management 18% (21.6% including VAT), Full Management 16% (19.2% including VAT), and Rent Management 11% (13.2% including VAT). The New Tenancy Administration Fee is £480, charged to the landlord. See the full list on our <a href=\"landlords.html#fees\">Landlords page</a>. Tenants pay no administration fees under the Tenant Fees Act 2019, except £50 for a change of occupancy.");
+      botSay("Our landlord fees are: Premium Management 18% (21.6% including VAT), Full Management 16% (19.2% including VAT), and Rent Management 11% (13.2% including VAT). The New Tenancy Administration Fee is £480, charged to the landlord. See the full list on our <a href=\"landlord-fees.html\">Landlord Fees page</a>. Tenants pay no administration fees under the Tenant Fees Act 2019, except £50 for a change of occupancy.");
       setChips(["I want to let", "Browse properties to rent"]);
       return;
     }
-    if (/tenan|how long|28 month|2\.5 year/.test(t)) {
+    if (/33 step|qualif.*tenant|tenant.*qualif/.test(t)) {
+      botSay("We take 33 steps to qualify a tenant, including referencing and checks. See our <a href=\"letting-process.html\">letting process</a>.");
+      setChips(["I want to let", "Landlord fees"]);
+      return;
+    }
+    if (/tenan|let|rent/.test(t)) {
       botSay("Our average tenancy length is 28 months. We also place 3,000+ new tenants every month, and the average rent increase at each renewal is 3.5%.");
       setChips(["Browse properties to rent", "I want to let"]);
       return;
     }
     if (/process|how.*sell|steps/.test(t)) {
-      botSay("Selling with us has six steps: 1 Property Valuation, 2 Finding Buyers, 3 Property Promotion, 4 Viewings, 5 Negotiations, 6 Finalising. See the full guide on our <a href=\"selling.html#process\">Selling page</a>.");
+      botSay("Selling with us has six steps: 1 Property Valuation, 2 Finding Buyers, 3 Property Promotion, 4 Viewings, 5 Negotiations, 6 Finalising. See the full guide on our <a href=\"selling-process.html\">Selling Process page</a>.");
       setChips(["Request a valuation", "I want to sell"]);
+      return;
+    }
+    /* ---- knowledge base: history, offices, areas, services, fees ---- */
+    if (/histor|1856|founded|william marsh|frederick parsons|rotary/.test(t)) {
+      botSay("Marsh &amp; Parsons was founded in 1856, when William T Marsh set up the original firm, trading as William Marsh, from 197 Kensington High Street. Frederick Parsons joined as a partner in 1906, and the firm became Ernest Marsh &amp; Parsons. Today we have over 30 offices across London. Read the full story on our <a href=\"history.html\">history page</a>.");
+      setChips(["Our offices", "Request a valuation"]);
+      return;
+    }
+    if (/how many offices|number of offices/.test(t)) {
+      botSay("We have over 30 offices across London. See them all on our <a href=\"offices.html\">offices page</a>, or ask me about a specific office by name.");
+      setChips(["Our offices", "Browse all properties"]);
+      return;
+    }
+    var officeHit = (!/buy|rent|sell|let/.test(t)) ? OFFICE_LIST.find(function (o) { return t.indexOf(o.name.toLowerCase()) > -1; }) : null;
+    if (officeHit) {
+      var oh = "<strong>" + esc(officeHit.name) + "</strong> — " + esc(officeHit.region) + ".";
+      if (officeHit.addr) oh += "<br>" + esc(officeHit.addr);
+      if (officeHit.sales) oh += "<br>Sales: " + esc(officeHit.sales);
+      if (officeHit.lets) oh += "<br>Lettings: " + esc(officeHit.lets);
+      if (!officeHit.addr) oh += "<br>For this office&rsquo;s address and phone numbers, please contact us.";
+      oh += "<br><a href=\"office-" + slugJS(officeHit.name) + ".html\">View the " + esc(officeHit.name) + " office</a>";
+      botSay(oh);
+      setChips(["Request a valuation", "Our offices"]);
+      return;
+    }
+    var areaHit = AREAS.find(function (a) { return t.indexOf(a.toLowerCase()) > -1; });
+    if (areaHit && !/buy|rent|sell|let/.test(t)) {
+      var guide = (typeof GUIDE_AREAS !== "undefined" && GUIDE_AREAS.indexOf(areaHit) > -1)
+        ? "<a href=\"guide-" + slugJS(areaHit) + ".html\">" + esc(areaHit) + " area guide</a>"
+        : "<a href=\"areas.html\">" + esc(areaHit) + "</a> — see our London area guides";
+      botSay(esc(areaHit) + " is one of the London areas we cover. Read the " + guide + ", or ask me about properties there.");
+      setChips(["Browse all properties", "Our offices"]);
+      return;
+    }
+    if (/3000|3,000|new tenants|rent increase|99\.9|corporate tenant/.test(t)) {
+      botSay("Our lettings facts: 3,000+ new tenants every month, an average tenancy of 28 months, an average rent increase of 3.5% at each renewal, 99.9% of rents collected on time, and over 5,000 corporate employees placed in London homes each year. See <a href=\"landlords.html\">Landlords</a>.");
+      setChips(["I want to let", "Browse properties to rent"]);
+      return;
+    }
+    if (/career|job|work for|vacanc/.test(t)) {
+      botSay("We&rsquo;re looking for people with wonderful properties. Careers come with an uncapped salary, commission, incentives and tailored training. See <a href=\"careers.html\">Careers</a> and <a href=\"company-benefits.html\">Company benefits</a>.");
+      setChips(["Request a valuation", "Browse all properties"]);
+      return;
+    }
+    if (/credential|accredit|rics|arla|redress|ombudsman|tds|deposit scheme|client money|cmp\b/.test(t)) {
+      botSay("We&rsquo;re members of RICS, ARLA, Property Redress, The Property Ombudsman and The Tenant Deposit Scheme, with money protected under the RICS Client Money Protection Scheme. All deposits are held in respect of Assured Shorthold tenancies with The Tenant Deposit Scheme. See <a href=\"credentials.html\">Our credentials</a>.");
+      setChips(["Request a valuation", "Browse all properties"]);
+      return;
+    }
+    if (/complain|feedback|unhappy|not happy/.test(t)) {
+      botSay("I&rsquo;m sorry to hear that. Our complaint procedure is: 1) write to the Manager or Director of the office you dealt with; 2) if you&rsquo;re not satisfied, write to the Managing Director; 3) then The Property Redress Scheme. Full details and our Customer Relations team are on the <a href=\"feedback.html\">feedback page</a>.");
+      setChips(["Talk to a human", "Browse all properties"]);
+      return;
+    }
+    if (/portal|landlord portal|dashboard/.test(t)) {
+      botSay("The Landlord Portal is the simple way to access all of your property and tenancy information, at dashboard.marshandparsons.co.uk. See the <a href=\"landlord-portal.html\">Landlord Portal Guide</a>.");
+      setChips(["I want to let", "Landlord fees"]);
+      return;
+    }
+    if (/blog|news|article/.test(t)) {
+      botSay("Our <a href=\"blog.html\">blog</a> has the latest news and property trends — recent articles include the Renters&rsquo; Rights Act, our Landlord update winter 2026, and our new offices in London Bridge, Bloomsbury and Queen&rsquo;s Park.");
+      setChips(["Browse all properties", "Request a valuation"]);
+      return;
+    }
+    if (/stamp duty|sdlt/.test(t)) {
+      botSay("Stamp duty depends on the price, whether you&rsquo;re a first-time buyer, and whether it&rsquo;s a second home. Rates change, so check the current figures on GOV.UK. Our <a href=\"stamp-duty.html\">Stamp Duty</a> guide explains who pays and who is exempt.");
+      setChips(["I want to buy", "The Buying Process"]);
+      return;
+    }
+    if (/shared ownership/.test(t)) {
+      botSay("With Shared Ownership you buy a portion of a property — typically between 25% and 75% of its total value — and pay rent on the remaining share. In London the maximum household income is £90,000. See <a href=\"shared-ownership.html\">Shared Ownership</a>.");
+      setChips(["I want to buy", "First-Time Buyers"]);
+      return;
+    }
+    if (/lifetime isa|\blisa\b/.test(t)) {
+      botSay("With a Lifetime ISA, the government contributes 25% of the yearly paid-in total, up to £1,000 per year. See <a href=\"lifetime-isa.html\">Lifetime ISA</a>.");
+      setChips(["I want to buy", "First-Time Buyers"]);
+      return;
+    }
+    if (/new home|new build|development/.test(t)) {
+      botSay("We work with some of the best local and national property developers. See our <a href=\"new-homes.html\">new homes</a>, <a href=\"why-buy-a-new-build.html\">why buy a new build?</a>, and <a href=\"developments.html\">developments</a>.");
+      setChips(["Browse all properties", "Request a valuation"]);
+      return;
+    }
+    if (/land\b|investment|affordable housing|disposal|acquisition/.test(t)) {
+      botSay("Our Land &amp; Investment team provides consultancy and agency services across the development lifecycle — see <a href=\"land-investment.html\">Land &amp; Investment</a>, <a href=\"affordable-housing.html\">Affordable Housing Consultancy</a>, <a href=\"disposal-acquisition.html\">Land Disposal and Acquisition</a> and <a href=\"development-consultancy.html\">Development Consultancy</a>.");
+      setChips(["Request a valuation", "Browse all properties"]);
+      return;
+    }
+    if (/prime/.test(t)) {
+      botSay("Our Prime Sales department handles the sale and acquisition of some of Prime London&rsquo;s most exclusive properties. See <a href=\"prime-sales.html\">Prime Sales</a>.");
+      setChips(["Request a valuation", "I want to sell"]);
+      return;
+    }
+    if (/\bepc\b|energy performance|gas safety|\bgsc\b/.test(t)) {
+      botSay("Every property we list has full energy performance details. See our guide to <a href=\"improve-epc-rating.html\">improving your EPC rating</a>, or ask your local office for a property&rsquo;s EPC.");
+      setChips(["Browse all properties", "I want to let"]);
+      return;
+    }
+    if (/deposit/.test(t)) {
+      botSay("The deposit is equal to 5 or 6 weeks&rsquo; rent. All deposits are held by a government-backed Tenancy Deposit Protection Scheme (TDS), and the landlord or letting agent must give you the TDS details within 30 days. See our <a href=\"renting-faqs.html\">Renting FAQs</a>.");
+      setChips(["Browse properties to rent", "I want to let"]);
+      return;
+    }
+    if (/referenc|right to rent/.test(t)) {
+      botSay("Referencing checks your credit history, affordability and previous landlord history. The rule of thumb is a total monthly income of at least 2.5x the monthly rent, or savings equal to 2.5x the annual rent. You&rsquo;ll also need to pass Right to Rent checks. See our <a href=\"renting-faqs.html\">Renting FAQs</a>.");
+      setChips(["Browse properties to rent", "I want to let"]);
+      return;
+    }
+    if (/tenant fee/.test(t)) {
+      botSay("In line with the Tenant Fees Act 2019, we do not charge administration fees to our tenants, except for a change of occupancy where the cost is £50 (£41+VAT). See <a href=\"tenant-fees.html\">Tenant Fees</a>.");
+      setChips(["Browse properties to rent", "Renting FAQs"]);
+      return;
+    }
+    if (/virtual/.test(t)) {
+      botSay("You can book a free virtual valuation — AM or PM, at a time that suits you — on our <a href=\"virtual-valuation.html\">virtual valuation page</a>, or call the valuations line on " + PHONE_VAL + ".");
+      setChips(["Request a valuation", "I want to sell"]);
+      return;
+    }
+    if (/head office/.test(t)) {
+      botSay("Our head office is Marsh &amp; Parsons, 80 Hammersmith Road, London W14 8UD — call 020 8846 2320. See the <a href=\"head-office.html\">head office page</a>.");
+      setChips(["Our offices", "Request a valuation"]);
+      return;
+    }
+    if (/relocat/.test(t)) {
+      botSay("We operate one of London&rsquo;s largest Corporate &amp; Relocation Services departments, placing over 5,000 corporate employees in London homes each year — including people from Google, Microsoft and Amazon. See <a href=\"relocation.html\">Relocation</a>.");
+      setChips(["I want to let", "Browse properties to rent"]);
+      return;
+    }
+    if (/moving home|moving house/.test(t)) {
+      botSay("See our <a href=\"moving-home.html\">Moving Home</a> tips, or ask me about buying, selling or renting.");
+      setChips(["I want to buy", "I want to sell"]);
+      return;
+    }
+    if (/mortgage/.test(t)) {
+      botSay("Our <a href=\"mortgage-jargon-buster.html\">Mortgage wording explained</a> guide covers the terms you&rsquo;ll meet when buying. For advice on your own mortgage, speak to a mortgage adviser.");
+      setChips(["I want to buy", "The Buying Process"]);
+      return;
+    }
+    if (/award/.test(t)) {
+      botSay("We&rsquo;re house proud — over 50 awards since 2009, including The Times &amp; The Sunday Times Estate Agency of the Year 2016. See <a href=\"awards.html\">Our awards</a>.");
+      setChips(["Request a valuation", "Browse all properties"]);
+      return;
+    }
+    if (/open|hours|when.*close|when.*open/.test(t)) {
+      botSay("I don&rsquo;t have office opening hours to share here — call us on " + PHONE_MAIN + " and the team will help, or use the contact form on our Contact page.");
+      setChips(["Talk to a human", "Browse all properties"]);
+      return;
+    }
+    if (/service|what.*do you do|what.*offer/.test(t)) {
+      botSay("We help you buy, sell, rent and let in London, plus new homes, land &amp; investment, valuations and property management — with over 30 offices across the city. What would you like to do?");
+      setChips(["I want to buy", "I want to rent", "I want to sell", "I want to let"]);
       return;
     }
     if (/contact|phone|number|call/.test(t)) {
@@ -274,7 +434,7 @@
     else if (/\blet\b|landlord/.test(t)) chat.intent = "let";
 
     if (chat.intent === "sell") {
-      botSay("Selling is a great place to start. We aim to get the highest price in the quickest time — with 15 qualified buyers for every property and a 4.9 customer service rating. Would you like a free valuation? It takes three steps on our <a href=\"valuation.html\">valuation page</a>, or call " + PHONE_VAL + ".");
+      botSay("Selling is a great place to start. We aim to get the highest price in the quickest time — with 15 qualified buyers for every property and a 4.9 customer service rating. Would you like a free valuation? It&rsquo;s a single form on our <a href=\"valuation.html\">valuation page</a>, or call " + PHONE_VAL + ".");
       setChips(["Request a valuation", "How does selling work?"]);
       return;
     }
@@ -294,7 +454,7 @@
       chat.stage = "suggest";
       return;
     }
-    botSay("I can help you buy, rent, sell or let in London, answer questions about fees, the selling process or tenancies, and book a viewing. What would you like to do?");
+    botSay("I don&rsquo;t know the answer to that — I can help with buying, renting, selling, letting, fees, offices and areas, and I can book a viewing. For anything else, call " + PHONE_MAIN + " or use the contact form. What would you like to do?");
     setChips(["I want to buy", "I want to rent", "I want to sell", "I want to let"]);
   }
   if (chatForm) {
@@ -466,6 +626,23 @@
     renderResults();
   }
 
+  function regionCenter(p) {
+    var r = REGIONS.find(function (x) { return x.name === p.region; });
+    return r ? (r.lat + "," + r.lng) : "51.5074,-0.1278";
+  }
+
+  /* ---------------- results map toggle ---------------- */
+  $$("[data-map-toggle]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var wrap = $("#resultsMapWrap");
+      if (!wrap) return;
+      wrap.hidden = !wrap.hidden;
+      b.textContent = wrap.hidden ? "Map view" : "Hide map";
+      var mapEl = $("#resultsMap");
+      if (!wrap.hidden && mapEl && mapEl._mpMap) mapEl._mpMap.invalidateSize();
+    });
+  });
+
   /* ---------------- property detail ---------------- */
   var detailEl = $("#propertyDetail");
   if (detailEl) {
@@ -508,6 +685,10 @@
         (feats ? '<ul class="ticks">' + feats + "</ul>" : "") +
         '<p class="listing-note">' + note + "</p>" +
         '<button class="save-btn detail-save" type="button" data-save="' + p.id + '">Save</button>' +
+        '<section class="detail-sections"><h2>Energy Performance Certificate (EPC)</h2><p>EPC available on request — ask your local office.</p>' +
+        '<h2>Floorplan</h2><p>Floorplan available on request — ask your local office.</p>' +
+        '<h2>Map</h2><div class="map" id="propMap" data-map="property" data-map-center="' + regionCenter(p) + '" data-map-zoom="13" role="application" aria-label="Area map"></div>' +
+        '<p class="map-note">Area map — the exact location of this property is available on request.</p></section>' +
         '<p>Questions? Call <a href="tel:+442081154286">' + PHONE_MAIN + "</a>.</p></div></div>" +
         '<section class="booking" id="booking"><h2>Book a viewing</h2>' +
         '<form data-form="booking" action="' + "https://formsubmit.co/YOUR-EMAIL-HERE" + '" method="post" novalidate>' +
@@ -579,9 +760,10 @@
       var isPlaceholder = action.indexOf("YOUR-EMAIL-HERE") !== -1;
       function done() {
         if (note) {
-          note.textContent = isPlaceholder
+          var confirmText = form.getAttribute("data-confirm");
+          note.textContent = confirmText || (isPlaceholder
             ? "Thank you — your request has been noted in this demonstration. No email is sent until the agency replaces the placeholder address in the form."
-            : "Thank you — your message has been sent. Our expert local team will review your details and get back to you shortly.";
+            : "Thank you — your message has been sent. Our expert local team will review your details and get back to you shortly.");
           note.hidden = false;
         }
         form.reset();
@@ -601,65 +783,21 @@
     });
   }
   $$("[data-form]").forEach(function (form) {
-    if (form.getAttribute("data-form") === "valuation") return; /* wizard handles its own submit */
     if (form.getAttribute("data-form") === "booking") return; /* bound when the detail renders */
     bindForm(form);
   });
 
-  /* ---------------- valuation wizard ---------------- */
-  var valForm = $("#valForm");
-  if (valForm) {
-    var stepInd = $$("[data-step-ind]", valForm);
-    function showStep(n) {
-      $$("[data-step]", valForm).forEach(function (fs) { fs.hidden = fs.getAttribute("data-step") !== String(n); });
-      stepInd.forEach(function (li) {
-        li.classList.toggle("current", parseInt(li.getAttribute("data-step-ind"), 10) === n);
-        li.classList.toggle("done", parseInt(li.getAttribute("data-step-ind"), 10) < n);
-      });
-      var cur = $("[data-step='" + n + "']", valForm);
-      if (cur) { var first = cur.querySelector("input, select"); if (first) first.focus(); }
-      window.scrollTo({ top: valForm.getBoundingClientRect().top + window.scrollY - 90, behavior: "smooth" });
-    }
-    $$("[data-next]", valForm).forEach(function (b) {
-      b.addEventListener("click", function () {
-        var fs = b.closest("[data-step]");
-        clearErrors(valForm);
-        var ok = true;
-        $$("[required]", fs).forEach(function (f) {
-          if (!(f.value || "").trim()) {
-            showError(valForm, f.getAttribute("name"), "Please enter your " + f.getAttribute("name").replace(/_/g, " ") + ".");
-            ok = false;
-          }
-        });
-        if (ok) showStep(2);
-      });
+  /* ---------------- address find (valuation forms) ---------------- */
+  $$("[data-address-find]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var form = b.closest("form");
+      if (!form) return;
+      var search = form.querySelector('[name="address_search"]');
+      var line1 = form.querySelector('[name="address_line1"]');
+      if (search && line1 && search.value.trim()) { line1.value = search.value.trim(); }
+      if (line1) line1.focus();
     });
-    $$("[data-back]", valForm).forEach(function (b) {
-      b.addEventListener("click", function () { showStep(1); });
-    });
-    valForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-      if (!validateForm(valForm)) return;
-      var note = $("[data-form-note]", valForm);
-      var isPlaceholder = (valForm.getAttribute("action") || "").indexOf("YOUR-EMAIL-HERE") !== -1;
-      function finish() {
-        showStep(3);
-        if (note) {
-          note.textContent = isPlaceholder
-            ? "Demonstration: no email is sent until the agency replaces the placeholder address in the form."
-            : "";
-          note.hidden = !isPlaceholder;
-        }
-      }
-      if (isPlaceholder) { finish(); return; }
-      var email = valForm.getAttribute("action").split("/").pop();
-      fetch("https://formsubmit.co/ajax/" + encodeURIComponent(email), { method: "POST", body: new FormData(valForm) })
-        .then(finish)
-        .catch(function () {
-          if (note) { note.textContent = "Sorry — something went wrong. Please call us on " + PHONE_VAL + " instead."; note.hidden = false; }
-        });
-    });
-  }
+  });
 
   /* ---------------- carousel ---------------- */
   $$("[data-carousel]").forEach(function (car) {
@@ -720,14 +858,18 @@
 
   /* ---------------- offices filter ---------------- */
   var officeFilter = $("#officeFilter");
-  if (officeFilter) {
-    officeFilter.addEventListener("change", function () {
-      var v = officeFilter.value;
-      $$(".office-card").forEach(function (c) {
-        c.style.display = (v === "All regions" || c.getAttribute("data-region") === v) ? "" : "none";
-      });
+  var officeSearch = $("#officeSearch");
+  function applyOfficeFilter() {
+    var v = officeFilter ? officeFilter.value : "All regions";
+    var q = officeSearch ? officeSearch.value.trim().toLowerCase() : "";
+    $$(".office-card").forEach(function (c) {
+      var okRegion = (v === "All regions" || c.getAttribute("data-region") === v);
+      var okQ = !q || c.textContent.toLowerCase().indexOf(q) !== -1;
+      c.style.display = (okRegion && okQ) ? "" : "none";
     });
   }
+  if (officeFilter) officeFilter.addEventListener("change", applyOfficeFilter);
+  if (officeSearch) officeSearch.addEventListener("input", applyOfficeFilter);
 
   /* ---------------- maps (Leaflet) ---------------- */
   $$("[data-map]").forEach(function (el) {
@@ -736,10 +878,14 @@
       + 'Little Venice, 35 Maida Vale, London W9 1TP. Call ' + PHONE_MAIN + '.</p>';
     if (typeof L === "undefined") { el.innerHTML = fallback; return; }
     try {
-      var map = L.map(el, { scrollWheelZoom: false, attributionControl: true }).setView([51.5074, -0.1278], 11);
+      var centerAttr = el.getAttribute("data-map-center");
+      var zoomAttr = parseInt(el.getAttribute("data-map-zoom"), 10) || 11;
+      var view = centerAttr ? centerAttr.split(",").map(Number) : [51.5074, -0.1278];
+      var map = L.map(el, { scrollWheelZoom: false, attributionControl: true }).setView(view, zoom);
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
       }).addTo(map);
+      if (el.getAttribute("data-map") === "property") { el._mpMap = map; return; }
       OFFICES.forEach(function (o) {
         var marker = L.marker([o.lat, o.lng], {
           icon: L.divIcon({ className: "mp-pin", html: "<span></span>", iconSize: [18, 18], iconAnchor: [9, 9] })
