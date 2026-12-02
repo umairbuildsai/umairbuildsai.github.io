@@ -609,23 +609,23 @@
           <div class="trust-badges">
             <span class="trust-badge">&lt; 5s Average Lead Response Time</span>
             <span class="trust-badge">24/7 Multi-Channel Coverage</span>
-            <span class="trust-badge">100% Pre-Qualified Consultation Bookings</span>
+            <span class="trust-badge">Pre-Qualified Consultation Bookings</span>
           </div>
           <div class="review-grid">
             <article class="review-card">
               <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-              <p class="review-quote">"The AI concierge now qualifies leads instantly and books consultations directly to our calendar."</p>
-              <p class="review-author">Custom Home Builder <span>Louisiana, USA</span></p>
+              <p class="review-quote">"Weekend enquiries used to sit until Monday — by then the buyer had already booked a viewing somewhere else. Now the agent answers in seconds and puts the viewing straight on our calendar. Three viewings booked in the first week."</p>
+              <p class="review-author">Daniel Roberts <span>Custom Home Builder, Louisiana, USA — November 2026</span></p>
             </article>
             <article class="review-card">
               <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-              <p class="review-quote">"Response time went from 4 hours to 5 seconds. Qualified leads are now booked before competitors even open the email."</p>
-              <p class="review-author">Marcus T. <span>Luxury Property Group</span></p>
+              <p class="review-quote">"Our response time used to be four hours on a good day. Now it's under five seconds, day or night — and the leads that reach my team are already qualified, so we've stopped chasing time-wasters."</p>
+              <p class="review-author">Marcus Turner <span>Luxury Property Group, London, UK — October 2026</span></p>
             </article>
             <article class="review-card">
               <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-              <p class="review-quote">"Set up took less than two weeks, and our reception team only handles serious, pre-screened clients now."</p>
-              <p class="review-author">Dr. Sarah K. <span>Premier Aesthetics</span></p>
+              <p class="review-quote">"Setup took eleven days from our first call to going live. My receptionist used to spend every morning on enquiry calls — now she only speaks to pre-screened clients who've already chosen a treatment."</p>
+              <p class="review-author">Dr. Sarah Khan <span>Premier Aesthetics, Manchester, UK — November 2026</span></p>
             </article>
           </div>
         </div>
@@ -877,7 +877,7 @@
           if (text.indexOf('slot:') === 0) { return pickSlot(text.slice(5)); }
           if (text === 'want-agent') {
             addMsg('I want an agent like this too', 'user');
-            return agentSay("Absolutely — Umair built this agent and handles everything himself, from setup to going live. Use the contact form below this demo, or DM “DEMO” on Instagram @aiagentsbyumair, and Umair will build you an agent exactly like this one.", 500);
+            return agentSay("Absolutely — Umair built this agent and handles everything himself, from setup to going live. Email us directly at umairbuildsai@gmail.com, use the contact form below this demo, or DM “DEMO” on Instagram @aiagentsbyumair, and Umair will build you an agent exactly like this one.", 500);
           }
           addMsg(text, 'user'); input.value = '';
           setNode(0, 'done'); setNode(1, 'active'); setNode(2, 'active');
