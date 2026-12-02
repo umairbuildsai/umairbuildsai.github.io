@@ -107,7 +107,13 @@
       .nav-links a:hover { color: var(--on-navy); }
       .nav-links a.nav-cta { background: var(--teal-bright); color: #04241f; padding: 10px 18px; margin-left: 8px; }
       .nav-links a.nav-cta:hover { background: #5eead4; color: #04241f; }
-      @media (max-width: 640px) { .nav-links a:not(.nav-cta) { display: none; } }
+      @media (max-width: 640px) {
+        .nav-links a:not(.nav-cta):not(.nav-projects) { display: none; }
+        .nav-inner { gap: 8px; }
+        .wordmark { font-size: 0.95rem; gap: 8px; white-space: nowrap; }
+        .nav-links a.nav-projects { padding: 10px 6px; font-size: 0.9rem; }
+        .nav-links a.nav-cta { padding: 8px 10px; font-size: 0.85rem; margin-left: 0; white-space: nowrap; }
+      }
 
       /* ---------- Hero ---------- */
       .hero { background: linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 62%, #0a2e35 100%); color: var(--on-navy); overflow: hidden; }
@@ -331,7 +337,7 @@
           <a href="#how">How it works</a>
           <a href="#who">Who it's for</a>
           <a href="#demo">Live demo</a>
-          <a href="/compound/">Projects</a>
+          <a class="nav-projects" href="/compound/">Projects</a>
           <a class="nav-cta" href="#contact">Book a free demo</a>
         </nav>
       </div>
@@ -445,11 +451,10 @@
       <section id="who" class="alt">
         <div class="wrap">
           <p class="kicker">Who it's for</p>
-          <h2 class="section-title">Built for businesses that live on enquiries</h2>
-          <p class="section-sub">If customers message you at all hours and slow replies cost you business, an agent pays for itself in recovered leads.</p>
+          <h2 class="section-title">Built for every business that runs on enquiries</h2>
+          <p class="section-sub">Real estate, clinics, gyms, salons, law firms, schools — if customers message you at all hours and slow replies cost you business, an agent pays for itself in recovered leads. No niche is off limits.</p>
           <div class="audiences">
-            <div class="audience lead">
-              <span class="tag">Speciality</span>
+            <div class="audience">
               <h3>Real estate agencies</h3>
               <p>Property enquiries answered in seconds, buyers and tenants qualified, and viewings booked straight into your diary — including the 9 pm enquiries your competitors miss.</p>
             </div>
@@ -464,6 +469,22 @@
             <div class="audience">
               <h3>Custom home builders</h3>
               <p>Enquiries from future homeowners answered instantly, budgets and timelines qualified, and site visits booked while you're on site.</p>
+            </div>
+            <div class="audience">
+              <h3>Gyms &amp; fitness studios</h3>
+              <p>New-member enquiries answered instantly, class and membership questions handled, and trial sessions booked while you're coaching.</p>
+            </div>
+            <div class="audience">
+              <h3>Salons &amp; spas</h3>
+              <p>Booking requests answered around the clock, services and prices explained, and appointments filled without tying up the front desk.</p>
+            </div>
+            <div class="audience">
+              <h3>Schools &amp; coaching centres</h3>
+              <p>Parent and student enquiries handled instantly, course questions answered, and demo classes booked straight into your calendar.</p>
+            </div>
+            <div class="audience">
+              <h3>Medical &amp; wellness clinics</h3>
+              <p>Patient enquiries answered in seconds, treatment questions handled, and appointments booked without tying up reception.</p>
             </div>
           </div>
         </div>
