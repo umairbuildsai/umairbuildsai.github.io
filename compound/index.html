@@ -1,4 +1,5 @@
-<!DOCTYPE html><html lang="en"><head><script>(function() {
+<!DOCTYPE html><html lang="en"><head><script>
+(function() {
   const origFetch = window.fetch;
   window.fetch = async function(input, init) {
     const url = typeof input === 'string' ? input : (input && input.url ? input.url : '');
@@ -8,32 +9,49 @@
         bodyData = JSON.parse(init.body || '{}');
       } catch (e) {}
       const msgs = bodyData.messages || [];
-      const lastMsg = msgs[msgs.length - 1] ? (msgs[msgs.length - 1].content || '').toLowerCase() : '';
-      
-      // Determine response based on conversation history
+      const userMsgs = msgs.filter(m => m.role === 'user');
+      const lastUserText = (userMsgs[userMsgs.length - 1]?.content || '').trim();
+      const lowerLast = lastUserText.toLowerCase();
+
       let reply = '';
-      const allText = msgs.map(m => m.content || '').join(' ').toLowerCase();
-      
-      if (msgs.length <= 2) {
-        if (lastMsg.includes('renovat')) {
-          reply = "A whole-home renovation is an incredible transformation. To help Jeigh and our design team understand your vision, what ballpark budget tier are you planning for this project?\n\n• $150k – $300k\n• $300k – $600k\n• $600k – $1M\n• $1M+";
-        } else if (lastMsg.includes('kitchen')) {
-          reply = "A luxury kitchen renovation is one of our favorite specialties. To help us prepare recommendations for cabinetry, stone, and layout, what budget tier do you have in mind?\n\n• $75k – $150k\n• $150k – $300k\n• $300k+";
-        } else {
-          reply = "Building a new custom home is an exciting journey. To help our architectural and construction team prepare, what ballpark investment tier are you considering?\n\n• $300k – $600k\n• $600k – $1M\n• $1M – $2M\n• $2M+";
-        }
-      } else if (!allText.includes('month') && !allText.includes('week') && !allText.includes('soon') && !allText.includes('asap') && !allText.includes('year') && !allText.includes('spring') && !allText.includes('summer') && !allText.includes('fall') && !allText.includes('winter') && (lastMsg.includes('k') || lastMsg.includes('$') || lastMsg.includes('budget') || lastMsg.includes('000') || lastMsg.includes('tier'))) {
-        reply = "Got it, that budget range gives us great flexibility for high-end finishes and architectural detailing. What is your target timeline to break ground or begin on-site work?";
-      } else if (!allText.includes('baton') && !allText.includes('sunshine') && !allText.includes('louisiana') && !allText.includes('lot') && !allText.includes('land') && !allText.includes('site') && !allText.includes('parish')) {
-        reply = "That timeline works nicely with our pre-construction and permitting phase. Where is the property or lot located, and do you already own the site?";
-      } else if (!allText.includes('@') && !allText.match(/\d{3}/)) {
-        reply = "Excellent. Our crews are actively building throughout Greater Baton Rouge, Sunshine, and surrounding parishes. Let's arrange a complimentary on-site consultation with founder Jeigh. Could you share your name, phone number, email, and preferred day of the week for a visit?";
+      if (lowerLast.includes('cost') || lowerLast.includes('how much') || lowerLast.includes('price') || lowerLast.includes('rate')) {
+        reply = "Our custom home builds and major renovations typically start from $150k for targeted luxury remodels up to $1M+ for comprehensive custom estates. You can also explore our interactive Budget Estimator right here on the page for instant ballparks.\n\nAre you planning a new custom build, whole-home renovation, or luxury kitchen?";
       } else {
-        // Extract what we can
-        reply = "Thank you so much! I have scheduled your consultation request with Jeigh and our senior project team. We will review your project details and reach out within 24 hours to confirm the exact time for your walkthrough.\n\n[[BOOKING {\"name\":\"Client\",\"email\":\"lead@compoundconstruction.com\",\"phone\":\"(225) 206-7991\",\"project_type\":\"Custom Project\",\"budget_tier\":\"Qualified\",\"timeline\":\"Flexible\",\"site_location\":\"Greater Baton Rouge\",\"preferred_date\":\"Upcoming Week\"}]]";
+        const turn = userMsgs.length;
+        if (turn <= 1) {
+          if (lowerLast.includes('renovat')) {
+            reply = "A whole-home renovation is an incredible transformation. To help Jeigh and our design team understand your vision, what ballpark budget tier are you planning for this project?\n\n• $150k – $300k\n• $300k – $600k\n• $600k – $1M\n• $1M+";
+          } else if (lowerLast.includes('kitchen')) {
+            reply = "A luxury kitchen renovation is one of our favorite specialties. To help us prepare recommendations for cabinetry, stone, and layout, what budget tier do you have in mind?\n\n• $75k – $150k\n• $150k – $300k\n• $300k+";
+          } else {
+            reply = "Building a new custom home is an exciting journey. To help our architectural and construction team prepare, what ballpark investment tier are you considering?\n\n• $300k – $600k\n• $600k – $1M\n• $1M – $2M\n• $2M+";
+          }
+        } else if (turn === 2) {
+          reply = "Got it, that investment tier gives us exceptional flexibility for high-end finishes, custom millwork, and premium materials. What is your ideal timeline to get started on-site?";
+        } else if (turn === 3) {
+          reply = "That timeline aligns well with our pre-construction design and permitting phase. Where is the property or lot located in Greater Baton Rouge or Sunshine, and do you already own the site?";
+        } else if (turn === 4) {
+          reply = "Excellent. Our crews are actively building throughout Greater Baton Rouge, Sunshine, and surrounding parishes. Let us arrange a complimentary on-site walkthrough with founder Jeigh.\n\nCould you share your name, phone number, email address, and a preferred day of the week for the visit?";
+        } else {
+          let name = "Homeowner";
+          let email = "client@compoundconstruction.com";
+          let phone = "(225) 206-7991";
+          
+          const emailMatch = lastUserText.match(/[\w.-]+@[\w.-]+\.\w+/);
+          if (emailMatch) email = emailMatch[0];
+
+          const phoneMatch = lastUserText.match(/(\+?\d{1,2}\s?)?(\(?\d{3}\)?[\s.-]?)?\d{3}[\s.-]?\d{4}/);
+          if (phoneMatch) phone = phoneMatch[0];
+
+          const words = lastUserText.split(/[,\n]/);
+          if (words[0] && words[0].trim().length < 30 && !words[0].includes("@")) {
+            name = words[0].trim().replace(/^(my name is|i am|this is)\s*/i, "");
+          }
+
+          reply = `Thank you, ${name}! I have registered your consultation request with Jeigh and our senior team. We will review your project details and reach out at ${email} / ${phone} within 24 hours to confirm your walkthrough schedule. We look forward to meeting you!\n\n[[BOOKING {"name":"${name}","email":"${email}","phone":"${phone}","project_type":"Custom Project","budget_tier":"Qualified","timeline":"Flexible","site_location":"Baton Rouge Area","preferred_date":"Upcoming Week"}]]`;
+        }
       }
 
-      // Return a ReadableStream simulating AI streaming
       const encoder = new TextEncoder();
       const words = reply.split(' ');
       const stream = new ReadableStream({
@@ -41,7 +59,7 @@
           for (let i = 0; i < words.length; i++) {
             const chunk = (i === 0 ? '' : ' ') + words[i];
             controller.enqueue(encoder.encode(chunk));
-            await new Promise(r => setTimeout(r, 25));
+            await new Promise(r => setTimeout(r, 20));
           }
           controller.close();
         }
