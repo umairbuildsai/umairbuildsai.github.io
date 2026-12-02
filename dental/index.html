@@ -163,14 +163,15 @@ h3{font-size:1.22rem;line-height:1.3;color:var(--navy);font-weight:700}
 .chat-points li{display:flex;gap:13px;align-items:flex-start;font-weight:600;color:var(--navy);font-size:1.02rem}
 .chat-points .tick{width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;flex:none;font-size:.8rem;font-weight:800;margin-top:1px}
 .chat-points small{display:block;font-weight:500;color:var(--muted);font-size:.93rem}
-.chat-panel{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--card-shadow-lg);overflow:hidden}
+.chat-panel{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--card-shadow-lg);overflow:hidden;display:flex;flex-direction:column}
+.chat-panel .chat-header,.chat-panel .chat-input-row,.chat-panel .chat-note{flex:none}
 .chat-header{background:linear-gradient(135deg,var(--navy),var(--navy-soft));color:#fff;padding:16px 20px;display:flex;align-items:center;gap:13px}
 .chat-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#2DD4BF,#0D9488);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.25rem;flex:none;position:relative}
 .chat-avatar::after{content:"";position:absolute;right:0;bottom:1px;width:11px;height:11px;border-radius:50%;background:#34D399;border:2px solid var(--navy)}
 .chat-header strong{display:block;font-size:1.05rem;line-height:1.2}
 .chat-header span{font-size:.83rem;color:#A7F3D0}
 .chat-header .online{margin-left:auto;font-size:.78rem;font-weight:700;background:rgba(52,211,153,.18);color:#6EE7B7;padding:6px 11px;border-radius:999px;white-space:nowrap}
-.chat-messages{height:400px;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px;background:#F8FAFC}
+.chat-messages{height:400px;overflow-y:auto;padding:24px 20px 20px;display:flex;flex-direction:column;gap:12px;background:#F8FAFC;flex:1 1 auto;min-height:0;scroll-padding-top:24px}
 .chat-messages::-webkit-scrollbar{width:6px}
 .chat-messages::-webkit-scrollbar-thumb{background:#CBD5E1;border-radius:3px}
 .msg{max-width:82%;padding:12px 15px;border-radius:16px;font-size:.95rem;line-height:1.55;animation:msgIn .25s ease}
@@ -213,12 +214,12 @@ h3{font-size:1.22rem;line-height:1.3;color:var(--navy);font-weight:700}
 /* ---------- Results ---------- */
 .results-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 .result-card{border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--card-shadow-lg);position:relative;background:var(--navy)}
-.result-card img{width:100%;height:420px;object-fit:cover;object-position:center 20%;transition:transform .5s ease}
+.result-card img{width:100%;height:420px;object-fit:cover;object-position:center 12%;transition:transform .5s ease}
 .result-card:hover img{transform:scale(1.04)}
 .result-cap{position:absolute;left:0;right:0;bottom:0;padding:56px 24px 22px;background:linear-gradient(180deg,transparent,rgba(7,28,51,.88));color:#fff}
 .result-cap strong{display:block;font-size:1.2rem;letter-spacing:-.01em}
 .result-cap span{font-size:.92rem;color:#CBD5E1}
-@media(max-width:820px){.results-grid{grid-template-columns:1fr}.result-card img{height:360px}}
+@media(max-width:820px){.results-grid{grid-template-columns:1fr}.result-card img{height:520px}}
 
 /* ---------- Team ---------- */
 .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
@@ -631,15 +632,15 @@ h3{font-size:1.22rem;line-height:1.3;color:var(--navy);font-weight:700}
     </div>
     <div class="results-grid">
       <article class="result-card reveal">
-        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80" alt="Confident smiling patient after Invisalign treatment" loading="lazy" onerror="this.style.display='none'">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=730&h=840&crop=faces&q=80" alt="Confident smiling patient after Invisalign treatment" loading="lazy" onerror="this.style.display='none'">
         <div class="result-cap"><strong>Invisalign — 8 months</strong><span>Crowding gently aligned with custom clear trays and zero brackets.</span></div>
       </article>
       <article class="result-card reveal">
-        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80" alt="Bright natural smile after porcelain veneers" loading="lazy" onerror="this.style.display='none'">
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=730&h=840&crop=faces&q=80" alt="Bright natural smile after porcelain veneers" loading="lazy" onerror="this.style.display='none'">
         <div class="result-cap"><strong>Veneers — 2 visits</strong><span>Porcelain veneers crafted for natural translucency and balanced symmetry.</span></div>
       </article>
       <article class="result-card reveal">
-        <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=900&q=80" alt="Happy patient smiling with a full, natural smile after dental implant restoration" loading="lazy" onerror="this.style.display='none'">
+        <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=730&h=840&crop=faces&q=80" alt="Happy patient smiling with a full, natural smile after dental implant restoration" loading="lazy" onerror="this.style.display='none'">
         <div class="result-cap"><strong>Implants — full smile restored</strong><span>3D-guided dental implants restoring full bite strength and confidence.</span></div>
       </article>
     </div>
@@ -941,7 +942,7 @@ function fmtDayLong(d){ return d.toLocaleDateString('en-US',{weekday:'long', mon
 function todayLabel(){ return new Date().toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric'}); }
 function makeRef(){ return 'BS-' + Math.floor(1000 + Math.random()*9000); }
 
-const SUBMIT_TIMEOUT_MS = 20000;
+const SUBMIT_TIMEOUT_MS = 45000; /* FormSubmit has been observed taking 30-90s to respond (30.5s measured live); a 20s budget aborted slow-but-valid submissions — the chat booking failed live at the 40s total. 45s + one retry covers the observed latency. */
 async function sendToFormSubmit(fields, subject){
   const body = Object.assign({}, fields, {_subject: subject, _template: 'table', _captcha: 'false', _honey: ''});
   let lastErr = null;
@@ -1193,7 +1194,7 @@ function renderChat(){
       }
       return h;
     }).join('');
-    box.scrollTop = box.scrollHeight;
+    requestAnimationFrame(() => { box.scrollTop = box.scrollHeight; });
   });
   $$('.chip[data-chip]').forEach(c => c.onclick = () => handleChip(c.dataset.chip, c.textContent));
 }
@@ -1286,6 +1287,7 @@ function chatTimeOptions(){
 }
 function startBookingFlow(service){
   chat.booking = { service: service || null, provider: 'First available' };
+  chat.lastBookingFields = null; chat.lastBookingRef = null;
   if(service){
     chat.flow = 'bk-time';
     const opts = chatTimeOptions();
@@ -1308,13 +1310,14 @@ function matchService(text){
   if(/kid|child|children/.test(t)) return "Children's Dentistry";
   return null;
 }
-async function submitChatBooking(){
+async function submitChatBooking(isRetry){
   const b = chat.booking;
-  const ref = makeRef();
-  botSay('Booking your appointment — one moment…', null, 400);
-  try{
-    await sendToFormSubmit({
-      'Booking reference': ref,
+  if(!isRetry){
+    /* Build the payload once and keep it: a retry resends the SAME booking
+       (same reference) instead of starting a new one. */
+    chat.lastBookingRef = makeRef();
+    chat.lastBookingFields = {
+      'Booking reference': chat.lastBookingRef,
       'Service': b.service,
       'Provider': b.provider || 'First available',
       'Date': fmtDayLong(b.day),
@@ -1323,8 +1326,19 @@ async function submitChatBooking(){
       'Phone': b.phone,
       'Email': b.email,
       'Booked via': 'Smile AI chat'
-    }, 'New appointment booking — BrightSmile demo');
-    chat.flow = null;
+    };
+  }
+  const ref = chat.lastBookingRef;
+  const fields = chat.lastBookingFields;
+  botSay('Booking your appointment — one moment…', null, 400);
+  /* Honest progress on slow submits: FormSubmit can take a while to answer. */
+  const slowNote = setTimeout(() => {
+    botSay('Still sending — this is taking longer than usual. Please keep this chat open; your booking is on its way.', null, 300);
+  }, 15000);
+  try{
+    await sendToFormSubmit(fields, 'New appointment booking — BrightSmile demo');
+    clearTimeout(slowNote);
+    chat.flow = null; chat.lastBookingFields = null; chat.lastBookingRef = null;
     botSay('<b>You\'re booked, ' + esc(b.name.split(' ')[0]) + '! ✓</b><br><br>'
       + '<span class="confirm-card">Booking reference: <b>' + esc(ref) + '</b><br>'
       + 'Service: <b>' + esc(b.service) + '</b><br>'
@@ -1333,9 +1347,10 @@ async function submitChatBooking(){
       + 'A confirmation has been sent to your email and phone. We\'ll text you a reminder 24 hours before your visit.',
       [{label:'Book another appointment', value:'quick-book'}, {label:'That\'s all, thanks', value:'thanks'}]);
   }catch(err){
-    chat.flow = null;
+    clearTimeout(slowNote);
+    chat.flow = 'bk-error';
     botSay('We couldn\'t send that — please try again or call us at <b>(337) 555-0142</b> and we\'ll book you in right away.',
-      [{label:'Try again', value:'quick-book'}]);
+      [{label:'Try again', value:'retry-chat'}, {label:'Start over', value:'quick-book'}]);
   }
 }
 
@@ -1404,6 +1419,13 @@ function handleChatMessage(raw){
     if(/^(no|change|start over|restart)/.test(t)){ chat.flow = null; startBookingFlow(null); return; }
     botSay('Just tap "✓ Confirm booking" below, or type "yes" to confirm — or "start over" to change anything.',
       [{label:'✓ Confirm booking', value:'bk-confirm'}, {label:'Start over', value:'quick-book'}]);
+    return;
+  }
+  if(chat.flow === 'bk-error'){
+    if(/try again|retry|resend|^again$/.test(t)){ chat.flow = null; submitChatBooking(true); return; }
+    if(/^(no|change|start over|restart)/.test(t)){ chat.flow = null; startBookingFlow(null); return; }
+    botSay('Tap "Try again" below to resend your booking, or type "start over" to change anything.',
+      [{label:'Try again', value:'retry-chat'}, {label:'Start over', value:'quick-book'}]);
     return;
   }
   if(chat.flow === 'em-time'){
@@ -1508,6 +1530,7 @@ function handleChip(value, label){
     return;
   }
   if(value === 'bk-confirm'){ userSay(label); chat.flow = null; submitChatBooking(); return; }
+  if(value === 'retry-chat'){ userSay(label); submitChatBooking(true); return; }
   userSay(label);
 }
 
