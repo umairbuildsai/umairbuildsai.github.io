@@ -658,15 +658,15 @@
                 </div>
                 <button class="btn btn-primary" type="submit" style="width: 100%;">Send enquiry</button>
                 <p class="form-note">Sent straight to Umair — no email app needed. He replies personally, usually within a day.</p>
-                <div class="form-sent" id="formSent" role="status">Thanks — your enquiry is on its way. Umair will reply personally, usually within a day. If you prefer, email us directly at muhammadumair212009@gmail.com.</div>
+                <div class="form-sent" id="formSent" role="status">Thanks — your enquiry is on its way. Umair will reply personally, usually within a day. If you prefer, email us directly at umairbuildsai@gmail.com.</div>
               </form>
             </div>
             <div class="direct-card">
               <h3>Prefer to reach out directly?</h3>
               <p>Send an email or a DM — you'll get a reply from a real person, and a demo built around your business.</p>
-              <a class="direct-link" href="mailto:muhammadumair212009@gmail.com?subject=AI%20agent%20enquiry">
+              <a class="direct-link" href="mailto:umairbuildsai@gmail.com?subject=AI%20agent%20enquiry">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                <span><span class="dl-label">Email us</span><span class="dl-value">muhammadumair212009@gmail.com</span></span>
+                <span><span class="dl-label">Email us</span><span class="dl-value">umairbuildsai@gmail.com</span></span>
               </a>
               <a class="direct-link" href="https://www.instagram.com/aiagentsbyumair/" target="_blank" rel="noopener">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
@@ -681,7 +681,7 @@
     <footer>
       <div class="wrap footer-inner">
         <span class="brand-line">Umair Builds AI — Custom AI agents for growing businesses.</span>
-        <span><a href="mailto:muhammadumair212009@gmail.com">Email</a> · <a href="https://www.instagram.com/aiagentsbyumair/" target="_blank" rel="noopener">Instagram</a></span>
+        <span><a href="mailto:umairbuildsai@gmail.com">Email</a> · <a href="https://www.instagram.com/aiagentsbyumair/" target="_blank" rel="noopener">Instagram</a></span>
       </div>
     </footer>
 
@@ -983,7 +983,7 @@
           backup.append('pageHistory', '0');
           fetch('https://docs.google.com/forms/d/e/1FAIpQLSefCmckN9GE0GS1CAaxdILXLW4WQ3c7A9P0DzocaxUxn5jLYw/formResponse', { method: 'POST', mode: 'no-cors', body: backup }).catch(function () {});
         } catch (err) {}
-        fetch('https://formsubmit.co/ajax/muhammadumair212009@gmail.com', {
+        fetch('https://formsubmit.co/ajax/umairbuildsai@gmail.com', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({ name: name, business: business, email: email, message: message, _honey: '', _subject: 'AI agent demo request \u2014 ' + business })
@@ -995,7 +995,7 @@
         }).catch(function () {
           var subject = 'AI agent demo request \u2014 ' + business;
           var bodyText = 'Name: ' + name + '\nBusiness: ' + business + '\nEmail: ' + email + '\n\nWhat I would like my agent to handle:\n' + message;
-          window.location.href = 'mailto:muhammadumair212009@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyText);
+          window.location.href = 'mailto:umairbuildsai@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyText);
           sent.classList.add('show');
           btn.disabled = false;
           btn.textContent = 'Send enquiry';
