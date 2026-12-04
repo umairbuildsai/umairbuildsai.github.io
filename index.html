@@ -169,6 +169,28 @@
       .feature ul li { color: var(--ink-soft); font-size: 0.97rem; padding-left: 24px; position: relative; margin-top: 8px; }
       .feature ul li::before { content: "✓"; position: absolute; left: 0; color: var(--teal); font-weight: 800; }
       /* Problem cards: warm tint so the problem reads as a warning */
+
+      /* ---------- Card detail modal ---------- */
+      .feature.detail-card { cursor: pointer; }
+      .feature.detail-card:focus-visible { outline: 3px solid var(--teal-bright); outline-offset: 2px; }
+      .card-hint { display: block; margin-top: 16px; font-size: 0.85rem; font-weight: 700; color: var(--teal); }
+      .modal-overlay { position: fixed; inset: 0; z-index: 100; background: rgba(4, 16, 26, 0.72); display: none; align-items: flex-start; justify-content: center; padding: 24px 16px; overflow-y: auto; }
+      .modal-overlay.open { display: flex; }
+      .modal { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); width: 100%; max-width: 580px; margin: auto 0; padding: 28px; position: relative; }
+      .modal-close { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); font-size: 1.3rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
+      .modal-close:hover { background: var(--teal-soft); color: var(--teal); }
+      .modal h3 { font-size: 1.45rem; padding-right: 48px; }
+      .modal-kicker { font-family: "Sora", sans-serif; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal); margin-bottom: 8px; }
+      .modal h4 { font-family: "Sora", sans-serif; font-size: 1rem; margin: 22px 0 8px; }
+      .modal p { color: var(--ink-soft); font-size: 0.98rem; }
+      .modal ul { list-style: none; margin: 0; padding: 0; }
+      .modal ul li { color: var(--ink-soft); font-size: 0.98rem; padding-left: 24px; position: relative; margin-top: 8px; }
+      .modal ul li::before { content: "\2713"; position: absolute; left: 0; color: var(--teal); font-weight: 800; }
+      .modal-loss { background: color-mix(in srgb, #f59e0b 8%, var(--surface)); border: 1px solid color-mix(in srgb, #f59e0b 30%, var(--line)); border-radius: 12px; padding: 16px 18px; margin-top: 22px; }
+      .modal-loss h4 { margin-top: 0; }
+      .modal-cta { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; }
+      @media (max-width: 640px) { .modal { padding: 22px 18px; } .modal h3 { font-size: 1.25rem; } }
+
       #problem .feature { background: color-mix(in srgb, #f59e0b 7%, var(--surface)); border-color: color-mix(in srgb, #f59e0b 28%, var(--line)); }
       #problem .feature .icon { background: #fef3c7; color: #b45309; }
       #problem .feature:hover .icon { background: #f59e0b; color: #fff; }
@@ -863,6 +885,27 @@
       </div>
     </footer>
 
+
+    <!-- Card detail modal -->
+    <div class="modal-overlay" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+      <div class="modal">
+        <button class="modal-close" id="detailModalClose" type="button" aria-label="Close">&times;</button>
+        <p class="modal-kicker" id="detailModalKicker"></p>
+        <h3 id="detailModalTitle"></h3>
+        <h4>How it works</h4>
+        <p id="detailModalHow"></p>
+        <h4>What you gain</h4>
+        <ul id="detailModalGains"></ul>
+        <div class="modal-loss">
+          <h4>What it costs you without it</h4>
+          <p id="detailModalLoss"></p>
+        </div>
+        <div class="modal-cta">
+          <a class="btn btn-primary" id="detailModalCta" href="#contact">Get your free preview</a>
+        </div>
+      </div>
+    </div>
+
     <script>
       /* ---------- Full live demo — Real Estate AI Agent ---------- */
       (function () {
@@ -1179,6 +1222,79 @@
           btn.textContent = 'Send enquiry';
         });
       });
+    </script>
+
+    <script>
+      /* ---------- Card detail modal ---------- */
+      (function () {
+        "use strict";
+        var DETAILS = {
+          "AI Receptionist": { how: "Your AI receptionist answers customer questions day and night on your website and WhatsApp, books appointments straight into your schedule, and never puts a caller on hold.", gains: ["Every enquiry answered in seconds \u2014 even at 9 pm or on a Sunday", "Appointments booked without your team lifting a finger", "No customer ever left waiting on hold"], loss: "Every unanswered call is a customer who rings the next business on Google \u2014 and never comes back.", cta: "Get your free preview", href: "#contact" },
+          "Modern Website": { how: "A fast, clean website with real online booking. It shows your services, your team and your reviews, and works perfectly on phones.", gains: ["Customers find you on Google and trust you at first glance", "They book in seconds instead of waiting for a callback", "Your site works perfectly on the phone in their pocket"], loss: "An outdated website makes customers assume the business is outdated too \u2014 they leave before they ever call.", cta: "Get your free preview", href: "#contact" },
+          "Automation & Reminders": { how: "Automatic reminders go out before every appointment, and follow-ups reach the people who enquired but never booked.", gains: ["Fewer customers miss their appointment", "Enquiries that would have gone cold turn into bookings", "Less admin time spent chasing people"], loss: "Without reminders, customers forget, don\u2019t show up, and the empty slot earns nothing \u2014 and the enquiries you never followed up simply book with someone else.", cta: "Get your free preview", href: "#contact" },
+          "AI Calling Agent": { how: "The agent calls customers back, confirms appointments and handles routine questions by phone \u2014 in your voice.", gains: ["Every callback happens, even when your team is busy", "Appointments confirmed, so fewer no-shows", "Routine phone questions answered without tying up your staff"], loss: "A customer who waits for a callback that never comes calls your competitor instead.", cta: "Get your free preview", href: "#contact" },
+          "Social Media Management": { how: "Regular posts keep your business visible on Facebook and Instagram and keep customers engaged.", gains: ["Your business stays in front of local customers every day", "Customers remember you when they need you", "A steady, professional presence that builds trust"], loss: "A silent page makes customers wonder if you\u2019re still in business \u2014 and they scroll past to a competitor who posts.", cta: "Get your free preview", href: "#contact" },
+          "Meta Ads": { how: "Ads put your business in front of people in your own town who are already searching for what you do.", gains: ["New customers from your own area", "Your business seen by people already looking to buy", "Every enquiry answered by your agent, so ad clicks don\u2019t go to waste"], loss: "Without ads, only the people who already know you find you \u2014 everyone else finds the business that advertised.", cta: "Get your free preview", href: "#contact" },
+          "Replies instantly, day and night": { how: "Enquiries at 9 pm, on Sundays, on holidays \u2014 your agent answers in seconds on your website, WhatsApp and inbox.", gains: ["A hot lead never goes cold waiting for office hours", "Customers get answers at the moment they\u2019re ready to buy", "Your team starts the day with enquiries already handled"], loss: "A customer who messages at 9 pm and hears nothing by morning has already booked with the business that replied in seconds.", cta: "See it in action", href: "#demo" },
+          "Qualifies leads with smart questions": { how: "Budget, area, timeline, intent \u2014 the agent asks the right questions in a natural conversation and sorts serious buyers from time-wasters.", gains: ["Your team only talks to people ready to buy", "Every lead arrives with the details you need", "No more hours lost on enquiries that were never serious"], loss: "Without qualification, your team spends its days on time-wasters while the serious buyers wait \u2014 and leave.", cta: "See it in action", href: "#demo" },
+          "Books straight into your calendar": { how: "Viewings, consultations and appointments are offered from your real availability and booked on the spot \u2014 no back-and-forth emails.", gains: ["No back-and-forth emails to find a time", "Your calendar fills itself while you work", "Double-bookings and missed slots disappear"], loss: "Every \u2018let me check and get back to you\u2019 is a gap where the customer books the business that let them choose a time on the spot.", cta: "See it in action", href: "#demo" },
+          "Saves every lead, neatly organised": { how: "Every conversation is captured \u2014 name, contact details, what they want and how qualified they are \u2014 in a sheet or CRM your team can act on.", gains: ["No lead ever slips through the cracks", "Your team knows exactly who to call and why", "Every enquiry becomes a record you can follow up"], loss: "A lead that was never written down is a customer you never had \u2014 enquiries answered and forgotten earn nothing.", cta: "See it in action", href: "#demo" },
+          "Sends confirmations automatically": { how: "Customers get instant confirmation of their booking, plus reminders before the appointment.", gains: ["Fewer no-shows", "Customers feel looked after from the first minute", "Less admin time chasing confirmations"], loss: "A booking with no confirmation leaves the customer unsure it happened \u2014 and unsure customers don\u2019t show up.", cta: "See it in action", href: "#demo" },
+          "Speaks in your voice, on your channels": { how: "The agent is trained on your business \u2014 your listings, services, prices and tone \u2014 and works on your website, WhatsApp and wherever customers message you.", gains: ["Every reply sounds like your business, not a robot", "The same standard of service on every channel", "Customers can\u2019t tell where the team ends and the agent begins"], loss: "A generic auto-reply makes customers feel handled by a machine \u2014 and they go where they feel heard.", cta: "See it in action", href: "#demo" }
+        };
+        var overlay = document.getElementById('detailModal');
+        var titleEl = document.getElementById('detailModalTitle');
+        var kickerEl = document.getElementById('detailModalKicker');
+        var howEl = document.getElementById('detailModalHow');
+        var gainsEl = document.getElementById('detailModalGains');
+        var lossEl = document.getElementById('detailModalLoss');
+        var ctaEl = document.getElementById('detailModalCta');
+        var closeBtn = document.getElementById('detailModalClose');
+        var lastFocused = null;
+        function openDetail(key, section) {
+          var d = DETAILS[key]; if (!d) return;
+          kickerEl.textContent = section;
+          titleEl.textContent = key;
+          howEl.textContent = d.how;
+          gainsEl.innerHTML = '';
+          d.gains.forEach(function (g) { var li = document.createElement('li'); li.textContent = g; gainsEl.appendChild(li); });
+          lossEl.textContent = d.loss;
+          ctaEl.textContent = d.cta;
+          ctaEl.setAttribute('href', d.href);
+          lastFocused = document.activeElement;
+          overlay.classList.add('open');
+          document.body.style.overflow = 'hidden';
+          closeBtn.focus();
+        }
+        function closeDetail() {
+          overlay.classList.remove('open');
+          document.body.style.overflow = '';
+          if (lastFocused && lastFocused.focus) lastFocused.focus();
+        }
+        closeBtn.addEventListener('click', closeDetail);
+        overlay.addEventListener('click', function (e) { if (e.target === overlay) closeDetail(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && overlay.classList.contains('open')) closeDetail(); });
+        ctaEl.addEventListener('click', closeDetail);
+        document.querySelectorAll('#what .feature, #services .feature').forEach(function (card) {
+          var h = card.querySelector('h3'); if (!h) return;
+          var key = h.textContent.trim();
+          if (!DETAILS[key]) return;
+          card.classList.add('detail-card');
+          card.setAttribute('tabindex', '0');
+          card.setAttribute('role', 'button');
+          card.setAttribute('aria-haspopup', 'dialog');
+          card.setAttribute('aria-label', key + ' \u2014 tap for details');
+          var hint = document.createElement('span');
+          hint.className = 'card-hint';
+          hint.textContent = 'Tap for details \u2192';
+          card.appendChild(hint);
+          var section = card.closest('#services') ? 'Service' : 'What the agent does';
+          card.addEventListener('click', function () { openDetail(key, section); });
+          card.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDetail(key, section); }
+          });
+        });
+      })();
     </script>
   </body>
 </html>
