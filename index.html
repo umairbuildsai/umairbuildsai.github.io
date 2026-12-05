@@ -239,14 +239,15 @@
       .ld-card-h { padding: 15px 18px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
       .ld-card-h h3 { font-size: 1rem; font-weight: 700; }
       .ld-card-h .sub { font-size: 0.83rem; color: var(--ink-faint); }
-      .ld-chat-card { position: sticky; top: 84px; }
+      .ld-chat-card { position: sticky; top: 84px; display: flex; flex-direction: column; max-height: calc(100vh - 100px); max-height: calc(100dvh - 100px); }
+      .ld-chat-card > .ld-card-h, .ld-chat-card > #ldChips, .ld-chat-card > #ldForm, .ld-chat-card > .ld-typing { flex: none; }
       @media (max-width: 960px) { .ld-chat-card { position: static; } }
       .ld-agent-id { display: flex; gap: 12px; align-items: center; }
       .ld-agent-id b { display: block; font-family: "Sora", sans-serif; font-size: 0.98rem; }
       .ld-agent-id span { font-size: 0.82rem; color: var(--teal); font-weight: 700; }
       .ld-reset { font-family: inherit; font-weight: 700; font-size: 0.85rem; color: var(--teal); background: var(--chip-bg); border: 1.5px solid var(--teal); border-radius: 999px; padding: 8px 14px; cursor: pointer; min-height: 38px; }
       .ld-reset:hover { background: var(--teal-soft); }
-      #ldChat { height: 460px; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 10px; background: var(--surface-2); }
+      #ldChat { flex: 1 1 auto; min-height: 280px; height: auto; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 10px; background: var(--surface-2); }
       .ld-msg { max-width: 88%; padding: 11px 15px; border-radius: 16px; font-size: 0.95rem; line-height: 1.55; white-space: pre-wrap; word-wrap: break-word; }
       .ld-msg.agent { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-bottom-left-radius: 5px; align-self: flex-start; }
       .ld-msg.user { background: var(--teal); color: #fff; border-bottom-right-radius: 5px; align-self: flex-end; font-weight: 600; }
