@@ -422,6 +422,72 @@
       }
       .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+      /* ---------- Floating Ask Bright button + panel ---------- */
+      .fab-chat-btn {
+        position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 90;
+        display: inline-flex; align-items: center; gap: 10px;
+        background: var(--teal); color: #fff; border: none; cursor: pointer;
+        font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.05rem;
+        padding: 10px 22px 10px 10px; border-radius: 999px;
+        box-shadow: 0 8px 0 var(--teal-deep), var(--shadow-lg);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+      .fab-chat-btn:hover { transform: translateY(-2px); }
+      .fab-chat-btn:active { transform: scale(0.97); }
+      .fab-chat-btn .owl-badge {
+        width: 42px; height: 42px; border-radius: 50%; background: var(--yellow);
+        display: grid; place-items: center; flex: none; position: relative;
+      }
+      .fab-chat-btn .owl-badge svg { width: 32px; height: 32px; }
+      .fab-dot {
+        position: absolute; top: -3px; right: -3px; width: 14px; height: 14px; border-radius: 50%;
+        background: var(--coral); border: 3px solid var(--teal);
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .fab-dot { animation: fabPulse 2s ease-in-out infinite; }
+        @keyframes fabPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+      }
+      .fab-chat-btn .fab-x { display: none; width: 42px; height: 42px; place-items: center; font-size: 1.6rem; line-height: 1; flex: none; }
+      .fab-chat-btn.is-open .owl-badge { display: none; }
+      .fab-chat-btn.is-open .fab-x { display: grid; }
+      .fab-panel {
+        position: fixed; right: 20px; bottom: calc(98px + env(safe-area-inset-bottom, 0px)); z-index: 91;
+        width: min(384px, calc(100vw - 32px));
+        height: min(600px, calc(100vh - 128px)); height: min(600px, calc(100dvh - 128px));
+        background: var(--surface); border-radius: 28px; border: 2px solid var(--line);
+        box-shadow: var(--shadow-lg); overflow: hidden;
+        display: flex; flex-direction: column;
+        opacity: 0; transform: translateY(16px) scale(0.98); visibility: hidden; pointer-events: none;
+        transition: opacity 0.22s ease, transform 0.22s ease, visibility 0s linear 0.22s;
+      }
+      .fab-panel.open {
+        opacity: 1; transform: none; visibility: visible; pointer-events: auto;
+        transition: opacity 0.22s ease, transform 0.22s ease, visibility 0s;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .fab-panel { transition: none; }
+      }
+      .fab-panel .chat-head { padding: 14px 18px; flex: none; }
+      .fab-panel .chat-body { flex: 1 1 auto; max-height: none; min-height: 0; padding: 18px; }
+      .fab-panel .chat-chips { flex: none; padding: 12px 18px 2px; }
+      .fab-panel .chat-form { flex: none; padding: 14px 18px 18px; }
+      .fab-close {
+        margin-left: auto; width: 40px; height: 40px; flex: none; border: none; cursor: pointer;
+        border-radius: 50%; background: rgba(255, 255, 255, 0.22); color: #fff;
+        font-size: 1.35rem; line-height: 1; display: grid; place-items: center;
+      }
+      .fab-close:hover { background: rgba(255, 255, 255, 0.38); }
+      @media (max-width: 640px) {
+        .fab-chat-btn { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); font-size: 1rem; padding: 8px 20px 8px 8px; }
+        .fab-chat-btn .owl-badge { width: 38px; height: 38px; }
+        .fab-chat-btn .owl-badge svg { width: 29px; height: 29px; }
+        .fab-panel {
+          right: 12px; left: 12px; width: auto; border-radius: 24px;
+          bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+          height: min(560px, calc(100vh - 108px)); height: min(560px, calc(100dvh - 108px));
+        }
+      }
+
       /* ---------- Small screens: everything fits inside the viewport ---------- */
       @media (max-width: 640px) {
         .wrap { padding: 0 16px; }
@@ -846,6 +912,40 @@
         <p class="demo-note">Demo preview: BrightGrades is a concept website created to show the design and features. The organisation name, book and programme details are illustrative examples — real content from the non-profit's own book and materials would replace them at launch.</p>
       </div>
     </footer>
+
+    <!-- ============ FLOATING ASK BRIGHT ============ -->
+    <button class="fab-chat-btn" id="fabChatBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="fabPanel">
+      <span class="owl-badge" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><path d="M24 28 L31 10 L45 21 Z" fill="#B07B4F"/><path d="M76 28 L69 10 L55 21 Z" fill="#B07B4F"/><ellipse cx="50" cy="57" rx="33" ry="37" fill="#C08552"/><ellipse cx="27" cy="60" rx="8" ry="19" fill="#0E9594"/><ellipse cx="73" cy="60" rx="8" ry="19" fill="#0E9594"/><ellipse cx="50" cy="67" rx="18" ry="22" fill="#FFF3D6"/><circle cx="38" cy="47" r="10.5" fill="#fff"/><circle cx="62" cy="47" r="10.5" fill="#fff"/><circle cx="38" cy="48" r="5.2" fill="#24313B"/><circle cx="62" cy="48" r="5.2" fill="#24313B"/><path d="M44 58 L56 58 L50 66 Z" fill="#FF6B5B"/></svg>
+        <span class="fab-dot" id="fabDot"></span>
+      </span>
+      <span class="fab-x" aria-hidden="true">×</span>
+      <span id="fabBtnLabel">Ask Bright</span>
+    </button>
+    <div class="fab-panel" id="fabPanel" role="dialog" aria-label="Chat with Bright, the homework helper" aria-hidden="true">
+      <div class="chat-head">
+        <span class="owl-badge" aria-hidden="true">
+          <svg viewBox="0 0 100 100"><path d="M24 28 L31 10 L45 21 Z" fill="#B07B4F"/><path d="M76 28 L69 10 L55 21 Z" fill="#B07B4F"/><ellipse cx="50" cy="57" rx="33" ry="37" fill="#C08552"/><ellipse cx="27" cy="60" rx="8" ry="19" fill="#0E9594"/><ellipse cx="73" cy="60" rx="8" ry="19" fill="#0E9594"/><ellipse cx="50" cy="67" rx="18" ry="22" fill="#FFF3D6"/><circle cx="38" cy="47" r="10.5" fill="#fff"/><circle cx="62" cy="47" r="10.5" fill="#fff"/><circle cx="38" cy="48" r="5.2" fill="#24313B"/><circle cx="62" cy="48" r="5.2" fill="#24313B"/><path d="M44 58 L56 58 L50 66 Z" fill="#FF6B5B"/></svg>
+        </span>
+        <div>
+          <h3>Bright the Owl</h3>
+          <p>Homework helper · answers in seconds</p>
+        </div>
+        <button class="fab-close" id="fabClose" type="button" aria-label="Close chat">×</button>
+      </div>
+      <div class="chat-body" id="fabBody" aria-live="polite"></div>
+      <div class="chat-chips" id="fabChips">
+        <button class="chip" data-q="How can I focus on homework?">How can I focus?</button>
+        <button class="chip" data-q="What is the BrightGrades method?">What's the method?</button>
+        <button class="chip" data-q="Tell me about the book">Tell me about the book</button>
+        <button class="chip" data-q="How do I join?">How do I join?</button>
+      </div>
+      <form class="chat-form" id="fabForm">
+        <label class="sr-only" for="fabInput">Ask Bright a question</label>
+        <input id="fabInput" type="text" placeholder="Ask about homework, focus, the book…" autocomplete="off" maxlength="200" />
+        <button class="btn btn-teal small" type="submit">Ask</button>
+      </form>
+    </div>
     <script>
       (function () {
         "use strict";
@@ -1136,13 +1236,18 @@
 
         /* ---------- Ask Bright chat ---------- */
         var chatBody = $("#chatBody"), chatForm = $("#chatForm"), chatInput = $("#chatInput");
+        var chatBodies = [chatBody, $("#fabBody")];
         function addMsg(text, who) {
-          var d = document.createElement("div");
-          d.className = "msg " + who;
-          if (who === "bot") d.innerHTML = text; else d.textContent = text;
-          chatBody.appendChild(d);
-          chatBody.scrollTop = chatBody.scrollHeight;
-          return d;
+          var nodes = [];
+          chatBodies.forEach(function (body) {
+            var d = document.createElement("div");
+            d.className = "msg " + who;
+            if (who === "bot") d.innerHTML = text; else d.textContent = text;
+            body.appendChild(d);
+            body.scrollTop = body.scrollHeight;
+            nodes.push(d);
+          });
+          return { remove: function () { nodes.forEach(function (n) { n.remove(); }); } };
         }
         var INTENTS = [
           { keys: ["focus", "concentrat", "distract", "pay attention"], reply: "Focus is a muscle, and yours trains best in sprints. Try this: pick ONE small job, set the <a href='#timer'>focus timer</a> for 15 minutes, and put everything else out of reach. When it rings — movement break, no arguments. Three bursts like that will beat an hour of staring at the page." },
@@ -1194,6 +1299,41 @@
           chip.addEventListener("click", function () { askBright(chip.getAttribute("data-q")); });
         });
         addMsg("Hoot! I'm <strong>Bright</strong> 🦉 — your homework helper. Ask me how to focus, how the method works, about our book, or how to join. Or tap a question below!", "bot");
+
+        /* ---------- Floating Ask Bright panel ---------- */
+        var fabBtn = $("#fabChatBtn"), fabPanel = $("#fabPanel"), fabBody = $("#fabBody"),
+            fabForm = $("#fabForm"), fabInput = $("#fabInput"), fabDot = $("#fabDot"),
+            fabBtnLabel = $("#fabBtnLabel"), fabOpen = false;
+        function setFab(open) {
+          fabOpen = open;
+          fabPanel.classList.toggle("open", open);
+          fabPanel.setAttribute("aria-hidden", open ? "false" : "true");
+          fabBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          fabBtn.classList.toggle("is-open", open);
+          fabBtnLabel.textContent = open ? "Close" : "Ask Bright";
+          if (open) {
+            fabDot.style.display = "none";
+            fabBody.scrollTop = fabBody.scrollHeight;
+            if (window.matchMedia("(pointer: fine)").matches) fabInput.focus();
+          }
+        }
+        fabBtn.addEventListener("click", function () { setFab(!fabOpen); });
+        $("#fabClose").addEventListener("click", function () { setFab(false); fabBtn.focus(); });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && fabOpen) setFab(false);
+        });
+        fabForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          askBright(fabInput.value);
+          fabInput.value = "";
+          fabInput.focus();
+        });
+        $$("#fabChips .chip").forEach(function (chip) {
+          chip.addEventListener("click", function () { askBright(chip.getAttribute("data-q")); });
+        });
+        fabBody.addEventListener("click", function (e) {
+          if (e.target.closest && e.target.closest("a")) setFab(false);
+        });
 
         /* ---------- Join form ---------- */
         var role = "signup", donateAmount = 25;
