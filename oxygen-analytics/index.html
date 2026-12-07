@@ -10,6 +10,7 @@
   body { background: #0a0a0a; color: #f5f5f5; font-family: 'Segoe UI', Arial, sans-serif; min-height: 100vh; }
   .wrap { max-width: 1100px; margin: 0 auto; padding: 28px 18px 60px; }
   .sample { background: #e11d2e; color: #fff; text-align: center; font-size: 12px; font-weight: 700; letter-spacing: 2px; padding: 8px; border-radius: 8px; margin-bottom: 22px; }
+  .sample.live { background: #16a34a; }
   header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; animation: fadeDown .7s ease both; }
   header h1 { font-size: clamp(26px, 4.5vw, 42px); font-weight: 900; letter-spacing: -1px; line-height: 1.05; }
   header h1 span { color: #e11d2e; }
@@ -26,33 +27,7 @@
   .card .label { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: #9a9a9a; font-weight: 700; }
   .card .num { font-size: clamp(26px, 3.4vw, 36px); font-weight: 900; margin-top: 8px; letter-spacing: -1px; }
   .card .sub { font-size: 12px; color: #8a8a8a; margin-top: 4px; }
-  .card.profit { background: linear-gradient(160deg, #1d0d0d, #120808); border-color: #e11d2e; animation: fadeUp .7s ease both, glowPulse 2.6s ease-in-out 1s infinite; }
-  @keyframes glowPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } 50% { box-shadow: 0 0 26px rgba(34,197,94,.28); } }
-  .card { transition: transform .25s ease, border-color .25s ease; }
-  .card:hover { transform: translateY(-4px); border-color: #e11d2e; }
-  header { position: relative; overflow: hidden; border-radius: 18px; padding: 6px 4px 4px; }
-  .aurora { position: absolute; width: 340px; height: 180px; border-radius: 50%; filter: blur(70px); opacity: .5; pointer-events: none; z-index: 0; }
-  .aurora.a1 { background: #e11d2e; top: -70px; left: -60px; animation: drift1 9s ease-in-out infinite alternate; }
-  .aurora.a2 { background: #7a0d18; bottom: -90px; right: -40px; animation: drift2 11s ease-in-out infinite alternate; }
-  @keyframes drift1 { from { transform: translate(0, 0); } to { transform: translate(120px, 30px); } }
-  @keyframes drift2 { from { transform: translate(0, 0); } to { transform: translate(-110px, -25px); } }
-  header > div { position: relative; z-index: 1; }
-  .ticker { overflow: hidden; background: #121212; border: 1px solid #262626; border-radius: 999px; padding: 10px 0; margin-bottom: 18px; white-space: nowrap; }
-  .ticker-track { display: inline-flex; gap: 0; width: max-content; animation: scrollX 28s linear infinite; }
-  .ticker-track span { font-size: 13px; color: #bbb; padding: 0 18px; }
-  .ticker-track span b { color: #fff; }
-  .ticker-track span i { color: #22c55e; font-style: normal; }
-  .ticker-track span e { color: #ff6b78; font-style: normal; }
-  @keyframes scrollX { to { transform: translateX(-50%); } }
-  .barRow { margin: 14px 0; }
-  .barRow .barLabel { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
-  .barRow .barLabel b { color: #fff; }
-  .bar { height: 14px; background: #1e1e1e; border-radius: 999px; overflow: hidden; }
-  .bar .fill { height: 100%; border-radius: 999px; animation: grow 1.4s cubic-bezier(.22,1,.36,1) both; }
-  @keyframes grow { from { width: 0; } to { width: var(--w); } }
-  .fill.inc { background: linear-gradient(90deg, #e11d2e, #ff5b6a); }
-  .fill.exp { background: linear-gradient(90deg, #8a8a8a, #5a5a5a); }
-  .fill.pro { background: linear-gradient(90deg, #16a34a, #4ade80); }
+  .card.profit { background: linear-gradient(160deg, #1d0d0d, #120808); border-color: #e11d2e; }
   .card.profit .num { color: #22c55e; }
   .grid2 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; margin-bottom: 18px; }
   @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
@@ -77,32 +52,19 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="sample">SAMPLE DATA &nbsp;•&nbsp; DEMO ONLY — REAL NUMBERS WILL COME FROM THE GYM'S OWN ENTRIES</div>
+  <div class="sample" id="dataBanner">SAMPLE DATA &nbsp;•&nbsp; DEMO ONLY — REAL NUMBERS WILL COME FROM THE GYM'S OWN ENTRIES</div>
 
   <header>
-    <div class="aurora a1"></div>
-    <div class="aurora a2"></div>
     <div>
       <h1>THE OXYGEN <span>FITNESS GYM</span><br>ANALYTICS</h1>
-      <p>December 2026 &nbsp;•&nbsp; Defence V, Khadda Market, Karachi &nbsp;•&nbsp; 0344 2522206 &nbsp;•&nbsp; <span id="clock">--:--:--</span> PKT</p>
+      <p><span id="monthLabel">December 2026</span> &nbsp;•&nbsp; Defence V, Khadda Market, Karachi &nbsp;•&nbsp; 0344 2522206</p>
     </div>
     <div class="live"><span class="dot"></span> Open Now &nbsp;•&nbsp; Closes 11:30 PM</div>
   </header>
 
-  <div class="ticker"><div class="ticker-track" id="tickerTrack">
-    <span>Ahmed Raza — Membership <b>Rs 3,000</b> <i>▲ paid</i></span><span>•</span>
-    <span>Usman Ali — Quarterly <b>Rs 8,000</b> <i>▲ paid</i></span><span>•</span>
-    <span>Ali Nawaz — Yearly <b>Rs 15,000</b> <i>▲ paid</i></span><span>•</span>
-    <span>Personal Training — <b>Rs 30,000</b> <i>▲ paid</i></span><span>•</span>
-    <span>Supplements — <b>Rs 15,000</b> <i>▲ paid</i></span><span>•</span>
-    <span>Rent — <b>Rs 80,000</b> <e>▼ paid</e></span><span>•</span>
-    <span>Trainer Salaries — <b>Rs 75,000</b> <e>▼ paid</e></span><span>•</span>
-    <span>Fatima Zahra — Membership <b>Rs 3,000</b> <i>▲ paid</i></span><span>•</span>
-  </div></div>
-
   <div class="cards">
     <div class="card"><div class="label">Total Members</div><div class="num" data-count="12">0</div><div class="sub">in the system</div></div>
-    <div class="card"><div class="label">Active Members</div><div class="num" data-count="9">0</div><div class="sub">3 renewals due</div></div>
+    <div class="card"><div class="label">Active Members</div><div class="num" data-count="9">0</div><div class="sub" id="activeSub">3 renewals due</div></div>
     <div class="card"><div class="label">Income — Dec</div><div class="num">Rs <span data-count="369000">0</span></div><div class="sub">all sources</div></div>
     <div class="card"><div class="label">Expenses — Dec</div><div class="num">Rs <span data-count="200000">0</span></div><div class="sub">rent, salaries, bills</div></div>
     <div class="card profit"><div class="label">Profit — Dec</div><div class="num">Rs <span data-count="169000">0</span></div><div class="sub">income − expenses</div></div>
@@ -111,30 +73,13 @@
   <div class="grid2">
     <div class="panel">
       <h2>Income by Source</h2>
-      <div class="hint">December 2026 — where the money comes from</div>
+      <div class="hint" id="incomeHint">December 2026 — where the money comes from</div>
       <div class="chartBox"><canvas id="incomeChart"></canvas></div>
     </div>
     <div class="panel">
       <h2>Expenses by Category</h2>
-      <div class="hint">December 2026 — where the money goes</div>
+      <div class="hint" id="expenseHint">December 2026 — where the money goes</div>
       <div class="chartBox"><canvas id="expenseChart"></canvas></div>
-    </div>
-  </div>
-
-  <div class="panel" style="margin-bottom: 18px;">
-    <h2>Income vs Expenses — December 2026</h2>
-    <div class="hint">Animated bars — green is what stays in the pocket</div>
-    <div class="barRow">
-      <div class="barLabel"><span>Income</span><b>Rs 369,000</b></div>
-      <div class="bar"><div class="fill inc" style="--w:100%"></div></div>
-    </div>
-    <div class="barRow">
-      <div class="barLabel"><span>Expenses</span><b>Rs 200,000</b></div>
-      <div class="bar"><div class="fill exp" style="--w:54%"></div></div>
-    </div>
-    <div class="barRow">
-      <div class="barLabel"><span>Profit (what stays)</span><b>Rs 169,000</b></div>
-      <div class="bar"><div class="fill pro" style="--w:46%"></div></div>
     </div>
   </div>
 
@@ -144,9 +89,11 @@
       <div class="hint">Sample list — full list lives in the gym's sheet</div>
       <table>
         <tr><th>Name</th><th>Plan</th><th>Fee</th><th>Status</th></tr>
+        <tbody id="membersBody">
         <tr><td>Ahmed Raza</td><td>Monthly</td><td>Rs 3,000</td><td><span class="pill on">Active</span></td></tr>
         <tr><td>Bilal Khan</td><td>Monthly</td><td>Rs 3,000</td><td><span class="pill on">Active</span></td></tr>
         <tr><td>Usman Ali</td><td>Quarterly</td><td>Rs 8,000</td><td><span class="pill on">Active</span></td></tr>
+        <tr><td>Hassan Sheikh</td><td>Monthly</td><td>Rs 3,000</td><td><span class="pill on">Active</span></td></tr>
         <tr><td>Fatima Zahra</td><td>Monthly (Ladies)</td><td>Rs 3,000</td><td><span class="pill on">Active</span></td></tr>
         <tr><td>Ali Nawaz</td><td>Yearly</td><td>Rs 15,000</td><td><span class="pill on">Active</span></td></tr>
         <tr><td>Omar Farooq</td><td>Monthly</td><td>Rs 3,000</td><td><span class="pill off">Expired</span></td></tr>
@@ -155,14 +102,17 @@
         <tr><td>Hamza Tariq</td><td>Monthly</td><td>Rs 3,000</td><td><span class="pill on">Active</span></td></tr>
         <tr><td>Maryam Siddiqui</td><td>Monthly (Ladies)</td><td>Rs 3,000</td><td><span class="pill on">Active</span></td></tr>
         <tr><td>Daniyal Ahmed</td><td>Monthly</td><td>Rs 3,000</td><td><span class="pill off">Expired</span></td></tr>
+        </tbody>
       </table>
     </div>
     <div class="panel">
       <h2>Renewals Due</h2>
       <div class="hint">Call these members before they lapse</div>
+      <div id="renewalsList">
       <div class="renew"><div>Omar Farooq<small>Monthly — expired 30 Nov 2026</small></div><b>Rs 3,000 due</b></div>
       <div class="renew"><div>Zain Malik<small>Quarterly — expired 30 Nov 2026</small></div><b>Rs 8,000 due</b></div>
       <div class="renew"><div>Daniyal Ahmed<small>Monthly — expired 14 Nov 2026</small></div><b>Rs 3,000 due</b></div>
+      </div>
       <div style="margin-top:16px; background:#1a1a1a; border:1px solid #2a2a2a; border-radius:12px; padding:14px; font-size:13px; line-height:1.7; color:#bbb;">
         <b style="color:#fff;">How it stays live:</b> the gym enters members, payments and kharchay in a Google Sheet.
         This dashboard reads that sheet — new entry, new numbers. No re-coding, no re-uploading.
@@ -172,40 +122,33 @@
 
   <footer>
     <b>The Oxygen Fitness Gym</b> — 42C, 1st Floor, Stadium Lane, Defence V, Karachi &nbsp;•&nbsp; 0344 2522206<br>
-    Demo dashboard with sample data. Connect the live Google Sheet to show real numbers.
+    <span id="footNote">Demo dashboard with sample data. Connect the live Google Sheet to show real numbers.</span>
   </footer>
 </div>
 
 <script>
-  // Animated count-up numbers
-  document.querySelectorAll('[data-count]').forEach(function (el) {
-    var target = parseInt(el.getAttribute('data-count'), 10);
-    var start = null, dur = 1200;
-    function step(ts) {
-      if (!start) start = ts;
-      var p = Math.min((ts - start) / dur, 1);
-      var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(target * eased).toLocaleString('en-US');
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  });
-
-  // Live PKT clock
-  function tickClock() {
-    var el = document.getElementById('clock');
-    if (el) el.textContent = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Karachi', hour12: false });
+  // Animated count-up numbers (re-runnable for live data)
+  function animateCounts() {
+    document.querySelectorAll('[data-count]').forEach(function (el) {
+      var target = parseInt(el.getAttribute('data-count'), 10);
+      var start = null, dur = 1200;
+      function step(ts) {
+        if (!start) start = ts;
+        var p = Math.min((ts - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased).toLocaleString('en-US');
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
   }
-  tickClock(); setInterval(tickClock, 1000);
-  // Duplicate ticker content for a seamless loop
-  var tt = document.getElementById('tickerTrack');
-  if (tt) tt.innerHTML += tt.innerHTML;
+  animateCounts();
 
   Chart.defaults.color = '#9a9a9a';
   Chart.defaults.font.family = "'Segoe UI', Arial, sans-serif";
   Chart.defaults.borderColor = 'rgba(255,255,255,.06)';
 
-  new Chart(document.getElementById('incomeChart'), {
+  var incomeChart = new Chart(document.getElementById('incomeChart'), {
     type: 'bar',
     data: {
       labels: ['Membership', 'Quarterly', 'Pers. Training', 'Yearly', 'Supplements', 'Trials'],
@@ -228,7 +171,7 @@
     }
   });
 
-  new Chart(document.getElementById('expenseChart'), {
+  var expenseChart = new Chart(document.getElementById('expenseChart'), {
     type: 'doughnut',
     data: {
       labels: ['Rent', 'Salaries', 'Electricity', 'Equipment', 'Marketing', 'Misc'],
@@ -247,6 +190,131 @@
       animation: { animateRotate: true, duration: 1200 }
     }
   });
+</script>
+<script>
+  // ---- LIVE DATA from the gym's Google Sheet (free, no server) ----
+  // Umair edits the Sheet; this dashboard reads it. If the Sheet can't be
+  // reached, the sample data above stays on screen — nothing breaks.
+  (function () {
+    var SHEET_ID = '1l_4nkLxB6HultU-IDwLgksJ4OFQcw3PNXflSzFUf6Hk';
+    var SHEETS = ['Members', 'Income', 'Expenses'];
+    var data = {};
+    var rendered = false;
+    var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var MONTHS_S = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+    function cellVal(row, i) { var c = row.c && row.c[i]; return c ? c.v : null; }
+    function parseDate(v) {
+      if (v == null) return null;
+      if (typeof v === 'string') {
+        var m = /Date\((\d+),\s*(\d+),\s*(\d+)/.exec(v);
+        if (m) return new Date(+m[1], +m[2], +m[3]);
+      }
+      var d = new Date(v);
+      return isNaN(d.getTime()) ? null : d;
+    }
+    function fmtDate(d) { return d.getDate() + ' ' + MONTHS_S[d.getMonth()] + ' ' + d.getFullYear(); }
+    function rs(n) { return 'Rs ' + Number(n || 0).toLocaleString('en-US'); }
+
+    function renderLive() {
+      if (rendered) return;
+      if (!data.Members || !data.Income || !data.Expenses) return;
+      rendered = true;
+
+      var members = data.Members, income = data.Income, expenses = data.Expenses;
+      var total = members.length;
+      var active = members.filter(function (r) { return String(cellVal(r, 6)).toLowerCase() === 'active'; }).length;
+      var expired = members.filter(function (r) { return String(cellVal(r, 6)).toLowerCase() === 'expired'; }).length;
+      var incTotal = income.reduce(function (s, r) { return s + (Number(cellVal(r, 3)) || 0); }, 0);
+      var expTotal = expenses.reduce(function (s, r) { return s + (Number(cellVal(r, 3)) || 0); }, 0);
+      var profit = incTotal - expTotal;
+
+      // Month label from the newest date in the data
+      var maxD = null;
+      income.concat(expenses).forEach(function (r) { var d = parseDate(cellVal(r, 0)); if (d && (!maxD || d > maxD)) maxD = d; });
+      var monthLabel = maxD ? MONTHS[maxD.getMonth()] + ' ' + maxD.getFullYear() : 'December 2026';
+      var ml = document.getElementById('monthLabel'); if (ml) ml.textContent = monthLabel;
+      var ih = document.getElementById('incomeHint'); if (ih) ih.textContent = monthLabel + ' — where the money comes from';
+      var eh = document.getElementById('expenseHint'); if (eh) eh.textContent = monthLabel + ' — where the money goes';
+
+      // Stat cards
+      var nums = document.querySelectorAll('[data-count]');
+      var vals = [total, active, incTotal, expTotal, profit];
+      nums.forEach(function (el, i) { if (vals[i] != null) el.setAttribute('data-count', vals[i]); });
+      animateCounts();
+      var as = document.getElementById('activeSub');
+      if (as) as.textContent = expired === 0 ? 'no renewals due' : expired + (expired === 1 ? ' renewal due' : ' renewals due');
+
+      // Income by source (bar chart)
+      var bySource = {};
+      income.forEach(function (r) { var k = cellVal(r, 1) || 'Other'; bySource[k] = (bySource[k] || 0) + (Number(cellVal(r, 3)) || 0); });
+      var srcKeys = Object.keys(bySource).sort(function (a, b) { return bySource[b] - bySource[a]; });
+      if (window.incomeChart) {
+        incomeChart.data.labels = srcKeys;
+        incomeChart.data.datasets[0].data = srcKeys.map(function (k) { return bySource[k]; });
+        incomeChart.update();
+      }
+      // Expenses by category (doughnut)
+      var byCat = {};
+      expenses.forEach(function (r) { var k = cellVal(r, 1) || 'Other'; byCat[k] = (byCat[k] || 0) + (Number(cellVal(r, 3)) || 0); });
+      var catKeys = Object.keys(byCat);
+      var palette = ['#e11d2e', '#ff6b78', '#8a8a8a', '#5a5a5a', '#3a3a3a', '#2a2a2a', '#c9c9c9', '#6b6b6b'];
+      if (window.expenseChart) {
+        expenseChart.data.labels = catKeys;
+        expenseChart.data.datasets[0].data = catKeys.map(function (k) { return byCat[k]; });
+        expenseChart.data.datasets[0].backgroundColor = catKeys.map(function (_, i) { return palette[i % palette.length]; });
+        expenseChart.update();
+      }
+      // Members table (phone numbers are NEVER shown on the dashboard)
+      var body = document.getElementById('membersBody');
+      if (body) {
+        body.innerHTML = members.map(function (r) {
+          var st = String(cellVal(r, 6) || '');
+          var on = st.toLowerCase() === 'active';
+          return '<tr><td>' + (cellVal(r, 0) || '') + '</td><td>' + (cellVal(r, 2) || '') + '</td><td>' + rs(cellVal(r, 5)) + '</td><td><span class="pill ' + (on ? 'on' : 'off') + '">' + st + '</span></td></tr>';
+        }).join('');
+      }
+      // Renewals due
+      var rl = document.getElementById('renewalsList');
+      if (rl) {
+        var due = members.filter(function (r) { return String(cellVal(r, 6)).toLowerCase() === 'expired'; });
+        rl.innerHTML = due.length ? due.map(function (r) {
+          var d = parseDate(cellVal(r, 4));
+          return '<div class="renew"><div>' + (cellVal(r, 0) || '') + '<small>' + (cellVal(r, 2) || '') + ' — expired ' + (d ? fmtDate(d) : '') + '</small></div><b>' + rs(cellVal(r, 5)) + ' due</b></div>';
+        }).join('') : '<div class="renew"><div>All members active<small>No renewals due right now</small></div><b></b></div>';
+      }
+      // Banner + footer switch to LIVE
+      var b = document.getElementById('dataBanner');
+      if (b) { b.classList.add('live'); b.textContent = 'LIVE DATA  •  CONNECTED TO THE GYM\u2019S GOOGLE SHEET — EDIT THE SHEET, NUMBERS UPDATE HERE'; }
+      var fn = document.getElementById('footNote');
+      if (fn) fn.textContent = 'Live dashboard — numbers come from the gym\u2019s Google Sheet. Edit the Sheet to update this page.';
+    }
+
+    window.google = window.google || {};
+    window.google.visualization = window.google.visualization || {};
+    window.google.visualization.Query = window.google.visualization.Query || {};
+    window.google.visualization.Query.setResponse = function (resp) {
+      try {
+        if (!resp || resp.status === 'error' || !resp.table) return;
+        var cols = (resp.table.cols || []).map(function (c) { return c.label || ''; });
+        var name = null;
+        if (cols[0] === 'Name') name = 'Members';
+        else if (cols[1] === 'Source') name = 'Income';
+        else if (cols[1] === 'Category') name = 'Expenses';
+        if (!name) return;
+        data[name] = resp.table.rows || [];
+        renderLive();
+      } catch (e) { /* keep sample data */ }
+    };
+
+    SHEETS.forEach(function (sheet) {
+      var s = document.createElement('script');
+      s.src = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:json&sheet=' + sheet + '&headers=1';
+      s.onerror = function () { /* keep sample data */ };
+      document.head.appendChild(s);
+    });
+    setTimeout(function () { /* after 8s without live data, sample stays */ }, 8000);
+  })();
 </script>
 </body>
 </html>
