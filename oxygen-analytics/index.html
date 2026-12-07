@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Oxygen Fitness Gym — Analytics</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #0a0a0a; color: #f5f5f5; font-family: 'Segoe UI', Arial, sans-serif; min-height: 100vh; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 28px 18px 60px; }
+  .sample { background: #e11d2e; color: #fff; text-align: center; font-size: 12px; font-weight: 700; letter-spacing: 2px; padding: 8px; border-radius: 8px; margin-bottom: 22px; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; animation: fadeDown .7s ease both; }
+  header h1 { font-size: clamp(26px, 4.5vw, 42px); font-weight: 900; letter-spacing: -1px; line-height: 1.05; }
+  header h1 span { color: #e11d2e; }
+  header p { color: #9a9a9a; margin-top: 6px; font-size: 14px; }
+  .live { display: inline-flex; align-items: center; gap: 8px; background: #161616; border: 1px solid #2a2a2a; padding: 9px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 0 rgba(34,197,94,.6); animation: pulse 1.8s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,.55); } 70% { box-shadow: 0 0 0 9px rgba(34,197,94,0); } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 18px; }
+  .card { background: linear-gradient(160deg, #171717, #101010); border: 1px solid #262626; border-radius: 16px; padding: 20px; animation: fadeUp .7s ease both; }
+  .card:nth-child(2) { animation-delay: .08s; } .card:nth-child(3) { animation-delay: .16s; }
+  .card:nth-child(4) { animation-delay: .24s; } .card:nth-child(5) { animation-delay: .32s; }
+  .card .label { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: #9a9a9a; font-weight: 700; }
+  .card .num { font-size: clamp(26px, 3.4vw, 36px); font-weight: 900; margin-top: 8px; letter-spacing: -1px; }
+  .card .sub { font-size: 12px; color: #8a8a8a; margin-top: 4px; }
+  .card.profit { background: linear-gradient(160deg, #1d0d0d, #120808); border-color: #e11d2e; }
+  .card.profit .num { color: #22c55e; }
+  .grid2 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; margin-bottom: 18px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+  .panel { background: #121212; border: 1px solid #262626; border-radius: 16px; padding: 20px; animation: fadeUp .8s ease both; }
+  .panel h2 { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+  .panel .hint { font-size: 12px; color: #8a8a8a; margin-bottom: 14px; }
+  .chartBox { position: relative; height: 260px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { text-align: left; color: #9a9a9a; font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; padding: 10px 8px; border-bottom: 1px solid #262626; }
+  td { padding: 11px 8px; border-bottom: 1px solid #1e1e1e; }
+  tr:last-child td { border-bottom: none; }
+  .pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+  .pill.on { background: rgba(34,197,94,.15); color: #4ade80; }
+  .pill.off { background: rgba(225,29,46,.15); color: #ff6b78; }
+  .renew { display: flex; justify-content: space-between; align-items: center; padding: 12px 4px; border-bottom: 1px solid #1e1e1e; font-size: 14px; }
+  .renew:last-child { border-bottom: none; }
+  .renew small { color: #8a8a8a; display: block; font-size: 12px; margin-top: 2px; }
+  .renew b { color: #ff6b78; font-size: 13px; }
+  footer { text-align: center; color: #777; font-size: 12px; margin-top: 26px; line-height: 1.7; }
+  footer b { color: #aaa; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="sample">SAMPLE DATA &nbsp;•&nbsp; DEMO ONLY — REAL NUMBERS WILL COME FROM THE GYM'S OWN ENTRIES</div>
+
+  <header>
+    <div>
+      <h1>THE OXYGEN <span>FITNESS GYM</span><br>ANALYTICS</h1>
+      <p>December 2026 &nbsp;•&nbsp; Defence V, Khadda Market, Karachi &nbsp;•&nbsp; 0344 2522206</p>
+    </div>
+    <div class="live"><span class="dot"></span> Open Now &nbsp;•&nbsp; Closes 11:30 PM</div>
+  </header>
+
+  <div class="cards">
+    <div class="card"><div class="label">Total Members</div><div class="num" data-count="12">0</div><div class="sub">in the system</div></div>
+    <div class="card"><div class="label">Active Members</div><div class="num" data-count="9">0</div><div class="sub">3 renewals due</div></div>
+    <div class="card"><div class="label">Income — Dec</div><div class="num">Rs <span data-count="369000">0</span></div><div class="sub">all sources</div></div>
+    <div class="card"><div class="label">Expenses — Dec</div><div class="num">Rs <span data-count="200000">0</span></div><div class="sub">rent, salaries, bills</div></div>
+    <div class="card profit"><div class="label">Profit — Dec</div><div class="num">Rs <span data-count="169000">0</span></div><div class="sub">income − expenses</div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="panel">
+      <h2>Income by Source</h2>
+      <div class="hint">December 2026 — where the money comes from</div>
+      <div class="chartBox"><canvas id="incomeChart"></canvas></div>
+    </div>
+    <div class="panel">
+      <h2>Expenses by Category</h2>
+      <div class="hint">December 2026 — where the money goes</div>
+      <div class="chartBox"><canvas id="expenseChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="panel">
+      <h2>Members</h2>
+      <div class="hint">Sample list — full list lives in the gym's sheet</div>
+      <table>
+        <tr><th>Name</th><th>Plan</th><th>Fee</th><th>Status</th></tr>
+        <tr><td>Ahmed Raza</td><td>Monthly</td><td>Rs 3,000</td><td><span class="pill on">Active</span></td></tr>
+        <tr><td>Bilal Khan</td><td>Monthly</td><td>Rs 3,000</td><td><span class="pill on">Active</span></td></tr>
+        <tr><td>Usman Ali</td><td>Quarterly</td><td>Rs 8,000</td><td><span class="pill on">Active</span></td></tr>
+        <tr><td>Fatima Zahra</td><td>Monthly (Ladies)</td><td>Rs 3,000</td><td><span class="pill on">Active</span></td></tr>
+        <tr><td>Ali Nawaz</td><td>Yearly</td><td>Rs 15,000</td><td><span class="pill on">Active</span></td></tr>
+        <tr><td>Omar Farooq</td><td>Monthly</td><td>Rs 3,000</td><td><span class="pill off">Expired</span></td></tr>
+        <tr><td>Ayesha Khan</td><td>Monthly (Ladies)</td><td>Rs 3,000</td><td><span class="pill on">Active</span></td></tr>
+        <tr><td>Zain Malik</td><td>Quarterly</td><td>Rs 8,000</td><td><span class="pill off">Expired</span></td></tr>
+        <tr><td>Hamza Tariq</td><td>Monthly</td><td>Rs 3,000</td><td><span class="pill on">Active</span></td></tr>
+        <tr><td>Maryam Siddiqui</td><td>Monthly (Ladies)</td><td>Rs 3,000</td><td><span class="pill on">Active</span></td></tr>
+        <tr><td>Daniyal Ahmed</td><td>Monthly</td><td>Rs 3,000</td><td><span class="pill off">Expired</span></td></tr>
+      </table>
+    </div>
+    <div class="panel">
+      <h2>Renewals Due</h2>
+      <div class="hint">Call these members before they lapse</div>
+      <div class="renew"><div>Omar Farooq<small>Monthly — expired 30 Nov 2026</small></div><b>Rs 3,000 due</b></div>
+      <div class="renew"><div>Zain Malik<small>Quarterly — expired 30 Nov 2026</small></div><b>Rs 8,000 due</b></div>
+      <div class="renew"><div>Daniyal Ahmed<small>Monthly — expired 14 Nov 2026</small></div><b>Rs 3,000 due</b></div>
+      <div style="margin-top:16px; background:#1a1a1a; border:1px solid #2a2a2a; border-radius:12px; padding:14px; font-size:13px; line-height:1.7; color:#bbb;">
+        <b style="color:#fff;">How it stays live:</b> the gym enters members, payments and kharchay in a Google Sheet.
+        This dashboard reads that sheet — new entry, new numbers. No re-coding, no re-uploading.
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <b>The Oxygen Fitness Gym</b> — 42C, 1st Floor, Stadium Lane, Defence V, Karachi &nbsp;•&nbsp; 0344 2522206<br>
+    Demo dashboard with sample data. Connect the live Google Sheet to show real numbers.
+  </footer>
+</div>
+
+<script>
+  // Animated count-up numbers
+  document.querySelectorAll('[data-count]').forEach(function (el) {
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    var start = null, dur = 1200;
+    function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased).toLocaleString('en-US');
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+
+  Chart.defaults.color = '#9a9a9a';
+  Chart.defaults.font.family = "'Segoe UI', Arial, sans-serif";
+  Chart.defaults.borderColor = 'rgba(255,255,255,.06)';
+
+  new Chart(document.getElementById('incomeChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Membership', 'Quarterly', 'Pers. Training', 'Yearly', 'Supplements', 'Trials'],
+      datasets: [{
+        data: [255000, 24000, 30000, 30000, 15000, 15000],
+        backgroundColor: '#e11d2e',
+        hoverBackgroundColor: '#ff2e42',
+        borderRadius: 8,
+        maxBarThickness: 46
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: function (c) { return ' Rs ' + c.parsed.y.toLocaleString('en-US'); } } } },
+      scales: {
+        y: { ticks: { callback: function (v) { return 'Rs ' + (v / 1000) + 'k'; } }, grid: { color: 'rgba(255,255,255,.05)' } },
+        x: { grid: { display: false } }
+      },
+      animation: { duration: 1200, easing: 'easeOutQuart' }
+    }
+  });
+
+  new Chart(document.getElementById('expenseChart'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Rent', 'Salaries', 'Electricity', 'Equipment', 'Marketing', 'Misc'],
+      datasets: [{
+        data: [80000, 75000, 25000, 10000, 5000, 5000],
+        backgroundColor: ['#e11d2e', '#ff6b78', '#8a8a8a', '#5a5a5a', '#3a3a3a', '#2a2a2a'],
+        borderColor: '#121212', borderWidth: 3, hoverOffset: 8
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, cutout: '62%',
+      plugins: {
+        legend: { position: 'bottom', labels: { boxWidth: 10, padding: 12, font: { size: 12 } } },
+        tooltip: { callbacks: { label: function (c) { return ' ' + c.label + ': Rs ' + c.parsed.toLocaleString('en-US'); } } }
+      },
+      animation: { animateRotate: true, duration: 1200 }
+    }
+  });
+</script>
+</body>
+</html>
