@@ -118,6 +118,23 @@
     return p.tenure === "rent" ? gbp(p.price) + " p/w (£" + pcm(p.price).toLocaleString("en-GB") + " pcm)"
                                : gbp(p.price);
   }
+  /* Drop exact duplicates (same name + same price) so the user never sees two identical choices. */
+  function dedupeProps(list) {
+    var seen = {};
+    return list.filter(function (p) {
+      var k = p.name + "|" + propPriceLabel(p);
+      if (seen[k]) return false;
+      seen[k] = true;
+      return true;
+    });
+  }
+  /* Clear the whole conversation and start fresh. */
+  function resetChat() {
+    chat.stage = "greet"; chat.intent = null; chat.budget = null; chat.area = null; chat.beds = null;
+    chat.name = null; chat.phone = null; chat.propId = null; chat.propName = null;
+    botSay("No problem — let&rsquo;s start fresh. Are you looking to buy, rent, sell or let?");
+    setChips(["I want to buy", "I want to rent", "I want to sell", "I want to let"]);
+  }
   function propLink(p) {
     var bits = [propPriceLabel(p)];
     if (p.beds) bits.push(p.beds + " bed");
@@ -142,7 +159,7 @@
       setChips(["Widen my budget", "Browse all properties", "Talk to a human"]);
       return;
     }
-    var top = list.slice(0, 3);
+    var top = dedupeProps(list).slice(0, 3);
     var html = "Here are " + (list.length > 3 ? "some of " : "") + "the matching properties:<br>" +
       top.map(function (p) { return "• " + propLink(p); }).join("<br>");
     if (list.length > 3) html += "<br>…and " + (list.length - 3) + " more in the results.";
@@ -167,6 +184,7 @@
     var t = text.toLowerCase();
 
     if (chat.stage === "awaitName") {
+      if (/^(cancel|start over|restart)$/.test(t)) { resetChat(); return; }
       chat.name = text.replace(/^(my name is|i am|i'm|im)\s+/i, "").trim();
       chat.stage = "awaitPhone";
       botSay("Thank you, " + esc(chat.name) + ". What is the best phone number to reach you on?");
@@ -174,6 +192,7 @@
       return;
     }
     if (chat.stage === "awaitPhone") {
+      if (/^(cancel|start over|restart)$/.test(t)) { resetChat(); return; }
       var digits = text.replace(/\D/g, "");
       if (digits.length < 7) {
         botSay("That number looks too short — could you check it and type it again?");
@@ -186,6 +205,7 @@
       return;
     }
     if (chat.stage === "awaitTime") {
+      if (/^(cancel|start over|restart)$/.test(t)) { resetChat(); return; }
       chat.stage = "done";
       var what = chat.propName ? " for " + esc(chat.propName) : "";
       submitChatLead({ name: chat.name, phone: chat.phone, time: text, property: chat.propName || "" });
@@ -193,6 +213,8 @@
         " is booked for <strong>" + esc(text) + "</strong> — our expert local team will call " +
         esc(chat.phone || "") + " to confirm the details. If you need anything sooner, call " + PHONE_MAIN + ".");
       setChips(["Browse all properties", "Request a valuation", "Talk to a human"]);
+      /* The booking is finished — forget the property so a later "Book a viewing" asks which one. */
+      chat.propId = null; chat.propName = null;
       return;
     }
 
@@ -215,37 +237,58 @@
       }
     }
     if (/book a viewing|viewing/.test(t)) {
+      /* A property named in this message (e.g. "book a viewing: Blomfield Road"). */
       var m = t.match(/book a viewing:\s*(.+)/);
-      if (m) {
-        var found = PROPS.find(function (p) { return p.name.toLowerCase().indexOf(m[1].trim()) > -1; });
-        if (found) { chat.propId = found.id; chat.propName = found.name + " — " + propPriceLabel(found); }
-      }
-      if (!chat.propName) {
-        botSay("Of course — which property would you like to view? Tell me its name or area, or browse the listings and come back with a name.");
-        setChips(["Browse all properties"]);
+      var named = m ? dedupeProps(PROPS.filter(function (p) { return p.name.toLowerCase().indexOf(m[1].trim()) > -1; })) : [];
+      if (named.length > 1) {
+        botSay("I found " + named.length + " properties matching that — which one would you like to view?");
+        setChips(named.slice(0, 5).map(function (p) {
+          return { label: p.name + " — " + propPriceLabel(p), value: "book:" + p.id };
+        }));
         chat.stage = "awaitProp";
         return;
       }
-      chat.stage = "awaitName";
-      botSay("Great — let&rsquo;s book a viewing for <strong>" + esc(chat.propName) + "</strong>. What is your name?");
-      setChips([]);
+      if (named.length === 1) {
+        chat.propId = named[0].id; chat.propName = named[0].name + " — " + propPriceLabel(named[0]);
+        chat.stage = "awaitName";
+        botSay("Great — let&rsquo;s book a viewing for <strong>" + esc(chat.propName) + "</strong>. What is your name?");
+        setChips([]);
+        return;
+      }
+      /* No property in this message: always ask which one. Never silently reuse a
+         property from an earlier search or a finished booking. */
+      chat.propId = null; chat.propName = null;
+      botSay("Of course — which property would you like to view? Tell me its name or area, or browse the listings and come back with a name.");
+      setChips(["Browse all properties"]);
+      chat.stage = "awaitProp";
       return;
     }
     if (chat.stage === "awaitProp") {
-      var fps = PROPS.filter(function (p) { return p.name.toLowerCase().indexOf(t) > -1 || t.indexOf(p.area.toLowerCase()) > -1; });
-      if (fps.length > 1) {
-        botSay("I found " + fps.length + " properties matching that — which one would you like to view?");
-        setChips(fps.slice(0, 5).map(function (p) {
-          return { label: p.name + " — " + propPriceLabel(p), value: "book:" + p.id };
-        }));
-      } else if (fps.length === 1) {
-        chat.propId = fps[0].id; chat.propName = fps[0].name + " — " + propPriceLabel(fps[0]); chat.stage = "awaitName";
-        botSay("Great — let&rsquo;s book a viewing for <strong>" + esc(chat.propName) + "</strong>. What is your name?");
-        setChips([]);
-      } else {
-        botSay("I couldn&rsquo;t find a property by that name in our listings. Try the exact street name, for example “Blomfield Road”.");
+      if (/^(cancel|start over|restart)$/.test(t)) {
+        resetChat();
+        return;
       }
-      return;
+      if (/^(i want to (buy|rent|sell|let)|browse|talk to a human|hello|hi|help|valuation|fees)\b/.test(t)) {
+        /* The user changed topic while we were waiting for a property name — let the
+           normal intent handling below take over instead of treating it as a name. */
+        chat.stage = "idle";
+      } else {
+        var fps = dedupeProps(PROPS.filter(function (p) { return p.name.toLowerCase().indexOf(t) > -1 || t.indexOf(p.area.toLowerCase()) > -1; }));
+        if (fps.length > 1) {
+          botSay("I found " + fps.length + " properties matching that — which one would you like to view?");
+          setChips(fps.slice(0, 5).map(function (p) {
+            return { label: p.name + " — " + propPriceLabel(p), value: "book:" + p.id };
+          }));
+        } else if (fps.length === 1) {
+          chat.propId = fps[0].id; chat.propName = fps[0].name + " — " + propPriceLabel(fps[0]); chat.stage = "awaitName";
+          botSay("Great — let&rsquo;s book a viewing for <strong>" + esc(chat.propName) + "</strong>. What is your name?");
+          setChips([]);
+        } else {
+          botSay("I couldn&rsquo;t find a property by that name in our listings. Try the exact street name, for example “Blomfield Road” — or browse the full list.");
+          setChips(["Browse all properties", "Start over"]);
+        }
+        return;
+      }
     }
     if (/valuat/.test(t)) {
       botSay("A valuation is free. You can request one on our <a href=\"valuation.html\">valuation page</a> — a single form — or call the valuations line on " + PHONE_VAL + ".");
@@ -454,6 +497,10 @@
       suggestProps();
       return;
     }
+    if (/^(start over|restart|cancel)\b/.test(t)) {
+      resetChat();
+      return;
+    }
     if (/^(hi|hello|hey|good morning|good afternoon)\b/.test(t)) {
       botSay("Hello! Are you looking to buy, rent, sell or let?");
       setChips(["I want to buy", "I want to rent", "I want to sell", "I want to let"]);
@@ -491,7 +538,8 @@
     else if (/\blet\b|landlord/.test(t)) chat.intent = "let";
 
     if (chat.intent === "sell") {
-      botSay("Selling is a great place to start. We aim to get the highest price in the quickest time — with 15 qualified buyers for every property and a 4.9 customer service rating. Would you like a free valuation? It&rsquo;s a single form on our <a href=\"valuation.html\">valuation page</a>, or call the valuations line on " + PHONE_VAL + ".");
+      var sellArea = chat.area ? " in " + esc(chat.area) : "";
+      botSay("Selling" + sellArea + " is a great place to start. We aim to get the highest price in the quickest time — with 15 qualified buyers for every property and a 4.9 customer service rating. Would you like a free valuation? It&rsquo;s a single form on our <a href=\"valuation.html\">valuation page</a>, or call the valuations line on " + PHONE_VAL + ".");
       setChips(["Request a valuation", "How does selling work?"]);
       return;
     }
