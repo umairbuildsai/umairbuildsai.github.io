@@ -66,6 +66,7 @@
   function chatOpen() {
     if (!chatPanel) return;
     chatPanel.hidden = false;
+    if (chatFab) chatFab.hidden = true;
     if (!chat.opened) {
       chat.opened = true;
       botSay("Hello, I&rsquo;m M&amp;P Assistant. "
@@ -75,8 +76,22 @@
     }
     if (chatInput) chatInput.focus();
   }
-  function chatClose() { if (chatPanel) chatPanel.hidden = true; }
+  function chatClose() { if (chatPanel) chatPanel.hidden = true; if (chatFab) chatFab.hidden = false; }
   $$("[data-chat-open]").forEach(function (b) { b.addEventListener("click", chatOpen); });
+  /* Floating chat launcher (bottom-right, all pages): injected so every page
+     that loads main.js gets one; hides while the panel is open. */
+  var chatFab = null;
+  if (chatPanel) {
+    chatFab = document.createElement("button");
+    chatFab.type = "button";
+    chatFab.className = "chat-fab";
+    chatFab.setAttribute("data-chat-open", "");
+    chatFab.setAttribute("aria-label", "Chat with M&P Assistant");
+    chatFab.title = "Chat with M&P Assistant";
+    chatFab.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+    chatFab.addEventListener("click", chatOpen);
+    document.body.appendChild(chatFab);
+  }
   var chatCloseBtn = $("#chatClose");
   if (chatCloseBtn) chatCloseBtn.addEventListener("click", chatClose);
   function addMsg(who, html) {
