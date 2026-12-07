@@ -237,9 +237,15 @@
       setChips(["I want to let", "Landlord fees"]);
       return;
     }
-    if (/tenan|let|rent/.test(t)) {
-      botSay("Our average tenancy length is 28 months. We also place 3,000+ new tenants every month, and the average rent increase at each renewal is 3.5%.");
-      setChips(["Browse properties to rent", "I want to let"]);
+    if (/^i want to let\b/.test(t)) {
+      chat.intent = "let";
+      botSay("As a landlord, you get a fair, achievable rental assessment within 24 hours of our visit, and an average tenancy of 28 months. Our fees are 18% Premium, 16% Full or 11% Rent Management. Would you like a free rental valuation?");
+      setChips(["Request a valuation", "Landlord fees"]);
+      return;
+    }
+    if (/^i want to rent\b/.test(t)) {
+      chat.intent = "rent";
+      askBudget();
       return;
     }
     if (/process|how.*sell|steps/.test(t)) {
@@ -279,7 +285,7 @@
       setChips(["Browse all properties", "Our offices"]);
       return;
     }
-    if (/3000|3,000|new tenants|rent increase|99\.9|corporate tenant/.test(t)) {
+    if (/average tenancy|tenancy length|3000|3,000|new tenants|rent increase|99\.9|corporate tenant/.test(t)) {
       botSay("Our lettings facts: 3,000+ new tenants every month, an average tenancy of 28 months, an average rent increase of 3.5% at each renewal, 99.9% of rents collected on time, and over 5,000 corporate employees placed in London homes each year. See <a href=\"landlords.html\">Landlords</a>.");
       setChips(["I want to let", "Browse properties to rent"]);
       return;
