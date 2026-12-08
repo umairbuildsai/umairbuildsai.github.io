@@ -1,5 +1,5 @@
-:HL["/oxygen-fitness/_next/static/chunks/2bv59f_1frwql.css","style"]
+:HL["/oxygen-fitness/_next/static/chunks/2wz7l4ij-b-4q.css","style"]
 :HL["https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&display=swap","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"JWcCMgSA6WwwpYuIbUZfD","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"Wn1hTvvaQVeM7ojf7xXm7","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
