@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0ZQ4Z7KLER"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-0ZQ4Z7KLER');
+</script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23081826'/%3E%3Ccircle cx='32' cy='25' r='12' fill='none' stroke='%2314b8a6' stroke-width='4'/%3E%3Ccircle cx='27' cy='25' r='2.5' fill='%2314b8a6'/%3E%3Ccircle cx='37' cy='25' r='2.5' fill='%2314b8a6'/%3E%3Cpath d='M22 44h20' stroke='%2314b8a6' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="theme-color" content="#081826" />
+    <title>How a Website AI Assistant Filters Time-Wasting Enquiries | Umair Builds AI</title>
+    <meta name="description" content="Your website gets you enquiries, but many of them waste your time. An AI assistant talks to visitors first and only sends you the serious ones — here is how it works." />
+    <link rel="canonical" href="https://umairbuildsai.github.io/blog/ai-assistant-filters-enquiries/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://umairbuildsai.github.io/blog/ai-assistant-filters-enquiries/" />
+    <meta property="og:title" content="How a Website AI Assistant Filters Time-Wasting Enquiries" />
+    <meta property="og:description" content="Your website gets you enquiries, but many of them waste your time. An AI assistant talks to visitors first and only sends you the serious ones." />
+    <meta property="og:image" content="https://umairbuildsai.github.io/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="How a Website AI Assistant Filters Time-Wasting Enquiries" />
+    <meta name="twitter:description" content="Your website gets you enquiries, but many of them waste your time. An AI assistant talks to visitors first and only sends you the serious ones." />
+    <meta name="twitter:image" content="https://umairbuildsai.github.io/og-image.jpg" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "How a Website AI Assistant Filters Time-Wasting Enquiries",
+      "description": "Your website gets you enquiries, but many of them waste your time. An AI assistant talks to visitors first and only sends you the serious ones — here is how it works.",
+      "author": { "@type": "Organization", "name": "Umair Builds AI", "url": "https://umairbuildsai.github.io/" },
+      "publisher": { "@type": "Organization", "name": "Umair Builds AI", "url": "https://umairbuildsai.github.io/" },
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "mainEntityOfPage": "https://umairbuildsai.github.io/blog/ai-assistant-filters-enquiries/"
+    }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f4f8f8; --bg-soft: #e9f1f1; --surface: #ffffff; --surface-2: #eef4f4;
+        --ink: #0c1d29; --ink-soft: #3d5566; --ink-faint: #63798a; --line: #d7e3e3;
+        --navy: #081826; --navy-2: #0c2436; --teal: #0d9488; --teal-bright: #14b8a6;
+        --on-navy: #eaf4f4; --on-navy-soft: #a8c3cc; --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #06121c; --bg-soft: #081a28; --surface: #0b2233; --surface-2: #0e2a3f;
+          --ink: #eaf4f4; --ink-soft: #b3cdd6; --ink-faint: #7e9dab; --line: #1b3a4f;
+          --navy: #050f18; --navy-2: #081826; --teal: #2dd4bf; --teal-bright: #2dd4bf;
+        }
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: "Manrope", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.7; font-size: 17px; -webkit-font-smoothing: antialiased; }
+      h1, h2, h3 { font-family: "Sora", "Manrope", sans-serif; line-height: 1.2; margin: 0; }
+      p { margin: 0 0 1em; }
+      a { color: var(--teal); }
+      .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+      .nav { position: sticky; top: 0; z-index: 50; background: var(--navy); border-bottom: 1px solid rgba(45, 212, 191, 0.16); }
+      .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+      .wordmark { font-family: "Sora", sans-serif; font-weight: 700; font-size: 1.05rem; color: var(--on-navy); text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+      .wordmark .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--teal-bright); }
+      .wordmark span em { font-style: normal; color: var(--teal-bright); }
+      .nav-links a { color: var(--on-navy-soft); text-decoration: none; font-weight: 600; font-size: 0.95rem; padding: 10px 12px; }
+      .hero { background: linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%); color: var(--on-navy); padding: 56px 0 48px; }
+      .hero .eyebrow { color: var(--teal-bright); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 14px; }
+      .hero h1 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); letter-spacing: -0.01em; }
+      .hero p.lede { color: var(--on-navy-soft); font-size: 1.1rem; margin: 18px 0 0; }
+      article { padding: 44px 0 20px; }
+      article h2 { font-size: 1.45rem; margin: 1.6em 0 0.6em; }
+      article h3 { font-size: 1.15rem; margin: 1.4em 0 0.5em; }
+      article ul, article ol { margin: 0 0 1em; padding-left: 1.4em; }
+      article li { margin-bottom: 0.5em; }
+      .callout { background: var(--surface-2); border-left: 4px solid var(--teal-bright); border-radius: 0 12px 12px 0; padding: 16px 20px; margin: 1.5em 0; }
+      .callout p { margin: 0; }
+      .chat-demo { background: var(--navy); color: var(--on-navy); border-radius: var(--radius); padding: 22px; margin: 1.5em 0; }
+      .chat-demo .msg { margin-bottom: 12px; line-height: 1.55; }
+      .chat-demo .msg:last-child { margin-bottom: 0; }
+      .chat-demo .who { font-weight: 700; color: var(--teal-bright); }
+      .cta { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; margin: 2em 0; text-align: center; }
+      .cta h2 { margin-bottom: 10px; }
+      .cta .btn { display: inline-block; background: var(--teal-bright); color: #04241f; font-weight: 700; text-decoration: none; padding: 12px 24px; border-radius: 12px; margin-top: 12px; }
+      footer { background: var(--navy); color: var(--on-navy-soft); padding: 38px 0; margin-top: 40px; }
+      .footer-inner { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+      footer .brand-line { font-family: "Sora", sans-serif; font-weight: 700; color: var(--on-navy); }
+      footer a { color: var(--teal-bright); text-decoration: none; padding: 6px 2px; }
+      @media (max-width: 640px) { .nav-links a:not(.nav-cta) { display: none; } }
+    </style>
+  </head>
+  <body>
+    <nav class="nav">
+      <div class="nav-inner">
+        <a class="wordmark" href="/"><span class="dot"></span><span>Umair Builds <em>AI</em></span></a>
+        <div class="nav-links">
+          <a href="/#projects">Projects</a>
+          <a href="/services/">Services</a>
+          <a href="https://wa.me/923290955410" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Guides · 9 December 2026</p>
+        <h1>How a Website AI Assistant Filters Time-Wasting Enquiries</h1>
+        <p class="lede">Your website gets you enquiries, but many of them waste your time. The AI assistant talks to visitors first and only sends you the serious ones. Here is exactly how it works.</p>
+      </div>
+    </header>
+
+    <main>
+      <article class="wrap">
+        <h2>The problem every small business knows</h2>
+        <p>A visitor lands on your website and sends a message. You stop what you are doing, reply, ask what they need — and then find out their budget is half your price, or they wanted something next week when you are booked for a month, or they were never going to buy at all. Answering message after message like this eats the day, and the serious buyers wait longer for a reply.</p>
+        <p>A contact form does not fix this. It collects the same vague messages and hands them all to you. What you need is someone who talks to every visitor first, asks the right questions, and only passes on the people who are ready to buy.</p>
+
+        <h2>What the AI assistant does first</h2>
+        <p>The assistant lives on your website and answers visitors in seconds, day and night. Before it ever sends you a message, it asks the visitor three things:</p>
+        <ol>
+          <li><strong>What do they need?</strong> — the service, the area, the property or the treatment they are asking about.</li>
+          <li><strong>What is their budget or price range?</strong> — so a £200 enquiry never reaches a business that starts at £2,000.</li>
+          <li><strong>When do they need it?</strong> — so someone who needs it "sometime next year" does not jump the queue ahead of someone ready this week.</li>
+        </ol>
+        <p>It asks in plain, friendly language — not a form with twenty fields. Visitors answer because it feels like a conversation, not an interrogation.</p>
+
+        <div class="chat-demo" aria-label="Example conversation with a website AI assistant">
+          <p class="msg"><span class="who">Assistant:</span> Hi — looking for a flat in London? What area and budget are you thinking of?</p>
+          <p class="msg"><span class="who">Visitor:</span> Two bedrooms, around Clapham, up to £550,000.</p>
+          <p class="msg"><span class="who">Assistant:</span> Great — and when would you like to view? I can book you in this week.</p>
+          <p class="msg"><span class="who">Visitor:</span> Thursday afternoon works.</p>
+          <p class="msg"><span class="who">Assistant:</span> Done — Thursday 3pm is booked. The agent will confirm the details with you shortly.</p>
+        </div>
+
+        <h2>What happens to the time-wasters</h2>
+        <p>When a visitor's budget does not match, or their timing is wrong, or they are only browsing, the assistant handles it politely on its own. It can suggest the right service, explain the price range, or point them to information — and it never sends you the message. You hear nothing. Your phone stays quiet until a real buyer appears.</p>
+        <p>That is the whole point. You do not need more enquiries. You need the right ones.</p>
+
+        <h2>What happens when someone is serious</h2>
+        <p>When a visitor passes the checks — right need, workable budget, real timing — the assistant does two things:</p>
+        <ul>
+          <li><strong>It books them in.</strong> A viewing, a consultation, or a call, straight into your calendar.</li>
+          <li><strong>It hands you the full story.</strong> You get the visitor's answers, not just "someone messaged you". You walk into the conversation already knowing what they want and what they can pay.</li>
+        </ul>
+        <p>No missed calls. No 2am messages you find the next morning. No chasing people who were never going to buy.</p>
+
+        <div class="callout">
+          <p><strong>For estate agents:</strong> the assistant qualifies buyers and tenants before they reach you, and books viewings for the serious ones. <strong>For dental clinics:</strong> it answers the phone when your reception is busy, checks what the patient needs, and books the appointment — instead of the patient calling the next clinic. <strong>For gyms and service businesses:</strong> it answers the same questions you answer ten times a day, and only sends you the people ready to join or book.</p>
+        </div>
+
+        <h2>Does it replace your team?</h2>
+        <p>No. It does the first two minutes of every conversation — the part that is the same every time. Your team still talks to the customer, still closes the sale, still does the work. The assistant just makes sure they only spend that time on people who are serious.</p>
+
+        <h2>What it costs you in time</h2>
+        <p>Nothing, once it is set up. It answers in seconds, at any hour, including weekends. You do not train it, you do not watch it, and you do not pay per message the way a call centre charges. The setup is a one-time website build with the assistant included.</p>
+
+        <h2>How to get one on your website</h2>
+        <p>If your website already exists, the assistant can be added to it. If you do not have a website yet, it is built in from the start — the website brings the visitors, and the assistant filters them. Either way, the result is the same: fewer time-wasters, more serious clients, and more time for real work.</p>
+
+        <div class="cta">
+          <h2>Want a website that filters for you?</h2>
+          <p>Message us on WhatsApp and we will show you a live demo on a website like yours.</p>
+          <a class="btn" href="https://wa.me/923290955410" target="_blank" rel="noopener">Message on WhatsApp</a>
+          <p style="margin-top: 14px; font-size: 0.95rem;">Or see our work: <a href="/#projects">Projects</a> · <a href="/services/">Services</a></p>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <span class="brand-line">Umair Builds AI — Custom AI agents for growing businesses.</span>
+        <span><a href="/services/">Services</a> · <a href="/blog/ai-assistant-filters-enquiries/">Guides</a> · <a href="/dental-landing/">Dental landing page</a> · <a href="mailto:umairbuildsai@gmail.com">Email</a> · <a href="https://wa.me/923290955410" target="_blank" rel="noopener">WhatsApp</a></span>
+      </div>
+    </footer>
+  </body>
+</html>
