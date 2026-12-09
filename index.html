@@ -33,6 +33,10 @@
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" />
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <style>
+      /* Fallback-font metric overrides: make Arial match Sora/Manrope metrics
+         so text does not reflow when the webfonts swap in (fixes mobile CLS). */
+      @font-face { font-family: "Sora Fallback"; src: local("Arial"); size-adjust: 101.91%; ascent-override: 95.18%; descent-override: 28.46%; line-gap-override: 0%; }
+      @font-face { font-family: "Manrope Fallback"; src: local("Arial"); size-adjust: 100.52%; ascent-override: 106.05%; descent-override: 29.85%; line-gap-override: 0%; }
       :root {
         --bg: #f4f8f8;
         --bg-soft: #e9f1f1;
@@ -80,14 +84,14 @@
       }
       body {
         margin: 0;
-        font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-family: "Manrope", "Manrope Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
         background: var(--bg);
         color: var(--ink);
         line-height: 1.6;
         font-size: 17px;
         -webkit-font-smoothing: antialiased;
       }
-      h1, h2, h3 { font-family: "Sora", "Manrope", sans-serif; line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+      h1, h2, h3 { font-family: "Sora", "Sora Fallback", "Manrope", "Manrope Fallback", sans-serif; line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
       p { margin: 0; }
       a { color: var(--teal); }
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]), textarea { min-height: 2.25rem; }
@@ -101,7 +105,7 @@
         border-bottom: 1px solid rgba(45, 212, 191, 0.16);
       }
       .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
-      .wordmark { font-family: "Sora", sans-serif; font-weight: 700; font-size: 1.05rem; color: var(--on-navy); text-decoration: none; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
+      .wordmark { font-family: "Sora", "Sora Fallback", sans-serif; font-weight: 700; font-size: 1.05rem; color: var(--on-navy); text-decoration: none; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
       .wordmark .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--teal-bright); box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.18); flex: none; }
       .wordmark span em { font-style: normal; color: var(--teal-bright); }
       .nav-links { display: flex; align-items: center; gap: 4px; }
@@ -127,7 +131,7 @@
       .hero h1 .accent { background: linear-gradient(92deg, #2dd4bf 0%, #5eead4 55%, #99f6e4 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
       .hero .sub { margin-top: 20px; font-size: 1.13rem; color: var(--on-navy-soft); max-width: 34rem; }
       .hero-actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
-      .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: "Sora", sans-serif; font-weight: 700; font-size: 1rem; text-decoration: none; border: none; cursor: pointer; border-radius: 12px; padding: 14px 26px; min-height: 52px; transition: transform 0.15s ease, background 0.15s ease; }
+      .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: "Sora", "Sora Fallback", sans-serif; font-weight: 700; font-size: 1rem; text-decoration: none; border: none; cursor: pointer; border-radius: 12px; padding: 14px 26px; min-height: 52px; transition: transform 0.15s ease, background 0.15s ease; }
       .btn:active { transform: scale(0.98); }
       .btn:hover { transform: translateY(-2px); }
       .btn-primary { background: var(--teal-bright); color: #04241f; box-shadow: 0 10px 26px rgba(20, 184, 166, 0.35); }
@@ -139,8 +143,8 @@
       /* Hero chat preview */
       .preview { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(45, 212, 191, 0.22); border-radius: 22px; padding: 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35), 0 0 80px rgba(45, 212, 191, 0.14); }
       .preview-head { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid rgba(168, 195, 204, 0.16); }
-      .avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--teal-bright); color: #04241f; font-family: "Sora", sans-serif; font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 1.05rem; flex: none; }
-      .preview-head .who { font-weight: 700; font-family: "Sora", sans-serif; font-size: 0.98rem; }
+      .avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--teal-bright); color: #04241f; font-family: "Sora", "Sora Fallback", sans-serif; font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 1.05rem; flex: none; }
+      .preview-head .who { font-weight: 700; font-family: "Sora", "Sora Fallback", sans-serif; font-size: 0.98rem; }
       .preview-head .status { font-size: 0.82rem; color: var(--teal-bright); display: flex; align-items: center; gap: 6px; }
       .preview-head .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--teal-bright); }
       .preview-body { display: flex; flex-direction: column; gap: 10px; padding-top: 16px; }
@@ -154,7 +158,7 @@
       /* ---------- Sections ---------- */
       section { padding: 76px 0; }
       section.alt { background: var(--bg-soft); }
-      .kicker { font-family: "Sora", sans-serif; font-weight: 700; font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal); margin-bottom: 12px; }
+      .kicker { font-family: "Sora", "Sora Fallback", sans-serif; font-weight: 700; font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal); margin-bottom: 12px; }
       .section-title { font-size: clamp(1.7rem, 3.6vw, 2.4rem); font-weight: 700; max-width: 42rem; }
       .section-sub { margin-top: 14px; color: var(--ink-soft); max-width: 40rem; font-size: 1.05rem; }
 
@@ -181,8 +185,8 @@
       .modal-close { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); font-size: 1.3rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
       .modal-close:hover { background: var(--teal-soft); color: var(--teal); }
       .modal h3 { font-size: 1.45rem; padding-right: 48px; }
-      .modal-kicker { font-family: "Sora", sans-serif; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal); margin-bottom: 8px; }
-      .modal h4 { font-family: "Sora", sans-serif; font-size: 1rem; margin: 22px 0 8px; }
+      .modal-kicker { font-family: "Sora", "Sora Fallback", sans-serif; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal); margin-bottom: 8px; }
+      .modal h4 { font-family: "Sora", "Sora Fallback", sans-serif; font-size: 1rem; margin: 22px 0 8px; }
       .modal p { color: var(--ink-soft); font-size: 0.98rem; }
       .modal ul { list-style: none; margin: 0; padding: 0; }
       .modal ul li { color: var(--ink-soft); font-size: 0.98rem; padding-left: 24px; position: relative; margin-top: 8px; }
@@ -203,7 +207,7 @@
       .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 42px; counter-reset: step; }
       .step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 26px; position: relative; transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
       .step:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--teal-bright); }
-      .step .num { font-family: "Sora", sans-serif; font-weight: 800; font-size: 1.35rem; color: #04241f; line-height: 1; margin-bottom: 16px; width: 54px; height: 54px; border-radius: 50%; background: linear-gradient(135deg, var(--teal), var(--teal-bright)); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(13, 148, 136, 0.35); }
+      .step .num { font-family: "Sora", "Sora Fallback", sans-serif; font-weight: 800; font-size: 1.35rem; color: #04241f; line-height: 1; margin-bottom: 16px; width: 54px; height: 54px; border-radius: 50%; background: linear-gradient(135deg, var(--teal), var(--teal-bright)); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(13, 148, 136, 0.35); }
       .step h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
       .step p { color: var(--ink-soft); font-size: 0.97rem; }
 
@@ -213,12 +217,12 @@
       .audience:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--teal-bright); }
       .audience.lead { background: var(--navy-2); border-color: var(--navy-2); color: var(--on-navy); }
       @media (prefers-color-scheme: dark) { .audience.lead { background: var(--surface-2); border-color: var(--line); } }
-      .audience .tag { display: inline-block; font-family: "Sora", sans-serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; background: var(--teal-bright); color: #04241f; border-radius: 999px; padding: 4px 10px; margin-bottom: 14px; }
+      .audience .tag { display: inline-block; font-family: "Sora", "Sora Fallback", sans-serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; background: var(--teal-bright); color: #04241f; border-radius: 999px; padding: 4px 10px; margin-bottom: 14px; }
       .audience h3 { font-size: 1.12rem; font-weight: 700; margin-bottom: 8px; }
       .audience p { font-size: 0.96rem; color: var(--ink-soft); }
       .audience.lead p { color: var(--on-navy-soft); }
 
-      .sample-tag { margin-left: auto; font-family: "Sora", sans-serif; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; border: 1px solid rgba(45, 212, 191, 0.5); color: var(--teal-bright); border-radius: 999px; padding: 5px 10px; white-space: nowrap; }
+      .sample-tag { margin-left: auto; font-family: "Sora", "Sora Fallback", sans-serif; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; border: 1px solid rgba(45, 212, 191, 0.5); color: var(--teal-bright); border-radius: 999px; padding: 5px 10px; white-space: nowrap; }
       @keyframes blink { 0%, 80%, 100% { opacity: 0.3; } 40% { opacity: 1; } }
       .chat-chips { padding: 14px 20px 4px; display: flex; flex-wrap: wrap; gap: 8px; background: var(--surface); }
       .chip { font-family: inherit; font-weight: 700; font-size: 0.9rem; color: var(--teal); background: var(--chip-bg); border: 1.5px solid var(--teal); border-radius: 999px; padding: 9px 16px; cursor: pointer; min-height: 40px; }
@@ -226,7 +230,7 @@
       .chat-input-row { display: flex; gap: 10px; padding: 14px 20px 18px; background: var(--surface); }
       .chat-input-row input { flex: 1; font: inherit; font-size: 0.97rem; padding: 11px 15px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); min-width: 0; }
       .chat-input-row input:focus { outline: 2px solid var(--teal); outline-offset: 1px; border-color: transparent; }
-      .send-btn { font-family: "Sora", sans-serif; font-weight: 700; background: var(--teal); color: #fff; border: none; border-radius: 12px; padding: 11px 20px; cursor: pointer; min-height: 46px; }
+      .send-btn { font-family: "Sora", "Sora Fallback", sans-serif; font-weight: 700; background: var(--teal); color: #fff; border: none; border-radius: 12px; padding: 11px 20px; cursor: pointer; min-height: 46px; }
       @media (prefers-color-scheme: dark) { .send-btn { color: #04241f; } }
       /* ---------- Live demo (full) ---------- */
       .ld-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
@@ -244,7 +248,7 @@
       .ld-chat-card > .ld-card-h, .ld-chat-card > #ldChips, .ld-chat-card > #ldForm, .ld-chat-card > .ld-typing { flex: none; }
       @media (max-width: 960px) { .ld-chat-card { position: static; } }
       .ld-agent-id { display: flex; gap: 12px; align-items: center; }
-      .ld-agent-id b { display: block; font-family: "Sora", sans-serif; font-size: 0.98rem; }
+      .ld-agent-id b { display: block; font-family: "Sora", "Sora Fallback", sans-serif; font-size: 0.98rem; }
       .ld-agent-id span { font-size: 0.82rem; color: var(--teal); font-weight: 700; }
       .ld-reset { font-family: inherit; font-weight: 700; font-size: 0.85rem; color: var(--teal); background: var(--chip-bg); border: 1.5px solid var(--teal); border-radius: 999px; padding: 8px 14px; cursor: pointer; min-height: 38px; }
       .ld-reset:hover { background: var(--teal-soft); }
@@ -266,7 +270,7 @@
       .ld-node { display: flex; gap: 12px; align-items: flex-start; position: relative; padding: 9px 0; }
       .ld-node::before { content: ""; position: absolute; left: 15px; top: 40px; bottom: -6px; width: 2px; background: var(--line); }
       .ld-node:last-child::before { display: none; }
-      .ld-node .dot { width: 32px; height: 32px; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center; font-family: "Sora", sans-serif; font-size: 0.8rem; font-weight: 800; flex: none; z-index: 1; border: 2px solid var(--line); color: var(--ink-soft); }
+      .ld-node .dot { width: 32px; height: 32px; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center; font-family: "Sora", "Sora Fallback", sans-serif; font-size: 0.8rem; font-weight: 800; flex: none; z-index: 1; border: 2px solid var(--line); color: var(--ink-soft); }
       .ld-node.active .dot { background: var(--teal-soft); border-color: var(--teal); color: var(--teal); }
       .ld-node.done .dot { background: var(--teal); border-color: var(--teal); color: #fff; }
       @media (prefers-color-scheme: dark) { .ld-node.done .dot { color: #04241f; } }
@@ -323,7 +327,7 @@
       /* ---------- FAQ ---------- */
       .faq-list { display: flex; flex-direction: column; gap: 14px; margin-top: 42px; }
       .faq-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0 22px; }
-      .faq-item summary { font-family: "Sora", sans-serif; font-weight: 700; font-size: 1.05rem; cursor: pointer; padding: 20px 0; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+      .faq-item summary { font-family: "Sora", "Sora Fallback", sans-serif; font-weight: 700; font-size: 1.05rem; cursor: pointer; padding: 20px 0; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
       .faq-item summary::-webkit-details-marker { display: none; }
       .faq-item summary::after { content: "+"; font-size: 1.4rem; font-weight: 800; color: var(--teal); flex: none; line-height: 1; transition: transform 0.2s ease; }
       .faq-item[open] summary::after { transform: rotate(45deg); }
@@ -339,8 +343,8 @@
       .review-card { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(45, 212, 191, 0.22); border-radius: var(--radius); padding: 26px; }
       .review-card .stars { color: #e8b64c; font-size: 1.1rem; letter-spacing: 2px; margin-bottom: 14px; }
       .review-quote { color: var(--on-navy); font-size: 1.02rem; line-height: 1.6; }
-      .review-author { margin-top: 16px; font-family: "Sora", sans-serif; font-weight: 700; color: var(--on-navy); }
-      .review-author span { display: block; font-family: "Manrope", sans-serif; font-weight: 600; font-size: 0.88rem; color: var(--on-navy-soft); margin-top: 2px; }
+      .review-author { margin-top: 16px; font-family: "Sora", "Sora Fallback", sans-serif; font-weight: 700; color: var(--on-navy); }
+      .review-author span { display: block; font-family: "Manrope", "Manrope Fallback", sans-serif; font-weight: 600; font-size: 0.88rem; color: var(--on-navy-soft); margin-top: 2px; }
 
       /* Projects */
       .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 32px; }
@@ -348,7 +352,7 @@
       .project-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; display: flex; flex-direction: column; }
       .project-card img { display: block; width: 100%; height: 180px; object-fit: cover; border-radius: 12px; margin-bottom: 16px; }
       .project-card img.logo-img { object-fit: contain; background: #000; padding: 12px; }
-      .project-card .tag { display: inline-block; align-self: flex-start; font-family: "Sora", sans-serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; background: var(--teal-bright); color: #04241f; border-radius: 999px; padding: 4px 10px; margin-bottom: 14px; }
+      .project-card .tag { display: inline-block; align-self: flex-start; font-family: "Sora", "Sora Fallback", sans-serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; background: var(--teal-bright); color: #04241f; border-radius: 999px; padding: 4px 10px; margin-bottom: 14px; }
       .project-card h3 { font-size: 1.12rem; font-weight: 700; margin-bottom: 8px; }
       .project-card p { color: var(--ink-soft); font-size: 0.97rem; flex: 1; }
       .project-card a { margin-top: 16px; font-weight: 700; color: var(--teal); }
@@ -358,7 +362,7 @@
       @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
       .form-card { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 30px; box-shadow: var(--shadow); }
       .field { margin-bottom: 18px; }
-      .field label { display: block; font-family: "Sora", sans-serif; font-weight: 600; font-size: 0.92rem; margin-bottom: 7px; }
+      .field label { display: block; font-family: "Sora", "Sora Fallback", sans-serif; font-weight: 600; font-size: 0.92rem; margin-bottom: 7px; }
       .field input, .field textarea { width: 100%; font: inherit; font-size: 1rem; padding: 12px 15px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); }
       .field textarea { min-height: 120px; resize: vertical; }
       .field input:focus, .field textarea:focus { outline: 2px solid var(--teal); outline-offset: 1px; border-color: transparent; }
@@ -372,12 +376,12 @@
       .direct-link:hover { border-color: var(--teal-bright); }
       .direct-link svg { flex: none; color: var(--teal-bright); }
       .direct-link .dl-label { font-size: 0.8rem; color: var(--on-navy-soft); display: block; }
-      .direct-link .dl-value { font-weight: 700; font-family: "Sora", sans-serif; font-size: 0.98rem; word-break: break-all; }
+      .direct-link .dl-value { font-weight: 700; font-family: "Sora", "Sora Fallback", sans-serif; font-size: 0.98rem; word-break: break-all; }
 
       /* ---------- Footer ---------- */
       footer { background: var(--navy); color: var(--on-navy-soft); padding: 38px 0; }
       .footer-inner { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
-      footer .brand-line { font-family: "Sora", sans-serif; font-weight: 700; color: var(--on-navy); }
+      footer .brand-line { font-family: "Sora", "Sora Fallback", sans-serif; font-weight: 700; color: var(--on-navy); }
       footer a { color: var(--teal-bright); text-decoration: none; padding: 6px 2px; display: inline-flex; align-items: center; min-height: 36px; }
     </style>
     <link rel="canonical" href="https://umairbuildsai.github.io/" />
