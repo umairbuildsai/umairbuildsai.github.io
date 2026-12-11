@@ -40,7 +40,7 @@ gtag('config','G-0ZQ4Z7KLER');
 ]}
 </script>
 <style>
-/* ============ V3 — "NAPOLEON": dark, cinematic, heroic ============ */
+/* ============ V3: dark, cinematic, heroic — type-only hero ============ */
 :root{
   --bg:#0A0A0B; --bg2:#101012; --panel:#141416; --panel2:#1A1A1D;
   --ink:#F5F2EC; --ink2:#C9C4B8; --muted:#8F8A80;
@@ -109,17 +109,17 @@ p{color:var(--ink2)}
 .hero-sub{font-size:19px;max-width:720px;margin:0 0 30px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:14px}
 .hero-note{font-size:13px;color:var(--muted);max-width:520px;margin:0}
-/* Napoleon frame — the main character */
-.nap-frame{position:relative;margin-top:48px;border:1px solid var(--line2);overflow:hidden;background:#000}
-.nap-frame img{width:100%;height:min(78vh,720px);object-fit:cover;object-position:50% 18%;transform:scale(1.14);animation:heroZoom 9s var(--ease) forwards}
-@keyframes heroZoom{to{transform:scale(1.02)}}
-.nap-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,.05) 55%,rgba(10,10,11,.72));pointer-events:none}
-.nap-cap{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;padding:26px 28px}
-.nap-cap .big{font-family:var(--font-display);font-size:clamp(1.5rem,3.4vw,2.6rem);line-height:1.02;text-transform:uppercase;max-width:640px}
-.nap-cap .big em{font-style:normal;color:var(--red-soft)}
-.nap-cap small{display:block;color:var(--ink2);font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-top:10px}
-.nap-badge{flex:none;border:1px solid var(--red);color:#fff;background:rgba(10,10,11,.55);padding:10px 14px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-.nap-badge b{display:block;color:var(--red-soft);font-size:13px;letter-spacing:.06em}
+/* ---------- type-only hero ---------- */
+.hero-type h1{font-size:clamp(3.6rem,10vw,9.5rem);max-width:1240px}
+.type-statement{margin:44px 0 34px;border-top:1px solid var(--line);padding-top:34px}
+.type-statement .dash{width:64px;height:5px;background:var(--red);margin-bottom:26px}
+.type-statement h2{font-size:clamp(2.2rem,6vw,5rem);margin:0;max-width:1100px}
+.type-statement h2 em{font-style:normal;color:var(--red)}
+.type-statement .gap-bar{display:flex;gap:10px;margin-top:30px}
+.type-statement .gap-bar i{display:block;height:8px;background:var(--red)}
+.type-statement .gap-bar i:nth-child(1){width:120px}
+.type-statement .gap-bar i:nth-child(2){width:64px;background:var(--red-soft)}
+.type-statement .gap-bar i:nth-child(3){width:28px;background:var(--red-dark)}
 /* stats */
 .stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:56px}
 .stats-grid{display:grid;grid-template-columns:repeat(4,1fr)}
@@ -335,8 +335,8 @@ p{color:var(--ink2)}
   .nav-links .btn{min-height:48px;margin-top:8px}
   .menu-toggle{display:flex}
   .hero{padding:46px 0 24px}
-  .nap-frame img{height:52vh}
-  .nap-cap{padding:18px}
+  .hero-type h1{font-size:clamp(2.9rem,12vw,4.4rem)}
+  .type-statement h2{font-size:clamp(1.9rem,8.6vw,2.8rem)}
   .prob-row{grid-template-columns:64px 1fr;gap:10px 16px}
   .prob-row p{grid-column:2}
   .prob-num{font-size:32px}
@@ -354,6 +354,7 @@ p{color:var(--ink2)}
 }
 @media(max-width:390px){
   .hero h1{font-size:46px}
+  .hero-type h1{font-size:46px}
   .hero-actions .btn{width:100%}
   .niche-grid{grid-template-columns:1fr}
   .stat{padding:20px 14px}
@@ -361,7 +362,6 @@ p{color:var(--ink2)}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  .nap-frame img{transform:none}
   .js-ready .reveal,.js-ready .stagger>*{opacity:1;transform:none}
 }
 </style>
@@ -386,7 +386,7 @@ p{color:var(--ink2)}
 
 <main id="top">
 <!-- ============ HERO ============ -->
-<section class="hero">
+<section class="hero hero-type">
   <div class="wrap">
     <div class="hero-top reveal">
       <span class="kicker">Umair Builds AI — AI agents &amp; websites</span>
@@ -399,14 +399,11 @@ p{color:var(--ink2)}
       <a class="btn btn-ghost" href="#projects">See recent work</a>
     </div>
     <p class="hero-note reveal">No commitment. Start with a short chat — the assistant below answers your questions and quotes you a price, once it knows your budget.</p>
-    <div class="nap-frame reveal">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/David_-_Napoleon_crossing_the_Alps_-_Malmaison2.jpg/1280px-David_-_Napoleon_crossing_the_Alps_-_Malmaison2.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/David_-_Napoleon_crossing_the_Alps_-_Malmaison2.jpg/960px-David_-_Napoleon_crossing_the_Alps_-_Malmaison2.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/David_-_Napoleon_crossing_the_Alps_-_Malmaison2.jpg/1280px-David_-_Napoleon_crossing_the_Alps_-_Malmaison2.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/f/fd/David_-_Napoleon_crossing_the_Alps_-_Malmaison2.jpg 3394w" sizes="(max-width: 760px) 100vw, 1240px" alt="Napoleon Crossing the Alps — Jacques-Louis David, 1801" id="napImg" fetchpriority="high">
-      <div class="nap-cap">
-        <div class="big">Napoleon crossed the Alps.<br><em>We cross the gap</em> between your business and your customers.</div>
-        <div class="nap-badge">Our commander<b>NAPOLEON · EST. 1801</b></div>
-      </div>
+    <div class="type-statement reveal">
+      <div class="dash"></div>
+      <h2>We cross the <em>gap</em> between your business and your customers.</h2>
+      <div class="gap-bar"><i></i><i></i><i></i></div>
     </div>
-    <p style="font-size:11px;color:var(--muted);margin:12px 0 0">Painting: Jacques-Louis David, <em>Napoleon Crossing the Alps</em>, 1801 — public domain.</p>
     <div class="stats reveal">
       <div class="stats-grid stagger">
         <div class="stat"><div class="num"><span class="count" data-target="24" data-suffix="/7">24/7</span></div><p>Agent availability</p></div>
