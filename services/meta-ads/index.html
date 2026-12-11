@@ -299,7 +299,7 @@ p{color:var(--ink2)}
 #asstPanel{position:fixed;right:22px;bottom:100px;z-index:501;width:min(390px,calc(100vw - 32px));height:min(600px,calc(100vh - 140px));background:var(--bg2);border:1px solid var(--red);box-shadow:0 24px 70px rgba(0,0,0,.7);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(16px) scale(.98);pointer-events:none;transition:opacity .3s var(--ease),transform .3s var(--ease)}
 #asstPanel.open{opacity:1;transform:none;pointer-events:auto}
 .asst-head{display:flex;align-items:center;gap:12px;background:var(--red);color:#fff;padding:14px 16px}
-.asst-head .av{flex:none;width:42px;height:42px;border-radius:50%;background:#000;color:#fff;display:grid;place-items:center;font-family:var(--font-display);font-size:20px;border:2px solid #fff}
+.asst-head .av{flex:none;width:42px;height:42px;border-radius:50%;background:#000;color:#fff;display:grid;place-items:center;font-family:var(--font-display);font-size:20px;border:2px solid #fff}.asst-head .av{overflow:hidden}.asst-head .av svg{width:100%;height:100%;display:block}
 .asst-head strong{display:block;font-size:15px;line-height:1.2}
 .asst-head small{font-size:11px;opacity:.92}
 .asst-head .x{margin-left:auto;background:rgba(0,0,0,.25);border:0;color:#fff;width:34px;height:34px;font-size:18px;cursor:pointer;line-height:1}
@@ -612,7 +612,7 @@ a.svc-card{color:inherit;text-decoration:none;display:block}
 </button>
 <div id="asstPanel" role="dialog" aria-label="AI Assistant chat">
   <div class="asst-head">
-    <span class="av">U</span>
+    <span class="av"><svg viewBox="0 0 112 112" aria-hidden="true"><path d="M24 10 V70 A32 32 0 0 0 88 70 V10" fill="none" stroke="#FFFFFF" stroke-width="22"/><rect x="6" y="52" width="100" height="22" fill="#E10600" transform="rotate(-38 56 63)"/></svg></span>
     <div><strong>Umair's AI Assistant</strong><small>● Online — replies in seconds</small></div>
     <button class="x" id="asstClose" type="button" aria-label="Close chat">✕</button>
   </div>
