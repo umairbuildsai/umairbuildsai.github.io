@@ -356,8 +356,8 @@ p{color:var(--ink2)}
   #asstPanel{right:14px;bottom:92px}
 }
 @media(max-width:390px){
-  .hero h1{font-size:46px}
-  .hero-type h1{font-size:46px}
+  .hero h1{font-size:42px}
+  .hero-type h1{font-size:42px}
   .hero-actions .btn{width:100%}
   .niche-grid{grid-template-columns:1fr}
   .stat{padding:20px 14px}
@@ -747,6 +747,50 @@ p{color:var(--ink2)}
     const m = $("#formSent");
     if (m) { m.classList.add("show"); m.scrollIntoView({behavior:"smooth", block:"center"}); }
   }
+
+  /* Contact form: fast AJAX submit + instant Google Sheet backup (no more slow redirect / double-clicks) */
+  (function () {
+    var form = document.getElementById("contactForm");
+    if (!form) return;
+    var btn = form.querySelector("button[type=submit]");
+    var sentBox = document.getElementById("formSent");
+    var btnHtml = btn ? btn.innerHTML : "";
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      if (form.dataset.sending === "1") return;
+      form.dataset.sending = "1";
+      if (btn) { btn.disabled = true; btn.textContent = "Sending..."; }
+      var data = new FormData(form);
+      /* Instant backup: Google Form "Website Enquiries" — lands in seconds, no email wait.
+         sendBeacon survives a page navigation, so the backup still goes out even if the
+         main request fails and we fall back to the native submit below. */
+      try {
+        var g = new FormData();
+        g.append("entry.1388716641", data.get("name") || "");
+        g.append("entry.840622098", data.get("business") || "");
+        g.append("entry.1965116402", data.get("email") || "");
+        g.append("entry.123829745", data.get("message") || "");
+        g.append("fvv", "1");
+        g.append("pageHistory", "0");
+        var gUrl = "https://docs.google.com/forms/d/1YMhtQdSgnQR0v6VvQPis2AqkUmtPKdNcQgvBUsVFb1w/formResponse";
+        var gSent = false;
+        try { if (navigator.sendBeacon) { gSent = navigator.sendBeacon(gUrl, g); } } catch (e) {}
+        if (!gSent) { fetch(gUrl, { method: "POST", mode: "no-cors", body: g }).catch(function () {}); }
+      } catch (e) {}
+      /* Main email via FormSubmit AJAX — thank-you shows immediately, no redirect wait */
+      fetch("https://formsubmit.co/ajax/umairbuildsai@gmail.com", { method: "POST", body: data })
+        .then(function (res) { if (!res.ok) throw new Error("formsubmit " + res.status); return res.json().catch(function () { return {}; }); })
+        .then(function () {
+          if (sentBox) { sentBox.classList.add("show"); sentBox.scrollIntoView({ behavior: "smooth", block: "center" }); }
+          form.reset();
+        })
+        .catch(function () { form.submit(); })
+        .finally(function () {
+          form.dataset.sending = "";
+          if (btn) { btn.disabled = false; btn.innerHTML = btnHtml; }
+        });
+    });
+  })();
   $("#year").textContent = new Date().getFullYear();
 
   /* FAQ: one open at a time */
