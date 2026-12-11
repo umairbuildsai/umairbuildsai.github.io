@@ -11,7 +11,7 @@
 </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20112%20112%27%3E%3Cpath%20d%3D%27M24%2010%20V70%20A32%2032%200%200%200%2088%2070%20V10%27%20fill%3D%27none%27%20stroke%3D%27%23FFFFFF%27%20stroke-width%3D%2718%27%20stroke-linecap%3D%27square%27%2F%3E%3Crect%20x%3D%276%27%20y%3D%2754%27%20width%3D%27100%27%20height%3D%2718%27%20fill%3D%27%23E10600%27%20transform%3D%27rotate%28-38%2056%2063%29%27%2F%3E%3C%2Fsvg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20112%20112%27%3E%3Crect%20width%3D%27112%27%20height%3D%27112%27%20rx%3D%2722%27%20fill%3D%27%23E10600%27%2F%3E%3Cpath%20d%3D%27M24%2010%20V70%20A32%2032%200%200%200%2088%2070%20V10%27%20fill%3D%27none%27%20stroke%3D%27%23FFFFFF%27%20stroke-width%3D%2722%27%20stroke-linecap%3D%27square%27%2F%3E%3Crect%20x%3D%276%27%20y%3D%2752%27%20width%3D%27100%27%20height%3D%2722%27%20fill%3D%27%230A0A0B%27%20transform%3D%27rotate%28-38%2056%2063%29%27%2F%3E%3C%2Fsvg%3E">
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="theme-color" content="#0A0A0B" />
     <meta property="og:type" content="website" />
@@ -644,29 +644,34 @@ p{color:var(--ink2)}
     if (item.open) $$(".faq-item").forEach(o => { if (o !== item) o.open = false; });
   }));
 
-  /* ================= AI ASSISTANT (scripted widget) =================
-     Trained on the agency knowledge base — Umair's confirmed prices.
+    /* ================= AI ASSISTANT (scripted widget) =================
+     Trained on the agency knowledge base v4 — Umair's confirmed prices.
      Budget-first: NEVER quotes before the visitor shares a budget.
-     Quotes ONE number (never a range). Never mentions maintenance first. */
+     Quotes the RANGE, then says "contact Umair" (email + WhatsApp).
+     Never mentions maintenance first. Never quotes a $1,000-$5,000 range. */
   const SERVICES = [
-    {id:"website", name:"Modern Website", keys:["website","web design","landing page","site"], avg:175, min:150, max:200, monthly:false, blurb:"a fast, modern website with real online booking, services and reviews — mobile-friendly.", scopeQ:"How many pages do you need, and what kind of business is it for?"},
-    {id:"bundle", name:"Website + AI Assistant", keys:["bundle","website + ai","website and ai","website ai assistant","website with ai","package","both"], avg:350, min:200, max:500, monthly:false, blurb:"a modern website plus an AI assistant that answers enquiries in seconds, qualifies leads and books appointments.", scopeQ:"What kind of business is it for — and what should the assistant do for your customers?"},
-    {id:"receptionist", name:"AI Receptionist", keys:["receptionist","ai receptionist","answering","enquiries","inquiries"], avg:425, min:250, max:600, monthly:false, blurb:"an AI that answers customer questions on your website, WhatsApp and inbox — day and night, in seconds.", scopeQ:"Where should it answer — your website, WhatsApp, or both? And what kind of business is it?"},
-    {id:"calling", name:"AI Calling Agent", keys:["calling agent","call agent","phone agent","voice agent","voice call"], avg:775, min:350, max:1200, monthly:false, blurb:"an AI voice agent that calls customers back, confirms appointments and handles routine questions by phone.", scopeQ:"Roughly how many calls a day, and what kind of business is it for?"},
-    {id:"custom", name:"Full Custom AI Agent", keys:["custom agent","full agent","n8n","autonomous agent","full custom"], avg:2000, min:1000, max:3000, monthly:false, blurb:"a complete autonomous agent — website chat, WhatsApp, inbox, Google Calendar, Sheets and Gmail, all connected.", scopeQ:"What should the agent connect to — website, WhatsApp, calendar, sheets? Tell me the full picture."},
-    {id:"chatbot", name:"AI Chatbot", keys:["chatbot","chat bot","chat assistant"], avg:275, min:150, max:400, monthly:false, blurb:"a chat assistant on your website that answers visitor questions and captures leads.", scopeQ:"What should it answer about — your services, prices, bookings?"},
-    {id:"automation", name:"Automation & Reminders", keys:["automation","reminder","reminders","follow-up","follow up","workflow"], avg:275, min:150, max:400, monthly:false, blurb:"automatic reminders, follow-ups and daily reports — fewer no-shows, no manual chasing.", scopeQ:"What should be automated — appointment reminders, follow-ups, daily reports?"},
-    {id:"admin", name:"Admin Panel / Dashboard", keys:["admin panel","admin","dashboard","tracker"], avg:350, min:200, max:500, monthly:false, blurb:"a simple admin panel — orders, members, payments, expenses and profit, all in one place.", scopeQ:"What should it track — orders, members, payments, expenses?"},
-    {id:"booking", name:"Booking System Setup", keys:["booking system","booking","appointment system","appointments"], avg:175, min:100, max:250, monthly:false, blurb:"real online booking on your website — customers pick a service, date and time in seconds.", scopeQ:"What kind of appointments — and roughly how many a day?"},
-    {id:"social", name:"Social Media Management", keys:["social media","social management","instagram management","facebook management"], avg:650, min:300, max:1000, monthly:true, blurb:"your business stays visible on Facebook and Instagram with regular posts.", scopeQ:"Which platforms — Facebook, Instagram, or both?"},
-    {id:"meta", name:"Meta Ads", keys:["meta ads","facebook ads","ads","advertising"], avg:175, min:100, max:250, monthly:true, ads:true, blurb:"ads that bring customers from your own area, shown to people already looking.", scopeQ:"What area should the ads target, and what kind of customers?"},
-    {id:"telegram", name:"Telegram Ads", keys:["telegram"], avg:75, min:75, max:75, monthly:true, blurb:"a full Telegram ads service — finds target channels and runs ads, active daily.", scopeQ:"What kind of product or service should the ads promote?"},
-    {id:"data", name:"Data Entry", keys:["data entry","excel","spreadsheet"], avg:30, min:10, max:50, monthly:false, blurb:"fast, accurate data entry in Excel or Google Sheets.", scopeQ:"How much data is it, and in Excel or Google Sheets?"},
-    {id:"va", name:"Virtual Assistant", keys:["virtual assistant","va"], avg:43, min:10, max:75, monthly:false, blurb:"admin and daily business tasks handled remotely.", scopeQ:"What tasks should I handle for you?"}
+    {id:"website", name:"Modern Website", keys:["website","web design","landing page","site"], avg:175, min:150, max:200, monthly:false, page:"/services/website/", blurb:"a fast, modern website with real online booking, services and reviews — mobile-friendly.", detail:"A fast, premium website for your business — services, team and reviews, real online booking and a contact form, all mobile-friendly. What you get: a site that looks professional, brings enquiries 24/7, and lets customers book without calling — so you wake up to bookings, not missed calls.", scopeQ:"How many pages do you need, and what kind of business is it for?"},
+    {id:"bundle", name:"Website + AI Assistant", keys:["bundle","website + ai","website and ai","website ai assistant","website with ai","package","both"], avg:350, min:200, max:500, monthly:false, page:"/services/website-ai-assistant/", blurb:"a modern website plus an AI assistant that answers enquiries in seconds, qualifies leads and books appointments.", detail:"A modern website PLUS an AI assistant on it that answers enquiries in seconds, qualifies leads and books appointments — even at 9 pm and on Sundays. What you get: no enquiry ever waits, no more missed calls, and only serious buyers reach your team.", scopeQ:"What kind of business is it for — and what should the assistant do for your customers?"},
+    {id:"receptionist", name:"AI Receptionist", keys:["receptionist","ai receptionist","answering","enquiries","inquiries"], avg:425, min:250, max:600, monthly:false, page:"/services/ai-receptionist/", blurb:"an AI that answers customer questions on your website, WhatsApp and inbox — day and night, in seconds.", detail:"An AI that answers your customers' questions on your website, WhatsApp and inbox — day and night, in seconds. It asks smart qualifying questions (budget, area, timeline), books appointments and sends confirmations. What you get: every enquiry answered instantly, hot leads never go cold, and your front desk is free for real work.", scopeQ:"Where should it answer — your website, WhatsApp, or both? And what kind of business is it?"},
+    {id:"calling", name:"AI Calling Agent", keys:["calling agent","call agent","phone agent","voice agent","voice call"], avg:775, min:350, max:1200, monthly:false, page:"/services/ai-calling-agent/", blurb:"an AI voice agent that calls customers back, confirms appointments and handles routine questions by phone.", detail:"An AI voice agent that calls your customers back, confirms appointments and handles routine questions by phone with a natural voice. What you get: no missed calls, appointments confirmed automatically, and no staff time spent on routine phone questions.", scopeQ:"Roughly how many calls a day, and what kind of business is it for?"},
+    {id:"custom", name:"Full Custom AI Agent", keys:["custom agent","full agent","n8n","autonomous agent","full custom"], avg:2000, min:1000, max:3000, monthly:false, page:"/services/custom-ai-agent/", blurb:"a complete autonomous agent — website chat, WhatsApp, inbox, Google Calendar, Sheets and Gmail, all connected.", detail:"A complete autonomous agent built with n8n — website chat, WhatsApp, inbox, Google Calendar, Google Sheets and Gmail, all connected in one workflow built around your exact business. What you get: the whole enquiry-to-booking flow runs itself, 24/7.", scopeQ:"What should the agent connect to — website, WhatsApp, calendar, sheets? Tell me the full picture."},
+    {id:"chatbot", name:"AI Chatbot", keys:["chatbot","chat bot","chat assistant"], avg:275, min:150, max:400, monthly:false, page:"/services/ai-chatbot/", blurb:"a chat assistant on your website that answers visitor questions and captures leads.", detail:"A chat assistant on your website that answers visitor questions and captures leads — simpler than a full receptionist, no calendar or WhatsApp connections needed. What you get: visitors get answers immediately instead of leaving, and leads are captured even after hours.", scopeQ:"What should it answer about — your services, prices, bookings?"},
+    {id:"automation", name:"Automation & Reminders", keys:["automation","reminder","reminders","follow-up","follow up","workflow"], avg:275, min:150, max:400, monthly:false, page:"/services/automation/", blurb:"automatic reminders, follow-ups and daily reports — fewer no-shows, no manual chasing.", detail:"Automatic workflows — appointment reminders, follow-ups for people who never booked, lead follow-up messages and daily reports. What you get: fewer no-shows, no manual chasing, and every lead followed up.", scopeQ:"What should be automated — appointment reminders, follow-ups, daily reports?"},
+    {id:"admin", name:"Admin Panel / Dashboard", keys:["admin panel","admin","dashboard","tracker"], avg:350, min:200, max:500, monthly:false, page:"/services/admin-panel/", blurb:"a simple admin panel — orders, members, payments, expenses and profit, all in one place.", detail:"A simple admin panel for your business — orders, members, customers, payments and dues, expenses and profit, all in one place, synced in the cloud. What you get: everything recorded in one place, nothing forgotten, and your money hisaab always clear.", scopeQ:"What should it track — orders, members, payments, expenses?"},
+    {id:"booking", name:"Booking System Setup", keys:["booking system","booking","appointment system","appointments"], avg:175, min:100, max:250, monthly:false, page:"/services/booking-system/", blurb:"real online booking on your website — customers pick a service, date and time in seconds.", detail:"Real online booking on your website — customers pick a service, date and time and book in seconds, connected to your calendar. What you get: bookings happen without phone calls, no double-bookings, and fewer no-shows with reminders.", scopeQ:"What kind of appointments — and roughly how many a day?"},
+    {id:"leadgen", name:"Lead Generation", keys:["lead generation","lead gen","leads","lead research","b2b lead","b2b leads","cold email","prospect"], avg:0, min:0, max:0, monthly:false, contact:true, page:"/services/lead-generation/", blurb:"finding and qualifying new customers for your business — research, outreach and follow-ups.", detail:"We find and qualify new customers for your business — B2B lead generation, lead research, prospect research, lead qualification, scoring and enrichment, plus cold email campaigns and automated follow-ups. What you get: a pipeline that never runs dry, and only qualified leads reach you — no more guessing who to contact.", scopeQ:"Who is your ideal customer — and roughly how many leads a month do you need?"},
+    {id:"marketing", name:"Marketing", keys:["marketing","digital marketing","marketing strategy","content creation"], avg:0, min:0, max:0, monthly:false, contact:true, page:"/services/marketing/", blurb:"full marketing for your business — strategy, content, posting, campaigns and analytics.", detail:"Full marketing for your business — strategy, content creation, AI image and video creation, graphic design, content calendars, scheduling, automated posting, campaign automation, competitor analysis and analytics. What you get: your business stays visible every day, so customers remember your name before they need you.", scopeQ:"What should the marketing do for you — more visibility, more leads, or both?"},
+    {id:"social", name:"Social Media Management", keys:["social media","social management","instagram management","facebook management"], avg:650, min:300, max:1000, monthly:true, page:"/services/social-media/", blurb:"your business stays visible on Facebook and Instagram with regular posts.", detail:"Your business stays visible on Facebook and Instagram with regular posts that keep your audience engaged. What you get: customers see your name every day, so when they need your service, they think of you first.", scopeQ:"Which platforms — Facebook, Instagram, or both?"},
+    {id:"meta", name:"Meta Ads", keys:["meta ads","facebook ads","ads","advertising"], avg:175, min:100, max:250, monthly:true, ads:true, page:"/services/meta-ads/", blurb:"ads that bring customers from your own area, shown to people already looking.", detail:"Ads that bring customers from your own area, shown to people already looking for what you do. Ad spend is separate — you pay that to Meta directly. What you get: new customers from your own town, not random clicks.", scopeQ:"What area should the ads target, and what kind of customers?"},
+    {id:"telegram", name:"Telegram Ads", keys:["telegram"], avg:75, min:75, max:75, monthly:true, page:"/services/telegram-ads/", blurb:"a full Telegram ads service — finds target channels and runs ads, active daily.", detail:"A full Telegram ads service — we find the right channels and run your ads, active daily. What you get: your offer in front of the right audience every day.", scopeQ:"What kind of product or service should the ads promote?"},
+    {id:"data", name:"Data Entry", keys:["data entry","excel","spreadsheet"], avg:30, min:10, max:50, monthly:false, fiverr:"https://www.fiverr.com/umairbuildsai/do-fast-and-accurate-data-entry-in-excel-or-google-sheets", blurb:"fast, accurate data entry in Excel or Google Sheets.", detail:"Fast, accurate data entry in Excel or Google Sheets — order it on Fiverr and it is done for you.", scopeQ:"How much data is it, and in Excel or Google Sheets?"},
+    {id:"va", name:"Virtual Assistant", keys:["virtual assistant","va"], avg:43, min:10, max:75, monthly:false, fiverr:"https://www.fiverr.com/umairbuildsai/be-your-virtual-assistant-for-admin-and-daily-business-tasks", blurb:"admin and daily business tasks handled remotely.", detail:"Admin and daily business tasks handled remotely — order it on Fiverr and it is done for you.", scopeQ:"What tasks should I handle for you?"}
   ];
   const PROJECTS_URL = "https://umairbuildsai.github.io/#projects";
+  const SERVICES_URL = "https://umairbuildsai.github.io/services/";
   const EMAIL = "umairbuildsai@gmail.com";
   const PHONE = "+92 329 0955410";
+  const WA_URL = "https://wa.me/923290955410";
 
   const fab = $("#asstFab"), panel = $("#asstPanel"), teaser = $("#asstTeaser");
   const msgs = $("#asstMsgs"), typing = $("#asstTyping"), chipsBox = $("#asstChips");
@@ -702,12 +707,12 @@ p{color:var(--ink2)}
     teaser.classList.remove("show");
     if (!greeted) {
       greeted = true;
-      addMsg("Hi! I'm Umair's AI assistant. I help with websites, AI agents, ads, admin panels and more. What do you need?", "agent");
+      addMsg("Hi! I'm Umair's AI assistant. I help with websites, AI agents, lead generation, marketing, ads, admin panels and more. What do you need?", "agent");
       renderChips([
         {label:"Website price", value:"I need a website. What does it cost?"},
         {label:"AI Receptionist", value:"I need an AI receptionist. What does it cost?"},
         {label:"Website + AI Assistant", value:"I want a website with an AI assistant. What does it cost?"},
-        {label:"See our work", value:"Show me your work"}
+        {label:"See all services", value:"What services do you offer?"}
       ]);
     }
     setTimeout(() => input.focus(), 350);
@@ -734,24 +739,25 @@ p{color:var(--ink2)}
     return Math.round(n);
   };
   const money = (n, monthly) => "$" + n.toLocaleString("en-US") + (monthly ? "/month" : "");
+  const rangeText = s => s.min === s.max ? money(s.avg, s.monthly) + " (fixed)" : money(s.min, false) + "–" + money(s.max, s.monthly);
+  const contactLine = " Contact Umair to get started — " + EMAIL + " or WhatsApp " + PHONE + " (" + WA_URL + ").";
 
   async function quote(){
     const s = state.service, b = state.budget;
     const adsNote = s.ads ? " Ad spend is separate — you pay that to Meta directly." : "";
+    const detailLink = s.page ? " Full detail: https://umairbuildsai.github.io" + s.page : "";
     let line;
-    if (s.min === s.max) {
-      line = "The " + s.name + " is " + money(s.avg, s.monthly) + " (fixed)." + adsNote;
-    } else if (b < s.min) {
-      line = "The minimum for a full " + s.name + " is " + money(s.min, s.monthly) + ". At " + money(b, s.monthly) + ", Umair can do a smaller starter version — tell me a little about your business and I'll confirm exactly what's included." + adsNote;
-    } else if (b < s.avg) {
-      line = "For your budget, we can do the " + s.name + " for " + money(b, s.monthly) + "." + adsNote;
-    } else if (b <= s.max) {
-      line = "For a standard " + s.name + ", it's around " + money(s.avg, s.monthly) + "." + adsNote;
+    if (s.contact) {
+      line = "For the " + s.name + ", there is no fixed price — it depends on your business. Contact Umair for a quote — " + EMAIL + " or WhatsApp " + PHONE + " (" + WA_URL + ")." + detailLink;
+    } else if (s.fiverr) {
+      line = "The " + s.name + " is " + rangeText(s) + ". You can order it here: " + s.fiverr + contactLine;
+    } else if (b !== null && b < s.min) {
+      line = "The minimum for a full " + s.name + " is " + money(s.min, s.monthly) + ". At " + money(b, s.monthly) + ", Umair can do a smaller starter version — tell me a little about your business and I'll confirm exactly what's included." + adsNote + contactLine + detailLink;
     } else {
-      line = "For a standard " + s.name + ", it's around " + money(s.avg, s.monthly) + ". For a bigger scope, Umair will confirm the exact number with you." + adsNote;
+      line = "The " + s.name + " is " + rangeText(s) + "." + adsNote + contactLine + detailLink;
     }
     state.stage = "details";
-    await say(line + " Umair builds it himself — from setup to going live.");
+    await say(line);
     await say("Shall I get this started for you? Share your name and email here, or write to " + EMAIL + " — and you can see our recent work in the Projects section: " + PROJECTS_URL, 500);
     renderChips([{label:"See our work", value:"Show me your work"}, {label:"Email Umair", value:"How do I contact Umair?"}]);
   }
@@ -776,7 +782,7 @@ p{color:var(--ink2)}
       busy = false; return;
     }
     if (/\b(contact|email|reach|talk to uma|whatsapp|phone)\b/.test(low) && !/\b(price|cost|quote)\b/.test(low)) {
-      await say("You can reach Umair directly at " + EMAIL + " — he replies personally, usually within a day. WhatsApp: " + PHONE + ". Or use the contact form at the bottom of this page.");
+      await say("You can reach Umair directly at " + EMAIL + " — he replies personally, usually within a day. WhatsApp: " + PHONE + " (" + WA_URL + "). Or use the contact form at the bottom of this page.");
       renderChips([{label:"Website price", value:"I need a website. What does it cost?"}, {label:"See our work", value:"Show me your work"}]);
       busy = false; return;
     }
@@ -798,13 +804,13 @@ p{color:var(--ink2)}
       busy = false; return;
     }
     if (/\b(services|what (do you|can you) (do|offer)|full list|all services)\b/.test(low)) {
-      await say("We build: modern websites, website + AI assistant bundles, AI receptionists, AI calling agents, full custom AI agents, AI chatbots, automation & reminders, admin panels, booking systems, social media, Meta ads, Telegram ads, data entry and virtual assistant work. Which one do you need?");
+      await say("We build 14 services: modern websites, website + AI assistant bundles, AI receptionists, AI calling agents, full custom AI agents, AI chatbots, automation & reminders, admin panels, booking systems, lead generation, marketing, social media management, Meta ads and Telegram ads. Which one do you need? See them all here: " + SERVICES_URL);
       renderChips([{label:"Website price", value:"I need a website. What does it cost?"}, {label:"AI Receptionist", value:"I need an AI receptionist. What does it cost?"}, {label:"Website + AI Assistant", value:"I want a website with an AI assistant. What does it cost?"}]);
       busy = false; return;
     }
     if (/^(hi|hello|hey|salam|assalam|aoa)\b/.test(low) && state.stage === "need" && !state.service) {
-      await say("Hi! What do you need — a website, an AI agent, ads, or something else?");
-      renderChips([{label:"Website price", value:"I need a website. What does it cost?"}, {label:"AI Receptionist", value:"I need an AI receptionist. What does it cost?"}]);
+      await say("Hi! What do you need — a website, an AI agent, lead generation, marketing, ads, or something else?");
+      renderChips([{label:"Website price", value:"I need a website. What does it cost?"}, {label:"AI Receptionist", value:"I need an AI receptionist. What does it cost?"}, {label:"See all services", value:"What services do you offer?"}]);
       busy = false; return;
     }
     } // end direct-intent block
@@ -814,17 +820,17 @@ p{color:var(--ink2)}
       const s = findService(text);
       if (s) {
         state.service = s; state.stage = "scope";
-        await say("Great — the " + s.name + " is " + s.blurb);
+        await say("Great — the " + s.name + " is " + s.detail);
         await say(s.scopeQ, 500);
         busy = false; return;
       }
       if (/\b(price|cost|how much|quote|charges)\b/.test(low)) {
-        await say("Which service — a website, an AI receptionist, the full agent, or something else? Tell me what you need and I'll ask your budget, then quote one clear price.");
+        await say("Which service — a website, an AI receptionist, lead generation, marketing, the full agent, or something else? Tell me what you need and I'll ask your budget, then quote you the price range.");
         renderChips([{label:"Website price", value:"I need a website. What does it cost?"}, {label:"AI Receptionist", value:"I need an AI receptionist. What does it cost?"}, {label:"Website + AI Assistant", value:"I want a website with an AI assistant. What does it cost?"}]);
         busy = false; return;
       }
-      await say("I can help with websites, AI agents, ads, admin panels and more. Which one do you need? Or type 'services' to see the full list.");
-      renderChips([{label:"Website price", value:"I need a website. What does it cost?"}, {label:"AI Receptionist", value:"I need an AI receptionist. What does it cost?"}, {label:"See our work", value:"Show me your work"}]);
+      await say("I can help with websites, AI agents, lead generation, marketing, ads, admin panels and more. Which one do you need? Or type 'services' to see the full list.");
+      renderChips([{label:"Website price", value:"I need a website. What does it cost?"}, {label:"AI Receptionist", value:"I need an AI receptionist. What does it cost?"}, {label:"See all services", value:"What services do you offer?"}]);
       busy = false; return;
     }
     if (state.stage === "scope") {
@@ -840,7 +846,7 @@ p{color:var(--ink2)}
     }
     if (state.stage === "budget") {
       if (/not sure|don't know|no idea|later/.test(low)) {
-        await say("No problem — whenever you have a rough number, tell me and I'll quote you right away. Or email Umair at " + EMAIL + " and he'll advise. You can also see our recent work: " + PROJECTS_URL);
+        await say("No problem — whenever you have a rough number, tell me and I'll quote you right away. Or email Umair at " + EMAIL + " or WhatsApp him at " + PHONE + " and he'll advise. You can also see our recent work: " + PROJECTS_URL);
         renderChips([{label:"See our work", value:"Show me your work"}, {label:"Email Umair", value:"How do I contact Umair?"}]);
         state.stage = "need"; state.service = null;
         busy = false; return;
@@ -860,7 +866,7 @@ p{color:var(--ink2)}
       if (em) {
         state.email = em[0];
         if (nm) state.name = nm[1];
-        await say("Thanks" + (state.name ? " " + state.name : "") + "! I've noted your email — Umair will reply personally, usually within a day. You can also reach him directly at " + EMAIL + ".");
+        await say("Thanks" + (state.name ? " " + state.name : "") + "! I've noted your email — Umair will reply personally, usually within a day. You can also reach him directly at " + EMAIL + " or WhatsApp " + PHONE + ".");
         state.stage = "done";
         renderChips([{label:"See our work", value:"Show me your work"}]);
         busy = false; return;
@@ -871,7 +877,7 @@ p{color:var(--ink2)}
         busy = false; return;
       }
       const s2 = findService(text);
-      if (s2) { state.service = s2; state.stage = "scope"; await say("Sure — the " + s2.name + " is " + s2.blurb); await say(s2.scopeQ, 500); busy = false; return; }
+      if (s2) { state.service = s2; state.stage = "scope"; await say("Sure — the " + s2.name + " is " + s2.detail); await say(s2.scopeQ, 500); busy = false; return; }
       await say("You can share your name and email here, or write to " + EMAIL + " — and see our recent work: " + PROJECTS_URL);
       renderChips([{label:"See our work", value:"Show me your work"}, {label:"Email Umair", value:"How do I contact Umair?"}]);
       busy = false; return;
