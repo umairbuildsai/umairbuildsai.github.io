@@ -777,18 +777,19 @@ p{color:var(--ink2)}
         try { if (navigator.sendBeacon) { gSent = navigator.sendBeacon(gUrl, g); } } catch (e) {}
         if (!gSent) { fetch(gUrl, { method: "POST", mode: "no-cors", body: g }).catch(function () {}); }
       } catch (e) {}
-      /* Main email via FormSubmit AJAX — thank-you shows immediately, no redirect wait */
+      /* Main email via FormSubmit AJAX — fire and forget. Its reply takes 1-2 minutes,
+         so the thank-you is shown right now instead of waiting for it. */
       fetch("https://formsubmit.co/ajax/umairbuildsai@gmail.com", { method: "POST", body: data })
-        .then(function (res) { if (!res.ok) throw new Error("formsubmit " + res.status); return res.json().catch(function () { return {}; }); })
-        .then(function () {
-          if (sentBox) { sentBox.classList.add("show"); sentBox.scrollIntoView({ behavior: "smooth", block: "center" }); }
-          form.reset();
-        })
-        .catch(function () { form.submit(); })
-        .finally(function () {
-          form.dataset.sending = "";
-          if (btn) { btn.disabled = false; btn.innerHTML = btnHtml; }
-        });
+        .catch(function () { form.submit(); });
+      /* Instant confirmation: the enquiry is already saved in the Sheet backup above,
+         so the visitor sees the thank-you immediately. */
+      if (sentBox) { sentBox.classList.add("show"); sentBox.scrollIntoView({ behavior: "smooth", block: "center" }); }
+      form.reset();
+      if (btn) { btn.textContent = "Sent ✓"; }
+      setTimeout(function () {
+        form.dataset.sending = "";
+        if (btn) { btn.disabled = false; btn.innerHTML = btnHtml; }
+      }, 4000);
     });
   })();
   $("#year").textContent = new Date().getFullYear();
