@@ -362,6 +362,51 @@ p{color:var(--ink2)}
   .niche-grid{grid-template-columns:1fr}
   .stat{padding:20px 14px}
 }
+
+/* ---------- reel intro hero + full intro (12 Dec) ---------- */
+.intro-hero{padding:34px 0 0;position:relative;overflow:hidden;background:radial-gradient(55% 45% at 50% 34%,rgba(225,6,0,.20),transparent 65%)}
+.intro-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.intro-top b{color:#fff}.intro-top .dot{color:var(--red)}
+.intro-stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:560px;margin-top:6px}
+.intro-hello{position:absolute;top:4%;left:50%;transform:translateX(-50%);font-size:13px;font-weight:800;letter-spacing:.45em;color:var(--red-soft);z-index:4;animation:introRise .8s .1s both;white-space:nowrap}
+.intro-giant{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--font-display);text-transform:uppercase;line-height:.88;text-align:center;z-index:1;pointer-events:none}
+.intro-giant .l1{font-size:clamp(90px,16vw,240px);color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.85);animation:introL 1s .15s both}
+.intro-giant .l2{font-size:clamp(90px,16vw,240px);background:linear-gradient(90deg,#FF2A1F,#E10600 55%,#7A0200);-webkit-background-clip:text;background-clip:text;color:transparent;animation:introR 1s .3s both}
+.intro-photo{position:relative;z-index:3;width:min(340px,72vw);height:auto;object-fit:contain;filter:drop-shadow(0 30px 50px rgba(0,0,0,.8)) drop-shadow(0 0 34px rgba(225,6,0,.28));animation:introZoom 8s ease-in-out infinite alternate,introFade 1s .35s both}
+.intro-frame{position:absolute;z-index:2;width:min(320px,72vw);aspect-ratio:3/4;border:2px solid var(--red);border-radius:18px;transform:translate(18px,18px)}
+.intro-role{position:absolute;z-index:5;bottom:7%;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--red);color:#fff;font-weight:800;letter-spacing:.18em;font-size:12px;padding:11px 18px;border-radius:999px;animation:introRise .8s .7s both}
+.intro-bottom{position:relative;z-index:6;text-align:center;padding:10px 0 8px}
+.intro-bottom h1{font-size:clamp(34px,5.4vw,68px);margin:0 auto;max-width:1050px}
+.intro-bottom h1 em{font-style:normal;color:var(--red)}
+.intro-sub{color:var(--ink2);max-width:700px;margin:16px auto 22px;font-size:17px;line-height:1.6}
+.intro-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.intro-links{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.intro-links a,.intro-links button{background:none;border:0;padding:0;color:var(--ink2);font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--red);cursor:pointer}
+.intro-links a:hover,.intro-links button:hover{color:#fff}
+@keyframes introL{from{opacity:0;transform:translateX(-70px)}to{opacity:1;transform:none}}
+@keyframes introR{from{opacity:0;transform:translateX(70px)}to{opacity:1;transform:none}}
+@keyframes introRise{from{opacity:0;transform:translate(-50%,18px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes introFade{from{opacity:0}to{opacity:1}}
+@keyframes introZoom{from{scale:1}to{scale:1.045}}
+.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
+.about-copy p{font-size:17px;line-height:1.75;margin:0 0 20px}
+.about-copy p strong{color:#fff}
+.about-sign{font-family:var(--font-display);font-size:30px;text-transform:uppercase;color:#fff;margin-top:28px}
+.about-sign span{display:block;font-family:var(--font-body);font-size:12px;font-weight:800;letter-spacing:.2em;color:var(--red-soft);margin-top:6px}
+.about-card{border:1px solid var(--line2);background:var(--panel);padding:30px}
+.about-card h3{margin:0 0 18px;font-size:24px}
+.about-card ul{list-style:none;margin:0;padding:0}
+.about-card li{padding:13px 0;border-top:1px solid var(--line);color:var(--ink2);font-size:15px}
+.about-card li b{color:#fff}
+.about-card li:first-of-type{border-top:0}
+.what-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:64px}
+.what-cell{background:var(--bg);padding:30px}
+.what-cell .no{font-family:var(--font-display);color:var(--red);font-size:20px}
+.what-cell h3{margin:14px 0 10px;font-size:22px}
+.what-cell p{margin:0;font-size:15px}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr}.what-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.intro-stage{min-height:590px}.intro-hello{top:0}.intro-giant{justify-content:space-between;padding:42px 0 58px}.intro-giant .l1,.intro-giant .l2{font-size:19vw}.intro-photo{width:min(285px,74vw)}.intro-role{font-size:10px;bottom:0}.intro-top span:last-child{display:none}.what-grid{grid-template-columns:1fr}.intro-cta .btn{width:100%}}
+
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -377,7 +422,7 @@ p{color:var(--ink2)}
     <a class="brand" href="/" aria-label="Umair Builds AI — home"><svg class="logo-svg" viewBox="0 0 640 120" role="img" aria-label="Umair Builds AI"><path d="M24 10 V70 A32 32 0 0 0 88 70 V10" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="square"/><rect x="6" y="54" width="100" height="18" fill="#E10600" transform="rotate(-38 56 63)"/><text x="132" y="80" font-family="Anton, 'Arial Narrow', sans-serif" font-size="56" letter-spacing="2" textLength="460" lengthAdjust="spacingAndGlyphs" fill="#FFFFFF">UMAIR BUILDS<tspan fill="#E10600"> AI</tspan></text></svg></a>
     <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
     <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-      <a href="#problem">What it does</a>
+      <a href="#about">About Umair</a>
       <a href="#services">Services</a>
       <a href="#how">How it works</a>
       <a href="#assistant">AI Assistant</a>
@@ -388,24 +433,27 @@ p{color:var(--ink2)}
 </header>
 
 <main id="top">
-<!-- ============ HERO ============ -->
-<section class="hero hero-type">
+<!-- ============ INTRO HERO (reel style) ============ -->
+<section class="intro-hero">
   <div class="wrap">
-    <div class="hero-top reveal">
-      <span class="kicker">Umair Builds AI — AI agents &amp; websites</span>
-      <span class="hero-date">London · Worldwide — Est. for growing businesses</span>
+    <div class="intro-top"><span><b>Umair</b> Builds <span class="dot">AI</span></span><span>Websites + AI Assistants</span><span>UK · USA · Canada · Dubai</span></div>
+    <div class="intro-stage">
+      <div class="intro-hello">HELLO, I'M</div>
+      <div class="intro-giant" aria-hidden="true"><div class="l1">Umair</div><div class="l2">Zaheer</div></div>
+      <img class="intro-photo" src="/umair-zaheer.webp" alt="Umair Zaheer, founder of Umair Builds AI" width="800" height="1067" fetchpriority="high">
+      <div class="intro-role">AI SOLUTIONS DEVELOPER</div>
     </div>
-    <h1 class="reveal">We build <em>AI agents</em> that answer every enquiry — and websites that turn visitors into customers.</h1>
-    <p class="hero-sub reveal">An AI concierge replies to every enquiry in seconds, sorts real buyers from time-wasters and books consultations — while your website turns visitors into appointments, around the clock.</p>
-    <div class="hero-actions reveal">
-      <button class="btn" type="button" id="heroAsstBtn">Talk to the AI assistant <span class="arr">↗</span></button>
-      <a class="btn btn-ghost" href="#projects">See recent work</a>
-    </div>
-    <p class="hero-note reveal">No commitment. Start with a short chat — the assistant below answers your questions and quotes you a price, once it knows your budget.</p>
-    <div class="type-statement reveal">
-      <div class="dash"></div>
-      <h2>We cross the <em>gap</em> between your business and your customers.</h2>
-      <div class="gap-bar"><i></i><i></i><i></i></div>
+    <div class="intro-bottom">
+      <h1>Not just a website. <em>A website that answers.</em></h1>
+      <p class="intro-sub">I build premium websites and AI assistants for service businesses — so every enquiry gets a reply in seconds, day and night, and only serious customers reach you.</p>
+      <div class="intro-cta">
+        <a class="btn" href="#projects">View our work <span class="arr">↗</span></a>
+        <a class="btn btn-ghost" href="#contact">Let's build your project</a>
+      </div>
+      <div class="intro-links">
+        <a href="#about">Read my full intro ↓</a>
+        <button type="button" id="heroAsstBtn">Talk to the AI assistant ↗</button>
+      </div>
     </div>
     <div class="stats reveal">
       <div class="stats-grid stagger">
@@ -414,6 +462,47 @@ p{color:var(--ink2)}
         <div class="stat"><div class="num"><span class="count" data-target="1368" data-comma="1">1,368</span></div><p>Real listings, M&amp;P rebuild</p></div>
         <div class="stat"><div class="num"><span class="count" data-target="8">8</span></div><p>Live projects to explore</p></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FULL INTRO / ABOUT UMAIR ============ -->
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Meet the founder</span>
+      <h2>I'm Umair Zaheer. I build websites <em>that answer.</em></h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-copy reveal">
+        <p><strong>I'm the founder of Umair Builds AI.</strong> I help estate agents, clinics, builders, gyms and service businesses turn their website from a silent brochure into their hardest-working employee — one that replies to every visitor in seconds, asks the right questions, and sends you only the enquiries worth your time.</p>
+        <p>Here is the problem I kept seeing: a business spends money to get visitors, then loses them because nobody replied fast enough. The customer does not wait until morning. They message the next business on Google — the one that answered first. <strong>Speed is not a nice extra. Speed is the sale.</strong></p>
+        <p>So I build two things together: a <strong>premium, fast website</strong> that makes your business look as good as it actually is, and an <strong>AI assistant</strong> trained on your services that answers questions day and night, asks about budget and timing first, captures names and contact details, and helps visitors book — while your team is busy, asleep, or closed for the weekend.</p>
+        <p>I work directly with every client. When you message Umair Builds AI, you are talking to the person who will build your project — no account managers, no hand-offs, no disappearing after payment. We discuss everything in writing first, you see the work live before it goes on your business, and nothing launches until you have checked it yourself.</p>
+        <p>Explore the live projects below — a London estate agency rebuild carrying 1,368 real property listings, dental, salon, plumbing, landscaping, gym and kids-learning websites, each with its own working AI assistant. That is the standard your project gets: <strong>built properly, checked on desktop and mobile, and made to win enquiries.</strong></p>
+        <div class="about-sign">Umair Zaheer<span>Founder · Umair Builds AI</span></div>
+      </div>
+      <aside class="about-card reveal">
+        <h3>Umair at a glance</h3>
+        <ul>
+          <li><b>Role</b> — AI Solutions Developer &amp; founder, Umair Builds AI</li>
+          <li><b>Builds</b> — Premium websites, AI assistants, AI receptionists &amp; calling agents, automation, admin panels and booking systems</li>
+          <li><b>Also offers</b> — Lead generation, marketing, social media management, Meta Ads and Telegram Ads</li>
+          <li><b>For</b> — Estate agents, clinics, builders, gyms and service businesses</li>
+          <li><b>Working with clients in</b> — The UK, USA, Canada and Dubai, fully remote</li>
+          <li><b>Typical launch</b> — 1 to 7 business days from starting</li>
+          <li><b>Proof you can check</b> — 8 live project demos on this page, each with a working assistant</li>
+          <li><b>Contact</b> — umairbuildsai@gmail.com · WhatsApp +92 329 0955410</li>
+        </ul>
+      </aside>
+    </div>
+    <div class="what-grid stagger">
+      <div class="what-cell"><span class="no">01</span><h3>Premium websites</h3><p>Fast, modern, mobile-perfect websites designed to make a small business look like the obvious choice in its area.</p></div>
+      <div class="what-cell"><span class="no">02</span><h3>AI assistants</h3><p>An assistant on your website that answers in seconds, qualifies budget and timing, and captures every lead — 24/7.</p></div>
+      <div class="what-cell"><span class="no">03</span><h3>AI receptionists</h3><p>Chat and voice agents that handle routine questions and bookings so no caller or visitor ever waits on hold.</p></div>
+      <div class="what-cell"><span class="no">04</span><h3>Automation</h3><p>Reminders, follow-ups and enquiry routing that run themselves, so fewer customers slip through the cracks.</p></div>
+      <div class="what-cell"><span class="no">05</span><h3>Admin panels</h3><p>Simple dashboards for orders, members, payments and daily work — built around how your business actually runs.</p></div>
+      <div class="what-cell"><span class="no">06</span><h3>Growth support</h3><p>Lead generation, social media, Meta Ads and Telegram Ads to keep new enquiries coming after launch.</p></div>
     </div>
   </div>
 </section>
