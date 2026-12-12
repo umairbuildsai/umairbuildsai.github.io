@@ -407,6 +407,20 @@ p{color:var(--ink2)}
 @media(max-width:900px){.about-grid{grid-template-columns:1fr}.what-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.intro-stage{min-height:590px}.intro-hello{top:0}.intro-giant{justify-content:space-between;padding:42px 0 58px}.intro-giant .l1,.intro-giant .l2{font-size:19vw}.intro-photo{width:min(285px,74vw)}.intro-role{font-size:10px;bottom:0}.intro-top span:last-child{display:none}.what-grid{grid-template-columns:1fr}.intro-cta .btn{width:100%}}
 
+
+/* hero v2: full name + agentic AI front and centre */
+.intro-stage{flex-direction:column;min-height:0;padding-top:18px}
+.intro-hello{position:static;transform:none;animation:introFade .8s .1s both;margin-bottom:2px}
+.intro-name{position:relative;z-index:4;font-family:var(--font-display);text-transform:uppercase;line-height:.95;text-align:center;font-size:clamp(64px,11.2vw,178px);white-space:nowrap;animation:introL 1s .15s both}
+.intro-name .n1{color:#fff}.intro-name .n2{background:linear-gradient(90deg,#FF2A1F,#E10600 60%,#8A0300);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro-photo-wrap{position:relative;display:flex;justify-content:center;width:100%;margin-top:-26px}
+.intro-bgword{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--font-display);text-transform:uppercase;line-height:.9;text-align:center;z-index:1;pointer-events:none}
+.intro-bgword .b1{font-size:clamp(70px,13vw,205px);color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.55);animation:introR 1s .3s both}
+.intro-bgword .b2{font-size:clamp(70px,13vw,205px);color:rgba(225,6,0,.92);animation:introL 1s .45s both}
+.intro-photo{width:min(330px,70vw)}
+.intro-role{bottom:4%}
+@media(max-width:640px){.intro-name{font-size:11.6vw}.intro-photo-wrap{margin-top:-8px}.intro-bgword .b1,.intro-bgword .b2{font-size:15.5vw}.intro-photo{width:min(270px,72vw)}.intro-role{bottom:1%}}
+
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -436,16 +450,19 @@ p{color:var(--ink2)}
 <!-- ============ INTRO HERO (reel style) ============ -->
 <section class="intro-hero">
   <div class="wrap">
-    <div class="intro-top"><span><b>Umair</b> Builds <span class="dot">AI</span></span><span>Websites + AI Assistants</span><span>UK · USA · Canada · Dubai</span></div>
+    <div class="intro-top"><span><b>Umair</b> Builds <span class="dot">AI</span></span><span>Agentic AI Agents + Websites</span><span>UK · USA · Canada · Dubai</span></div>
     <div class="intro-stage">
       <div class="intro-hello">HELLO, I'M</div>
-      <div class="intro-giant" aria-hidden="true"><div class="l1">Umair</div><div class="l2">Zaheer</div></div>
-      <img class="intro-photo" src="/umair-zaheer.webp" alt="Umair Zaheer, founder of Umair Builds AI" width="800" height="1067" fetchpriority="high">
-      <div class="intro-role">AI SOLUTIONS DEVELOPER</div>
+      <div class="intro-name"><span class="n1">Umair</span> <span class="n2">Zaheer</span></div>
+      <div class="intro-photo-wrap">
+        <div class="intro-bgword" aria-hidden="true"><div class="b1">Agentic AI</div><div class="b2">Agents</div></div>
+        <img class="intro-photo" src="/umair-zaheer.webp" alt="Umair Zaheer, founder of Umair Builds AI" width="800" height="1088" fetchpriority="high">
+        <div class="intro-role">AGENTIC AI DEVELOPER</div>
+      </div>
     </div>
     <div class="intro-bottom">
-      <h1>Not just a website. <em>A website that answers.</em></h1>
-      <p class="intro-sub">I build premium websites and AI assistants for service businesses — so every enquiry gets a reply in seconds, day and night, and only serious customers reach you.</p>
+      <h1>I build <em>agentic AI agents</em> that answer, qualify &amp; book.</h1>
+      <p class="intro-sub">Agentic AI agents, AI receptionists and premium websites for service businesses — every enquiry answered in seconds, day and night, and only serious customers reach you.</p>
       <div class="intro-cta">
         <a class="btn" href="#projects">View our work <span class="arr">↗</span></a>
         <a class="btn btn-ghost" href="#contact">Let's build your project</a>
@@ -471,7 +488,7 @@ p{color:var(--ink2)}
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="kicker">Meet the founder</span>
-      <h2>I'm Umair Zaheer. I build websites <em>that answer.</em></h2>
+      <h2>I'm Umair Zaheer. I build <em>agentic AI agents.</em></h2>
     </div>
     <div class="about-grid">
       <div class="about-copy reveal">
@@ -485,7 +502,7 @@ p{color:var(--ink2)}
       <aside class="about-card reveal">
         <h3>Umair at a glance</h3>
         <ul>
-          <li><b>Role</b> — AI Solutions Developer &amp; founder, Umair Builds AI</li>
+          <li><b>Role</b> — Agentic AI Developer &amp; founder, Umair Builds AI</li>
           <li><b>Builds</b> — Premium websites, AI assistants, AI receptionists &amp; calling agents, automation, admin panels and booking systems</li>
           <li><b>Also offers</b> — Lead generation, marketing, social media management, Meta Ads and Telegram Ads</li>
           <li><b>For</b> — Estate agents, clinics, builders, gyms and service businesses</li>
