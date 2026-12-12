@@ -1,0 +1,138 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oxygen Gym Karachi — 24/7 Gym in Gulshan-e-Iqbal (Demo Concept)</title>
+<meta name="description" content="Oxygen Gym Karachi, Gulshan-e-Iqbal Block 1. Open 24/7. Monthly PKR 6,000. Demo concept redesign with AI assistant.">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;700;800&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:#05070d;color:#fff;font-family:Archivo,Arial,sans-serif;overflow-x:hidden}
+:root{--blue:#1e7bff;--cyan:#35c4ff;--panel:#0b101d;--line:#1c2740;--mut:#a9b4c8}
+.wrap{width:min(1240px,calc(100% - 40px));margin:auto}
+h1,h2,h3{font-family:Anton,'Arial Narrow',sans-serif;text-transform:uppercase;line-height:.95}
+.kick{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.3em;text-transform:uppercase}
+.sec{padding:84px 0}.sec h2{font-size:clamp(38px,6vw,72px);margin:14px 0 18px}.sec h2 em{font-style:normal;color:var(--blue)}
+.lead{color:var(--mut);font-size:17px;line-height:1.7;max-width:680px}
+.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:800;padding:16px 30px;border-radius:999px;box-shadow:0 10px 34px rgba(30,123,255,.4)}
+.btn.ghost{background:transparent;border:1px solid #35507e;box-shadow:none;margin-left:10px}
+nav{position:sticky;top:0;z-index:50;background:rgba(5,7,13,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.logo{font-family:Anton,sans-serif;font-size:24px;letter-spacing:.06em}.logo span{color:var(--blue)}
+nav a{color:#dbe6f7;text-decoration:none;font-weight:700;font-size:14px;margin-left:26px}
+.hero{position:relative;padding:70px 0 60px;background:radial-gradient(55% 60% at 75% 30%,rgba(30,123,255,.35),transparent 65%),linear-gradient(180deg,#05070d,#071021)}
+.giant{font-family:Anton,sans-serif;font-size:clamp(64px,13.5vw,205px);line-height:.88;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px rgba(53,196,255,.8);white-space:nowrap}
+.giant b{color:#fff;-webkit-text-stroke:0}.giant i{font-style:normal;color:var(--blue);-webkit-text-stroke:0}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;margin-top:34px}
+.hero h1{font-size:clamp(40px,5.6vw,76px)}.hero h1 em{font-style:normal;color:var(--cyan)}
+.hero p{color:var(--mut);font-size:18px;line-height:1.7;margin:20px 0 30px;max-width:560px}
+.hero img{width:100%;height:520px;object-fit:cover;border-radius:22px;border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:52px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
+.stat b{font-family:Anton,sans-serif;font-size:38px;color:var(--cyan);display:block}.stat span{color:var(--mut);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:42px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.card img{width:100%;height:220px;object-fit:cover;display:block}.card .in{padding:24px}
+.card h3{font-size:26px;margin-bottom:10px}.card p{color:var(--mut);line-height:1.65;font-size:15px}
+.plan{padding:32px}.plan .price{font-family:Anton,sans-serif;font-size:46px;color:var(--cyan);margin:14px 0 4px}
+.plan ul{list-style:none;margin:20px 0 26px}.plan li{color:var(--mut);padding:8px 0;border-bottom:1px solid var(--line)}
+.plan.hot{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue),0 24px 60px rgba(30,123,255,.25)}
+.tag{display:inline-block;background:var(--blue);padding:6px 14px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.split img{width:100%;height:460px;object-fit:cover;border-radius:22px;border:1px solid var(--line)}
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-top:12px}
+.faq summary{font-weight:800;cursor:pointer}.faq p{color:var(--mut);margin-top:12px;line-height:1.65}
+footer{border-top:1px solid var(--line);padding:44px 0;color:var(--mut);font-size:14px;line-height:1.8}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.reveal.on{opacity:1;transform:none}
+#fab{position:fixed;right:20px;bottom:20px;z-index:90;background:var(--blue);color:#fff;border:0;border-radius:999px;padding:15px 24px;font-weight:800;cursor:pointer;box-shadow:0 14px 40px rgba(30,123,255,.5)}
+#chat{position:fixed;right:20px;bottom:86px;z-index:91;width:min(380px,calc(100vw - 32px));background:#0b101d;border:1px solid #2a3d63;border-radius:20px;overflow:hidden;display:none;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#chat.open{display:block}.chat-h{background:linear-gradient(90deg,#0d3f8f,var(--blue));padding:16px 20px;font-weight:800}
+.chat-h small{display:block;font-weight:600;opacity:.85}
+#msgs{height:320px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:86%;padding:11px 15px;border-radius:16px;line-height:1.5;font-size:14px}
+.m.bot{background:#16223c;align-self:flex-start;border-bottom-left-radius:4px}.m.me{background:var(--blue);align-self:flex-end;border-bottom-right-radius:4px}
+.m a{color:#bfe0ff;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}.chips button{background:transparent;border:1px solid #35507e;color:#dbe6f7;border-radius:999px;padding:8px 13px;cursor:pointer;font-weight:700;font-size:12px}
+.chat-f{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.chat-f input{flex:1;background:#05070d;border:1px solid var(--line);border-radius:999px;color:#fff;padding:12px 16px}
+.chat-f button{background:var(--blue);border:0;color:#fff;border-radius:999px;padding:0 20px;font-weight:800;cursor:pointer}
+@media(max-width:860px){.giant{font-size:15.5vw;white-space:normal}.hero-grid,.split{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}nav .links{display:none}.hero img{height:340px}.btn.ghost{margin-left:0;margin-top:10px}}
+</style></head><body>
+<nav><div class="wrap"><div class="logo">OXYGEN <span>GYM</span></div><div class="links"><a href="#programs">Programs</a><a href="#plans">Plans</a><a href="#trainer">Trainer</a><a href="#faq">FAQ</a><a href="admin/">Admin Demo</a></div><a class="btn" style="padding:11px 22px" href="https://wa.me/923162128803">Join Now</a></div></nav>
+<header class="hero"><div class="wrap">
+<div class="kick">Gulshan-e-Iqbal Block 1 · Karachi · Open 24/7</div>
+<div class="giant">OXYGEN <i>GYM</i></div>
+<div class="hero-grid"><div>
+<h1>Karachi trains here. <em>Day and night.</em></h1>
+<p>State-of-the-art equipment, certified trainers and round-the-clock access in the heart of Gulshan-e-Iqbal. Your transformation starts the hour you decide — not when a gym decides to open.</p>
+<a class="btn" href="https://wa.me/923162128803?text=Assalam-o-Alaikum!%20I%20want%20to%20join%20Oxygen%20Gym.">Join on WhatsApp ↗</a><a class="btn ghost" href="#plans">See plans — PKR 6,000/mo</a>
+</div><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80" alt="Oxygen Gym Karachi training floor"></div>
+<div class="stats">
+<div class="stat"><b>24/7</b><span>Open round the clock</span></div>
+<div class="stat"><b>4.7★</b><span>Google rating</span></div>
+<div class="stat"><b>6,000</b><span>PKR / month start</span></div>
+<div class="stat"><b>Block 1</b><span>Gulshan-e-Iqbal</span></div></div>
+</div></header>
+<section class="sec"><div class="wrap split reveal"><img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=1200&q=80" alt="Dark gym with blue lighting">
+<div><div class="kick">About Oxygen Gym</div><h2>Where dedication <em>meets results</em></h2>
+<p class="lead">Located at GPC 1, Block 1, Gulshan-e-Iqbal, Oxygen Gym is Karachi's destination for serious training. Fitness is not a luxury — it is a necessity. That is why the doors stay open 24/7: heavy iron, cable machines, cardio and free weights from 2.5kg to 50kg, whenever your schedule allows.</p>
+<p class="lead" style="margin-top:16px">Every membership includes 24/7 access, locker facilities and a free fitness assessment. No hidden fees.</p></div></div></section>
+<section class="sec" id="programs" style="background:#071021"><div class="wrap reveal">
+<div class="kick">Programs</div><h2>Train for <em>your goal</em></h2>
+<div class="grid3">
+<div class="card"><img src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&w=800&q=80" alt="Strength training"><div class="in"><h3>Strength</h3><p>Bench, racks and dumbbells up to 50kg. Progressive programs built around heavy compound lifts.</p></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=800&q=80" alt="Cardio training"><div class="in"><h3>Weight Loss</h3><p>Treadmills, cardio bikes and coaching that keeps you consistent — plus nutrition guidance on longer plans.</p></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=800&q=80" alt="Muscle building"><div class="in"><h3>Muscle Building</h3><p>Body transformation and personal training with certified trainers who track your progress.</p></div></div>
+</div></div></section>
+<section class="sec" id="plans"><div class="wrap reveal">
+<div class="kick">Membership Plans</div><h2>Invest in <em>yourself</em></h2>
+<p class="lead">All plans include 24/7 access, locker facility and free fitness assessment. No hidden fees — cancel anytime with 7 days notice.</p>
+<div class="grid3">
+<div class="card plan"><span class="tag">Monthly</span><div class="price">PKR 6,000</div><p>per month</p><ul><li>24/7 gym access</li><li>Locker facility</li><li>Free fitness assessment</li><li>Full equipment access</li></ul><a class="btn" href="https://wa.me/923162128803?text=I%20want%20the%20Monthly%20plan%20(PKR%206,000)">Join Monthly ↗</a></div>
+<div class="card plan hot"><span class="tag">Most Popular</span><div class="price">PKR 15,000</div><p>per 3 months</p><ul><li>Everything in Monthly</li><li>2 personal training sessions</li><li>Nutrition guidance</li><li>Priority support</li></ul><a class="btn" href="https://wa.me/923162128803?text=I%20want%20the%20Quarterly%20plan%20(PKR%2015,000)">Join Quarterly ↗</a></div>
+<div class="card plan"><span class="tag">Best Value</span><div class="price">PKR 55,000</div><p>per year</p><ul><li>Everything in Quarterly</li><li>8 personal training sessions</li><li>Custom meal plan</li><li>Quarterly progress tracking</li><li>Exclusive member events</li></ul><a class="btn" href="https://wa.me/923162128803?text=I%20want%20the%20Yearly%20plan%20(PKR%2055,000)">Join Yearly ↗</a></div>
+</div></div></section>
+<section class="sec" id="trainer" style="background:#071021"><div class="wrap split reveal">
+<div><div class="kick">Personal Training</div><h2>Train with <em>Babar</em></h2>
+<p class="lead">Personal training at Oxygen Gym is led by trainer Babar — see his sessions on Instagram <b style="color:#fff">@oxygengymkarachi</b>. Quarterly members get 2 PT sessions included, yearly members get 8, with nutrition guidance and progress tracking.</p>
+<p class="lead" style="margin-top:16px">Not sure where to start? Your free fitness assessment comes with every plan.</p>
+<a class="btn" style="margin-top:26px" href="https://wa.me/923162128803?text=I%20want%20personal%20training%20details">Ask about PT ↗</a></div>
+<img src="https://images.unsplash.com/photo-1571731956672-f2b94d7dd0cb?auto=format&fit=crop&w=1200&q=80" alt="Personal trainer coaching"></div></section>
+<section class="sec faq" id="faq"><div class="wrap reveal">
+<div class="kick">FAQ</div><h2>Before you <em>join</em></h2>
+<details><summary>What are the timings?</summary><p>Open 24/7, 365 days. Train at 5am or midnight — your schedule, your rules.</p></details>
+<details><summary>Where is Oxygen Gym located?</summary><p>GPC 1, Block 1, Gulshan-e-Iqbal, Karachi.</p></details>
+<details><summary>How much is membership?</summary><p>Monthly PKR 6,000 · Quarterly PKR 15,000 · Yearly PKR 55,000. All include 24/7 access, locker and free fitness assessment.</p></details>
+<details><summary>Can I visit before joining?</summary><p>Yes — message on WhatsApp +92 316 2128803 to arrange a free tour and fitness assessment.</p></details>
+<details><summary>Is personal training included?</summary><p>Quarterly includes 2 PT sessions, Yearly includes 8 PT sessions with a custom meal plan.</p></details>
+</div></section>
+<section class="sec" style="background:linear-gradient(90deg,#0d3f8f,#1e7bff)"><div class="wrap reveal" style="display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap">
+<h2 style="margin:0">Ready to start<br>tonight?</h2>
+<a class="btn" style="background:#fff;color:#0d3f8f;box-shadow:none" href="https://wa.me/923162128803">WhatsApp +92 316 2128803 ↗</a></div></section>
+<footer><div class="wrap">
+<b style="color:#fff">OXYGEN GYM KARACHI</b> · GPC 1, Block 1, Gulshan-e-Iqbal, Karachi · Open 24/7 · +92 316 2128803 · Instagram @oxygengymkarachi<br>
+Demo concept redesign prepared by Umair Builds AI to show what is possible — not the official website. Prices and facts from oxygengym.fit. <a href="admin/" style="color:var(--cyan)">View admin panel demo →</a>
+</div></footer>
+<button id="fab">💬 Ask Oxygen Assistant</button>
+<div id="chat"><div class="chat-h">Oxygen Gym Assistant<small>Fees, plans, timing — replies in seconds</small></div>
+<div id="msgs"></div>
+<div class="chips"><button data-q="Fees kitni hai?">Fees?</button><button data-q="Timing kya hai?">Timing</button><button data-q="Location kahan hai?">Location</button><button data-q="I want to lose weight">Weight loss</button><button data-q="Trial mil sakta hai?">Free trial</button></div>
+<form class="chat-f" id="cf"><input id="ci" placeholder="Type your question…" autocomplete="off"><button>Send</button></form></div>
+<script>
+const fab=document.getElementById('fab'),chat=document.getElementById('chat'),msgs=document.getElementById('msgs');
+let opened=false;
+fab.onclick=()=>{chat.classList.toggle('open');if(!opened){opened=true;bot("Assalam-o-Alaikum! Main Oxygen Gym ka assistant hoon. Fees, plans ya timing — jo poochna hai pooch lein. Aap ka goal kya hai: weight loss, muscle, ya strength?");}};
+function add(t,who){const d=document.createElement('div');d.className='m '+who;d.innerHTML=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}
+function bot(t){setTimeout(()=>add(t,'bot'),350);}
+function reply(q){
+ const s=q.toLowerCase();
+ if(/fee|price|kitn|charges|membership|plan/.test(s))return "Plans ye hain:<br><b>Monthly PKR 6,000</b><br><b>Quarterly PKR 15,000</b> (2 PT sessions + nutrition)<br><b>Yearly PKR 55,000</b> (8 PT sessions + meal plan)<br>Sab mein 24/7 access, locker aur free fitness assessment shamil hai. Join karna hai to <a href='https://wa.me/923162128803' target='_blank'>WhatsApp par message karein</a>.";
+ if(/timing|time|open|band|hours|24/.test(s))return "Hum <b>24/7 open</b> hain, saal ke 365 din. Subah 5 baje ya raat 2 baje — jab marzi train karein.";
+ if(/location|kahan|address|gulshan/.test(s))return "Location: <b>GPC 1, Block 1, Gulshan-e-Iqbal, Karachi</b>. Aane se pehle WhatsApp kar dein: <a href='https://wa.me/923162128803' target='_blank'>+92 316 2128803</a>.";
+ if(/trial|visit|tour|free/.test(s))return "Bilkul! Free tour aur fitness assessment ke liye WhatsApp par time fix kar lein: <a href='https://wa.me/923162128803?text=I%20want%20a%20free%20tour' target='_blank'>yahan click karein</a>.";
+ if(/weight|lose|fat|wazan/.test(s))return "Weight loss ke liye <b>Quarterly plan (PKR 15,000)</b> best hai — 2 PT sessions aur nutrition guidance shamil hai, cardio zone 24/7 available hai. Shuru karein? <a href='https://wa.me/923162128803?text=I%20want%20weight%20loss%20plan' target='_blank'>WhatsApp karein</a>.";
+ if(/muscle|strength|body|bulk/.test(s))return "Muscle/strength ke liye dumbbells 50kg tak, racks aur cable machines sab hain. <b>Yearly plan</b> mein 8 PT sessions + custom meal plan milta hai. Details ke liye <a href='https://wa.me/923162128803' target='_blank'>WhatsApp karein</a>.";
+ if(/trainer|babar|personal|pt/.test(s))return "Personal training trainer <b>Babar</b> ke saath hoti hai. Quarterly mein 2 aur Yearly mein 8 PT sessions included hain.";
+ if(/join|shuru|start|admission/.test(s))return "Great! Join karne ke liye bas WhatsApp par message karein: <a href='https://wa.me/923162128803?text=I%20want%20to%20join%20Oxygen%20Gym' target='_blank'>+92 316 2128803</a>. Monthly sirf PKR 6,000 se shuru hai.";
+ return "Samajh gaya. Fees PKR 6,000/month se shuru hain, gym 24/7 open hai, location Gulshan-e-Iqbal Block 1 hai. Aur kuch poochna hai, ya seedha <a href='https://wa.me/923162128803' target='_blank'>WhatsApp par baat karein</a>?";
+}
+document.getElementById('cf').onsubmit=e=>{e.preventDefault();const v=document.getElementById('ci').value.trim();if(!v)return;add(v,'me');document.getElementById('ci').value='';bot(reply(v));};
+document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{add(b.dataset.q,'me');bot(reply(b.dataset.q));});
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script></body></html>

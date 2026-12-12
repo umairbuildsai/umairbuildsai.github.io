@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oxygen Gym — Admin Panel Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{background:#05070d;color:#fff;font-family:Archivo,Arial,sans-serif}
+:root{--blue:#1e7bff;--cyan:#35c4ff;--panel:#0b101d;--line:#1c2740;--mut:#a9b4c8;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444}
+.wrap{width:min(1240px,calc(100% - 36px));margin:auto;padding:34px 0 60px}
+h1{font-family:Anton,sans-serif;text-transform:uppercase;font-size:clamp(34px,5vw,58px)}h1 span{color:var(--blue)}
+.sub{color:var(--mut);margin:10px 0 30px}.demo{display:inline-block;background:#3b2f05;color:#fbbf24;border:1px solid #92600a;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
+.card b{font-family:Anton,sans-serif;font-size:38px;color:var(--cyan);display:block}.card span{color:var(--mut);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;margin-bottom:22px}
+.panel h2{font-family:Anton,sans-serif;text-transform:uppercase;font-size:26px;margin-bottom:18px}
+.bars{display:flex;align-items:flex-end;gap:14px;height:180px}.bar{flex:1;text-align:center}
+.bar i{display:block;background:linear-gradient(180deg,var(--cyan),var(--blue));border-radius:8px 8px 0 0;margin-bottom:8px}
+.bar span{color:var(--mut);font-size:12px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:var(--mut);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:10px 8px;border-bottom:1px solid var(--line)}
+td{padding:13px 8px;border-bottom:1px solid #141d31}
+.pill{padding:4px 11px;border-radius:999px;font-size:11px;font-weight:800}.paid{background:rgba(34,197,94,.15);color:var(--ok)}.due{background:rgba(239,68,68,.15);color:var(--bad)}.soon{background:rgba(245,158,11,.15);color:var(--warn)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+input,select{background:#05070d;border:1px solid var(--line);color:#fff;border-radius:10px;padding:12px 14px}
+button{background:var(--blue);border:0;color:#fff;border-radius:10px;padding:12px 20px;font-weight:800;cursor:pointer}
+#gate{position:fixed;inset:0;background:rgba(3,5,10,.94);display:grid;place-items:center;z-index:50}
+.gate-box{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:38px;text-align:center;width:min(360px,calc(100vw - 36px))}
+.gate-box input{width:100%;text-align:center;font-size:22px;letter-spacing:.4em;margin:18px 0}
+@media(max-width:860px){.cards{grid-template-columns:1fr 1fr}.tbl{overflow-x:auto}}
+</style></head><body>
+<div id="gate"><div class="gate-box"><h1 style="font-size:34px">Oxygen <span>Gym</span></h1>
+<p class="sub">Admin Panel Demo<br>Demo PIN: <b style="color:#fff">1234</b></p>
+<input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••">
+<button id="unlock" style="width:100%">Open Panel</button></div></div>
+<div class="wrap">
+<span class="demo">Demo data — sample members</span>
+<h1 style="margin-top:14px">Oxygen Gym <span>Admin</span></h1>
+<p class="sub">Members, fees aur expiry — sab ek jagah. Gulshan-e-Iqbal Block 1 · 24/7</p>
+<div class="cards">
+<div class="card"><b id="cTotal">0</b><span>Total Members</span></div>
+<div class="card"><b id="cPaid">0</b><span>Fees Paid</span></div>
+<div class="card"><b id="cDue">0</b><span>Fees Due / Baqaya</span></div>
+<div class="card"><b>PKR 186k</b><span>Is Mahine Revenue*</span></div>
+</div>
+<div class="panel"><h2>Monthly Revenue (Demo)</h2><div class="bars" id="bars"></div>
+<p class="sub" style="margin:14px 0 0">*Demo numbers — asal panel mein real fees se khud calculate hoga.</p></div>
+<div class="panel"><h2>Members</h2>
+<div class="tools"><input id="q" placeholder="Naam search karein…" style="flex:1;min-width:180px">
+<input id="newName" placeholder="Naya member naam"><select id="newPlan"><option>Monthly</option><option>Quarterly</option><option>Yearly</option></select>
+<button id="add">+ Add Member</button></div>
+<div class="tbl"><table><thead><tr><th>Member</th><th>Plan</th><th>Fees</th><th>Status</th><th>Expiry</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div>
+<p class="sub"><a href="../" style="color:var(--cyan)">← Back to Oxygen Gym demo website</a> · Admin panel demo by Umair Builds AI</p>
+</div>
+<script>
+let members=[
+["Ahmed Raza","Monthly",6000,"paid","28 Dec 2026"],["Bilal Khan","Quarterly",15000,"paid","14 Feb 2027"],
+["Usman Tariq","Monthly",6000,"due","10 Dec 2026"],["Hamza Sheikh","Yearly",55000,"paid","02 Nov 2027"],
+["Ali Hassan","Monthly",6000,"soon","16 Dec 2026"],["Saad Malik","Quarterly",15000,"paid","20 Jan 2027"],
+["Fahad Iqbal","Monthly",6000,"due","05 Dec 2026"],["Danish Ali","Monthly",6000,"paid","25 Dec 2026"],
+["Zain Abbas","Quarterly",15000,"soon","18 Dec 2026"],["Omar Farooq","Yearly",55000,"paid","19 Oct 2027"]];
+const label={paid:["Paid","paid"],due:["Due","due"],soon:["Expiry Soon","soon"]};
+function render(filter=""){
+ const rows=members.filter(m=>m[0].toLowerCase().includes(filter.toLowerCase()));
+ document.getElementById('rows').innerHTML=rows.map(m=>`<tr><td><b>${m[0]}</b></td><td>${m[1]}</td><td>PKR ${m[2].toLocaleString()}</td><td><span class="pill ${label[m[3]][1]}">${label[m[3]][0]}</span></td><td>${m[4]}</td></tr>`).join('')||'<tr><td colspan="5">Koi member nahi mila</td></tr>';
+ document.getElementById('cTotal').textContent=members.length;
+ document.getElementById('cPaid').textContent=members.filter(m=>m[3]==='paid').length;
+ document.getElementById('cDue').textContent=members.filter(m=>m[3]==='due').length;
+}
+render();
+document.getElementById('q').oninput=e=>render(e.target.value);
+document.getElementById('add').onclick=()=>{
+ const n=document.getElementById('newName').value.trim();if(!n)return alert('Naam likhein');
+ const p=document.getElementById('newPlan').value;
+ const fee=p==='Monthly'?6000:p==='Quarterly'?15000:55000;
+ members.unshift([n,p,fee,"paid","12 Jan 2027"]);document.getElementById('newName').value='';render();
+};
+const rev=[["Jul",118],["Aug",132],["Sep",141],["Oct",156],["Nov",171],["Dec",186]];
+document.getElementById('bars').innerHTML=rev.map(r=>`<div class="bar"><i style="height:${r[1]/186*150}px"></i><span>${r[0]}<br>${r[1]}k</span></div>`).join('');
+document.getElementById('unlock').onclick=()=>{
+ if(document.getElementById('pin').value==='1234')document.getElementById('gate').style.display='none';
+ else alert('Demo PIN 1234 hai');
+};
+document.getElementById('pin').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('unlock').click();});
+</script></body></html>
