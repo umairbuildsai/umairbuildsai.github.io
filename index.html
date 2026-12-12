@@ -353,7 +353,7 @@ p{color:var(--ink2)}
 
 /* ---------- reel intro hero + full intro (12 Dec) ---------- */
 .intro-hero{padding:34px 0 0;position:relative;overflow:hidden;background:radial-gradient(55% 45% at 50% 34%,rgba(225,6,0,.20),transparent 65%)}
-.intro-top{position:relative;z-index:3;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.intro-top{position:relative;z-index:3;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:34px;font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
 .intro-top b{color:#fff}.intro-top .dot{color:var(--red)}
 .intro-stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:560px;margin-top:6px}
 .intro-hello{position:absolute;top:4%;left:50%;transform:translateX(-50%);font-size:13px;font-weight:800;letter-spacing:.45em;color:var(--red-soft);z-index:4;animation:introRise .8s .1s both;white-space:nowrap}
@@ -393,7 +393,7 @@ p{color:var(--ink2)}
 .what-cell h3{margin:14px 0 10px;font-size:22px}
 .what-cell p{margin:0;font-size:15px}
 @media(max-width:900px){.about-grid{grid-template-columns:1fr}.what-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){.intro-stage{min-height:590px}.intro-hello{top:0}.intro-giant{justify-content:space-between;padding:42px 0 58px}.intro-giant .l1,.intro-giant .l2{font-size:19vw}.intro-photo{width:min(285px,74vw)}.intro-role{font-size:10px;bottom:0}.intro-top span:last-child{display:none}.what-grid{grid-template-columns:1fr}.intro-cta .btn{width:100%}}
+@media(max-width:640px){.intro-stage{min-height:590px}.intro-hello{top:0}.intro-giant{justify-content:space-between;padding:42px 0 58px}.intro-giant .l1,.intro-giant .l2{font-size:19vw}.intro-photo{width:min(285px,74vw)}.intro-role{font-size:10px;bottom:0}.intro-top{margin-bottom:22px;font-size:10px;letter-spacing:.18em}.what-grid{grid-template-columns:1fr}.intro-cta .btn{width:100%}}
 
 
 /* hero v2: full name + agentic AI front and centre */
@@ -419,7 +419,7 @@ p{color:var(--ink2)}
 
 /* hero v3: reel layout - left intro, giant word behind, skill chips */
 .reel-hero{position:relative;padding:26px 0 10px;overflow:hidden;background:radial-gradient(50% 55% at 72% 40%,rgba(225,6,0,.22),transparent 65%)}
-.reel-giant{position:absolute;top:6px;left:50%;transform:translateX(-50%);font-family:var(--font-display);font-size:clamp(80px,15.5vw,235px);line-height:.9;white-space:nowrap;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px rgba(225,6,0,.75);z-index:0;pointer-events:none;animation:introFade 1.1s .1s both}
+.reel-giant{position:absolute;top:52px;left:50%;transform:translateX(-50%);font-family:var(--font-display);font-size:clamp(80px,15.5vw,235px);line-height:.9;white-space:nowrap;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px rgba(225,6,0,.75);z-index:0;pointer-events:none;animation:introFade 1.1s .1s both}
 .reel-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;padding-top:clamp(70px,11vw,150px)}
 .reel-hello{font-size:15px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--ink2)}
 .reel-name{font-family:var(--font-display);font-size:clamp(58px,7.6vw,118px);line-height:.95;text-transform:uppercase;margin:10px 0 14px}
@@ -436,7 +436,7 @@ p{color:var(--ink2)}
 @keyframes chipFloat{from{transform:translateY(-5px)}to{transform:translateY(7px)}}
 .reel-world{display:flex;gap:14px;align-items:center;margin-top:26px;font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 .reel-world i{width:9px;height:9px;border-radius:50%;background:var(--red);flex:none;box-shadow:0 0 0 6px rgba(225,6,0,.18)}
-@media(max-width:860px){.reel-grid{grid-template-columns:1fr;padding-top:64px;text-align:left}.reel-photo-wrap{order:2}.reel-giant{font-size:15.5vw;top:52px}.chip.c5{display:none}.reel-photo{width:min(320px,78vw)}}
+@media(max-width:860px){.reel-grid{grid-template-columns:1fr;padding-top:64px;text-align:left}.reel-photo-wrap{order:2}.reel-giant{font-size:15.5vw;top:86px}.chip.c5{display:none}.reel-photo{width:min(320px,78vw)}}
 
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -518,7 +518,7 @@ p{color:var(--ink2)}
 <section class="reel-hero">
   <div class="reel-giant" aria-hidden="true">AI Engineer</div>
   <div class="wrap">
-    <div class="intro-top"><span><b>Umair</b> Builds <span class="dot">AI</span></span><span>AI Agents · Mobile Apps · Backend · Websites</span><span>Working all over the world</span></div>
+    <div class="intro-top"><span><b>Umair</b> Builds <span class="dot">AI</span></span><span class="intro-top-world">Working all over the world</span></div>
     <div class="reel-grid">
       <div>
         <div class="reel-hello">Hello, I'm</div>
