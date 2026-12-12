@@ -37,7 +37,13 @@ gtag('config','G-0ZQ4Z7KLER');
 {"@type":"Question","name":"How soon can we go live?","acceptedAnswer":{"@type":"Answer","text":"Most projects go live within 1 to 7 business days of starting."}},
 {"@type":"Question","name":"Will it work with my current CRM and phone system?","acceptedAnswer":{"@type":"Answer","text":"Yes — it works with WhatsApp, Gmail, Twilio, HubSpot and Google Calendar."}},
 {"@type":"Question","name":"What if a customer asks to speak to a person?","acceptedAnswer":{"@type":"Answer","text":"The agent spots high-intent buyers straight away and alerts you or your team by SMS or WhatsApp."}},
-{"@type":"Question","name":"What do you need from me?","acceptedAnswer":{"@type":"Answer","text":"Only your service list, a few photos of your past work, and 30 minutes with us over chat and email."}}
+{"@type":"Question","name":"What do you need from me?","acceptedAnswer":{"@type":"Answer","text":"Only your service list, a few photos of your past work, and 30 minutes with us over chat and email."}},
+{"@type": "Question", "name": "Do you work with clients outside your country?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — Umair works with clients all over the world, fully remote. Everything happens over text, email and WhatsApp, so time zones are handled without meetings."}},
+{"@type": "Question", "name": "Can you build a mobile app with a backend?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — the app and the system behind it. A mobile app is $500–$1,200 and backend & APIs are $300–$900, and both together can be bundled into one project price."}},
+{"@type": "Question", "name": "How fast can you deliver?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on scope. A small website or agent can be ready in days; bigger systems take longer. The timeline is agreed clearly before work starts — no surprises halfway."}},
+{"@type": "Question", "name": "Can the agent work on WhatsApp and my website both?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Agents can connect your website, WhatsApp, calendar and sheets, so every enquiry lands in one place and nothing gets missed."}},
+{"@type": "Question", "name": "What if I only have a small budget?", "acceptedAnswer": {"@type": "Answer", "text": "Tell us your budget first. You will get an honest option and a clear price range for what fits — no pressure and no hidden costs."}},
+{"@type": "Question", "name": "Do you also build websites?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — premium websites are $150–$200, and a website with an AI assistant built in is $200–$500."}}
 ]}
 </script>
 <style>
@@ -180,24 +186,6 @@ p{color:var(--ink2)}
 .niche .tag{color:var(--red-soft);border-color:var(--red)}
 .niche h3{font-size:18px;margin:16px 0 8px;text-transform:uppercase}
 .niche p{font-size:13px;margin:0;line-height:1.6}
-/* ---------- assistant section ---------- */
-.asst-sec{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.asst-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
-.asst-points{display:flex;flex-direction:column;gap:0;margin-top:34px}
-.asst-point{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
-.asst-point:last-child{border-bottom:1px solid var(--line)}
-.asst-point .n{font-family:var(--font-display);font-size:26px;color:var(--red)}
-.asst-point h3{font-size:17px;margin:2px 0 4px;text-transform:uppercase}
-.asst-point p{margin:0;font-size:14px}
-.asst-card{background:#000;border:1px solid var(--red);padding:30px;position:relative}
-.asst-card .chat-peek{background:var(--panel);border:1px solid var(--line);padding:18px;margin-bottom:22px}
-.asst-card .peek-line{display:flex;gap:10px;margin-bottom:12px}
-.asst-card .peek-line:last-child{margin-bottom:0}
-.asst-card .peek-av{flex:none;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-family:var(--font-display);font-size:16px}
-.asst-card .peek-b{flex:1;background:var(--panel2);border:1px solid var(--line);padding:11px 13px;font-size:13px;line-height:1.6;color:var(--ink2)}
-.asst-card .peek-b.user{background:var(--red);border-color:var(--red-dark);color:#fff;margin-left:44px}
-.asst-card .peek-b small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
-.asst-card .btn{width:100%}
 /* ---------- FAQ ---------- */
 .faq-list{border-top:1px solid var(--line);max-width:920px}
 .faq-item{border-bottom:1px solid var(--line)}
@@ -316,7 +304,7 @@ p{color:var(--ink2)}
 .asst-foot{padding:8px 14px;background:#0E0E10;border-top:1px solid var(--line);font-size:10px;color:var(--muted);text-align:center}
 /* ---------- responsive ---------- */
 @media(max-width:1020px){
-  .feat-wrap,.asst-grid{grid-template-columns:1fr;gap:34px}
+  .feat-wrap{grid-template-columns:1fr;gap:34px}
   .feat-sticky{position:static}
   .niche-grid{grid-template-columns:repeat(2,1fr)}
   .quote-grid{grid-template-columns:1fr}
@@ -518,7 +506,7 @@ p{color:var(--ink2)}
       <a href="#about">About Umair</a>
       <a href="#services">Services</a>
       <a href="#how">How it works</a>
-      <a href="#assistant">AI Assistant</a>
+      <a href="#faq">FAQ</a>
       <a href="#projects">Projects</a>
       <a class="btn" style="min-height:44px;padding:0 18px" href="#contact">Book a free demo</a>
     </nav>
@@ -746,31 +734,6 @@ p{color:var(--ink2)}
   </div>
 </section>
 
-<!-- ============ AI ASSISTANT ============ -->
-<section class="section asst-sec" id="assistant">
-  <div class="wrap asst-grid">
-    <div class="reveal">
-      <span class="kicker">AI Assistant — live on this site</span>
-      <h2 style="margin:16px 0 14px">Talk to the assistant. <em>It answers in seconds.</em></h2>
-      <p class="lede">Bottom-right, on every page — the same assistant Umair builds for clients. Ask it about any service and it will quote you a price, once it knows your budget.</p>
-      <div class="asst-points">
-        <div class="asst-point"><span class="n">01</span><div><h3>Ask about any service</h3><p>AI agents of every type, AI receptionists, calling agents, automation, mobile apps, backend &amp; APIs, websites, ads, admin panels — it knows all the services and what each one does for your business.</p></div></div>
-        <div class="asst-point"><span class="n">02</span><div><h3>Budget first, then the range</h3><p>It asks what you need and what your budget is — then tells you the price range and how to contact Umair.</p></div></div>
-        <div class="asst-point"><span class="n">03</span><div><h3>Real work, real answers</h3><p>It points you to live projects you can open and try yourself — and to Umair directly when you're ready to start.</p></div></div>
-      </div>
-    </div>
-    <div class="asst-card reveal">
-      <div class="chat-peek">
-        <div class="peek-line"><span class="peek-av">U</span><div class="peek-b">Hi! I'm Umair's AI assistant. Need an agentic AI agent, an AI receptionist, or a premium website for your business?</div></div>
-        <div class="peek-line"><div class="peek-b user">I need an AI agent for my dental clinic. What does it cost?</div></div>
-        <div class="peek-line"><span class="peek-av">U</span><div class="peek-b">Happy to help. Tell me a little about your clinic — and roughly what budget you had in mind? Then I'll tell you the price range and how to contact Umair.<small>It asks your budget first — then gives you the range.</small></div></div>
-      </div>
-      <button class="btn" type="button" id="openAsstBtn">Open the assistant ↗</button>
-      <p style="font-size:11px;color:var(--muted);margin:14px 0 0;text-align:center">The chat bubble is always at the bottom-right of this page.</p>
-    </div>
-  </div>
-</section>
-
 <!-- ============ FAQ ============ -->
 <section class="section" id="faq">
   <div class="wrap">
@@ -783,6 +746,12 @@ p{color:var(--ink2)}
       <details class="faq-item"><summary>Will it work with my current CRM and phone system?</summary><div class="faq-a"><div><p>Yes — it works with WhatsApp, Gmail, Twilio, HubSpot and Google Calendar.</p></div></div></details>
       <details class="faq-item"><summary>What if a customer asks to speak to a person?</summary><div class="faq-a"><div><p>The agent spots high-intent buyers straight away and alerts you or your team by SMS or WhatsApp.</p></div></div></details>
       <details class="faq-item"><summary>What do you need from me?</summary><div class="faq-a"><div><p>Only your service list, a few photos of your past work, and 30 minutes with us over chat and email.</p></div></div></details>
+      <details class="faq-item"><summary>Do you work with clients outside your country?</summary><div class="faq-a"><div><p>Yes — Umair works with clients all over the world, fully remote. Everything happens over text, email and WhatsApp, so time zones are handled without meetings.</p></div></div></details>
+      <details class="faq-item"><summary>Can you build a mobile app with a backend?</summary><div class="faq-a"><div><p>Yes — the app and the system behind it. A mobile app is $500–$1,200 and backend & APIs are $300–$900, and both together can be bundled into one project price.</p></div></div></details>
+      <details class="faq-item"><summary>How fast can you deliver?</summary><div class="faq-a"><div><p>It depends on scope. A small website or agent can be ready in days; bigger systems take longer. The timeline is agreed clearly before work starts — no surprises halfway.</p></div></div></details>
+      <details class="faq-item"><summary>Can the agent work on WhatsApp and my website both?</summary><div class="faq-a"><div><p>Yes. Agents can connect your website, WhatsApp, calendar and sheets, so every enquiry lands in one place and nothing gets missed.</p></div></div></details>
+      <details class="faq-item"><summary>What if I only have a small budget?</summary><div class="faq-a"><div><p>Tell us your budget first. You will get an honest option and a clear price range for what fits — no pressure and no hidden costs.</p></div></div></details>
+      <details class="faq-item"><summary>Do you also build websites?</summary><div class="faq-a"><div><p>Yes — premium websites are $150–$200, and a website with an AI assistant built in is $200–$500.</p></div></div></details>
     </div>
   </div>
 </section>
@@ -1112,7 +1081,6 @@ p{color:var(--ink2)}
   $("#asstClose").addEventListener("click", closePanel);
   $("#teaserClose").addEventListener("click", e => { e.stopPropagation(); teaser.classList.remove("show"); teaserClosed = true; });
   teaser.addEventListener("click", openPanel);
-  const _oab = $("#openAsstBtn"); if (_oab) _oab.addEventListener("click", openPanel);
   const _hab = $("#heroAsstBtn"); if (_hab) _hab.addEventListener("click", openPanel);
   setTimeout(() => { if (!teaserClosed && !panel.classList.contains("open")) { teaser.classList.add("show"); teaserShown = true; } }, 2600);
 
