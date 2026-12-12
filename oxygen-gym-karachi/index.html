@@ -2,55 +2,56 @@
 <title>Oxygen Gym Karachi — 24/7 Gym in Gulshan-e-Iqbal (Demo Concept)</title>
 <meta name="description" content="Oxygen Gym Karachi, Gulshan-e-Iqbal Block 1. Open 24/7. Monthly PKR 6,000. Demo concept redesign with AI assistant.">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;700;800&display=swap" rel="stylesheet"><style>
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:#05070d;color:#fff;font-family:Archivo,Arial,sans-serif;overflow-x:hidden}
-:root{--blue:#1e7bff;--cyan:#35c4ff;--panel:#0b101d;--line:#1c2740;--mut:#a9b4c8}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:#070806;color:#fff;font-family:Archivo,Arial,sans-serif;overflow-x:hidden}
+:root{--accent:#c6f135;--accent2:#e8ff8a;--deep:#5c730f;--panel:#11130d;--line:#2a2f1e;--mut:#b9bda9;--ink:#0a0b08}
 .wrap{width:min(1240px,calc(100% - 40px));margin:auto}
 h1,h2,h3{font-family:Anton,'Arial Narrow',sans-serif;text-transform:uppercase;line-height:.95}
-.kick{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.3em;text-transform:uppercase}
-.sec{padding:84px 0}.sec h2{font-size:clamp(38px,6vw,72px);margin:14px 0 18px}.sec h2 em{font-style:normal;color:var(--blue)}
+.kick{color:var(--accent2);font-size:12px;font-weight:800;letter-spacing:.3em;text-transform:uppercase}
+.sec{padding:84px 0}.sec h2{font-size:clamp(38px,6vw,72px);margin:14px 0 18px}.sec h2 em{font-style:normal;color:var(--accent)}
 .lead{color:var(--mut);font-size:17px;line-height:1.7;max-width:680px}
-.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:800;padding:16px 30px;border-radius:999px;box-shadow:0 10px 34px rgba(30,123,255,.4)}
-.btn.ghost{background:transparent;border:1px solid #35507e;box-shadow:none;margin-left:10px}
-nav{position:sticky;top:0;z-index:50;background:rgba(5,7,13,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.btn{display:inline-block;background:var(--accent);color:var(--ink);text-decoration:none;font-weight:800;padding:16px 30px;border-radius:999px;box-shadow:0 10px 34px rgba(198,241,53,.4);transition:transform .2s,box-shadow .2s,background .2s}.btn:hover{background:var(--accent2);transform:translateY(-2px)}
+.btn.ghost{color:#fff;background:transparent;border:1px solid #4a5428;box-shadow:none;margin-left:10px}
+nav{position:sticky;top:0;z-index:50;background:rgba(7,8,6,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
-.logo{font-family:Anton,sans-serif;font-size:24px;letter-spacing:.06em}.logo span{color:var(--blue)}
-nav a{color:#dbe6f7;text-decoration:none;font-weight:700;font-size:14px;margin-left:26px}
-.hero{position:relative;padding:70px 0 60px;background:radial-gradient(55% 60% at 75% 30%,rgba(30,123,255,.35),transparent 65%),linear-gradient(180deg,#05070d,#071021)}
-.giant{font-family:Anton,sans-serif;font-size:clamp(64px,13.5vw,205px);line-height:.88;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px rgba(53,196,255,.8);white-space:nowrap}
-.giant b{color:#fff;-webkit-text-stroke:0}.giant i{font-style:normal;color:var(--blue);-webkit-text-stroke:0}
+.logo{font-family:Anton,sans-serif;font-size:24px;letter-spacing:.06em}.logo span{color:var(--accent)}
+nav a{color:#eef0e2;text-decoration:none;font-weight:700;font-size:14px;margin-left:26px}
+.hero{position:relative;padding:70px 0 60px;background:radial-gradient(55% 60% at 75% 30%,rgba(198,241,53,.35),transparent 65%),linear-gradient(180deg,#070806,#0d0f08)}
+.giant{font-family:Anton,sans-serif;font-size:clamp(64px,13.5vw,205px);line-height:.88;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px rgba(198,241,53,.8);white-space:nowrap}
+.giant b{color:#fff;-webkit-text-stroke:0}.giant i{font-style:normal;color:var(--accent);-webkit-text-stroke:0}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;margin-top:34px}
-.hero h1{font-size:clamp(40px,5.6vw,76px)}.hero h1 em{font-style:normal;color:var(--cyan)}
+.hero h1{font-size:clamp(40px,5.6vw,76px)}.hero h1 em{font-style:normal;color:var(--accent2)}
 .hero p{color:var(--mut);font-size:18px;line-height:1.7;margin:20px 0 30px;max-width:560px}
 .hero img{width:100%;height:520px;object-fit:cover;border-radius:22px;border:1px solid var(--line)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:52px}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
-.stat b{font-family:Anton,sans-serif;font-size:38px;color:var(--cyan);display:block}.stat span{color:var(--mut);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.stat b{font-family:Anton,sans-serif;font-size:38px;color:var(--accent2);display:block}.stat span{color:var(--mut);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:42px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .card img{width:100%;height:220px;object-fit:cover;display:block}.card .in{padding:24px}
 .card h3{font-size:26px;margin-bottom:10px}.card p{color:var(--mut);line-height:1.65;font-size:15px}
-.plan{padding:32px}.plan .price{font-family:Anton,sans-serif;font-size:46px;color:var(--cyan);margin:14px 0 4px}
+.plan{padding:32px}.plan .price{font-family:Anton,sans-serif;font-size:46px;color:var(--accent2);margin:14px 0 4px}
 .plan ul{list-style:none;margin:20px 0 26px}.plan li{color:var(--mut);padding:8px 0;border-bottom:1px solid var(--line)}
-.plan.hot{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue),0 24px 60px rgba(30,123,255,.25)}
-.tag{display:inline-block;background:var(--blue);padding:6px 14px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.plan.hot{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 24px 60px rgba(198,241,53,.25)}
+.tag{display:inline-block;background:var(--accent);color:var(--ink);padding:6px 14px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
 .split img{width:100%;height:460px;object-fit:cover;border-radius:22px;border:1px solid var(--line)}
 .faq details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-top:12px}
 .faq summary{font-weight:800;cursor:pointer}.faq p{color:var(--mut);margin-top:12px;line-height:1.65}
 footer{border-top:1px solid var(--line);padding:44px 0;color:var(--mut);font-size:14px;line-height:1.8}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.reveal.on{opacity:1;transform:none}
-#fab{position:fixed;right:20px;bottom:20px;z-index:90;background:var(--blue);color:#fff;border:0;border-radius:999px;padding:15px 24px;font-weight:800;cursor:pointer;box-shadow:0 14px 40px rgba(30,123,255,.5)}
-#chat{position:fixed;right:20px;bottom:86px;z-index:91;width:min(380px,calc(100vw - 32px));background:#0b101d;border:1px solid #2a3d63;border-radius:20px;overflow:hidden;display:none;box-shadow:0 30px 80px rgba(0,0,0,.6)}
-#chat.open{display:block}.chat-h{background:linear-gradient(90deg,#0d3f8f,var(--blue));padding:16px 20px;font-weight:800}
+#fab{position:fixed;right:20px;bottom:20px;z-index:90;background:var(--accent);color:var(--ink);border:0;border-radius:999px;padding:15px 24px;font-weight:800;cursor:pointer;box-shadow:0 14px 40px rgba(198,241,53,.5);transition:transform .2s,background .2s}#fab:hover{background:var(--accent2);transform:translateY(-2px)}
+#chat{position:fixed;right:20px;bottom:86px;z-index:91;width:min(380px,calc(100vw - 32px));background:#11130d;border:1px solid #3a421f;border-radius:20px;overflow:hidden;display:none;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#chat.open{display:block}.chat-h{background:linear-gradient(90deg,var(--deep),var(--accent));color:var(--ink);padding:16px 20px;font-weight:800}
 .chat-h small{display:block;font-weight:600;opacity:.85}
 #msgs{height:320px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
 .m{max-width:86%;padding:11px 15px;border-radius:16px;line-height:1.5;font-size:14px}
-.m.bot{background:#16223c;align-self:flex-start;border-bottom-left-radius:4px}.m.me{background:var(--blue);align-self:flex-end;border-bottom-right-radius:4px}
-.m a{color:#bfe0ff;font-weight:800}
-.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}.chips button{background:transparent;border:1px solid #35507e;color:#dbe6f7;border-radius:999px;padding:8px 13px;cursor:pointer;font-weight:700;font-size:12px}
+.m.bot{background:#1e2414;align-self:flex-start;border-bottom-left-radius:4px}.m.me{background:var(--accent);color:var(--ink);font-weight:600;align-self:flex-end;border-bottom-right-radius:4px}
+.m a{color:#d8f79a;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}.chips button{transition:border-color .2s,color .2s;background:transparent;border:1px solid #4a5428;color:#eef0e2;border-radius:999px;padding:8px 13px;cursor:pointer;font-weight:700;font-size:12px}
 .chat-f{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
-.chat-f input{flex:1;background:#05070d;border:1px solid var(--line);border-radius:999px;color:#fff;padding:12px 16px}
-.chat-f button{background:var(--blue);border:0;color:#fff;border-radius:999px;padding:0 20px;font-weight:800;cursor:pointer}
+.chat-f input{flex:1;background:#070806;border:1px solid var(--line);border-radius:999px;color:#fff;padding:12px 16px}
+.chat-f button{background:var(--accent);border:0;color:var(--ink);border-radius:999px;padding:0 20px;font-weight:800;cursor:pointer;transition:background .2s}.chat-f button:hover{background:var(--accent2)}
+.chips button:hover{border-color:var(--accent);color:var(--accent2)}nav a:hover{color:var(--accent2)}.card{transition:border-color .25s,transform .25s}.card:hover{border-color:var(--accent);transform:translateY(-3px)}
 @media(max-width:860px){.giant{font-size:15.5vw;white-space:normal}.hero-grid,.split{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}nav .links{display:none}.hero img{height:340px}.btn.ghost{margin-left:0;margin-top:10px}}
 </style></head><body>
 <nav><div class="wrap"><div class="logo">OXYGEN <span>GYM</span></div><div class="links"><a href="#programs">Programs</a><a href="#plans">Plans</a><a href="#trainer">Trainer</a><a href="#faq">FAQ</a><a href="admin/">Admin Demo</a></div><a class="btn" style="padding:11px 22px" href="https://wa.me/923162128803">Join Now</a></div></nav>
@@ -68,11 +69,11 @@ footer{border-top:1px solid var(--line);padding:44px 0;color:var(--mut);font-siz
 <div class="stat"><b>6,000</b><span>PKR / month start</span></div>
 <div class="stat"><b>Block 1</b><span>Gulshan-e-Iqbal</span></div></div>
 </div></header>
-<section class="sec"><div class="wrap split reveal"><img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=1200&q=80" alt="Dark gym with blue lighting">
+<section class="sec"><div class="wrap split reveal"><img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=1200&q=80" alt="Dark premium gym training floor">
 <div><div class="kick">About Oxygen Gym</div><h2>Where dedication <em>meets results</em></h2>
 <p class="lead">Located at GPC 1, Block 1, Gulshan-e-Iqbal, Oxygen Gym is Karachi's destination for serious training. Fitness is not a luxury — it is a necessity. That is why the doors stay open 24/7: heavy iron, cable machines, cardio and free weights from 2.5kg to 50kg, whenever your schedule allows.</p>
 <p class="lead" style="margin-top:16px">Every membership includes 24/7 access, locker facilities and a free fitness assessment. No hidden fees.</p></div></div></section>
-<section class="sec" id="programs" style="background:#071021"><div class="wrap reveal">
+<section class="sec" id="programs" style="background:#0d0f08"><div class="wrap reveal">
 <div class="kick">Programs</div><h2>Train for <em>your goal</em></h2>
 <div class="grid3">
 <div class="card"><img src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&w=800&q=80" alt="Strength training"><div class="in"><h3>Strength</h3><p>Bench, racks and dumbbells up to 50kg. Progressive programs built around heavy compound lifts.</p></div></div>
@@ -87,7 +88,7 @@ footer{border-top:1px solid var(--line);padding:44px 0;color:var(--mut);font-siz
 <div class="card plan hot"><span class="tag">Most Popular</span><div class="price">PKR 15,000</div><p>per 3 months</p><ul><li>Everything in Monthly</li><li>2 personal training sessions</li><li>Nutrition guidance</li><li>Priority support</li></ul><a class="btn" href="https://wa.me/923162128803?text=I%20want%20the%20Quarterly%20plan%20(PKR%2015,000)">Join Quarterly ↗</a></div>
 <div class="card plan"><span class="tag">Best Value</span><div class="price">PKR 55,000</div><p>per year</p><ul><li>Everything in Quarterly</li><li>8 personal training sessions</li><li>Custom meal plan</li><li>Quarterly progress tracking</li><li>Exclusive member events</li></ul><a class="btn" href="https://wa.me/923162128803?text=I%20want%20the%20Yearly%20plan%20(PKR%2055,000)">Join Yearly ↗</a></div>
 </div></div></section>
-<section class="sec" id="trainer" style="background:#071021"><div class="wrap split reveal">
+<section class="sec" id="trainer" style="background:#0d0f08"><div class="wrap split reveal">
 <div><div class="kick">Personal Training</div><h2>Train with <em>Babar</em></h2>
 <p class="lead">Personal training at Oxygen Gym is led by trainer Babar — see his sessions on Instagram <b style="color:#fff">@oxygengymkarachi</b>. Quarterly members get 2 PT sessions included, yearly members get 8, with nutrition guidance and progress tracking.</p>
 <p class="lead" style="margin-top:16px">Not sure where to start? Your free fitness assessment comes with every plan.</p>
@@ -101,12 +102,12 @@ footer{border-top:1px solid var(--line);padding:44px 0;color:var(--mut);font-siz
 <details><summary>Can I visit before joining?</summary><p>Yes — message on WhatsApp +92 316 2128803 to arrange a free tour and fitness assessment.</p></details>
 <details><summary>Is personal training included?</summary><p>Quarterly includes 2 PT sessions, Yearly includes 8 PT sessions with a custom meal plan.</p></details>
 </div></section>
-<section class="sec" style="background:linear-gradient(90deg,#0d3f8f,#1e7bff)"><div class="wrap reveal" style="display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap">
+<section class="sec" style="background:linear-gradient(90deg,var(--accent),var(--accent2));color:var(--ink)"><div class="wrap reveal" style="display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap">
 <h2 style="margin:0">Ready to start<br>tonight?</h2>
-<a class="btn" style="background:#fff;color:#0d3f8f;box-shadow:none" href="https://wa.me/923162128803">WhatsApp +92 316 2128803 ↗</a></div></section>
+<a class="btn" style="background:var(--ink);color:#fff;box-shadow:none" href="https://wa.me/923162128803">WhatsApp +92 316 2128803 ↗</a></div></section>
 <footer><div class="wrap">
 <b style="color:#fff">OXYGEN GYM KARACHI</b> · GPC 1, Block 1, Gulshan-e-Iqbal, Karachi · Open 24/7 · +92 316 2128803 · Instagram @oxygengymkarachi<br>
-Demo concept redesign prepared by Umair Builds AI to show what is possible — not the official website. Prices and facts from oxygengym.fit. <a href="admin/" style="color:var(--cyan)">View admin panel demo →</a>
+Demo concept redesign prepared by Umair Builds AI to show what is possible — not the official website. Prices and facts from oxygengym.fit. <a href="admin/" style="color:var(--accent2)">View admin panel demo →</a>
 </div></footer>
 <button id="fab">💬 Ask Oxygen Assistant</button>
 <div id="chat"><div class="chat-h">Oxygen Gym Assistant<small>Fees, plans, timing — replies in seconds</small></div>

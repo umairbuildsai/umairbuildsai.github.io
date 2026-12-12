@@ -2,26 +2,26 @@
 <title>Oxygen Gym — Admin Panel Demo</title>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0}body{background:#05070d;color:#fff;font-family:Archivo,Arial,sans-serif}
-:root{--blue:#1e7bff;--cyan:#35c4ff;--panel:#0b101d;--line:#1c2740;--mut:#a9b4c8;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444}
+*{box-sizing:border-box;margin:0}body{background:#070806;color:#fff;font-family:Archivo,Arial,sans-serif}
+:root{--accent:#c6f135;--accent2:#e8ff8a;--deep:#5c730f;--panel:#11130d;--line:#2a2f1e;--mut:#b9bda9;--ink:#0a0b08;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444}
 .wrap{width:min(1240px,calc(100% - 36px));margin:auto;padding:34px 0 60px}
-h1{font-family:Anton,sans-serif;text-transform:uppercase;font-size:clamp(34px,5vw,58px)}h1 span{color:var(--blue)}
+h1{font-family:Anton,sans-serif;text-transform:uppercase;font-size:clamp(34px,5vw,58px)}h1 span{color:var(--accent)}
 .sub{color:var(--mut);margin:10px 0 30px}.demo{display:inline-block;background:#3b2f05;color:#fbbf24;border:1px solid #92600a;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
-.card b{font-family:Anton,sans-serif;font-size:38px;color:var(--cyan);display:block}.card span{color:var(--mut);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.card b{font-family:Anton,sans-serif;font-size:38px;color:var(--accent2);display:block}.card span{color:var(--mut);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;margin-bottom:22px}
 .panel h2{font-family:Anton,sans-serif;text-transform:uppercase;font-size:26px;margin-bottom:18px}
 .bars{display:flex;align-items:flex-end;gap:14px;height:180px}.bar{flex:1;text-align:center}
-.bar i{display:block;background:linear-gradient(180deg,var(--cyan),var(--blue));border-radius:8px 8px 0 0;margin-bottom:8px}
+.bar i{display:block;background:linear-gradient(180deg,var(--accent2),var(--accent));border-radius:8px 8px 0 0;margin-bottom:8px}
 .bar span{color:var(--mut);font-size:12px;font-weight:700}
 table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:var(--mut);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:10px 8px;border-bottom:1px solid var(--line)}
-td{padding:13px 8px;border-bottom:1px solid #141d31}
+td{padding:13px 8px;border-bottom:1px solid #1c2013}
 .pill{padding:4px 11px;border-radius:999px;font-size:11px;font-weight:800}.paid{background:rgba(34,197,94,.15);color:var(--ok)}.due{background:rgba(239,68,68,.15);color:var(--bad)}.soon{background:rgba(245,158,11,.15);color:var(--warn)}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-input,select{background:#05070d;border:1px solid var(--line);color:#fff;border-radius:10px;padding:12px 14px}
-button{background:var(--blue);border:0;color:#fff;border-radius:10px;padding:12px 20px;font-weight:800;cursor:pointer}
-#gate{position:fixed;inset:0;background:rgba(3,5,10,.94);display:grid;place-items:center;z-index:50}
+input,select{background:#070806;border:1px solid var(--line);color:#fff;border-radius:10px;padding:12px 14px}
+button{background:var(--accent);border:0;color:var(--ink);border-radius:10px;padding:12px 20px;font-weight:800;cursor:pointer;transition:background .2s,transform .2s}button:hover{background:var(--accent2);transform:translateY(-1px)}
+#gate{position:fixed;inset:0;background:rgba(4,5,3,.94);display:grid;place-items:center;z-index:50}
 .gate-box{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:38px;text-align:center;width:min(360px,calc(100vw - 36px))}
 .gate-box input{width:100%;text-align:center;font-size:22px;letter-spacing:.4em;margin:18px 0}
 @media(max-width:860px){.cards{grid-template-columns:1fr 1fr}.tbl{overflow-x:auto}}
@@ -48,7 +48,7 @@ button{background:var(--blue);border:0;color:#fff;border-radius:10px;padding:12p
 <button id="add">+ Add Member</button></div>
 <div class="tbl"><table><thead><tr><th>Member</th><th>Plan</th><th>Fees</th><th>Status</th><th>Expiry</th></tr></thead><tbody id="rows"></tbody></table></div>
 </div>
-<p class="sub"><a href="../" style="color:var(--cyan)">← Back to Oxygen Gym demo website</a> · Admin panel demo by Umair Builds AI</p>
+<p class="sub"><a href="../" style="color:var(--accent2)">← Back to Oxygen Gym demo website</a> · Admin panel demo by Umair Builds AI</p>
 </div>
 <script>
 let members=[
