@@ -421,6 +421,13 @@ p{color:var(--ink2)}
 .intro-role{bottom:4%}
 @media(max-width:640px){.intro-name{font-size:11.6vw}.intro-photo-wrap{margin-top:-8px}.intro-bgword .b1,.intro-bgword .b2{font-size:15.5vw}.intro-photo{width:min(270px,72vw)}.intro-role{bottom:1%}}
 
+
+/* hero services strip */
+.hero-services{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:22px auto 4px;max-width:900px}
+.hero-services span{border:1px solid var(--line2);border-radius:999px;padding:8px 14px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.hero-services span:first-child{background:var(--red);border-color:var(--red);color:#fff}
+@media(max-width:640px){.intro-name{font-size:11vw}.hero-services span{font-size:10px;padding:7px 11px}}
+
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -467,6 +474,7 @@ p{color:var(--ink2)}
         <a class="btn" href="#projects">View our work <span class="arr">↗</span></a>
         <a class="btn btn-ghost" href="#contact">Let's build your project</a>
       </div>
+      <div class="hero-services"><span>Agentic AI Agents</span><span>AI Receptionists</span><span>AI Calling Agents</span><span>Automation</span><span>Premium Websites</span><span>Admin Panels</span></div>
       <div class="intro-links">
         <a href="#about">Read my full intro ↓</a>
         <button type="button" id="heroAsstBtn">Talk to the AI assistant ↗</button>
@@ -514,9 +522,9 @@ p{color:var(--ink2)}
       </aside>
     </div>
     <div class="what-grid stagger">
-      <div class="what-cell"><span class="no">01</span><h3>Premium websites</h3><p>Fast, modern, mobile-perfect websites designed to make a small business look like the obvious choice in its area.</p></div>
+      <div class="what-cell"><span class="no">01</span><h3>Agentic AI agents</h3><p>Full custom agents that answer, qualify, book and follow up on their own — chat, WhatsApp, calendar and sheets connected.</p></div>
       <div class="what-cell"><span class="no">02</span><h3>AI assistants</h3><p>An assistant on your website that answers in seconds, qualifies budget and timing, and captures every lead — 24/7.</p></div>
-      <div class="what-cell"><span class="no">03</span><h3>AI receptionists</h3><p>Chat and voice agents that handle routine questions and bookings so no caller or visitor ever waits on hold.</p></div>
+      <div class="what-cell"><span class="no">03</span><h3>Premium websites</h3><p>Fast, modern, mobile-perfect websites designed to make a small business look like the obvious choice in its area.</p></div>
       <div class="what-cell"><span class="no">04</span><h3>Automation</h3><p>Reminders, follow-ups and enquiry routing that run themselves, so fewer customers slip through the cracks.</p></div>
       <div class="what-cell"><span class="no">05</span><h3>Admin panels</h3><p>Simple dashboards for orders, members, payments and daily work — built around how your business actually runs.</p></div>
       <div class="what-cell"><span class="no">06</span><h3>Growth support</h3><p>Lead generation, social media, Meta Ads and Telegram Ads to keep new enquiries coming after launch.</p></div>
@@ -567,13 +575,13 @@ p{color:var(--ink2)}
       <p class="lede">Everything an enquiry-driven business needs: faster answers, a fuller calendar, and staying visible.</p>
     </div>
     <div class="svc-list stagger">
-      <a class="svc-row" href="/services/website/"><span class="svc-no">01</span><div><h3>Modern Website</h3><p>A fast, modern website with proper online booking</p><div class="svc-tags"><span class="tag">Services, team & reviews</span><span class="tag">Perfect on every phone</span></div></div><div></div><span class="svc-arrow">↗</span></a>
-      <a class="svc-row" href="/services/website-ai-assistant/"><span class="svc-no">02</span><div><h3>Website + AI Assistant</h3><p>A website plus an AI assistant that answers every enquiry</p><div class="svc-tags"><span class="tag">Answers in seconds, day and night</span><span class="tag">Books appointments for you</span></div></div><div></div><span class="svc-arrow">↗</span></a>
-      <a class="svc-row" href="/services/ai-receptionist/"><span class="svc-no">03</span><div><h3>AI Receptionist</h3><p>Answers customer questions around the clock</p><div class="svc-tags"><span class="tag">Books appointments into your schedule</span><span class="tag">No caller ever waits on hold</span></div></div><div></div><span class="svc-arrow">↗</span></a>
-      <a class="svc-row" href="/services/ai-calling-agent/"><span class="svc-no">04</span><div><h3>AI Calling Agent</h3><p>Calls customers back and confirms their appointments</p><div class="svc-tags"><span class="tag">Answers routine questions over the phone</span></div></div><div></div><span class="svc-arrow">↗</span></a>
-      <a class="svc-row" href="/services/custom-ai-agent/"><span class="svc-no">05</span><div><h3>Full Custom AI Agent</h3><p>A complete autonomous agent — chat, WhatsApp, calendar, sheets</p><div class="svc-tags"><span class="tag">Your whole enquiry flow, automated</span></div></div><div></div><span class="svc-arrow">↗</span></a>
-      <a class="svc-row" href="/services/ai-chatbot/"><span class="svc-no">06</span><div><h3>AI Chatbot</h3><p>Instant answers on your website, leads captured day and night</p><div class="svc-tags"><span class="tag">Visitors get answers, not silence</span></div></div><div></div><span class="svc-arrow">↗</span></a>
-      <a class="svc-row" href="/services/automation/"><span class="svc-no">07</span><div><h3>Automation &amp; Reminders</h3><p>Automatic reminders, so fewer customers miss appointments</p><div class="svc-tags"><span class="tag">Follow-ups with people who never booked</span></div></div><div></div><span class="svc-arrow">↗</span></a>
+      <a class="svc-row" href="/services/custom-ai-agent/"><span class="svc-no">01</span><div><h3>Agentic AI Agent — Full Custom</h3><p>A complete autonomous agent — chat, WhatsApp, calendar, sheets</p><div class="svc-tags"><span class="tag">Your whole enquiry flow, automated</span></div></div><div></div><span class="svc-arrow">↗</span></a>
+      <a class="svc-row" href="/services/ai-receptionist/"><span class="svc-no">02</span><div><h3>AI Receptionist</h3><p>Answers customer questions around the clock</p><div class="svc-tags"><span class="tag">Books appointments into your schedule</span><span class="tag">No caller ever waits on hold</span></div></div><div></div><span class="svc-arrow">↗</span></a>
+      <a class="svc-row" href="/services/ai-calling-agent/"><span class="svc-no">03</span><div><h3>AI Calling Agent</h3><p>Calls customers back and confirms their appointments</p><div class="svc-tags"><span class="tag">Answers routine questions over the phone</span></div></div><div></div><span class="svc-arrow">↗</span></a>
+      <a class="svc-row" href="/services/ai-chatbot/"><span class="svc-no">04</span><div><h3>AI Chatbot</h3><p>Instant answers on your website, leads captured day and night</p><div class="svc-tags"><span class="tag">Visitors get answers, not silence</span></div></div><div></div><span class="svc-arrow">↗</span></a>
+      <a class="svc-row" href="/services/automation/"><span class="svc-no">05</span><div><h3>Automation &amp; Reminders</h3><p>Automatic reminders, so fewer customers miss appointments</p><div class="svc-tags"><span class="tag">Follow-ups with people who never booked</span></div></div><div></div><span class="svc-arrow">↗</span></a>
+      <a class="svc-row" href="/services/website-ai-assistant/"><span class="svc-no">06</span><div><h3>Website + AI Assistant</h3><p>A website plus an AI assistant that answers every enquiry</p><div class="svc-tags"><span class="tag">Answers in seconds, day and night</span><span class="tag">Books appointments for you</span></div></div><div></div><span class="svc-arrow">↗</span></a>
+      <a class="svc-row" href="/services/website/"><span class="svc-no">07</span><div><h3>Modern Website</h3><p>A fast, modern website with proper online booking</p><div class="svc-tags"><span class="tag">Services, team & reviews</span><span class="tag">Perfect on every phone</span></div></div><div></div><span class="svc-arrow">↗</span></a>
       <a class="svc-row" href="/services/admin-panel/"><span class="svc-no">08</span><div><h3>Admin Panel / Dashboard</h3><p>Orders, members, payments and profit — all in one place</p><div class="svc-tags"><span class="tag">Your money hisaab, always clear</span></div></div><div></div><span class="svc-arrow">↗</span></a>
       <a class="svc-row" href="/services/booking-system/"><span class="svc-no">09</span><div><h3>Booking System Setup</h3><p>Customers book in seconds, straight into your calendar</p><div class="svc-tags"><span class="tag">No double-bookings</span></div></div><div></div><span class="svc-arrow">↗</span></a>
       <a class="svc-row" href="/services/lead-generation/"><span class="svc-no">10</span><div><h3>Lead Generation</h3><p>New qualified customers, found and followed up for you</p><div class="svc-tags"><span class="tag">A pipeline that never runs dry</span></div></div><div></div><span class="svc-arrow">↗</span></a>
