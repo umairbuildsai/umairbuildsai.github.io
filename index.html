@@ -433,6 +433,9 @@ p{color:var(--ink2)}
 .reel-photo{width:min(400px,80vw);height:auto;filter:drop-shadow(0 30px 50px rgba(0,0,0,.8)) drop-shadow(0 0 34px rgba(225,6,0,.28));animation:introZoom 8s ease-in-out infinite alternate,introFade 1s .3s both}
 .chip{position:absolute;z-index:5;background:rgba(20,20,22,.92);border:1px solid var(--line2);border-radius:8px;padding:7px 12px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.5);animation:chipFloat 5s ease-in-out infinite alternate}
 .chip.red{background:var(--red);border-color:var(--red)}
+a.chip{text-decoration:none;cursor:pointer;transition:border-color .2s,box-shadow .2s,background .2s}
+a.chip:hover,a.chip:focus-visible{border-color:var(--red);box-shadow:0 12px 34px rgba(225,6,0,.45);outline:none}
+a.chip.red:hover,a.chip.red:focus-visible{background:#ff1a12;border-color:#ff1a12}
 .chip.c1{top:16%;left:2%}.chip.c2{top:34%;right:0;animation-delay:.7s}.chip.c3{bottom:30%;left:0;animation-delay:1.2s}.chip.c4{bottom:12%;right:4%;animation-delay:.4s}.chip.c5{top:6%;right:14%;animation-delay:1.6s}
 @keyframes chipFloat{from{transform:translateY(-5px)}to{transform:translateY(7px)}}
 .reel-world{display:flex;gap:14px;align-items:center;margin-top:26px;font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
@@ -537,13 +540,13 @@ p{color:var(--ink2)}
         <div class="reel-world"><i></i><span>Working with clients all over the world</span></div>
       </div>
       <div class="reel-photo-wrap">
-        <span class="chip red c1">n8n Agents</span>
-        <span class="chip c2">Voice Agents</span>
-        <span class="chip c3">AI Receptionist</span>
-        <span class="chip c4">Automation</span>
-        <span class="chip c5">WhatsApp Agents</span>
-        <span class="chip red" style="bottom:2%;left:6%;animation-delay:.9s">Mobile Apps</span>
-        <span class="chip" style="top:52%;right:2%;animation-delay:1.1s">Backend &amp; APIs</span>
+        <a class="chip red c1" href="/services/custom-ai-agent/" aria-label="n8n Agents service">n8n Agents ↗</a>
+        <a class="chip c2" href="/services/ai-calling-agent/" aria-label="Voice Agents service">Voice Agents ↗</a>
+        <a class="chip c3" href="/services/ai-receptionist/" aria-label="AI Receptionist service">AI Receptionist ↗</a>
+        <a class="chip c4" href="/services/automation/" aria-label="Automation service">Automation ↗</a>
+        <a class="chip c5" href="/services/custom-ai-agent/" aria-label="WhatsApp Agents service">WhatsApp Agents ↗</a>
+        <a class="chip red" style="bottom:2%;left:6%;animation-delay:.9s" href="/services/mobile-apps/" aria-label="Mobile Apps service">Mobile Apps ↗</a>
+        <a class="chip" style="top:52%;right:2%;animation-delay:1.1s" href="/services/backend-apis/" aria-label="Backend and APIs service">Backend &amp; APIs ↗</a>
         <img class="reel-photo" src="/umair-zaheer.webp" alt="Umair Zaheer, AI Engineer and Agent Builder" width="800" height="1088" fetchpriority="high">
       </div>
     </div>
