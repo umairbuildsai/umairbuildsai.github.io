@@ -479,6 +479,32 @@ p{color:var(--ink2)}
   #contact{padding-bottom:190px}
   .site-footer{padding-bottom:120px}
 }
+
+/* ---------- identity statement + demos showcase (approved 12 Dec 2026) ---------- */
+.stmt-sec{padding:100px 0 30px;text-align:center}
+.stmt-sec h2{font-size:clamp(2.6rem,8vw,7rem);line-height:1.02}
+.stmt-sec .w{color:#3A3A40;transition:color .5s var(--ease)}
+.stmt-sec.lit .w{color:var(--ink)}
+.stmt-sec .w.red{color:#5A0A08}
+.stmt-sec.lit .w.red{color:var(--red)}
+.show-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.show-card{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel);text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .25s var(--ease),border-color .25s}
+.show-card:hover{transform:translateY(-4px);border-color:var(--red)}
+.show-card img{width:100%;height:220px;object-fit:cover;display:block}
+.show-card.big{grid-column:span 2}
+.show-card.big img{height:300px}
+.show-card.logo-card img{object-fit:contain;background:#0E0E10;padding:34px}
+.show-in{padding:22px;display:flex;flex-direction:column;flex:1}
+.show-tag{color:var(--red-soft);font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+.show-card h3{font-size:1.55rem;margin:10px 0 8px}
+.show-card p{font-size:15px;margin:0;flex:1}
+.show-try{display:inline-block;margin-top:16px;font-weight:800;color:#fff;border-bottom:3px solid var(--red);padding-bottom:3px;align-self:flex-start}
+.wave{height:220px;display:flex;align-items:center;justify-content:center;gap:6px;background:radial-gradient(circle at 50% 50%,rgba(225,6,0,.22),#0E0E10 70%)}
+.wave i{width:7px;border-radius:99px;background:var(--red);animation:wavePulse 1.6s ease-in-out infinite alternate}
+@keyframes wavePulse{from{transform:scaleY(.55)}to{transform:scaleY(1)}}
+@media(max-width:900px){.show-grid{grid-template-columns:1fr 1fr}.show-card.big{grid-column:span 2}}
+@media(max-width:600px){.show-grid{grid-template-columns:1fr}.show-card.big{grid-column:span 1}.stmt-sec{padding:70px 0 10px}}
+@media(prefers-reduced-motion:reduce){.stmt-sec .w{color:var(--ink)}.stmt-sec .w.red{color:var(--red)}.wave i{animation:none}}
 </style>
 </head>
 <body>
@@ -541,6 +567,14 @@ p{color:var(--ink2)}
         <div class="stat"><div class="num"><span class="count" data-target="8">8</span></div><p>Live projects to explore</p></div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ============ IDENTITY STATEMENT ============ -->
+<section class="stmt-sec" id="statement">
+  <div class="wrap">
+    <span class="kicker" style="justify-content:center">Umair Builds AI</span>
+    <h2 style="margin-top:22px"><span class="w">NOT</span> <span class="w">JUST</span> <span class="w">CODE.</span><br><span class="w">AGENTS</span> <span class="w">THAT</span> <span class="w red">SHIP.</span><br><span class="w">BUILT</span> <span class="w">FAST.</span> <span class="w">LIVE</span> <span class="w">REAL.</span></h2>
   </div>
 </section>
 
@@ -777,19 +811,20 @@ p{color:var(--ink2)}
 <section class="section" id="projects">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="kicker">Projects</span>
-      <h2>Recent <em>work.</em></h2>
+      <span class="kicker">Live demos</span>
+      <h2>Don't take my word. <em>Try the work.</em></h2>
       <p class="lede">Live builds — open one and try it yourself.</p>
     </div>
-    <div class="proj-list stagger">
-      <a class="proj-row" href="https://umairbuildsai.github.io/marsh-parsons/" target="_blank" rel="noopener"><span class="proj-num">01</span><span class="proj-thumb"><img src="/listing-1.webp" alt="Marsh &amp; Parsons property listing" loading="lazy"></span><div><div class="proj-tag">Estate agency website</div><h3>Marsh &amp; Parsons — London</h3><p>A complete rebuild for a London estate agency — 1,368 real listings, live search, and a viewing enquiry flow.</p></div><span class="proj-arrow">↗</span></a>
-      <a class="proj-row" href="https://umairbuildsai.github.io/dental/" target="_blank" rel="noopener"><span class="proj-num">02</span><span class="proj-thumb"><img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="BrightSmile Dental Studio patient smile" loading="lazy"></span><div><div class="proj-tag">Dental practice demo</div><h3>BrightSmile Dental Studio</h3><p>A dental practice site with an AI assistant that books appointments, answers questions and sends confirmations — day and night.</p></div><span class="proj-arrow">↗</span></a>
-      <a class="proj-row" href="https://umairbuildsai.github.io/lumiere/" target="_blank" rel="noopener"><span class="proj-num">03</span><span class="proj-thumb"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Lumière Nail Atelier manicure" loading="lazy"></span><div><div class="proj-tag">Nail salon demo</div><h3>Lumière Nail Atelier</h3><p>A premium nail salon sample with a working AI assistant and instant booking demo.</p></div><span class="proj-arrow">↗</span></a>
-      <a class="proj-row" href="https://umairbuildsai.github.io/brightgrades/" target="_blank" rel="noopener"><span class="proj-num">04</span><span class="proj-thumb"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="BrightGrades kids learning demo" loading="lazy"></span><div><div class="proj-tag">Kids learning demo</div><h3>BrightGrades — Kids Learning</h3><p>A kids' homework programme demo — focus timer, homework checklist, learning-style quiz and an AI homework helper for children, especially ADHD brains.</p></div><span class="proj-arrow">↗</span></a>
-      <a class="proj-row" href="https://umairbuildsai.github.io/oxygen-fitness/" target="_blank" rel="noopener"><span class="proj-num">05</span><span class="proj-thumb logo"><img src="/oxygen-fitness/icon.png" alt="The Oxygen Fitness Gym — official logo" loading="lazy"></span><div><div class="proj-tag">Gym website</div><h3>The Oxygen Fitness Gym</h3><p>A premium website for a gym in Defence Phase 5, Karachi — dark red theme, animated hero, class timetable, trainers and membership plans.</p></div><span class="proj-arrow">↗</span></a>
-      <a class="proj-row" href="https://umairbuildsai.github.io/salon/" target="_blank" rel="noopener"><span class="proj-num">06</span><span class="proj-thumb"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Glow Studio salon demo" loading="lazy"></span><div><div class="proj-tag">Salon website</div><h3>Glow Studio — Hair &amp; Beauty, Austin</h3><p>A luxury salon demo — services with prices, a price estimator, gallery, AI assistant chat and booking form.</p></div><span class="proj-arrow">↗</span></a>
-      <a class="proj-row" href="https://umairbuildsai.github.io/plumbing/" target="_blank" rel="noopener"><span class="proj-num">07</span><span class="proj-thumb"><img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="FlowRight Plumbing demo" loading="lazy"></span><div><div class="proj-tag">Plumbing website</div><h3>FlowRight Plumbing — Houston</h3><p>A plumbing demo — services with prices, an estimator, AI assistant chat and a booking form with confirmation.</p></div><span class="proj-arrow">↗</span></a>
-      <a class="proj-row" href="https://umairbuildsai.github.io/landscaping/" target="_blank" rel="noopener"><span class="proj-num">08</span><span class="proj-thumb"><img src="https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Evergreen Landscaping demo" loading="lazy"></span><div><div class="proj-tag">Landscaping website</div><h3>Evergreen Landscaping &amp; Design — Houston</h3><p>A landscaping demo — real photos, an interactive 3D garden, estimator, gallery, AI assistant chat and booking form.</p></div><span class="proj-arrow">↗</span></a>
+    <div class="show-grid stagger">
+      <a class="show-card big " href="https://umairbuildsai.github.io/marsh-parsons/" target="_blank" rel="noopener"><img src="/listing-1.webp" alt="Marsh &amp; Parsons property listing" loading="lazy"><div class="show-in"><div class="show-tag">Estate agency · London</div><h3>Marsh &amp; Parsons rebuild</h3><p>1,368 real property listings with search, valuation and an AI assistant that qualifies buyers.</p><span class="show-try">Try live demo ↗</span></div></a>
+      <a class="show-card  " href="https://umairbuildsai.github.io/dental/" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="BrightSmile Dental Studio patient smile" loading="lazy"><div class="show-in"><div class="show-tag">Dental clinic demo</div><h3>BrightSmile Dental Studio</h3><p>Booking plus an AI assistant that answers patients and books appointments day and night.</p><span class="show-try">Try live demo ↗</span></div></a>
+      <a class="show-card  " href="https://umairbuildsai.github.io/lumiere/" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Lumière Nail Atelier manicure" loading="lazy"><div class="show-in"><div class="show-tag">Nail salon demo</div><h3>Lumière Nail Atelier</h3><p>Premium nail salon with a working AI assistant and instant booking.</p><span class="show-try">Try live demo ↗</span></div></a>
+      <a class="show-card  " href="https://umairbuildsai.github.io/brightgrades/" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="BrightGrades kids learning demo" loading="lazy"><div class="show-in"><div class="show-tag">Kids learning demo</div><h3>BrightGrades — Kids Learning</h3><p>Homework programme with focus timer, checklist, quiz and an AI homework helper.</p><span class="show-try">Try live demo ↗</span></div></a>
+      <a class="show-card  logo-card" href="https://umairbuildsai.github.io/oxygen-fitness/" target="_blank" rel="noopener"><img src="/oxygen-fitness/icon.png" alt="The Oxygen Fitness Gym — official logo" loading="lazy"><div class="show-in"><div class="show-tag">Gym website</div><h3>The Oxygen Fitness Gym</h3><p>Premium gym website — class timetable, trainers and membership plans.</p><span class="show-try">Try live demo ↗</span></div></a>
+      <a class="show-card  " href="https://umairbuildsai.github.io/salon/" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Glow Studio salon demo" loading="lazy"><div class="show-in"><div class="show-tag">Salon demo · Austin</div><h3>Glow Studio — Hair &amp; Beauty</h3><p>Luxury salon with prices, estimator, gallery, AI chat and booking.</p><span class="show-try">Try live demo ↗</span></div></a>
+      <a class="show-card  " href="https://umairbuildsai.github.io/plumbing/" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="FlowRight Plumbing demo" loading="lazy"><div class="show-in"><div class="show-tag">Plumbing demo · Houston</div><h3>FlowRight Plumbing</h3><p>Services with prices, estimator, AI chat and booking with confirmation.</p><span class="show-try">Try live demo ↗</span></div></a>
+      <a class="show-card  " href="https://umairbuildsai.github.io/landscaping/" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Evergreen Landscaping demo" loading="lazy"><div class="show-in"><div class="show-tag">Landscaping demo · Houston</div><h3>Evergreen Landscaping &amp; Design</h3><p>Real photos, interactive 3D garden, estimator, AI chat and booking.</p><span class="show-try">Try live demo ↗</span></div></a>
+      <a class="show-card" href="#contact"><div class="wave" aria-hidden="true"><i style="height:34px;animation-delay:0.00s"></i><i style="height:58px;animation-delay:0.09s"></i><i style="height:86px;animation-delay:0.18s"></i><i style="height:120px;animation-delay:0.27s"></i><i style="height:70px;animation-delay:0.36s"></i><i style="height:140px;animation-delay:0.45s"></i><i style="height:96px;animation-delay:0.54s"></i><i style="height:52px;animation-delay:0.63s"></i><i style="height:110px;animation-delay:0.72s"></i><i style="height:76px;animation-delay:0.81s"></i><i style="height:44px;animation-delay:0.90s"></i><i style="height:92px;animation-delay:0.99s"></i><i style="height:64px;animation-delay:1.08s"></i><i style="height:38px;animation-delay:1.17s"></i></div><div class="show-in"><div class="show-tag">Voice agent demo</div><h3>Sophie — AI Receptionist</h3><p>Answers calls, qualifies buyers and books viewings with a natural voice.</p><span class="show-try">Ask for the voice demo ↗</span></div></a>
     </div>
   </div>
 </section>
@@ -1241,6 +1276,12 @@ p{color:var(--ink2)}
   }
   form.addEventListener("submit", e => { e.preventDefault(); handleUser(input.value); });
 })();
+</script>
+<script>
+(function(){var s=document.getElementById('statement');if(!s)return;
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){s.classList.add('lit');return;}
+var ws=s.querySelectorAll('.w');ws.forEach(function(w,i){w.style.transitionDelay=(i*0.14)+'s';});
+new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){s.classList.add('lit');o.disconnect();}});},{threshold:.35}).observe(s);})();
 </script>
 </body>
 </html>
