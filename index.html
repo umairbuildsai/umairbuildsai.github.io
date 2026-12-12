@@ -455,6 +455,30 @@ p{color:var(--ink2)}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .js-ready .reveal,.js-ready .stagger>*{opacity:1;transform:none}
 }
+
+/* ---------- conversion (approved 12 Dec 2026) ---------- */
+.conv-sec{padding:90px 0;border-top:1px solid var(--line)}
+.conv-sec h2{font-size:clamp(2.4rem,5.6vw,4.9rem);margin:18px 0 16px;max-width:980px}
+.conv-sec h2 em{font-style:normal;color:var(--red)}
+.conv-copy{font-size:17px;line-height:1.65;max-width:680px;margin:0}
+.conv-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.conv-actions .btn{border-radius:999px;padding:0 30px}
+.conv-proof{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.conv-proof span{border:1px solid var(--line2);border-radius:999px;padding:9px 16px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.conv-proof b{color:var(--red-soft)}
+.cta-band-wrap{padding:0 0 90px;background:var(--bg)}
+.cta-band{background:linear-gradient(90deg,var(--red),#7A0200);border-radius:20px;padding:38px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta-band h3{font-size:clamp(1.7rem,3.6vw,2.8rem);margin:0;color:#fff}
+.cta-band a{background:#fff;color:#111;text-decoration:none;font-weight:800;padding:15px 26px;border-radius:999px;white-space:nowrap;transition:transform .2s var(--ease)}
+.cta-band a:hover{transform:translateY(-2px)}
+@media(max-width:640px){
+  .conv-sec{padding:64px 0}
+  .cta-band-wrap{padding-bottom:64px}
+  .cta-band{padding:28px 24px}
+  /* keep contact footnote clear of the floating assistant pill */
+  #contact{padding-bottom:190px}
+  .site-footer{padding-bottom:120px}
+}
 </style>
 </head>
 <body>
@@ -516,6 +540,25 @@ p{color:var(--ink2)}
         <div class="stat"><div class="num"><span class="count" data-target="1368" data-comma="1">1,368</span></div><p>Real listings, M&amp;P rebuild</p></div>
         <div class="stat"><div class="num"><span class="count" data-target="8">8</span></div><p>Live projects to explore</p></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONVERSION ============ -->
+<section class="conv-sec" id="conversion">
+  <div class="wrap reveal">
+    <span class="kicker">Why speed wins</span>
+    <h2>Your next customer is <em>messaging someone</em> right now.</h2>
+    <p class="conv-copy">Make sure it's you. An AI agent answers in seconds, asks budget and timing, and sends you only serious enquiries.</p>
+    <div class="conv-actions">
+      <a class="btn" href="#contact">Get my AI agent <span class="arr">↗</span></a>
+      <a class="btn btn-ghost" href="https://wa.me/923290955410" target="_blank" rel="noopener">WhatsApp Umair</a>
+    </div>
+    <div class="conv-proof">
+      <span><b>8</b> live demos — try them</span>
+      <span><b>24/7</b> answering</span>
+      <span><b>&lt;5s</b> reply time</span>
+      <span>Working worldwide</span>
     </div>
   </div>
 </section>
@@ -750,6 +793,16 @@ p{color:var(--ink2)}
     </div>
   </div>
 </section>
+
+<!-- ============ CTA BAND ============ -->
+<div class="cta-band-wrap">
+  <div class="wrap reveal">
+    <div class="cta-band">
+      <h3>Ready to stop losing enquiries?</h3>
+      <a href="#contact">Start your project ↗</a>
+    </div>
+  </div>
+</div>
 
 <!-- ============ CONTACT ============ -->
 <section class="section" id="contact" style="background:var(--bg2);border-top:1px solid var(--line)">
