@@ -412,9 +412,9 @@ p{color:var(--ink2)}
 
 /* hero services strip */
 .hero-services{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:22px auto 4px;max-width:900px}
-.hero-services span{border:1px solid var(--line2);border-radius:999px;padding:8px 14px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
-.hero-services span:first-child{background:var(--red);border-color:var(--red);color:#fff}
-@media(max-width:640px){.intro-name{font-size:11vw}.hero-services span{font-size:10px;padding:7px 11px}}
+.hero-services a{border:1px solid var(--line2);border-radius:999px;padding:8px 14px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);text-decoration:none;transition:background .2s,color .2s,border-color .2s,transform .2s}.hero-services a:hover{background:var(--red);border-color:var(--red);color:#fff;transform:translateY(-2px)}
+.hero-services a:first-child{background:var(--red);border-color:var(--red);color:#fff}
+@media(max-width:640px){.intro-name{font-size:11vw}.hero-services a{font-size:10px;padding:7px 11px}}
 
 
 /* hero v3: reel layout - left intro, giant word behind, skill chips */
@@ -546,7 +546,7 @@ p{color:var(--ink2)}
         <img class="reel-photo" src="/umair-zaheer.webp" alt="Umair Zaheer, AI Engineer and Agent Builder" width="800" height="1088" fetchpriority="high">
       </div>
     </div>
-    <div class="hero-services"><span>Voice Agents</span><span>AI Receptionists</span><span>Calling Agents</span><span>WhatsApp Agents</span><span>Chat Agents</span><span>Booking Agents</span><span>Lead Generation Agents</span><span>Support Agents</span><span>Automation Agents</span><span>Mobile Apps</span><span>Backend &amp; APIs</span><span>Databases</span><span>Premium Websites</span><span>Admin Panels</span></div>
+    <div class="hero-services"><a href="/services/ai-calling-agent/">Voice Agents</a><a href="/services/ai-receptionist/">AI Receptionists</a><a href="/services/ai-calling-agent/">Calling Agents</a><a href="/services/custom-ai-agent/">WhatsApp Agents</a><a href="/services/ai-chatbot/">Chat Agents</a><a href="/services/booking-system/">Booking Agents</a><a href="/services/lead-generation/">Lead Generation Agents</a><a href="/services/custom-ai-agent/">Support Agents</a><a href="/services/automation/">Automation Agents</a><a href="/services/mobile-apps/">Mobile Apps</a><a href="/services/backend-apis/">Backend &amp; APIs</a><a href="/services/backend-apis/">Databases</a><a href="/services/website/">Premium Websites</a><a href="/services/admin-panel/">Admin Panels</a></div>
     <div class="stats reveal">
       <div class="stats-grid stagger">
         <div class="stat"><div class="num"><span class="count" data-target="24" data-suffix="/7">24/7</span></div><p>Agent availability</p></div>
