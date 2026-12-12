@@ -422,7 +422,7 @@ p{color:var(--ink2)}
 .reel-giant{position:absolute;top:52px;left:50%;transform:translateX(-50%);font-family:var(--font-display);font-size:clamp(80px,15.5vw,235px);line-height:.9;white-space:nowrap;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px rgba(225,6,0,.75);z-index:0;pointer-events:none;animation:introFade 1.1s .1s both}
 .reel-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;padding-top:clamp(70px,11vw,150px)}
 .reel-hello{font-size:15px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--ink2)}
-.reel-name{font-family:var(--font-display);font-size:clamp(58px,7.6vw,118px);line-height:.95;text-transform:uppercase;margin:10px 0 14px}
+.reel-name{font-weight:400;font-family:var(--font-display);font-size:clamp(58px,7.6vw,118px);line-height:.95;text-transform:uppercase;margin:10px 0 14px}
 .reel-name .n2{color:var(--red)}
 .reel-role{font-family:var(--font-display);font-size:clamp(24px,3vw,42px);line-height:1.08;text-transform:uppercase;color:#fff}
 .reel-role em{font-style:normal;color:var(--red)}
@@ -508,7 +508,7 @@ p{color:var(--ink2)}
       <a href="#how">How it works</a>
       <a href="#faq">FAQ</a>
       <a href="#projects">Projects</a>
-      <a class="btn" style="min-height:44px;padding:0 18px" href="#contact">Book a free demo</a>
+      <a class="btn" style="min-height:44px;padding:0 18px" href="#contact">Get a free demo</a>
     </nav>
   </div>
 </header>
@@ -522,12 +522,12 @@ p{color:var(--ink2)}
     <div class="reel-grid">
       <div>
         <div class="reel-hello">Hello, I'm</div>
-        <div class="reel-name"><span class="n1">Umair</span> <span class="n2">Zaheer</span></div>
+        <h1 class="reel-name" aria-label="Umair Zaheer — AI Engineer and Agent Builder"><span class="n1">Umair</span> <span class="n2">Zaheer</span></h1>
         <div class="reel-role">AI Engineer <em>&amp; Agent Builder</em></div>
         <p class="reel-copy">I have already built <strong>every type of AI agent myself on n8n</strong> — voice agents, AI receptionists, calling agents, WhatsApp and chat agents, booking agents, lead-generation agents and full automation systems — <strong>and I build mobile apps and backends too</strong> — APIs, databases and the systems behind the app. Now I build them for businesses, so every enquiry is answered in seconds, qualified, and booked — day and night.</p>
         <div class="intro-cta" style="justify-content:flex-start">
-          <a class="btn" href="#projects">View our work <span class="arr">↗</span></a>
-          <a class="btn btn-ghost" href="#contact">Let's build your project</a>
+          <a class="btn" href="#contact">Let's build your project <span class="arr">↗</span></a>
+          <a class="btn btn-ghost" href="#projects">View our work</a>
         </div>
         <div class="intro-links" style="justify-content:flex-start">
           <a href="#about">Read my full intro ↓</a>
@@ -594,11 +594,9 @@ p{color:var(--ink2)}
     </div>
     <div class="about-grid">
       <div class="about-copy reveal">
-        <p><strong>I'm the founder of Umair Builds AI.</strong> I help estate agents, clinics, builders, gyms and service businesses turn their website from a silent brochure into their hardest-working employee — one that replies to every visitor in seconds, asks the right questions, and sends you only the enquiries worth your time.</p>
-        <p>Here is the problem I kept seeing: a business spends money to get visitors, then loses them because nobody replied fast enough. The customer does not wait until morning. They message the next business on Google — the one that answered first. <strong>Speed is not a nice extra. Speed is the sale.</strong></p>
-        <p>So my main work is building <strong>agentic AI agents</strong> — autonomous agents trained on your business that answer questions day and night, ask about budget and timing first, capture names and contact details, book appointments and follow up on their own, while your team is busy, asleep, or closed for the weekend. And when you need one, I build the <strong>premium, fast website</strong> around it, so your business looks as good as it actually is.</p>
-        <p>I work directly with every client. When you message Umair Builds AI, you are talking to the person who will build your project — no account managers, no hand-offs, no disappearing after payment. We discuss everything in writing first, you see the work live before it goes on your business, and nothing launches until you have checked it yourself.</p>
-        <p>Explore the live projects below — a London estate agency rebuild carrying 1,368 real property listings, dental, salon, plumbing, landscaping, gym and kids-learning websites, each with its own working AI assistant. That is the standard your project gets: <strong>built properly, checked on desktop and mobile, and made to win enquiries.</strong></p>
+        <p><strong>I'm the founder of Umair Builds AI.</strong> I build AI agents of every type — voice, receptionist, calling, WhatsApp, booking, lead-generation and full automation — plus mobile apps, backends and premium websites for estate agents, clinics, builders, gyms and service businesses, all over the world.</p>
+        <p>The problem I kept seeing: a business pays to get visitors, then loses them because nobody replied fast enough. The customer messages the next business on Google — the one that answered first. <strong>Speed is not a nice extra. Speed is the sale.</strong> So my agents answer in seconds, ask budget and timing first, capture contact details, book appointments and follow up on their own — while your team is busy, asleep, or closed.</p>
+        <p>You work directly with me, the person building your project — no account managers, no hand-offs. Everything is discussed in writing first, and you check the work live on desktop and mobile before it launches. The 8 live demos below, including a London estate agency rebuild with 1,368 real listings, are the standard your project gets.</p>
         <div class="about-sign">Umair Zaheer<span>Founder · Umair Builds AI</span></div>
       </div>
       <aside class="about-card reveal">
@@ -626,20 +624,6 @@ p{color:var(--ink2)}
   </div>
 </section>
 
-<!-- ============ PROBLEM ============ -->
-<section class="section" id="problem">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="kicker">The problem</span>
-      <h2>Your team can't reply to <em>every enquiry.</em> Customers notice — and move on.</h2>
-    </div>
-    <div class="prob-list stagger">
-      <div class="prob-row"><span class="prob-num">01</span><h3>Missed calls, missed customers</h3><p>When your team is busy or the office is closed, customers simply call the next business on Google.</p></div>
-      <div class="prob-row"><span class="prob-num">02</span><h3>Booking takes too long</h3><p>Customers want to book in seconds. A form that only tells them to wait sends them somewhere else.</p></div>
-      <div class="prob-row"><span class="prob-num">03</span><h3>An outdated website costs trust</h3><p>Your website is your first impression. If it looks old, customers assume the business is old too.</p></div>
-    </div>
-  </div>
-</section>
 
 <!-- ============ WHAT THE AGENT DOES ============ -->
 <section class="section" id="what" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
@@ -652,10 +636,8 @@ p{color:var(--ink2)}
     <div class="feat-list stagger">
       <article class="feat-item"><span class="feat-ico">↯</span><div><h3>Instant replies, day and night</h3><p>At 9 pm, on Sundays, on bank holidays — the agent replies in seconds, so a hot lead never cools off while waiting for office hours.</p></div></article>
       <article class="feat-item"><span class="feat-ico">⌁</span><div><h3>Sorts serious buyers from browsers</h3><p>Budget, location, timing, intent — the agent asks the right questions in a natural chat and separates serious buyers from time-wasters.</p></div></article>
-      <article class="feat-item"><span class="feat-ico">▦</span><div><h3>Books directly into your diary</h3><p>Viewings, consultations and appointments are offered from your real availability and confirmed on the spot — no email back-and-forth.</p></div></article>
-      <article class="feat-item"><span class="feat-ico">▤</span><div><h3>Every lead saved, neatly organised</h3><p>Each conversation is saved — name, contact details, what they want, how qualified they are — in a sheet or CRM your team can use.</p></div></article>
-      <article class="feat-item"><span class="feat-ico">✓</span><div><h3>Confirmations sent automatically</h3><p>Customers receive instant booking confirmation, plus a reminder before the appointment — fewer no-shows, less admin for you.</p></div></article>
-      <article class="feat-item"><span class="feat-ico">◎</span><div><h3>Your voice, on your channels</h3><p>The agent learns your business — your listings, services, prices and tone of voice — and works on your website, WhatsApp and anywhere customers message you.</p></div></article>
+      <article class="feat-item"><span class="feat-ico">▦</span><div><h3>Books directly into your diary</h3><p>Viewings, consultations and appointments are offered from your real availability, confirmed on the spot, with an automatic reminder before — fewer no-shows, no email back-and-forth.</p></div></article>
+      <article class="feat-item"><span class="feat-ico">▤</span><div><h3>Every lead saved, neatly organised</h3><p>Each conversation is saved — name, contact details, what they want, how qualified they are — in a sheet or CRM, in your business's own voice and prices.</p></div></article>
     </div>
   </div>
 </section>
@@ -689,14 +671,6 @@ p{color:var(--ink2)}
   </div>
 </section>
 
-<!-- ============ STATEMENT ============ -->
-<section class="statement">
-  <div class="wrap reveal">
-    <div class="dash"></div>
-    <h2>Not just websites.<br><em>Websites that win clients.</em></h2>
-    <h2 style="margin-top:26px">Not just an agent.<br><em>An agent that books appointments.</em></h2>
-  </div>
-</section>
 
 <!-- ============ HOW IT WORKS ============ -->
 <section class="section" id="how">
@@ -1036,6 +1010,9 @@ p{color:var(--ink2)}
   const msgs = $("#asstMsgs"), typing = $("#asstTyping"), chipsBox = $("#asstChips");
   const form = $("#asstForm"), input = $("#asstInput");
   let greeted = false, busy = false, teaserShown = false, teaserClosed = false;
+  const TEASER_KEY = "ubai_teaser_seen_v1";
+  try { if (localStorage.getItem(TEASER_KEY)) teaserClosed = true; } catch(e) {}
+  const markTeaserSeen = () => { teaserClosed = true; try { localStorage.setItem(TEASER_KEY, "1"); } catch(e) {} };
   let state = { stage:"need", service:null, scope:"", budget:null, name:"", email:"" };
 
   const linkify = t => esc(t).replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')
@@ -1063,7 +1040,7 @@ p{color:var(--ink2)}
   }
   function openPanel(){
     panel.classList.add("open");
-    teaser.classList.remove("show");
+    teaser.classList.remove("show"); markTeaserSeen();
     if (!greeted) {
       greeted = true;
       addMsg("Hi! I'm Umair's AI assistant. I help with AI agents of every type, mobile apps, backend & APIs, websites, lead generation, marketing and more. What do you need?", "agent");
@@ -1079,10 +1056,21 @@ p{color:var(--ink2)}
   function closePanel(){ panel.classList.remove("open"); }
   fab.addEventListener("click", () => panel.classList.contains("open") ? closePanel() : openPanel());
   $("#asstClose").addEventListener("click", closePanel);
-  $("#teaserClose").addEventListener("click", e => { e.stopPropagation(); teaser.classList.remove("show"); teaserClosed = true; });
+  $("#teaserClose").addEventListener("click", e => { e.stopPropagation(); teaser.classList.remove("show"); markTeaserSeen(); });
   teaser.addEventListener("click", openPanel);
   const _hab = $("#heroAsstBtn"); if (_hab) _hab.addEventListener("click", openPanel);
-  setTimeout(() => { if (!teaserClosed && !panel.classList.contains("open")) { teaser.classList.add("show"); teaserShown = true; } }, 2600);
+  setTimeout(() => {
+    if (teaserClosed || panel.classList.contains("open")) return;
+    const contact = document.getElementById("contact");
+    if (contact) { const r = contact.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) return; }
+    if (location.hash === "#contact") return;
+    teaser.classList.add("show"); teaserShown = true;
+  }, 2600);
+  addEventListener("scroll", () => {
+    if (!teaser.classList.contains("show")) return;
+    const contact = document.getElementById("contact");
+    if (contact) { const r = contact.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) teaser.classList.remove("show"); }
+  }, { passive: true });
 
   const findService = text => {
     const low = text.toLowerCase();
