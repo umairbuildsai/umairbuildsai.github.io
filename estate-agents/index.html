@@ -194,7 +194,8 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px}
   .try-panel{padding:26px 22px 22px}
   .hero-actions .btn{flex:1 1 100%}
   body{padding-bottom:76px}
-  .mobile-bar{display:grid;grid-template-columns:1fr 1.2fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:120;background:rgba(10,10,11,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line2);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+  .mobile-bar{display:grid;grid-template-columns:1fr 1.2fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:120;background:rgba(10,10,11,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line2);padding:10px 14px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .35s ease}
+  .mobile-bar.show{transform:none}
   .mobile-bar .btn{min-height:52px;padding:0 12px;font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -494,5 +495,6 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px}
   }catch(e){/* generic page stays as-is */}
 })();
 </script>
+<script>(function(){var b=document.querySelector(".mobile-bar");if(!b)return;var f=function(){b.classList.toggle("show",window.scrollY>420)};addEventListener("scroll",f,{passive:true});f();})();</script>
 </body>
 </html>
