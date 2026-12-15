@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://umairbuildsai.github.io/city-room-lettings/sitemap.xml
