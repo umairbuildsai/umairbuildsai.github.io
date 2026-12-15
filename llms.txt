@@ -1,0 +1,63 @@
+# Umair Builds AI
+
+> Umair Zaheer is an AI Engineer and Agent Builder who builds AI agents of every type — voice agents, AI receptionists, calling agents, WhatsApp and chat agents, booking agents and full automation systems — plus mobile apps, backends and APIs, and premium websites for businesses working with clients all over the world. Every enquiry is answered in seconds, qualified and booked, day and night.
+
+## Main pages
+
+- [Homepage](https://umairbuildsai.github.io/): AI Engineer and Agent Builder — services, sample demos, prices and contact.
+- [Services](https://umairbuildsai.github.io/services/): All services offered by Umair Builds AI.
+- [Contact](https://umairbuildsai.github.io/#contact): Send an enquiry; Umair replies personally, usually within a day.
+
+## Services
+
+- [AI Calling Agent](https://umairbuildsai.github.io/services/ai-calling-agent/): AI voice agents that make and answer phone calls.
+- [AI Receptionist](https://umairbuildsai.github.io/services/ai-receptionist/): An AI receptionist that answers calls, qualifies enquiries and books appointments.
+- [Custom AI Agent](https://umairbuildsai.github.io/services/custom-ai-agent/): Custom agents built on n8n, including WhatsApp, support and lead-generation agents.
+- [AI Chatbot](https://umairbuildsai.github.io/services/ai-chatbot/): Chat agents for websites and messaging channels.
+- [Automation](https://umairbuildsai.github.io/services/automation/): Business workflow automation systems.
+- [Booking System](https://umairbuildsai.github.io/services/booking-system/): Online booking with confirmations.
+- [Lead Generation](https://umairbuildsai.github.io/services/lead-generation/): Agents that capture and qualify leads.
+- [Mobile Apps](https://umairbuildsai.github.io/services/mobile-apps/): Mobile app development.
+- [Backend and APIs](https://umairbuildsai.github.io/services/backend-apis/): Backends, APIs and databases behind apps and agents.
+- [Premium Websites](https://umairbuildsai.github.io/services/website/): Premium business websites.
+- [Website with AI Assistant](https://umairbuildsai.github.io/services/website-ai-assistant/): A website with an AI assistant built in.
+- [Admin Panel](https://umairbuildsai.github.io/services/admin-panel/): Admin panels and dashboards.
+- [Social Media](https://umairbuildsai.github.io/services/social-media/): Social media management.
+- [Meta Ads](https://umairbuildsai.github.io/services/meta-ads/): Facebook and Instagram advertising.
+- [Telegram Ads](https://umairbuildsai.github.io/services/telegram-ads/): Telegram advertising.
+- [Marketing](https://umairbuildsai.github.io/services/marketing/): Digital marketing services.
+
+## Sample demos
+
+The 14 projects below are sample demos built to show what Umair Builds AI can build. They are demonstrations, not client case studies.
+
+- [Marsh & Parsons rebuild — sample demo](https://umairbuildsai.github.io/marsh-parsons/): Estate agency demo with property listings, search, valuation and an AI assistant.
+- [BrightSmile Dental Studio — sample demo](https://umairbuildsai.github.io/dental/): Dental clinic demo with booking and an AI assistant.
+- [Lumière Nail Atelier — sample demo](https://umairbuildsai.github.io/lumiere/): Nail salon demo with an AI assistant and instant booking.
+- [BrightGrades — sample demo](https://umairbuildsai.github.io/brightgrades/): Kids learning demo with an AI homework helper.
+- [The Oxygen Fitness Gym — sample demo](https://umairbuildsai.github.io/oxygen-fitness/): Gym website demo with class timetable and membership plans.
+- [Glow Studio — sample demo](https://umairbuildsai.github.io/salon/): Salon demo with prices, estimator, AI chat and booking.
+- [FlowRight Plumbing — sample demo](https://umairbuildsai.github.io/plumbing/): Plumbing demo with services, prices, AI chat and booking.
+- [Evergreen Landscaping — sample demo](https://umairbuildsai.github.io/landscaping/): Landscaping demo with a 3D garden, AI chat and booking.
+- [Velvet Rose Salon Admin — sample demo](https://umairbuildsai.github.io/admin-salon/): Salon admin panel demo.
+- [Forge Fitness Gym Admin — sample demo](https://umairbuildsai.github.io/admin-gym/): Gym admin panel demo.
+- [Northgate Dental Admin — sample demo](https://umairbuildsai.github.io/admin-dental/): Dental admin panel demo.
+- [Velvet Rose Online Booking — sample demo](https://umairbuildsai.github.io/booking-salon/): Salon online booking demo.
+- [Northgate Online Booking — sample demo](https://umairbuildsai.github.io/booking-dental/): Dental online booking demo.
+- [RapidFlow Online Booking — sample demo](https://umairbuildsai.github.io/booking-plumbing/): Plumbing online booking demo.
+
+## Voice demo
+
+- Sophie, the AI receptionist voice demo, can be tried by calling +1 775 490 0541. She answers calls, qualifies buyers and books viewings with a natural voice.
+
+## Contact
+
+- Email: umairbuildsai@gmail.com
+- WhatsApp: +92 329 0955410
+- Website: [umairbuildsai.github.io](https://umairbuildsai.github.io/)
+
+## Industry pages
+- [Estate agents](https://umairbuildsai.github.io/estate-agents/)
+- [Dental clinics](https://umairbuildsai.github.io/dental-clinics/)
+- [Salons](https://umairbuildsai.github.io/salons/)
+- [Home services](https://umairbuildsai.github.io/home-services/)
