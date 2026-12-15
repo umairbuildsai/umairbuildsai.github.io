@@ -2,7 +2,7 @@
 document.addEventListener('DOMContentLoaded',()=>{
  const burger=document.querySelector('.burger'),mnav=document.querySelector('.mobile-nav');
  if(burger&&mnav)burger.addEventListener('click',()=>{const o=mnav.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
- document.querySelectorAll('.faq-q').forEach(q=>q.addEventListener('click',()=>q.parentElement.classList.toggle('open')));
+ document.querySelectorAll('.faq-q').forEach(q=>q.addEventListener('click',()=>{const o=q.parentElement.classList.toggle('open');q.setAttribute('aria-expanded',o)}));
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
  // quote form -> WhatsApp (real delivery, no fake success)
