@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Northgate Dental — Admin Dashboard (Demo)</title>
+<meta name="description" content="Interactive admin panel demo by Umair Builds AI — Northgate Dental.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230e7490'/><text x='50' y='68' font-size='54' text-anchor='middle' fill='white' font-family='Georgia'>N</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#f3f7f8;--panel:#fff;--ink:#16303a;--muted:#6b7280;--accent:#0e7490;--accent2:#22a8c4;--side:#0d2b36;--line:#e8e6e1;--soft:#eaf5f8;--radius:16px}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif;font-weight:600;letter-spacing:-.01em}
+.app{display:flex;min-height:100vh}
+.side{width:250px;flex:0 0 250px;background:var(--side);color:#fff;padding:26px 20px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:12px;padding:2px 6px 22px}
+.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-family:'Fraunces',serif;font-size:20px;font-weight:700;color:#fff;flex:0 0 42px}
+.brand b{font-size:16px;display:block;line-height:1.2}
+.brand span{font-size:12px;opacity:.65}
+.nav a{display:flex;align-items:center;gap:11px;color:rgba(255,255,255,.78);text-decoration:none;padding:10px 12px;border-radius:10px;font-size:14px;font-weight:500;transition:.2s;cursor:pointer}
+.nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav a.on{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.nav svg{width:18px;height:18px;flex:0 0 18px}
+.side-foot{margin-top:auto;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px;font-size:12.5px;line-height:1.55}
+.side-foot b{display:block;font-size:13px;margin-bottom:3px}
+.demo-badge{display:inline-block;background:var(--accent);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.12em;padding:3px 9px;border-radius:99px;vertical-align:middle}
+main{flex:1;padding:28px 32px 44px;min-width:0;max-width:1280px;margin:0 auto;width:100%}
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.top h1{font-size:28px}
+.top p{color:var(--muted);font-size:13.5px}
+.top .sp{flex:1}
+.search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 14px;height:44px;min-width:240px}
+.search input{border:0;outline:0;font:inherit;font-size:14px;width:100%;background:none}
+.btn{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14px;border-radius:12px;padding:0 20px;height:44px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 10px 22px -8px var(--accent);transition:.2s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;transition:.25s}
+.kpi:hover{transform:translateY(-2px);box-shadow:0 16px 32px -18px rgba(0,0,0,.25)}
+.kpi .lab{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kpi .val{font-family:'Fraunces',serif;font-size:32px;font-weight:600;margin:6px 0 2px}
+.kpi .delta{font-size:12.5px;font-weight:600}
+.up{color:#0e9f6e}.down{color:#e02424}
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card h2{font-size:18px}
+.card .sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+canvas{width:100%;height:230px;display:block}
+.person{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f1efe9}
+.person:last-child{border:0}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;color:#fff;flex:0 0 40px}
+.person b{font-size:14px;display:block}
+.person span{font-size:12.5px;color:var(--muted)}
+.person .r{margin-left:auto;text-align:right;font-size:13px;font-weight:600}
+.person .r span{display:block;font-weight:500}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 16px}
+.tab{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 16px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:.2s;color:var(--muted)}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tblwrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:760px}
+th{text-align:left;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:13px 12px;border-bottom:1px solid #f3f1ec;font-size:14px;vertical-align:middle}
+tr{transition:background .15s}tbody tr:hover{background:var(--soft)}
+.who{display:flex;align-items:center;gap:11px}
+.who b{display:block;font-size:14px}.who span{font-size:12.5px;color:var(--muted)}
+.pill{border:0;cursor:pointer;font:inherit;font-size:12px;font-weight:700;padding:5px 12px;border-radius:99px;transition:.2s}
+.pill:hover{filter:brightness(.96)}
+.st-a{background:#e7f8f0;color:#087a4f}.st-b{background:#fef3e2;color:#b45309}.st-c{background:#fdecec;color:#c81e1e}.st-d{background:#eef2ff;color:#4338ca}
+.iconbtn{border:1px solid var(--line);background:#fff;width:34px;height:34px;border-radius:9px;cursor:pointer;font-size:14px;transition:.2s;color:var(--muted)}
+.iconbtn:hover{color:var(--ink);border-color:#cfcbc2;transform:translateY(-1px)}
+.empty{padding:44px;text-align:center;color:var(--muted)}
+.modal{position:fixed;inset:0;background:rgba(20,18,16,.55);backdrop-filter:blur(4px);display:none;place-items:center;z-index:50;padding:18px}
+.modal.open{display:grid}
+.sheet{background:#fff;border-radius:20px;width:100%;max-width:480px;padding:28px;animation:pop .25s cubic-bezier(.2,.9,.3,1.2);max-height:92vh;overflow:auto}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.sheet h2{font-size:22px;margin-bottom:4px}
+.sheet p{color:var(--muted);font-size:13.5px;margin-bottom:18px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12.5px;font-weight:600;margin-bottom:6px}
+.field input,.field select{width:100%;height:44px;border:1px solid var(--line);border-radius:11px;padding:0 13px;font:inherit;font-size:14px;outline:0;background:#fff}
+.field input:focus,.field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--soft)}
+.err{color:#c81e1e;font-size:12.5px;margin-top:4px;display:none}
+.sheet .row{display:flex;gap:10px;margin-top:20px}
+.sheet .row .btn{flex:1}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);background:var(--ink);color:#fff;padding:13px 22px;border-radius:13px;font-size:14px;font-weight:600;z-index:60;transition:.35s cubic-bezier(.2,.9,.3,1.1);box-shadow:0 18px 40px -12px rgba(0,0,0,.45);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.foot{color:var(--muted);font-size:12.5px;text-align:center;margin-top:26px}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+@media(max-width:760px){
+.app{flex-direction:column}
+.side{width:100%;flex:none;height:auto;position:static;padding:16px}
+.brand{padding-bottom:12px}.side-foot{display:none}
+.nav{display:flex;overflow-x:auto;gap:6px;padding-bottom:4px}.nav a{white-space:nowrap}
+main{padding:20px 16px 36px}.top h1{font-size:23px}.search{min-width:0;flex:1}
+.kpis{gap:10px}.kpi{padding:15px}.kpi .val{font-size:25px}
+}
+</style></head><body>
+<div class="app">
+<aside class="side">
+ <div class="brand"><div class="logo">N</div><div><b>Northgate Dental</b><span>Clinic Dashboard</span></div></div>
+ <nav class="nav"><a class="on" data-go="kpis"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Overview</span></a><a class="" data-go="tableCard"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Appointments</span></a><a class="" data-go="peopleCard"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 15.3c1.6.7 2.6 2.2 3 4.7"/></svg><span>Doctors</span></a><a class="" data-go="chartCard"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/></svg><span>Payments</span></a><a class="" data-go="chartCard"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>Reports</span></a><a class="" data-go="tableCard"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.7a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2l.4 2.7h4l.4-2.7a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.07-.4.1-.8.1-1.2Z"/></svg><span>Settings</span></a></nav>
+ <div class="side-foot"><b>Demo dashboard</b>Sample data only. Search, filter, add, edit and delete — everything works live in your browser.</div>
+</aside>
+<main>
+ <div class="top"><div><h1>Northgate Dental — today <span class="demo-badge">DEMO</span></h1><p>Patients, appointments, treatments and payments, organised.</p></div><div class="sp"></div>
+ <label class="search">⌕ <input id="search" type="search" placeholder="Search records…" aria-label="Search records"></label>
+ <button class="btn" onclick="openModal()">+ Add patient</button></div>
+ <section class="kpis" id="kpis"></section>
+ <div class="grid">
+  <section class="card" id="chartCard"><h2>Daily revenue</h2><p class="sub">Last 7 days · treatments & hygiene</p><canvas id="chart"></canvas></section>
+  <section class="card" id="peopleCard"><h2>Doctors today</h2><p class="sub">Patients booked per doctor</p><div id="people"></div></section>
+ </div>
+ <section class="card" id="tableCard"><h2>Today's patients</h2><p class="sub"><span id="count"></span> · Click a status pill to change it</p>
+ <div class="tabs" id="tabs"></div>
+ <div class="tblwrap"><table><thead><tr><th>Patient</th><th>Treatment</th><th>Doctor · Time</th><th>Fee</th><th>Status</th><th></th></tr></thead><tbody id="tbody"></tbody></table></div>
+ </section>
+ <p class="foot">Interactive demo built by <a href="https://umairbuildsai.github.io/" style="color:inherit;font-weight:600">Umair Builds AI</a> · Sample data, no real clients</p>
+</main></div>
+<div class="modal" id="modal"><div class="sheet">
+ <h2 id="mtitle">Add record</h2><p id="msub"></p>
+ <div class="field"><label>Patient name</label><input id="f-name" placeholder="Full name"><div class="err" id="nameErr">Please enter a name (at least 2 characters).</div></div>
+ <div class="field"><label>Phone / note</label><input id="f-sub" placeholder=""></div>
+ <div class="field"><label>Treatment</label><input id="f-detail" placeholder=""></div>
+ <div class="field"><label>Doctor · Time</label><input id="f-meta" placeholder=""></div>
+ <div class="field"><label>Fee</label><input id="f-amount" placeholder=""></div>
+ <div class="field"><label>Status</label><select id="f-status"></select></div>
+ <div class="row"><button class="btn ghost" onclick="closeModal()">Cancel</button><button class="btn" onclick="saveRow()">Save record</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+const C={"kpis": [["Patients today", "24", "\u25b2 3 vs yesterday", 1], ["Revenue today", "$3,860", "\u25b2 8% vs last Tue", 1], ["Pending confirmations", "5", "Reminders sent 9 AM", 0], ["Chair utilisation", "87%", "\u25b2 4% this week", 1]], "people": [["Dr. Sarah Mitchell", "Implantologist", "8 patients", "9am \u2013 5pm"], ["Dr. David Osei", "Orthodontist", "7 patients", "9am \u2013 4pm"], ["Dr. Hana Kim", "General dentist", "9 patients", "10am \u2013 6pm"], ["Dr. Lucas Meyer", "Endodontist", "5 patients", "11am \u2013 5pm"]], "rows": [{"id": 1, "name": "Henry Walsh", "sub": "NHS + private", "detail": "Implant review", "meta": "Dr. Mitchell \u00b7 9:00 AM", "amount": "$95", "status": "Completed"}, {"id": 2, "name": "Amara Okafor", "sub": "+1 555 015 9027", "detail": "Braces adjustment", "meta": "Dr. Osei \u00b7 9:40 AM", "amount": "$140", "status": "Confirmed"}, {"id": 3, "name": "George Papas", "sub": "Anxious patient", "detail": "Root canal \u00b7 stage 2", "meta": "Dr. Meyer \u00b7 10:30 AM", "amount": "$420", "status": "Confirmed"}, {"id": 4, "name": "Lily Zhang", "sub": "First visit", "detail": "Check-up + clean", "meta": "Dr. Kim \u00b7 11:15 AM", "amount": "$110", "status": "Pending"}, {"id": 5, "name": "Ryan Murphy", "sub": "+1 555 018 3345", "detail": "Crown fitting", "meta": "Dr. Mitchell \u00b7 12:30 PM", "amount": "$680", "status": "Confirmed"}, {"id": 6, "name": "Nadia Rahman", "sub": "Insurance: Delta", "detail": "Whitening", "meta": "Dr. Kim \u00b7 2:00 PM", "amount": "$350", "status": "Pending"}, {"id": 7, "name": "Tom Becker", "sub": "Regular \u00b7 6-monthly", "detail": "Hygiene + polish", "meta": "Dr. Kim \u00b7 3:15 PM", "amount": "$85", "status": "Confirmed"}, {"id": 8, "name": "Eva Novak", "sub": "+1 555 010 7719", "detail": "Invisalign consult", "meta": "Dr. Osei \u00b7 4:30 PM", "amount": "$60", "status": "Cancelled"}], "statuses": ["Confirmed", "Pending", "Completed", "Cancelled"], "chart": [2980, 3410, 2875, 3920, 1240, 3615, 3860], "chartLabels": ["Wed", "Thu", "Fri", "Sat", "Sun", "Mon", "Tue"], "currency": "$", "recordName": "patient"};
+let rows=JSON.parse(JSON.stringify(C.rows));
+let filter='All',query='',editId=null;
+const $=s=>document.querySelector(s);
+const initials=n=>n.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+const hues=[['#8a4b6e','#c97b9a'],['#2f6f6a','#57a99f'],['#7a5c2e','#c9a35c'],['#4a5a8a','#7d92c9'],['#8a4b3a','#c97b5c'],['#5a4a8a','#8d7dc9'],['#3a6e4f','#6fae8a'],['#8a3a4b','#c95c74']];
+const avBg=n=>{let h=0;for(const c of n)h+=c.charCodeAt(0);const p=hues[h%hues.length];return `background:linear-gradient(135deg,${p[0]},${p[1]})`};
+const statusClass=s=>({'Confirmed':'st-a','Paid':'st-a','Active':'st-a','Completed':'st-d','Pending':'st-b','Due':'st-b','Overdue':'st-c','Cancelled':'st-c','Checked in':'st-d'}[s]||'st-b');
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}
+function renderKpis(){$('#kpis').innerHTML=C.kpis.map(k=>`<div class="kpi"><div class="lab">${k[0]}</div><div class="val">${k[1]}</div><div class="delta ${k[3]?'up':'down'}">${k[2]}</div></div>`).join('')}
+function renderPeople(){$('#people').innerHTML=C.people.map(p=>`<div class="person"><div class="av" style="${avBg(p[0])}">${initials(p[0])}</div><div><b>${p[0]}</b><span>${p[1]}</span></div><div class="r">${p[2]}<span>${p[3]}</span></div></div>`).join('')}
+function renderTabs(){const sts=['All',...new Set(rows.map(r=>r.status))];$('#tabs').innerHTML=sts.map(s=>`<button class="tab ${s===filter?'on':''}" onclick="setFilter('${s}')">${s}</button>`).join('')}
+function setFilter(s){filter=s;renderTabs();renderRows()}
+function renderRows(){
+ const list=rows.filter(r=>(filter==='All'||r.status===filter)&&(r.name+' '+r.detail+' '+r.meta).toLowerCase().includes(query));
+ $('#tbody').innerHTML=list.length?list.map(r=>`<tr>
+  <td><div class="who"><div class="av" style="${avBg(r.name)}">${initials(r.name)}</div><div><b>${r.name}</b><span>${r.sub}</span></div></div></td>
+  <td>${r.detail}</td><td>${r.meta}</td><td><b>${r.amount}</b></td>
+  <td><button class="pill ${statusClass(r.status)}" title="Click to change status" onclick="cycleStatus(${r.id})">${r.status}</button></td>
+  <td style="white-space:nowrap"><button class="iconbtn" title="Edit" onclick="openModal(${r.id})">✎</button> <button class="iconbtn" title="Delete" onclick="delRow(${r.id})">🗑</button></td></tr>`).join('')
+ :`<tr><td colspan="6"><div class="empty">No records match your search.<br><button class="btn ghost" style="margin-top:12px" onclick="clearSearch()">Clear search</button></div></td></tr>`;
+ $('#count').textContent=list.length+' of '+rows.length+' records';
+}
+function clearSearch(){query='';$('#search').value='';filter='All';renderTabs();renderRows()}
+function cycleStatus(id){const r=rows.find(x=>x.id===id);const opts=C.statuses;const next=opts[(opts.indexOf(r.status)+1)%opts.length];r.status=next;renderTabs();renderRows();toast(r.name+' → '+next)}
+function delRow(id){const r=rows.find(x=>x.id===id);if(!confirm('Delete '+r.name+'?'))return;rows=rows.filter(x=>x.id!==id);renderTabs();renderRows();toast('Record deleted')}
+function openModal(id){
+ editId=id||null;const r=id?rows.find(x=>x.id===id):null;
+ $('#mtitle').textContent=r?'Edit record':'Add '+C.recordName;
+ $('#msub').textContent=r?'Update the details below.':'Fill in the details — it appears in the table instantly.';
+ $('#f-name').value=r?r.name:'';$('#f-sub').value=r?r.sub:'';$('#f-detail').value=r?r.detail:'';
+ $('#f-meta').value=r?r.meta:'';$('#f-amount').value=r?r.amount:'';
+ $('#f-status').innerHTML=C.statuses.map(s=>`<option ${r&&r.status===s?'selected':''}>${s}</option>`).join('');
+ $('#nameErr').style.display='none';
+ $('#modal').classList.add('open');setTimeout(()=>$('#f-name').focus(),60);
+}
+function closeModal(){$('#modal').classList.remove('open')}
+function saveRow(){
+ const name=$('#f-name').value.trim();
+ if(name.length<2){$('#nameErr').style.display='block';$('#f-name').focus();return}
+ const data={name,sub:$('#f-sub').value.trim()||'—',detail:$('#f-detail').value.trim()||'—',meta:$('#f-meta').value.trim()||'—',amount:$('#f-amount').value.trim()||'—',status:$('#f-status').value};
+ if(editId){Object.assign(rows.find(x=>x.id===editId),data);toast('Record updated')}
+ else{rows.unshift({id:Date.now(),...data});toast(C.recordName+' added')}
+ closeModal();renderTabs();renderRows();
+}
+function drawChart(){
+ const cv=$('#chart'),dpr=window.devicePixelRatio||1;
+ const w=cv.clientWidth,h=230;cv.width=w*dpr;cv.height=h*dpr;
+ const x=cv.getContext('2d');x.scale(dpr,dpr);
+ const data=C.chart,labels=C.chartLabels,max=Math.max(...data)*1.18;
+ const padL=8,padB=26,padT=16,cw=(w-padL*2)/data.length,bw=Math.min(44,cw*.55);
+ const acc=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+ const acc2=getComputedStyle(document.documentElement).getPropertyValue('--accent2').trim();
+ let t=0;
+ function frame(){t=Math.min(1,t+.035);x.clearRect(0,0,w,h);
+  x.strokeStyle='#eeeae2';x.lineWidth=1;
+  for(let i=0;i<4;i++){const y=padT+(h-padT-padB)*i/3;x.beginPath();x.moveTo(padL,y);x.lineTo(w-padL,y);x.stroke()}
+  data.forEach((v,i)=>{const bh=(h-padT-padB)*(v/max)*t;const bx=padL+cw*i+(cw-bw)/2,by=h-padB-bh;
+   const g=x.createLinearGradient(0,by,0,h-padB);g.addColorStop(0,acc2);g.addColorStop(1,acc);
+   x.fillStyle=g;x.beginPath();x.roundRect(bx,by,bw,bh,[7,7,2,2]);x.fill();
+   x.fillStyle='#8a8578';x.font='600 11px Inter';x.textAlign='center';x.fillText(labels[i],bx+bw/2,h-8);
+   if(t===1){x.fillStyle='#44403c';x.font='700 11.5px Inter';x.fillText(C.currency+v.toLocaleString(),bx+bw/2,by-7)}
+  });
+  if(t<1)requestAnimationFrame(frame)}
+ frame();
+}
+document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.querySelectorAll('.nav a').forEach(n=>n.classList.remove('on'));a.classList.add('on');if(a.dataset.go)document.getElementById(a.dataset.go).scrollIntoView({behavior:'smooth',block:'start'})}));
+$('#search').addEventListener('input',e=>{query=e.target.value.toLowerCase();renderRows()});
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+window.addEventListener('resize',drawChart);
+renderKpis();renderPeople();renderTabs();renderRows();drawChart();
+</script></body></html>
