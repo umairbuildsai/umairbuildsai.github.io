@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Business Reports — Proof Project | Umair Builds AI</title>
+<meta name="description" content="Interactive business report builder: KPIs, charts, top services and a plain-English summary, ready to print or send. Sample data.">
+<link rel="canonical" href="https://umairbuildsai.github.io/business-reports/">
+<link rel="icon" href="/favicon.png?v=2" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#F7F3EC;color:#29241C;font-family:Inter,system-ui,sans-serif;line-height:1.55}
+a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+header{border-bottom:1px solid #E4DCCB;padding:16px 0}header .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-family:Fraunces,serif;font-weight:600;font-size:22px;text-decoration:none}.logo span{color:#B45309}
+.back{color:#6B6252;text-decoration:none;font-size:14px}
+.hero{padding:44px 0 6px}.kicker{color:#B45309;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+h1{font-family:Fraunces,serif;font-weight:600;font-size:clamp(36px,6vw,62px);line-height:1.04;margin:12px 0}h1 em{color:#B45309}
+.lede{color:#57503F;max-width:740px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0;align-items:center}
+.seg{display:flex;background:#fff;border:1px solid #E4DCCB;border-radius:12px;padding:4px}
+.seg button{border:0;background:transparent;font:inherit;font-weight:600;color:#6B6252;padding:8px 16px;border-radius:9px;cursor:pointer}
+.seg button.on{background:#29241C;color:#fff}
+.btn{border:0;background:#B45309;color:#fff;font:inherit;font-weight:600;padding:11px 20px;border-radius:12px;cursor:pointer}
+.btn.ghost{background:#fff;color:#29241C;border:1px solid #E4DCCB}
+.sheet{background:#fff;border:1px solid #E4DCCB;border-radius:20px;padding:30px;box-shadow:0 18px 44px rgba(60,45,15,.08)}
+.sheet h2{font-family:Fraunces,serif;font-size:28px;margin:0}.sheet .meta{color:#6B6252;font-size:14px;margin:4px 0 20px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.kpis{grid-template-columns:1fr}}
+.kpi{background:#FBF8F1;border:1px solid #EFE7D6;border-radius:16px;padding:16px}
+.kpi small{color:#6B6252;font-weight:600;letter-spacing:.07em;text-transform:uppercase;font-size:11px}
+.kpi b{display:block;font-size:30px;margin:5px 0 2px}.kpi span{font-size:13px;font-weight:600;color:#15803D}
+.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:16px}@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.panel{border:1px solid #EFE7D6;border-radius:16px;padding:18px;background:#fff}
+.panel h3{margin:0 0 12px;font-size:16px}
+canvas{width:100%;height:auto;display:block}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #F1EADB;font-size:14px}
+.row:last-child{border-bottom:0}.row b{white-space:nowrap}
+.bar{height:8px;background:#F1EADB;border-radius:99px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:#B45309;border-radius:99px}
+.summary{background:#29241C;color:#F7F3EC;border-radius:16px;padding:20px;margin-top:16px}
+.summary h3{margin:0 0 8px;color:#F5C97B}.summary p{margin:0;white-space:pre-line}
+.note{color:#6B6252;font-size:14px;padding:22px 0 56px}
+:focus-visible{outline:2px solid #B45309;outline-offset:3px}
+@media print{header,.hero,.toolbar,.note{display:none}.sheet{box-shadow:none;border:0}body{background:#fff}}
+</style></head><body>
+<header><div class="wrap"><a class="logo" href="/">Umair Builds <span>AI</span></a><a class="back" href="/proof-projects/">← Proof projects</a></div></header>
+<main class="wrap">
+<section class="hero"><div class="kicker">Reporting clients understand</div>
+<h1>The weekly report,<br><em>without the jargon.</em></h1>
+<p class="lede">Every client gets this: what came in, what it cost, what worked, and what happens next — in plain English. Pick a period, generate the summary, print it or copy it into an email.</p></section>
+
+<div class="toolbar">
+<div class="seg"><button class="on" data-p="week">This week</button><button data-p="month">This month</button><button data-p="quarter">This quarter</button></div>
+<button class="btn" id="gen">Generate summary</button>
+<button class="btn ghost" id="copy">Copy summary</button>
+<button class="btn ghost" onclick="window.print()">Print / PDF</button>
+</div>
+
+<section class="sheet">
+<h2 id="title">Weekly Business Report</h2><p class="meta" id="meta"></p>
+<div class="kpis">
+<div class="kpi"><small>Enquiries</small><b id="kEnq">—</b><span id="kEnqD"></span></div>
+<div class="kpi"><small>Bookings</small><b id="kBook">—</b><span id="kBookD"></span></div>
+<div class="kpi"><small>Revenue</small><b id="kRev">—</b><span id="kRevD"></span></div>
+<div class="kpi"><small>Ad spend</small><b id="kSpend">—</b><span id="kSpendD"></span></div>
+</div>
+<div class="grid2">
+<div class="panel"><h3>Enquiries by day</h3><canvas id="chart" width="640" height="280" aria-label="Enquiries chart"></canvas></div>
+<div class="panel"><h3>Top services</h3><div id="services"></div></div>
+</div>
+<div class="grid2">
+<div class="panel"><h3>Where enquiries came from</h3><div id="sources"></div></div>
+<div class="panel"><h3>Next actions</h3><div id="actions"></div></div>
+</div>
+<div class="summary"><h3>Plain-English summary</h3><p id="summary">Press “Generate summary” and I will write it for you.</p></div>
+</section>
+<p class="note">Interactive demo with sample data. A real build pulls live numbers from your website, ads, booking system and CRM, then sends this report automatically every week.</p>
+</main>
+<script>
+const data={
+week:{title:"Weekly Business Report",enq:86,enqD:"+18% vs last week",book:41,bookD:"48% of enquiries booked",rev:18450,revD:"+12% vs last week",spend:612,spendD:"£7.12 per enquiry",
+ bars:[9,12,11,15,14,17,8],labels:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
+ services:[["Boiler service",24],["Bathroom quote",17],["Leak repair",15],["Radiator install",9]],
+ sources:[["Google search",34],["Meta Ads",29],["Website AI assistant",15],["Referrals",8]],
+ actions:["Scale the winning Meta creative by 20%","Reply to 3 unanswered reviews","Add Saturday slots — demand is there"]},
+month:{title:"Monthly Business Report",enq:342,enqD:"+24% vs last month",book:168,bookD:"49% of enquiries booked",rev:74900,revD:"+19% vs last month",spend:2480,spendD:"£7.25 per enquiry",
+ bars:[62,74,88,118],labels:["Week 1","Week 2","Week 3","Week 4"],
+ services:[["Boiler service",96],["Bathroom quote",71],["Leak repair",58],["Radiator install",41]],
+ sources:[["Google search",138],["Meta Ads",116],["Website AI assistant",57],["Referrals",31]],
+ actions:["Launch retargeting for quote-page visitors","Publish 2 Google posts with recent jobs","Test a weekend offer creative"]},
+quarter:{title:"Quarterly Business Report",enq:964,enqD:"+31% vs last quarter",book:452,bookD:"47% of enquiries booked",rev:205300,revD:"+27% vs last quarter",spend:7110,spendD:"£7.38 per enquiry",
+ bars:[268,318,378],labels:["Month 1","Month 2","Month 3"],
+ services:[["Boiler service",271],["Bathroom quote",198],["Leak repair",164],["Radiator install",112]],
+ sources:[["Google search",391],["Meta Ads",324],["Website AI assistant",158],["Referrals",91]],
+ actions:["Hire a second engineer — diary is full 9 days out","Raise bathroom quote follow-up to day 2","Expand ads to two new postcodes"]}
+};
+let cur="week";
+const money=n=>"£"+n.toLocaleString("en-GB");
+function render(){const d=data[cur];
+ title.textContent=d.title;
+ meta.textContent="Prepared by Umair Builds AI · Sample business · "+new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
+ kEnq.textContent=d.enq;kEnqD.textContent=d.enqD;kBook.textContent=d.book;kBookD.textContent=d.bookD;
+ kRev.textContent=money(d.rev);kRevD.textContent=d.revD;kSpend.textContent=money(d.spend);kSpendD.textContent=d.spendD;
+ const maxS=Math.max(...d.services.map(s=>s[1]));
+ services.innerHTML=d.services.map(s=>`<div class="row" style="display:block"><div style="display:flex;justify-content:space-between"><span>${s[0]}</span><b>${s[1]} enquiries</b></div><div class="bar"><i style="width:${s[1]/maxS*100}%"></i></div></div>`).join("");
+ sources.innerHTML=d.sources.map(s=>`<div class="row"><span>${s[0]}</span><b>${s[1]} (${Math.round(s[1]/d.enq*100)}%)</b></div>`).join("");
+ actions.innerHTML=d.actions.map(a=>`<div class="row"><span>→ ${a}</span></div>`).join("");
+ draw(d);summary.textContent="Press “Generate summary” and I will write it for you."}
+function draw(d){const cv=document.getElementById("chart"),x=cv.getContext("2d"),W=cv.width,H=cv.height;
+ x.clearRect(0,0,W,H);const max=Math.max(...d.bars)*1.2,bw=(W-60)/d.bars.length;
+ d.bars.forEach((v,i)=>{const h=(H-70)*v/max,px=40+i*bw+bw*0.18,py=H-44-h;
+  x.fillStyle=i===d.bars.length-1?"#29241C":"#B45309";
+  x.beginPath();x.roundRect(px,py,bw*0.64,h,7);x.fill();
+  x.fillStyle="#29241C";x.font="600 15px Inter";x.textAlign="center";x.fillText(v,px+bw*0.32,py-8);
+  x.fillStyle="#6B6252";x.font="13px Inter";x.fillText(d.labels[i],px+bw*0.32,H-18)})}
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll(".seg button").forEach(x=>x.classList.remove("on"));b.classList.add("on");cur=b.dataset.p;render()});
+gen.onclick=()=>{const d=data[cur],top=d.services[0],src=d.sources[0];
+ summary.textContent=`This ${cur} brought ${d.enq} enquiries (${d.enqD.toLowerCase()}) and ${d.book} bookings, worth ${money(d.rev)} in revenue.\n\n${top[0]} was the most requested service with ${top[1]} enquiries. ${src[0]} was the biggest source (${src[1]} enquiries), and the website AI assistant captured enquiries outside working hours that would otherwise have been missed.\n\nAd spend was ${money(d.spend)} — ${d.spendD.toLowerCase()}. Next: ${d.actions[0].toLowerCase()}.`};
+copy.onclick=async()=>{try{await navigator.clipboard.writeText(summary.textContent);copy.textContent="Copied ✓";setTimeout(()=>copy.textContent="Copy summary",1600)}catch(e){copy.textContent="Select text to copy"}};
+render();
+</script></body></html>

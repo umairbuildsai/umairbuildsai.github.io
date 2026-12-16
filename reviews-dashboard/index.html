@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reviews Dashboard — Proof Project | Umair Builds AI</title>
+<meta name="description" content="Interactive reviews dashboard: rating trend, star filters and AI-drafted replies approved in one click. Sample data.">
+<link rel="canonical" href="https://umairbuildsai.github.io/reviews-dashboard/">
+<link rel="icon" href="/favicon.png?v=2" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#1C1206;color:#FBF3E4;font-family:Inter,system-ui,sans-serif;line-height:1.55}
+a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+header{border-bottom:1px solid #3A2812;padding:16px 0}header .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-family:Anton,sans-serif;font-size:21px;letter-spacing:.04em;text-decoration:none}.logo span{color:#E10600}
+.back{color:#D8BE93;text-decoration:none;font-size:14px}
+.hero{padding:44px 0 6px}.kicker{color:#F59E0B;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+h1{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(36px,6vw,64px);line-height:1.02;margin:12px 0}h1 em{color:#F59E0B;font-style:normal}
+.lede{color:#EAD9B8;max-width:740px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.kpis{grid-template-columns:1fr}}
+.kpi{background:linear-gradient(160deg,#2A1B08,#211505);border:1px solid #453014;border-radius:16px;padding:18px}
+.kpi small{color:#D8BE93;font-weight:600;letter-spacing:.07em;text-transform:uppercase;font-size:11px}
+.kpi b{display:block;font-size:32px;margin:6px 0 2px}.kpi span{font-size:13px;color:#FBBF24;font-weight:600}
+.grid2{display:grid;grid-template-columns:.85fr 1.15fr;gap:16px}@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.panel{background:#211505;border:1px solid #453014;border-radius:18px;padding:20px}
+.panel h2{margin:0 0 14px;font-size:18px}
+canvas{width:100%;height:auto;display:block}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.filters button{border:1px solid #453014;background:transparent;color:#D8BE93;font:inherit;font-weight:600;padding:8px 15px;border-radius:999px;cursor:pointer}
+.filters button.on{background:#F59E0B;color:#1C1206;border-color:#F59E0B}
+.review{border:1px solid #453014;border-radius:16px;padding:16px;margin-bottom:12px;background:#261906}
+.review .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.stars{color:#FBBF24;letter-spacing:2px}.review small{color:#B99B63}
+.review p{margin:8px 0;color:#F3E7CE}
+.btn{border:0;background:#F59E0B;color:#1C1206;font:inherit;font-weight:700;padding:10px 17px;border-radius:12px;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid #5A4018;color:#F3E7CE;font-weight:600}
+.reply{background:#1C1206;border:1px dashed #5A4018;border-radius:12px;padding:12px 14px;margin-top:10px;font-size:14px;color:#EAD9B8}
+.badge{padding:4px 11px;border-radius:999px;font-size:12px;font-weight:600;background:#12351F;color:#3DDC84}
+.note{color:#B99B63;font-size:14px;padding:22px 0 56px}
+:focus-visible{outline:2px solid #F59E0B;outline-offset:3px}
+</style></head><body>
+<header><div class="wrap"><a class="logo" href="/">UMAIR BUILDS <span>AI</span></a><a class="back" href="/proof-projects/">← Proof projects</a></div></header>
+<main class="wrap">
+<section class="hero"><div class="kicker">Reputation management</div>
+<h1>Every review answered.<br><em>Every star earned.</em></h1>
+<p class="lede">New reviews land here, the AI drafts a reply in your voice, you approve in one click. Happy customers get asked for reviews automatically after every job — that is how the rating climbs.</p></section>
+
+<section class="kpis">
+<div class="kpi"><small>Google rating</small><b id="kRating">4.8 ★</b><span>▲ from 4.5 in 90 days</span></div>
+<div class="kpi"><small>Total reviews</small><b id="kTotal">—</b><span id="kNew"></span></div>
+<div class="kpi"><small>Reply rate</small><b id="kRate">—</b><span>target 100%</span></div>
+<div class="kpi"><small>Review requests sent</small><b>214</b><span>automatic after each job</span></div>
+</section>
+
+<div class="grid2">
+<section class="panel"><h2>Rating trend — 6 months</h2><canvas id="chart" width="520" height="300" aria-label="Rating trend chart"></canvas>
+<p style="color:#D8BE93;font-size:14px">The climb started when review requests became automatic and every review got a reply within a day.</p></section>
+<section class="panel"><h2>Latest reviews</h2>
+<div class="filters"><button class="on" data-f="all">All</button><button data-f="5">5 ★</button><button data-f="4">4 ★</button><button data-f="low">Needs care</button><button data-f="open">Not replied</button></div>
+<div id="list"></div></section>
+</div>
+<p class="note">Interactive demo with sample reviews. A real build connects your Google Business Profile, sends review requests after completed jobs, and drafts replies for your approval — nothing posts without you.</p>
+</main>
+<script>
+let reviews=[
+{name:"Sarah M.",stars:5,when:"2 hours ago",text:"Booked online at 11pm, AI assistant confirmed instantly. Treatment was brilliant, will be back.",replied:false},
+{name:"James T.",stars:5,when:"yesterday",text:"Same-day appointment, no phone queue. Staff knew exactly what I had booked.",replied:false},
+{name:"Priya K.",stars:4,when:"2 days ago",text:"Great service, parking nearby is tight. Everything else perfect.",replied:false},
+{name:"Daniel R.",stars:5,when:"3 days ago",text:"Reminder text saved me — I had completely forgotten. Five stars.",replied:true},
+{name:"Emma L.",stars:3,when:"4 days ago",text:"Treatment was good but I waited 20 minutes past my slot.",replied:false},
+{name:"Omar S.",stars:5,when:"5 days ago",text:"Prices clear on the website, no surprises. Rare these days.",replied:true}];
+let filter="all";const baseTotal=186;
+function stars(n){return "★".repeat(n)+"☆".repeat(5-n)}
+function draft(r){
+ if(r.stars>=5)return `Thank you, ${r.name.split(" ")[0]}! We are glad the booking and visit went smoothly — see you next time.`;
+ if(r.stars===4)return `Thank you, ${r.name.split(" ")[0]} — glad you enjoyed it. Noted on parking; the side street usually has spaces after 10am.`;
+ return `Sorry about the wait, ${r.name.split(" ")[0]} — that is not the standard we aim for. We have tightened the diary spacing, and we would love to make it right on your next visit.`}
+function render(){
+ const replied=reviews.filter(r=>r.replied).length;
+ kTotal.textContent=baseTotal+reviews.length;kNew.textContent="+"+reviews.length+" this week";
+ kRate.textContent=Math.round(replied/reviews.length*100)+"%";
+ const show=reviews.filter(r=>filter==="all"||(filter==="open"?!r.replied:filter==="low"?r.stars<=3:r.stars===+filter));
+ list.innerHTML=show.map(r=>{const i=reviews.indexOf(r);
+  return `<div class="review"><div class="top"><b>${r.name}</b><span class="stars">${stars(r.stars)}</span></div>
+  <small>${r.when} · Google</small><p>“${r.text}”</p>
+  ${r.replied?'<span class="badge">Replied ✓</span>':`<button class="btn" onclick="suggest(${i},this)">Draft AI reply</button> <span id="slot-${i}"></span>`}
+  </div>`}).join("")||'<p style="color:#D8BE93">Nothing in this filter — all caught up.</p>'}
+window.suggest=(i,btn)=>{btn.remove();
+ document.getElementById("slot-"+i).innerHTML=`<div class="reply">${draft(reviews[i])}</div>
+ <div style="margin-top:10px;display:flex;gap:9px;flex-wrap:wrap"><button class="btn" onclick="approve(${i})">Approve &amp; post</button>
+ <button class="btn ghost" onclick="render()">Discard</button></div>`};
+window.approve=i=>{reviews[i].replied=true;render()};
+document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("on"));b.classList.add("on");filter=b.dataset.f;render()});
+(function draw(){const cv=document.getElementById("chart"),x=cv.getContext("2d"),W=cv.width,H=cv.height;
+ const vals=[4.5,4.55,4.6,4.68,4.74,4.8],labels=["Jul","Aug","Sep","Oct","Nov","Dec"],pad=38;
+ x.strokeStyle="#453014";for(let g=0;g<3;g++){const y=pad+(H-2*pad)*g/2;x.beginPath();x.moveTo(pad,y);x.lineTo(W-pad,y);x.stroke()}
+ x.beginPath();vals.forEach((v,i)=>{const px=pad+(W-2*pad)*i/(vals.length-1),py=H-pad-(H-2*pad)*(v-4.3)/0.6;i?x.lineTo(px,py):x.moveTo(px,py)});
+ x.strokeStyle="#F59E0B";x.lineWidth=3;x.lineJoin="round";x.stroke();
+ x.lineTo(W-pad,H-pad);x.lineTo(pad,H-pad);x.closePath();x.fillStyle="rgba(245,158,11,.14)";x.fill();
+ vals.forEach((v,i)=>{const px=pad+(W-2*pad)*i/(vals.length-1),py=H-pad-(H-2*pad)*(v-4.3)/0.6;
+  x.fillStyle="#FBBF24";x.beginPath();x.arc(px,py,5,0,7);x.fill();
+  x.fillStyle="#FBF3E4";x.font="600 14px Inter";x.textAlign="center";x.fillText(v.toFixed(2).replace(/0$/,""),px,py-12);
+  x.fillStyle="#B99B63";x.font="13px Inter";x.fillText(labels[i],px,H-14)})})();
+render();
+</script></body></html>

@@ -73,3 +73,12 @@ The 14 projects below are sample demos built to show what Umair Builds AI can bu
 - [CRM Pipeline](https://umairbuildsai.github.io/crm-pipeline/) — drag-and-drop sales pipeline, contact drawer, notes, tasks, CSV export (sample data)
 - [Smart Sheet](https://umairbuildsai.github.io/smart-sheet/) — editable spreadsheet with live formulas, dashboard, charts, bulk actions, CSV export (sample data)
 - [Lead Tracker](https://umairbuildsai.github.io/lead-tracker/) — enquiry inbox connected to a sheet, AI-suggested replies, lead scores, follow-up reminders (sample data)
+
+## Client proof projects — dashboards, reports, portals
+- [Proof projects hub](https://umairbuildsai.github.io/proof-projects/) — six interactive proof projects clients can open and use
+- [Meta Ads dashboard](https://umairbuildsai.github.io/meta-ads-dashboard/) — spend, leads, cost per lead, campaign switches, creative testing, budget projector (sample data)
+- [Business reports](https://umairbuildsai.github.io/business-reports/) — weekly/monthly report with KPIs, charts and plain-English summary generator (sample data)
+- [Client portal](https://umairbuildsai.github.io/client-portal/) — project progress, deliverable approvals, files, invoices, messages (sample data)
+- [Analytics dashboard](https://umairbuildsai.github.io/analytics-dashboard/) — live visitors, enquiries, traffic sources, conversion funnel (sample data)
+- [Invoice system](https://umairbuildsai.github.io/invoice-system/) — create invoices, automatic tax/totals, collected vs due (sample data)
+- [Reviews dashboard](https://umairbuildsai.github.io/reviews-dashboard/) — rating trend, star filters, AI-drafted review replies (sample data)

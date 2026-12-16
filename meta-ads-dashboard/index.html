@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meta Ads Dashboard — Proof Project | Umair Builds AI</title>
+<meta name="description" content="Interactive Meta Ads dashboard proof project: spend, leads, cost per lead, campaign switches, creative performance and budget projection. Sample data.">
+<link rel="canonical" href="https://umairbuildsai.github.io/meta-ads-dashboard/">
+<link rel="icon" href="/favicon.png?v=2" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0B1220;color:#EAF0FA;font-family:Inter,system-ui,sans-serif;line-height:1.5}
+a{color:inherit}.wrap{max-width:1220px;margin:0 auto;padding:0 18px}
+header{border-bottom:1px solid #1D2A44;padding:16px 0;background:#0D1628}header .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-family:Anton,sans-serif;font-size:21px;letter-spacing:.04em;text-decoration:none}.logo span{color:#E10600}
+.back{color:#9FB3D1;text-decoration:none;font-size:14px}.back:hover{color:#fff}
+.hero{padding:44px 0 8px}.kicker{color:#5EA2FF;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+h1{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(36px,6vw,64px);line-height:1.02;margin:12px 0}h1 em{color:#1877F2;font-style:normal}
+.lede{color:#B9C8E2;max-width:760px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:22px 0}
+.seg{display:flex;background:#111D33;border:1px solid #22345A;border-radius:12px;padding:4px}
+.seg button{border:0;background:transparent;color:#9FB3D1;font:inherit;font-weight:600;padding:8px 16px;border-radius:9px;cursor:pointer}
+.seg button.on{background:#1877F2;color:#fff}
+.pill{border:1px solid #22345A;background:#111D33;color:#B9C8E2;border-radius:999px;padding:8px 14px;font-size:14px}
+.pill b{color:#3DDC84}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.kpis{grid-template-columns:1fr}}
+.kpi{background:linear-gradient(160deg,#121F3A,#0E1830);border:1px solid #22345A;border-radius:16px;padding:18px}
+.kpi small{color:#9FB3D1;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+.kpi b{display:block;font-size:32px;margin:6px 0 2px}.kpi span{font-size:13px;color:#3DDC84;font-weight:600}.kpi span.down{color:#FF7A7A}
+.panel{background:#0E1830;border:1px solid #22345A;border-radius:18px;padding:20px;margin-top:16px}
+.panel h2{margin:0 0 4px;font-size:19px}.panel p.sub{color:#9FB3D1;margin:0 0 14px;font-size:14px}
+canvas{width:100%;height:auto;display:block}
+.legend{display:flex;gap:18px;font-size:13px;color:#B9C8E2;margin-top:10px;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:#9FB3D1;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:10px 8px;border-bottom:1px solid #22345A}
+td{padding:13px 8px;border-bottom:1px solid #182747;vertical-align:middle}
+tr.off td{opacity:.45}
+.tblwrap{overflow-x:auto}
+.switch{position:relative;width:46px;height:26px;border-radius:999px;background:#2A3C61;border:0;cursor:pointer;flex:none}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}
+.switch.on{background:#1877F2}.switch.on::after{left:23px}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:#12351F;color:#3DDC84}
+.badge.pause{background:#3A2A10;color:#FFC24D}.badge.scale{background:#12305E;color:#5EA2FF}
+.grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.creative{border:1px solid #22345A;border-radius:14px;padding:14px;margin-bottom:12px;background:#101C34}
+.creative b{display:block;margin-bottom:2px}.creative small{color:#9FB3D1}
+.bar{height:8px;background:#1D2A44;border-radius:99px;margin:10px 0 6px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#1877F2,#3DDC84);border-radius:99px}
+.funnel{display:grid;gap:8px}
+.frow{display:flex;justify-content:space-between;align-items:center;background:#101C34;border:1px solid #22345A;border-radius:12px;padding:12px 16px}
+.frow b{font-size:18px}.frow span{color:#9FB3D1;font-size:14px}
+input[type=range]{width:100%;accent-color:#1877F2;height:28px}
+.proj{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}@media(max-width:640px){.proj{grid-template-columns:1fr}}
+.proj div{background:#101C34;border:1px solid #22345A;border-radius:14px;padding:14px}.proj small{color:#9FB3D1}.proj b{display:block;font-size:24px;margin-top:4px}
+.note{color:#7E93B8;font-size:14px;padding:22px 0 56px}
+:focus-visible{outline:2px solid #5EA2FF;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="wrap"><a class="logo" href="/">UMAIR BUILDS <span>AI</span></a><a class="back" href="/proof-projects/">← Proof projects</a></div></header>
+<main class="wrap">
+<section class="hero"><div class="kicker">Meta Ads · 2–3 years running campaigns</div>
+<h1>Every pound of ad spend,<br><em>explained.</em></h1>
+<p class="lede">This is how I report Meta Ads to a client: what was spent, how many leads came in, what each lead cost, which creative is winning — and what happens if we scale. Switch a campaign off and watch the numbers move.</p></section>
+
+<div class="toolbar">
+<div class="seg" role="tablist" aria-label="Date range">
+<button class="on" data-days="7">Last 7 days</button><button data-days="30">Last 30 days</button><button data-days="90">Last 90 days</button>
+</div>
+<span class="pill">Account health: <b>Good</b></span><span class="pill">Pixel + Conversions API: <b>Connected</b></span>
+</div>
+
+<section class="kpis">
+<div class="kpi"><small>Ad spend</small><b id="kSpend">—</b><span id="kSpendD"></span></div>
+<div class="kpi"><small>Leads</small><b id="kLeads">—</b><span id="kLeadsD"></span></div>
+<div class="kpi"><small>Cost per lead</small><b id="kCpl">—</b><span id="kCplD"></span></div>
+<div class="kpi"><small>Revenue tracked</small><b id="kRev">—</b><span id="kRevD"></span></div>
+</section>
+
+<section class="panel"><h2>Spend vs leads</h2><p class="sub">Daily spend (blue) against leads captured (green). When green rises faster than blue, the account is getting cheaper leads.</p>
+<canvas id="chart" width="1120" height="320" aria-label="Spend and leads chart"></canvas>
+<div class="legend"><span><i style="background:#1877F2"></i>Spend</span><span><i style="background:#3DDC84"></i>Leads</span></div></section>
+
+<section class="panel"><h2>Campaigns</h2><p class="sub">Use the switches — paused campaigns stop spending and the totals above update, exactly like Ads Manager.</p>
+<div class="tblwrap"><table><thead><tr><th>On</th><th>Campaign</th><th>Status</th><th>Spend</th><th>Leads</th><th>Cost / lead</th><th>CTR</th><th>Action</th></tr></thead>
+<tbody id="rows"></tbody></table></div></section>
+
+<div class="grid2">
+<section class="panel"><h2>Creative testing</h2><p class="sub">3–5 creatives tested, winner scaled, weak ones switched off. Bar = click-through rate.</p><div id="creatives"></div></section>
+<section class="panel"><h2>Lead funnel</h2><p class="sub">From ad click to booked job — with instant AI reply, no lead waits.</p><div class="funnel" id="funnel"></div></section>
+</div>
+
+<section class="panel"><h2>Budget projector</h2><p class="sub">Drag the monthly budget. Projection uses the current cost per lead from the campaigns above.</p>
+<label for="budget" style="font-weight:600">Monthly budget: <span id="budgetVal">£1,500</span></label>
+<input type="range" id="budget" min="300" max="10000" step="100" value="1500">
+<div class="proj">
+<div><small>Projected leads / month</small><b id="pLeads">—</b></div>
+<div><small>Projected booked jobs (18%)</small><b id="pJobs">—</b></div>
+<div><small>Projected revenue (£320/job)</small><b id="pRev">—</b></div>
+</div></section>
+
+<p class="note">Interactive demo with sample data — no client results are claimed here. A real build connects to your Meta ad account and reports the same way every week. Meta Ads management, creative testing, retargeting and lead follow-up automation by Umair Builds AI.</p>
+</main>
+<script>
+const campaigns=[
+{name:"Perfume Store — Sales",obj:"Sales",spend:42,leads:6,ctr:2.8,on:true,action:"Scale +20%"},
+{name:"Restaurant — Bookings",obj:"Leads",spend:35,leads:9,ctr:3.4,on:true,action:"Winner creative"},
+{name:"Home Services — Lead Gen",obj:"Leads",spend:58,leads:11,ctr:2.1,on:true,action:"Scale +20%"},
+{name:"Retargeting — Website Visitors",obj:"Sales",spend:12,leads:5,ctr:4.6,on:true,action:"Keep running"},
+{name:"Broad Test — New Creative",obj:"Leads",spend:25,leads:2,ctr:0.9,on:true,action:"Watch 2 days"},
+{name:"Old Offer — Clearance",obj:"Sales",spend:18,leads:1,ctr:0.7,on:false,action:"Paused by me"}
+];
+let days=7;
+const money=n=>"£"+Math.round(n).toLocaleString("en-GB");
+function totals(){let s=0,l=0;campaigns.forEach(c=>{if(c.on){s+=c.spend*days;l+=c.leads*days}});return{spend:s,leads:l,cpl:l?s/l:0,rev:l*0.18*320}}
+function render(){
+ const t=totals();
+ kSpend.textContent=money(t.spend);kLeads.textContent=t.leads.toLocaleString();
+ kCpl.textContent=t.cpl?"£"+t.cpl.toFixed(2):"—";kRev.textContent=money(t.rev);
+ kSpendD.textContent="▲ controlled daily budgets";kLeadsD.textContent="▲ instant AI reply on every lead";
+ kCplD.textContent=t.cpl<6?"▼ cheaper than £6 target":"target under £6.00";kCplD.className=t.cpl<6?"":"down";
+ kRevD.textContent="▲ "+(t.spend?(t.rev/t.spend).toFixed(1):0)+"x return on ad spend";
+ rows.innerHTML=campaigns.map((c,i)=>{const s=c.spend*days,l=c.leads*days;
+  return `<tr class="${c.on?'':'off'}"><td><button class="switch ${c.on?'on':''}" data-i="${i}" aria-label="Toggle ${c.name}" aria-pressed="${c.on}"></button></td>
+  <td><b>${c.name}</b><br><small style="color:#9FB3D1">${c.obj} objective</small></td>
+  <td><span class="badge ${c.on?'':'pause'}">${c.on?'Active':'Paused'}</span></td>
+  <td>${money(s)}</td><td>${l}</td><td>£${(s/l).toFixed(2)}</td><td>${c.ctr}%</td>
+  <td><span class="badge scale">${c.action}</span></td></tr>`}).join("");
+ document.querySelectorAll(".switch").forEach(b=>b.onclick=()=>{campaigns[+b.dataset.i].on=!campaigns[+b.dataset.i].on;render()});
+ const clicks=Math.round(t.leads*14),visits=Math.round(clicks*0.72),replies=Math.round(t.leads*0.96),booked=Math.round(t.leads*0.18);
+ funnel.innerHTML=[["Ad clicks",clicks],["Website visits",visits],["Leads captured",t.leads],["Replied instantly by AI",replies],["Booked jobs",booked]]
+  .map(f=>`<div class="frow"><span>${f[0]}</span><b>${f[1].toLocaleString()}</b></div>`).join("");
+ project();draw();
+}
+const creatives=[["Video — owner talking to camera",4.6,"Winner, scaling"],["Before / after photo",3.4,"Strong"],["Offer graphic — 20% off",2.1,"Testing"],["Stock-style image",0.9,"Switched off"]];
+creativesEl=document.getElementById("creatives");
+creativesEl.innerHTML=creatives.map(c=>`<div class="creative"><b>${c[0]}</b><small>${c[2]} · CTR ${c[1]}%</small><div class="bar"><i style="width:${c[1]/4.6*100}%"></i></div></div>`).join("");
+function project(){const b=+budget.value,t=totals();budgetVal.textContent=money(b);
+ const leads=t.cpl?Math.round(b/t.cpl):0;pLeads.textContent=leads.toLocaleString();
+ pJobs.textContent=Math.round(leads*0.18).toLocaleString();pRev.textContent=money(leads*0.18*320)}
+budget.oninput=project;
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll(".seg button").forEach(x=>x.classList.remove("on"));b.classList.add("on");days=+b.dataset.days;render()});
+function draw(){const cv=document.getElementById("chart"),x=cv.getContext("2d"),W=cv.width,H=cv.height;
+ x.clearRect(0,0,W,H);const n=Math.min(days,30),t=totals();
+ const spend=[],leads=[];for(let i=0;i<n;i++){const w=0.75+0.45*Math.sin(i/3.1)+i/n*0.35;
+  spend.push(t.spend/n*w);leads.push(t.leads/n*(0.7+0.5*Math.sin(i/2.4+1)+i/n*0.5))}
+ const maxS=Math.max(...spend)*1.15,maxL=Math.max(...leads)*1.15,pad=34;
+ x.strokeStyle="#22345A";x.lineWidth=1;for(let g=0;g<4;g++){const y=pad+(H-2*pad)*g/3;x.beginPath();x.moveTo(pad,y);x.lineTo(W-pad,y);x.stroke()}
+ function line(data,max,color,fill){x.beginPath();data.forEach((v,i)=>{const px=pad+(W-2*pad)*i/(n-1),py=H-pad-(H-2*pad)*v/max;i?x.lineTo(px,py):x.moveTo(px,py)});
+  x.strokeStyle=color;x.lineWidth=3;x.lineJoin="round";x.stroke();
+  if(fill){x.lineTo(W-pad,H-pad);x.lineTo(pad,H-pad);x.closePath();x.fillStyle=fill;x.fill()}}
+ line(spend,maxS,"#1877F2","rgba(24,119,242,.14)");line(leads,maxL,"#3DDC84",null);
+ x.fillStyle="#9FB3D1";x.font="13px Inter";x.fillText(days+" days",pad,20)}
+render();
+</script></body></html>

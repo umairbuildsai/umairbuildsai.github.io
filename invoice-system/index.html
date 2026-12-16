@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Invoice System — Proof Project | Umair Builds AI</title>
+<meta name="description" content="Interactive invoice system demo: create invoices, automatic tax and totals, paid vs due tracking, print-ready. Sample data.">
+<link rel="canonical" href="https://umairbuildsai.github.io/invoice-system/">
+<link rel="icon" href="/favicon.png?v=2" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#F4F7F4;color:#17231B;font-family:Inter,system-ui,sans-serif;line-height:1.55}
+a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+header{border-bottom:1px solid #DCE6DC;padding:16px 0;background:#fff}header .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-family:Anton,sans-serif;font-size:21px;letter-spacing:.04em;text-decoration:none}.logo span{color:#E10600}
+.back{color:#5B6B5E;text-decoration:none;font-size:14px}
+.hero{padding:42px 0 6px}.kicker{color:#059669;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+h1{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(36px,6vw,62px);line-height:1.02;margin:12px 0}h1 em{color:#059669;font-style:normal}
+.lede{color:#43544A;max-width:720px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}@media(max-width:760px){.kpis{grid-template-columns:1fr}}
+.kpi{background:#fff;border:1px solid #DCE6DC;border-radius:16px;padding:18px}
+.kpi small{color:#5B6B5E;font-weight:600;letter-spacing:.07em;text-transform:uppercase;font-size:11px}
+.kpi b{display:block;font-size:32px;margin-top:5px}.kpi.green b{color:#059669}.kpi.amber b{color:#D97706}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.panel{background:#fff;border:1px solid #DCE6DC;border-radius:18px;padding:20px}
+.panel h2{margin:0 0 14px;font-size:18px}
+label{display:block;font-size:13px;font-weight:600;color:#43544A;margin:12px 0 5px}
+input,select{width:100%;border:1px solid #CBD8CB;border-radius:11px;padding:11px 13px;font:inherit;background:#FBFDFB}
+.itemrow{display:grid;grid-template-columns:1fr 76px 110px;gap:9px;margin-bottom:9px}
+.btn{border:0;background:#059669;color:#fff;font:inherit;font-weight:600;padding:12px 20px;border-radius:12px;cursor:pointer}
+.btn.ghost{background:#fff;color:#17231B;border:1px solid #CBD8CB}
+.totals{border-top:1px dashed #CBD8CB;margin-top:14px;padding-top:12px}
+.totals div{display:flex;justify-content:space-between;padding:4px 0}
+.totals .grand{font-size:20px;font-weight:700}
+.inv{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid #E2EBE2;border-radius:14px;padding:14px;margin-bottom:11px;flex-wrap:wrap}
+.inv b{display:block}.inv small{color:#5B6B5E}
+.badge{padding:4px 11px;border-radius:999px;font-size:12px;font-weight:600;background:#FEF3C7;color:#92400E}
+.badge.paid{background:#D1FAE5;color:#065F46}
+.filters{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.filters button{border:1px solid #CBD8CB;background:#fff;font:inherit;font-weight:600;padding:8px 15px;border-radius:999px;cursor:pointer}
+.filters button.on{background:#17231B;color:#fff}
+.note{color:#5B6B5E;font-size:14px;padding:22px 0 56px}
+:focus-visible{outline:2px solid #059669;outline-offset:3px}
+@media print{header,.hero,.kpis,.note,.filters,.btn{display:none}body{background:#fff}}
+</style></head><body>
+<header><div class="wrap"><a class="logo" href="/">UMAIR BUILDS <span>AI</span></a><a class="back" href="/proof-projects/">← Proof projects</a></div></header>
+<main class="wrap">
+<section class="hero"><div class="kicker">Invoices &amp; payments</div>
+<h1>Invoice in a minute.<br><em>Paid without chasing.</em></h1>
+<p class="lede">Create the invoice, totals and tax calculate themselves, the client gets a payment link, and you always know what is collected and what is due. Try it — add an item and create one.</p></section>
+
+<section class="kpis">
+<div class="kpi green"><small>Collected</small><b id="kPaid">—</b></div>
+<div class="kpi amber"><small>Due</small><b id="kDue">—</b></div>
+<div class="kpi"><small>Invoices</small><b id="kCount">—</b></div>
+</section>
+
+<div class="grid2">
+<section class="panel"><h2>Create invoice</h2>
+<label for="client">Client name</label><input id="client" value="Glow Studio">
+<label>Items</label><div id="items"></div>
+<button class="btn ghost" id="addItem" type="button">+ Add item</button>
+<label for="tax">Tax</label>
+<select id="tax"><option value="0">No tax</option><option value="20" selected>VAT 20%</option><option value="5">VAT 5%</option></select>
+<div class="totals">
+<div><span>Subtotal</span><b id="sub">£0</b></div>
+<div><span>Tax</span><b id="taxAmt">£0</b></div>
+<div class="grand"><span>Total due</span><span id="grand">£0</span></div>
+</div>
+<div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+<button class="btn" id="create">Create &amp; send invoice</button>
+<button class="btn ghost" onclick="window.print()">Print / PDF</button>
+</div></section>
+
+<section class="panel"><h2>All invoices</h2>
+<div class="filters"><button class="on" data-f="all">All</button><button data-f="due">Due</button><button data-f="paid">Paid</button></div>
+<div id="list"></div></section>
+</div>
+<p class="note">Interactive demo with sample data. A real build sends payment links, automatic reminders before and after the due date, and syncs everything to your sheet or accounting tool.</p>
+</main>
+<script>
+let invoices=[
+{n:1042,client:"Glow Studio",desc:"Website deposit (50%)",amt:360,st:"paid"},
+{n:1043,client:"RapidFlow Plumbing",desc:"AI receptionist setup",amt:540,st:"paid"},
+{n:1044,client:"City Rooms",desc:"Booking system + training",amt:420,st:"due"},
+{n:1045,client:"Northgate Dental",desc:"Monthly maintenance",amt:180,st:"due"}];
+let filter="all",nextN=1046;
+const money=n=>"£"+n.toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});
+function addRow(name="",qty=1,price=""){
+ const d=document.createElement("div");d.className="itemrow";
+ d.innerHTML=`<input placeholder="Service" value="${name}" aria-label="Item name"><input type="number" min="1" value="${qty}" aria-label="Quantity"><input type="number" min="0" step="0.01" placeholder="£" value="${price}" aria-label="Price">`;
+ d.querySelectorAll("input").forEach(i=>i.oninput=calc);items.appendChild(d);calc()}
+function calc(){let sub=0;document.querySelectorAll(".itemrow").forEach(r=>{const i=r.querySelectorAll("input");sub+=(+i[1].value||0)*(+i[2].value||0)});
+ const t=sub*(+tax.value)/100;
+ document.getElementById("sub").textContent=money(sub);taxAmt.textContent=money(t);grand.textContent=money(sub+t);
+ return sub+t}
+addItem.onclick=()=>addRow();
+tax.onchange=calc;
+create.onclick=()=>{const total=calc();if(!client.value.trim()||total<=0){create.textContent="Add client + item first";setTimeout(()=>create.textContent="Create & send invoice",1500);return}
+ const first=document.querySelector(".itemrow input").value||"Services";
+ invoices.unshift({n:nextN++,client:client.value.trim(),desc:first,amt:Math.round(total*100)/100,st:"due"});
+ render();create.textContent="Sent ✓ payment link included";setTimeout(()=>create.textContent="Create & send invoice",1800)};
+function render(){
+ const paid=invoices.filter(i=>i.st==="paid").reduce((a,i)=>a+i.amt,0);
+ const due=invoices.filter(i=>i.st==="due").reduce((a,i)=>a+i.amt,0);
+ kPaid.textContent=money(paid);kDue.textContent=money(due);kCount.textContent=invoices.length;
+ list.innerHTML=invoices.filter(i=>filter==="all"||i.st===filter).map(i=>{
+  const idx=invoices.indexOf(i);
+  return `<div class="inv"><div><b>#${i.n} · ${i.client}</b><small>${i.desc} · ${money(i.amt)}</small></div>
+  ${i.st==="paid"?'<span class="badge paid">Paid ✓</span>':`<span class="badge">Due</span><button class="btn" onclick="markPaid(${idx})">Mark paid</button>`}</div>`}).join("")
+  ||'<p style="color:#5B6B5E">Nothing here.</p>'}
+window.markPaid=i=>{invoices[i].st="paid";render()};
+document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("on"));b.classList.add("on");filter=b.dataset.f;render()});
+addRow("Website + AI assistant",1,500);addRow("Booking system setup",1,150);
+render();
+</script></body></html>

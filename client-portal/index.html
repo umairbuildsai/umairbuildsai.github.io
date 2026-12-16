@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Client Portal — Proof Project | Umair Builds AI</title>
+<meta name="description" content="Interactive client portal demo: project progress, deliverable approvals, files, invoices and messages in one place. Sample data.">
+<link rel="canonical" href="https://umairbuildsai.github.io/client-portal/">
+<link rel="icon" href="/favicon.png?v=2" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#14101C;color:#F2EEFA;font-family:Inter,system-ui,sans-serif;line-height:1.55}
+a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+header{border-bottom:1px solid #2A2338;padding:16px 0}header .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-family:Fraunces,serif;font-weight:600;font-size:22px;text-decoration:none}.logo span{color:#A78BFA}
+.back{color:#B6AAD4;text-decoration:none;font-size:14px}
+.hero{padding:42px 0 6px}.kicker{color:#A78BFA;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+h1{font-family:Fraunces,serif;font-weight:600;font-size:clamp(36px,6vw,62px);line-height:1.04;margin:12px 0}h1 em{color:#A78BFA}
+.lede{color:#C9BFE3;max-width:740px}
+.portal{background:#1B1628;border:1px solid #2E2745;border-radius:22px;margin:26px 0;overflow:hidden}
+.phead{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:22px;border-bottom:1px solid #2E2745;background:linear-gradient(135deg,#241B3D,#1B1628)}
+.phead h2{margin:0;font-size:22px}.phead p{margin:3px 0 0;color:#B6AAD4;font-size:14px}
+.avatar{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#7C3AED,#DB2777);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px}
+.who{display:flex;gap:14px;align-items:center}
+.progress{min-width:240px;flex:1;max-width:380px}.progress small{color:#B6AAD4}
+.track{height:10px;background:#2E2745;border-radius:99px;overflow:hidden;margin-top:6px}.track i{display:block;height:100%;background:linear-gradient(90deg,#7C3AED,#DB2777);border-radius:99px;transition:width .4s}
+.tabs{display:flex;gap:6px;padding:14px 18px 0;flex-wrap:wrap}
+.tabs button{border:1px solid #2E2745;background:transparent;color:#B6AAD4;font:inherit;font-weight:600;padding:9px 16px;border-radius:999px;cursor:pointer}
+.tabs button.on{background:#7C3AED;color:#fff;border-color:#7C3AED}
+.pane{padding:20px 22px 26px;display:none}.pane.on{display:block}
+.item{display:flex;justify-content:space-between;gap:14px;align-items:center;border:1px solid #2E2745;border-radius:16px;padding:16px;margin-bottom:12px;background:#1F1930;flex-wrap:wrap}
+.item b{display:block}.item small{color:#B6AAD4}
+.badge{padding:4px 11px;border-radius:999px;font-size:12px;font-weight:600;background:#2E2745;color:#C9BFE3}
+.badge.done{background:#12351F;color:#3DDC84}.badge.wait{background:#3A2A10;color:#FFC24D}.badge.due{background:#3D1420;color:#FF8FA3}
+.btn{border:0;background:#7C3AED;color:#fff;font:inherit;font-weight:600;padding:10px 18px;border-radius:12px;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid #3A3157;color:#E7E0F7}
+.timeline{display:grid;gap:0}
+.step{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid #2A2338}.step:last-child{border:0}
+.dot{width:26px;height:26px;border-radius:50%;background:#2E2745;color:#B6AAD4;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none}
+.step.done .dot{background:#16A34A;color:#fff}.step.now .dot{background:#7C3AED;color:#fff}
+.step small{color:#B6AAD4;display:block}
+.msg{max-width:78%;padding:12px 16px;border-radius:18px;margin-bottom:10px;background:#2A2338}
+.msg.me{margin-left:auto;background:#7C3AED;color:#fff}
+.msg small{display:block;opacity:.75;font-size:12px;margin-top:4px}
+.composer{display:flex;gap:10px;margin-top:14px}
+.composer input{flex:1;background:#14101C;border:1px solid #3A3157;color:#fff;border-radius:12px;padding:12px 14px;font:inherit;min-width:0}
+.note{color:#8F83B5;font-size:14px;padding:6px 0 56px}
+:focus-visible{outline:2px solid #A78BFA;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="wrap"><a class="logo" href="/">Umair Builds <span>AI</span></a><a class="back" href="/proof-projects/">← Proof projects</a></div></header>
+<main class="wrap">
+<section class="hero"><div class="kicker">Client experience</div>
+<h1>Your project,<br><em>always visible.</em></h1>
+<p class="lede">No “any update?” messages. The client logs in and sees progress, approves deliverables, downloads files, pays invoices and messages — everything in one place. Try approving a deliverable below.</p></section>
+
+<section class="portal">
+<div class="phead">
+<div class="who"><div class="avatar">G</div><div><h2>Glow Studio — Website + AI Assistant</h2><p>Client portal · Project started 8 Dec · Launch target 20 Dec</p></div></div>
+<div class="progress"><small>Overall progress · <b id="pct">68%</b></small><div class="track"><i id="bar" style="width:68%"></i></div></div>
+</div>
+<div class="tabs">
+<button class="on" data-pane="overview">Overview</button><button data-pane="deliverables">Deliverables</button>
+<button data-pane="files">Files</button><button data-pane="invoices">Invoices</button><button data-pane="messages">Messages</button>
+</div>
+
+<div class="pane on" id="pane-overview"><div class="timeline" id="timeline"></div></div>
+
+<div class="pane" id="pane-deliverables"><div id="deliverables"></div></div>
+
+<div class="pane" id="pane-files">
+<div class="item"><div><b>Homepage design — final</b><small>PDF · 4.2 MB · uploaded yesterday</small></div><button class="btn ghost" onclick="toast(this)">Download</button></div>
+<div class="item"><div><b>AI assistant answers — approved list</b><small>Document · 18 questions &amp; answers</small></div><button class="btn ghost" onclick="toast(this)">Download</button></div>
+<div class="item"><div><b>Brand photos (your uploads)</b><small>24 images · used across the site</small></div><button class="btn ghost" onclick="toast(this)">Download</button></div>
+<div class="item"><div><b>Launch checklist</b><small>Domain, Google profile, analytics — step by step</small></div><button class="btn ghost" onclick="toast(this)">Download</button></div>
+</div>
+
+<div class="pane" id="pane-invoices"><div id="invoices"></div></div>
+
+<div class="pane" id="pane-messages">
+<div id="thread">
+<div class="msg">Hi! Homepage is ready for your approval in Deliverables. The AI assistant now answers price and booking questions.<small>Umair · yesterday 18:42</small></div>
+<div class="msg me">Looks premium. Can the booking button be bigger on mobile?<small>You · yesterday 19:05</small></div>
+<div class="msg">Done — bigger button and it stays visible while scrolling. Screenshot in Files.<small>Umair · yesterday 19:31</small></div>
+</div>
+<div class="composer"><input id="msgInput" placeholder="Write a message…" aria-label="Write a message"><button class="btn" id="send">Send</button></div>
+</div>
+</section>
+<p class="note">Interactive demo with sample data. A real portal is private to each client, with their own login, project, files and invoices.</p>
+</main>
+<script>
+let progress=68;
+const steps=[["Discovery & content","Services, prices, photos collected","done"],["Design","Homepage + booking flow approved","done"],["Build","Pages, booking system, AI assistant","now"],["Testing","Mobile, forms, speed, SEO checks",""],["Launch","Domain connected, Google profile live",""]];
+function renderSteps(){timeline.innerHTML=steps.map((s,i)=>`<div class="step ${s[2]}"><div class="dot">${s[2]==="done"?"✓":i+1}</div><div><b>${s[0]}</b><small>${s[1]}</small></div></div>`).join("")}
+const dels=[{t:"Homepage design",s:"Final version with your photos",st:"wait"},{t:"AI assistant answers",s:"18 questions, prices and booking rules",st:"wait"},{t:"Booking system",s:"Only your free slots, no double booking",st:"done"},{t:"Google Business setup",s:"Profile, photos, services, hours",st:"todo"}];
+function renderDels(){deliverables.innerHTML=dels.map((d,i)=>`<div class="item"><div><b>${d.t}</b><small>${d.s}</small></div>
+${d.st==="done"?'<span class="badge done">Approved ✓</span>':d.st==="wait"?`<button class="btn" onclick="approve(${i})">Approve</button>`:'<span class="badge">In progress</span>'}</div>`).join("")}
+window.approve=i=>{dels[i].st="done";progress=Math.min(100,progress+9);
+ pct.textContent=progress+"%";bar.style.width=progress+"%";renderDels();
+ if(dels.every(d=>d.st!=="wait")){steps[2][2]="done";steps[3][2]="now";renderSteps()}};
+const invs=[{t:"Invoice #1042 — Deposit (50%)",s:"Website + AI assistant",amt:"£300",st:"done"},{t:"Invoice #1057 — Launch balance",s:"Due on launch day",amt:"£300",st:"due"}];
+function renderInvs(){invoices.innerHTML=invs.map((v,i)=>`<div class="item"><div><b>${v.t}</b><small>${v.s} · ${v.amt}</small></div>
+${v.st==="done"?'<span class="badge done">Paid ✓</span>':`<button class="btn" onclick="pay(${i})">Pay ${v.amt}</button>`}</div>`).join("")}
+window.pay=i=>{invs[i].st="done";renderInvs()};
+window.toast=b=>{const old=b.textContent;b.textContent="Demo file ✓";setTimeout(()=>b.textContent=old,1400)};
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+ document.querySelectorAll(".pane").forEach(p=>p.classList.remove("on"));
+ document.getElementById("pane-"+b.dataset.pane).classList.add("on")});
+function sendMsg(){const v=msgInput.value.trim();if(!v)return;
+ thread.insertAdjacentHTML("beforeend",`<div class="msg me">${v.replace(/</g,"&lt;")}<small>You · just now</small></div>`);
+ msgInput.value="";
+ setTimeout(()=>thread.insertAdjacentHTML("beforeend",`<div class="msg">Got it — I will update the project and reply here with a screenshot.<small>Umair · just now</small></div>`),700)}
+send.onclick=sendMsg;msgInput.onkeydown=e=>{if(e.key==="Enter")sendMsg()};
+renderSteps();renderDels();renderInvs();
+</script></body></html>
