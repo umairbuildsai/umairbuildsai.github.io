@@ -64,3 +64,6 @@ The 14 projects below are sample demos built to show what Umair Builds AI can bu
 
 ## Automation workflow demos
 - [n8n workflows](https://umairbuildsai.github.io/n8n-workflows/) — eight n8n workflows: six interactive canvases plus two real workflows from Umair's own n8n — product image pipeline with Vision AI QA, sequential image editing tracks, lead generation system, social media automation, AI receptionist, enquiry agent, review follow-ups
+
+## Interactive service demos
+- [All 16 service demos](https://umairbuildsai.github.io/service-demos/) — run every service yourself: full custom AI agent, AI receptionist, AI calling agent, AI chatbot, automation & reminders, mobile apps, backend & APIs, website + AI assistant, modern website, admin panel, booking system, lead generation, marketing, social media, Meta Ads and Telegram Ads — each with an executable workflow canvas and a live simulator
