@@ -177,6 +177,20 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--faint);font-s
  .calc-out{text-align:left}
 }
 @media(max-width:760px){
+ /* mobile video modal: full-screen sheet, no overlap */
+ .modal{padding:0;background:#050506;place-items:stretch}
+ .modal.open{display:block}
+ .modal-box,.modal.vertical .modal-box{width:100%;height:100dvh;display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));box-sizing:border-box}
+ .modal-head{display:grid;grid-template-columns:minmax(0,1fr) 44px;grid-template-areas:"title close" "drive drive";align-items:center;column-gap:12px;row-gap:10px;margin-bottom:14px;flex:none}
+ .modal-head h3{grid-area:title;font-size:18px;line-height:1.25;min-width:0;overflow-wrap:break-word}
+ .modal-head a{grid-area:drive;justify-self:start;display:inline-flex;align-items:center;min-height:36px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:var(--silver);font-size:13px;line-height:1;text-decoration:none;white-space:nowrap}
+ .modal-close{grid-area:close;width:44px;height:44px;font-size:18px;display:grid;place-items:center;padding:0}
+ .modal-close:focus-visible{outline:2px solid var(--silver);outline-offset:2px}
+ #modalFrame{flex:1;min-height:0;display:grid;place-items:start center;width:100%}
+ .modal-frame-wrap{width:100%}
+ .modal iframe,.modal video{width:100%;aspect-ratio:16/9;max-height:calc(100dvh - 190px);object-fit:contain}
+ .modal.vertical .modal-frame-wrap{width:min(100%,calc((100dvh - 190px)*9/16));margin:0 auto}
+ .modal.vertical iframe,.modal.vertical video{aspect-ratio:9/16;max-height:calc(100dvh - 190px)}
  .nav nav{display:none;position:absolute;top:68px;left:0;right:0;background:#141417;flex-direction:column;padding:20px 24px 26px;border-bottom:1px solid var(--line);gap:18px}
  .nav nav.open{display:flex}
  .nav .btn{display:none}
@@ -190,7 +204,8 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--faint);font-s
  .scope-grid{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.poster img{transition:none}}
-.modal-frame-wrap{position:relative}.vid-spin{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:500 13px "IBM Plex Mono";letter-spacing:.12em;pointer-events:none}.vid-spin.hide{display:none}
+.modal-frame-wrap{position:relative}.vid-spin{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:500 13px "IBM Plex Mono";letter-spacing:.12em;pointer-events:none}.vid-spin span{background:rgba(5,5,6,.78);border:1px solid var(--line);border-radius:999px;padding:10px 16px}.vid-spin.hide{display:none}
+html.modal-open,body.modal-open{overflow:hidden;overscroll-behavior:none}
 </style>
 </head>
 <body>
@@ -553,16 +568,16 @@ function openVideo(id,title,vertical,poster){
   q('#modalTitle').textContent=title+' · 1080p';
   q('#modalDrive').href='https://drive.google.com/file/d/'+id+'/view?usp=sharing';
   modal.classList.toggle('vertical',!!vertical);
-  frame.innerHTML='<div class="modal-frame-wrap"><video controls autoplay playsinline preload="auto" poster="'+poster+'" title="'+title+'"></video><div class="vid-spin">LOADING 1080p…</div></div>';
+  frame.innerHTML='<div class="modal-frame-wrap"><video controls autoplay playsinline preload="auto" poster="'+poster+'" title="'+title+'"></video><div class="vid-spin"><span>LOADING 1080p…</span></div></div>';
   const v=frame.querySelector('video'),spin=frame.querySelector('.vid-spin');
   v.src='https://drive.usercontent.google.com/download?id='+id+'&export=download&confirm=t';
   v.addEventListener('playing',()=>spin.classList.add('hide'));
   v.addEventListener('waiting',()=>spin.classList.remove('hide'));
   v.addEventListener('error',()=>{frame.innerHTML='<iframe src="https://drive.google.com/file/d/'+id+'/preview" allow="autoplay; fullscreen" allowfullscreen title="'+title+'"></iframe>'},{once:true});
   v.play().catch(()=>{});
-  modal.classList.add('open');document.body.style.overflow='hidden';q('#modalClose').focus();
+  modal.classList.add('open');document.documentElement.classList.add('modal-open');document.body.classList.add('modal-open');q('#modalClose').focus();
 }
-function closeVideo(){const v=frame.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load()}modal.classList.remove('open');frame.innerHTML='';document.body.style.overflow=''}
+function closeVideo(){const v=frame.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load()}modal.classList.remove('open','vertical');frame.innerHTML='';document.documentElement.classList.remove('modal-open');document.body.classList.remove('modal-open')}
 qa('.poster').forEach(p=>{
   p.addEventListener('pointerenter',warm,{once:true});
   p.addEventListener('focus',warm,{once:true});
