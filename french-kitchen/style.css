@@ -28,3 +28,81 @@ details{border-top:1px solid #ffffff33;padding:24px 0}summary{font-family:'Space
 .maison{display:none;position:fixed;right:18px;bottom:92px;z-index:61;width:min(390px,calc(100vw - 36px));background:#0B120E;border:1px solid #C49A4A}.maison.open{display:block}.maison-head{display:flex;gap:10px;align-items:center;padding:16px;background:#25443F}.maison-head button{margin-left:auto;background:none;border:0;color:#fff;font-size:1.4rem}.maison-log{padding:16px;max-height:300px;overflow:auto}.maison-log p{background:#18251E;padding:12px}.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 14px}.chips button{background:none;color:#E9D9B8;border:1px solid #C49A4A66;padding:8px 10px;cursor:pointer}.maison-form{display:flex;border-top:1px solid #fff3}.maison-form input{flex:1;background:#111A16;border:0;color:#fff;padding:16px}.maison-form button{background:#C49A4A;border:0;font-weight:700;padding:0 18px}
 @media(max-width:900px){.desk,.hide{display:none}.burger{display:block}.entry,.split,.chef-band,.private-band,.page-hero,.course-stage,.form-wrap{grid-template-columns:1fr}.entry-photo img{min-height:420px}.entry-strip{grid-template-columns:1fr 1fr 1fr}.entry-strip img{height:170px}.past-grid{grid-template-columns:1fr 1fr}.rows article{grid-template-columns:50px 1fr}.rows article p{grid-column:2}.foot-grid{grid-template-columns:1fr}.review-big{flex-direction:column;align-items:flex-start}.admin-stats{grid-template-columns:1fr 1fr}.sticky{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:55;background:#0B120E;border-top:1px solid #C49A4A}.sticky a{padding:16px;text-align:center;text-decoration:none;font-weight:700}.maison-btn{bottom:76px}.maison{bottom:150px}footer{padding-bottom:150px}}
 @media(max-width:480px){h1{font-size:3.1rem}.entry-strip img{height:130px}.past-grid{grid-template-columns:1fr}.enquiry{grid-template-columns:1fr}.top{padding:12px 16px}.brand{font-size:.85rem}}
+
+/* --- 16 Dec fix: no half-cut photos or text (Umair) --- */
+h1,h2,h3{line-height:1.04;padding-bottom:.1em;overflow-wrap:break-word}
+h1{font-size:clamp(2.7rem,5.6vw,5.4rem)}h2{font-size:clamp(2.2rem,4.6vw,4.4rem)}
+img{object-position:center}
+/* per-photo focal points so subjects are never sliced */
+img[src*="chef"]{object-position:center 18%}
+img[src*="team"]{object-position:center 78%}
+img[src*="dessert"]{object-position:center 72%}
+img[src*="storefront"]{object-position:center 42%}
+img[src*="dining"]{object-position:center 30%}
+img[src*="wine"]{object-position:center 30%}
+img[src*="champagne"]{object-position:center 35%}
+img[src*="tasting"]{object-position:center 25%}
+/* hero: wide storefront banner at its real shape, copy below — no zoom crop */
+.entry{grid-template-columns:1fr;min-height:0}
+.entry-photo img{height:clamp(300px,54vh,580px);min-height:0}
+.entry-copy{padding:7vh 6vw 6vh}
+.entry-copy h1{max-width:14ch}
+.entry-strip img{height:auto;aspect-ratio:4/3}
+/* page heroes: same wide-banner treatment */
+.page-hero{grid-template-columns:1fr;min-height:0}
+.page-hero img{height:clamp(280px,48vh,520px);min-height:0}
+.page-hero.chef-hero img{object-position:center 16%}
+.page-hero>div{padding:7vh 6vw}
+.page-hero h1{max-width:16ch}
+/* split / bands: image fills its half but text padding no longer forces extreme crop */
+.split>div,.chef-band>div,.private-band>div{padding:6vw}
+.split img,.chef-band img,.private-band img{min-height:420px;max-height:760px}
+/* courses + gallery: natural aspect, no fixed-height slicing */
+.course-stage{align-items:start}
+.course-stage img{height:auto;aspect-ratio:4/3}
+.course-stage>div{padding:5vw}
+.past-grid img{height:auto;aspect-ratio:4/3}
+.past-grid figcaption{overflow-wrap:break-word}
+.marquee div{width:max-content;padding-right:2rem}
+.review-big span{line-height:1;padding-bottom:.05em}
+.rows h2{line-height:1.1}
+.enquiry input,.enquiry textarea{width:100%;min-width:0}
+.admin-table{display:block;overflow-x:auto;white-space:nowrap}
+footer h2{font-size:clamp(2.2rem,5vw,4.2rem)}
+@media(max-width:900px){
+ .entry-photo img{height:clamp(240px,38vh,380px);min-height:0}
+ .page-hero img{height:clamp(230px,36vh,360px);min-height:0}
+ .entry-strip{grid-template-columns:1fr 1fr 1fr}
+ .entry-strip img{height:auto;aspect-ratio:1/1}
+ .split img,.chef-band img,.private-band img{height:auto;aspect-ratio:4/3;min-height:0;max-height:none}
+ .course-stage img{aspect-ratio:4/3}
+ body{padding-bottom:58px}
+ .maison-btn{bottom:70px;right:12px;padding:10px 12px}
+ .sticky a{padding:14px 6px}
+}
+@media(max-width:480px){
+ h1{font-size:clamp(2.45rem,11.5vw,3.2rem)}
+ h2{font-size:clamp(2rem,10vw,2.7rem)}
+ .entry-copy,.page-hero>div{padding:6vh 6vw}
+ .entry-strip img{aspect-ratio:3/4}
+ .past-grid img{aspect-ratio:4/3}
+ .facts span{font-size:.68rem}
+ .btn.big{padding:16px 20px}
+}
+/* round 2 */
+.top-pad{padding-left:6vw;padding-right:6vw}
+.narrow{padding-left:6vw;padding-right:6vw}
+.entry-copy{padding-top:64px;padding-bottom:56px}
+.page-hero>div{padding-top:56px;padding-bottom:56px}
+.page-hero.chef-hero img{height:clamp(440px,72vh,700px);object-position:center 20%}
+img[src*="interior"]{object-position:center 68%}
+.split img{aspect-ratio:4/3;height:auto;align-self:center}
+.chef-band img,.private-band img{aspect-ratio:4/5;height:auto;align-self:center;max-height:none}
+@media(max-width:900px){.maison-btn{font-size:.8rem;padding:8px 10px}.page-hero.chef-hero img{height:clamp(380px,58vh,520px)}}
+.past-grid figure.wide{grid-column:span 2}
+.past-grid figure.wide img{aspect-ratio:8/3}
+@media(min-width:901px){
+ .page-hero.chef-hero{grid-template-columns:1fr 1fr}
+ .page-hero.chef-hero img{height:100%;min-height:640px;object-position:center 20%}
+}
+@media(max-width:900px){.past-grid figure.wide{grid-column:span 2}.past-grid figure.wide img{aspect-ratio:2/1}}
