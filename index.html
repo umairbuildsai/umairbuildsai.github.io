@@ -66,7 +66,7 @@ if('requestIdleCallback' in window){window.addEventListener('load',function(){re
   --max:1240px; --ease:cubic-bezier(.22,.8,.24,1);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
 button,input,textarea{font:inherit}
@@ -579,8 +579,9 @@ html[data-theme="light"] .stmt-sec.lit .w.red{color:var(--red)}
 .show-grid.filtered .show-card.big img{height:220px}
 @media(max-width:1020px){.feat-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.feat-grid{grid-template-columns:1fr}.feat-sec{padding:60px 0 0}.try-panel{padding:16px}.try-chips button{flex:1 1 auto}}
-/* perf: skip rendering below-fold sections until near viewport */
-#services,#how,#who,#faq,#results,#projects,#contact{content-visibility:auto;contain-intrinsic-size:auto 900px}
+/* anchor offset for sticky header; content-visibility removed — its estimated
+   section heights made anchor jumps (e.g. nav Projects) land far above target */
+section[id]{scroll-margin-top:84px}
 </style>
 </head>
 <body>
