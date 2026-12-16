@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>n8n Automation Workflows — Umair Builds AI</title>
-<meta name="description" content="Real n8n workflow canvases Umair builds: product image pipeline with Vision AI QA, lead generation system, social media automation, AI receptionist, enquiry agent and review follow-ups. Open a workflow, inspect every node, run the execution.">
+<meta name="description" content="Eight n8n workflows by Umair: six interactive canvases plus two real workflows from his own n8n — product image pipeline with Vision AI QA, sequential image editing, lead generation, social media automation, AI receptionist, enquiry agent and review follow-ups.">
 <link rel="canonical" href="https://umairbuildsai.github.io/n8n-workflows/">
 <meta property="og:title" content="n8n Automation Workflows — Umair Builds AI">
-<meta property="og:description" content="Open the canvas. Inspect every node. Run the execution. Six automation systems built on n8n since 2023.">
+<meta property="og:description" content="Open the canvas. Inspect every node. Run the execution. Eight workflows — six interactive canvases plus two real builds from my own n8n, since 2023.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://umairbuildsai.github.io/n8n-workflows/">
 <meta name="theme-color" content="#0A0A0B">
@@ -122,6 +122,10 @@ pre.json .k{color:#93c5fd}
 .card h3{font-size:18px;margin:6px 0}
 .card p{color:var(--muted);font-size:14px}
 .card .meta{margin-top:12px;font:600 12px "JetBrains Mono",monospace;color:#8b8b98}
+a.card{display:block;text-decoration:none}
+.card .thumb{display:block;width:calc(100% + 44px);margin:-22px -22px 16px;height:170px;object-fit:cover;object-position:top left;background:#0E0E10;border-radius:16px 16px 0 0}
+.card.real{border-color:rgba(255,109,58,.5)}
+.card .real-badge{display:inline-block;background:var(--red);color:#fff;font:700 10.5px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:3px 9px;margin-bottom:9px}
 .sec-title{font-family:Anton,sans-serif;font-weight:400;font-size:30px;margin:44px 0 4px}
 .sec-sub{color:var(--muted);margin-bottom:18px}
 .proof-grid{display:grid;gap:18px;margin:14px 0 10px}
@@ -177,7 +181,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
     <span class="kicker">n8n Automation · Built since 2023</span>
     <h1>Open the canvas.<br>Run the <em>execution.</em></h1>
     <p class="lede">The canvas below is not a screenshot and not a slideshow. Each system is a <b>real workflow canvas</b> — drag it, zoom it, click any node to see its parameters and the exact data moving through it, then press <b>Execute workflow</b> and watch items flow node to node, branch by branch.</p>
-    <div class="how"><span><b>Drag</b> canvas to pan</span><span><b>Click a node</b> to inspect its data</span><span><b>Drag a node</b> to rearrange</span><span><b>Execute</b> to run it live</span></div>
+    <div class="how"><span><b>8 workflows</b> · 6 interactive canvases + 2 real from my n8n</span><span><b>Drag</b> canvas to pan</span><span><b>Click a node</b> to inspect its data</span><span><b>Drag a node</b> to rearrange</span><span><b>Execute</b> to run it live</span></div>
   </section>
 
   <div class="tabs" id="tabs" role="group" aria-label="Choose a workflow"></div>
@@ -207,15 +211,8 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
     <div class="exec-log" id="execLog"><span class="t">[ready]</span> Pick a workflow and press Execute workflow. The execution log will appear here, node by node.</div>
   </section>
 
-  <h2 class="sec-title" id="real-workflows" style="scroll-margin-top:84px">My real workflows — straight from my n8n</h2>
-  <p class="sec-sub">These two are screenshots of my own marketing automation, taken from my backup. Click either one to see it full size.</p>
-  <div class="proof-grid">
-    <a class="proof-card" href="/assets/n8n-marketing-workflow-master.svg" target="_blank" rel="noopener"><img src="/assets/n8n-marketing-workflow-master.svg" alt="Umair's real n8n master pipeline workflow — 5 SKUs to 35 marketing assets with Vision AI quality check and Google Sheets log" loading="lazy" decoding="async" width="1572" height="595"><div class="proof-in"><div class="tag">My real workflow · Marketing assets</div><h3>Master Pipeline: 5 SKUs to 35 assets + Vision AI QA</h3><p>Product rows in, AI-generated marketing assets out — Vision AI checks every asset against the original, routes it to Approved, Manual Review or Rejected, and logs the result in Google Sheets.</p><span class="view">View workflow full size ↗</span></div></a>
-    <a class="proof-card" href="/assets/n8n-marketing-workflow-tracks.svg" target="_blank" rel="noopener"><img src="/assets/n8n-marketing-workflow-tracks.svg" alt="Umair's real n8n image editing workflows — five-round sequential editing, multi-reference image realism and text-poster layer recomposition" loading="lazy" decoding="async" width="1460" height="662"><div class="proof-in"><div class="tag">My real workflow · Image editing</div><h3>Sequential editing and image realism tracks</h3><p>Five-round sequential image editing, multi-reference image realism, and small-scale text-poster layer recomposition — each step generated, downloaded and uploaded automatically.</p><span class="view">View workflow full size ↗</span></div></a>
-  </div>
-
-  <h2 class="sec-title">All six workflows</h2>
-  <p class="sec-sub">Tap any card to load it on the canvas above.</p>
+  <h2 class="sec-title" id="real-workflows" style="scroll-margin-top:84px">All 8 workflows</h2>
+  <p class="sec-sub">Six interactive canvases you can run above — plus <b style="color:#e4e4e7">my 2 real workflows</b> straight from my own n8n (marked REAL, with their screenshots). Tap a canvas card to load it above; tap a real card to see it full size.</p>
   <div class="grid" id="grid"></div>
 
   <section class="cta">
@@ -378,6 +375,15 @@ WORKFLOWS.forEach((w,i)=>{
   c.onclick=()=>{selectWorkflow(i);$('#editor').scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'})};
   grid.appendChild(c);
 });
+const REAL_WORKFLOWS=[
+ {n:7,img:"/assets/n8n-marketing-workflow-master.svg",alt:"Umair's real n8n master pipeline workflow — 5 SKUs to 35 marketing assets with Vision AI quality check and Google Sheets log",tag:"My real workflow · Marketing assets",title:"Master Pipeline: 5 SKUs to 35 assets + Vision AI QA",desc:"Product rows in, AI-generated marketing assets out — Vision AI checks every asset against the original, routes it to Approved, Manual Review or Rejected, and logs the result in Google Sheets.",meta:"Real screenshot from my n8n · click to view full size"},
+ {n:8,img:"/assets/n8n-marketing-workflow-tracks.svg",alt:"Umair's real n8n image editing workflows — five-round sequential editing, multi-reference image realism and text-poster layer recomposition",tag:"My real workflow · Image editing",title:"Sequential editing and image realism tracks",desc:"Five-round sequential image editing, multi-reference image realism, and small-scale text-poster layer recomposition — each step generated, downloaded and uploaded automatically.",meta:"Real screenshot from my n8n · click to view full size"}
+];
+REAL_WORKFLOWS.forEach(w=>{
+  const c=document.createElement('a');c.className='card real';c.href=w.img;c.target='_blank';c.rel='noopener';
+  c.innerHTML='<img class="thumb" src="'+w.img+'" alt="'+esc(w.alt)+'" loading="lazy" decoding="async"><span class="real-badge">Real · Workflow '+w.n+' of 8</span><br><span class="tag">'+esc(w.tag)+'</span><h3>'+esc(w.title)+'</h3><p>'+esc(w.desc)+'</p><div class="meta">'+esc(w.meta)+'</div>';
+  grid.appendChild(c);
+});
 
 function portY(node,edge){
   const outs=wf().edges.filter(e=>e[0]===node.id);
@@ -506,7 +512,7 @@ function jsonHtml(obj){
 }
 function showWorkflowInspector(){
   const w=wf();
-  insp.innerHTML='<span class="tag">Workflow '+(cur+1)+' of 6 · '+esc(w.tag)+'</span><h2>'+esc(w.title)+'</h2><p>'+esc(w.desc)+'</p>'
+  insp.innerHTML='<span class="tag">Canvas workflow '+(cur+1)+' of 6 · 8 workflows total · '+esc(w.tag)+'</span><h2>'+esc(w.title)+'</h2><p>'+esc(w.desc)+'</p>'
     +'<div class="benefits">'+w.benefits.map(b=>'<span>'+esc(b)+'</span>').join('')+'</div>'
     +'<div class="insp-sec"><h3>How to explore</h3><p>Click any node on the canvas to see its type, parameters, and the exact input and output data. Then press <b style="color:#ffb08a">Execute workflow</b> and watch items flow through the connections.</p></div>';
 }
