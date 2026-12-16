@@ -1,31 +1,41 @@
 <!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Custom cake enquiry | Clara Homebakes SE16</title><meta name="description" content="Ask Clara Homebakes about a custom cake. Enquiry only — Clara confirms availability personally.">
-<link rel="canonical" href="https://umairbuildsai.github.io/clara-homebakes/">
-<meta property="og:title" content="Custom cake enquiry — Clara Homebakes"><meta property="og:description" content="Ask Clara Homebakes about a custom cake. Enquiry only — Clara confirms availability personally."><meta property="og:type" content="website"><meta property="og:image" content="assets/hero.svg">
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<title>Custom cake enquiry | Clara Homebakes SE16</title><meta name="description" content="Ask Clara Homebakes in SE16, London about a custom cake. Enquiry only — Clara confirms availability and price personally before any booking.">
+<link rel="canonical" href="https://umairbuildsai.github.io/clara-homebakes/custom-cakes.html">
+<meta property="og:title" content="Custom cake enquiry — Clara Homebakes"><meta property="og:description" content="Ask Clara Homebakes in SE16, London about a custom cake. Enquiry only — Clara confirms availability and price personally before any booking."><meta property="og:type" content="website"><meta property="og:url" content="https://umairbuildsai.github.io/clara-homebakes/custom-cakes.html"><meta property="og:image" content="https://umairbuildsai.github.io/clara-homebakes/assets/hero.svg"><meta property="og:image:alt" content="Clara Homebakes babka buns and cookies"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#49332D">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"></head><body>
 <div class="strip">Weekly pre-orders close Tuesday 10pm · Fresh bakes Thursday · SE16 London</div>
 <header><a class="logo" href="index.html"><img class="logo-img" src="assets/logo.svg" alt="Clara's Homebakes logo" width="52" height="52"><span>Clara<em>Homebakes</em></span></a>
 <nav id="nav"><a href="menu.html">Menu</a><a href="index.html#how">How to order</a><a href="about.html">Our story</a><a href="gallery.html">Gallery</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav>
-<a class="btn small" href="index.html#order">Order this week</a><button id="burger" aria-label="Open menu" aria-expanded="false">☰</button></header><main>
+<a class="btn small" href="index.html#order">Order this week</a><button id="burger" aria-label="Open menu" aria-controls="nav" aria-expanded="false">☰</button></header><main>
 <section class="section"><p class="eyebrow">Custom cakes</p><h1>Something <i>special?</i></h1>
 <p class="sub">Tell Clara what you have in mind. This sends an enquiry on WhatsApp — it is not a confirmed booking, and no price is promised until Clara replies.</p>
 <form id="cakeForm" class="cart" style="max-width:640px" novalidate>
-<label>Your name<input name="name" required autocomplete="name"></label>
-<label>Phone / WhatsApp<input name="phone" required autocomplete="tel"></label>
+<label>Your name<input name="name" required autocomplete="name" placeholder="e.g. Alex"></label>
+<label>Phone / WhatsApp<input name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="07…"></label>
 <label>Date you need it<input name="date" type="date"></label>
 <label>What would you like?<textarea name="details" rows="4" placeholder="Flavours, size, servings, any writing on the cake…"></textarea></label>
 <label>Allergies / notes<textarea name="notes" rows="2"></textarea></label>
 <p class="err" id="cakeErr" role="alert"></p>
 <button class="btn wide" type="submit">Send enquiry on WhatsApp</button></form></section>
-<script>document.getElementById('cakeForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);
-if(!f.get('name').trim()||!f.get('phone').trim()||!f.get('details').trim()){document.getElementById('cakeErr').textContent='Please add your name, phone and what you would like.';return}
-const m=['Hello Clara! Custom cake enquiry:','Name: '+f.get('name'),'Phone: '+f.get('phone'),f.get('date')?'Date: '+f.get('date'):'','Details: '+f.get('details'),f.get('notes')?'Notes: '+f.get('notes'):''].filter(Boolean).join('\n');
-window.open('https://wa.me/447356017870?text='+encodeURIComponent(m),'_blank')});</script></main><footer><div class="logo"><img class="logo-img" src="assets/logo.svg" alt="Clara's Homebakes logo" width="52" height="52"><span>Clara<em>Homebakes</em></span></div>
-<p>Home bakery · SE16, London · <a href="https://www.instagram.com/clara.homebakes/">@clara.homebakes</a> · <a href="tel:+447356017870">+44 7356 017870</a></p>
+</main><footer><div class="logo"><img class="logo-img" src="assets/logo.svg" alt="Clara's Homebakes logo" width="52" height="52"><span>Clara<em>Homebakes</em></span></div>
+<p>Home bakery · SE16, London · <a href="https://www.instagram.com/clara.homebakes/" target="_blank" rel="noopener">@clara.homebakes</a> · <a href="tel:+447356017870">+44 7356 017870</a></p>
 <p class="note">Logo recreated from Clara's Instagram profile picture; photography shown for design approval and will be replaced with Clara's own Instagram photos before launch. Menu and prices from Clara's Instagram posts, December 2026 — confirm this week's menu before ordering.</p>
 <p class="note"><a href="menu.html">Menu</a> · <a href="custom-cakes.html">Custom cake enquiry</a> · <a href="allergens.html">Allergens</a> · <a href="privacy.html">Privacy</a></p></footer>
-<div class="mobilebar"><a href="menu.html">Menu</a><a href="index.html#order" class="mb-cta">Order</a><a href="https://www.instagram.com/clara.homebakes/">Instagram</a></div>
-<script>const b=document.getElementById('burger'),n=document.getElementById('nav');b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});</script></body></html>
+<button id="chatBtn" aria-label="Open assistant" aria-expanded="false" aria-controls="chat"><span class="chat-btn-dot"></span>Ask Clara's assistant</button>
+<div id="chat" hidden role="dialog" aria-label="Clara assistant"><div class="chat-head"><img class="chat-avatar" src="assets/logo.svg" alt="" width="48" height="48"><div class="chat-title"><b>Clara's assistant</b><span><i></i>Replies instantly · Ask anything</span></div><button id="chatClose" aria-label="Close assistant">×</button></div>
+<div id="chatLog" aria-live="polite"><p class="bot">Hello, lovely to see you here. Ask me about this week's menu, prices, pickup or delivery — or tap a question below.</p></div>
+<p class="chat-label">Quick questions</p>
+<div class="chat-suggestions" aria-label="Suggested questions">
+<button type="button" class="chat-chip" data-question="What is on the menu and what are the prices?">Menu &amp; prices</button>
+<button type="button" class="chat-chip" data-question="How do I order?">How do I order?</button>
+<button type="button" class="chat-chip" data-question="Where and when is pickup?">Pickup times</button>
+<button type="button" class="chat-chip" data-question="Do you deliver?">Delivery areas</button>
+<button type="button" class="chat-chip" data-question="How do I pay?">How do I pay?</button>
+<button type="button" class="chat-chip" data-question="What about allergies and ingredients?">Allergies</button>
+</div>
+<form id="chatForm"><input id="chatInput" placeholder="Ask a question…" autocomplete="off" aria-label="Ask a question"><button aria-label="Send message">➤</button></form></div>
+<div class="mobilebar"><a href="menu.html">Menu</a><a href="index.html#order" class="mb-cta">Order</a><a href="https://www.instagram.com/clara.homebakes/" target="_blank" rel="noopener">Instagram</a></div>
+<script src="app.js" defer></script></body></html>

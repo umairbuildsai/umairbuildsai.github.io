@@ -71,3 +71,15 @@ footer{padding:2.5rem clamp(1rem,4vw,3rem);border-top:1px solid #e5d9c8}footer a
 
 .logo-img{width:52px;height:52px;border-radius:50%;background:#fff;object-fit:cover;flex:none}
 figure.card{margin:0}
+
+/* QA fixes 16 Dec */
+html{scroll-padding-top:96px}
+img{max-width:100%}
+.card img,.story img,.hero-img img{height:auto}
+.card img{aspect-ratio:16/10;object-fit:cover}
+figure.card img{aspect-ratio:4/5}
+.tag{color:#8f4238}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid rgba(166,79,67,.55);outline-offset:2px}
+summary{padding:.2rem 0}
+::selection{background:#f3e2d8}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#chat{animation:none}.btn,#chatBtn,.chat-chip{transition:none}}
