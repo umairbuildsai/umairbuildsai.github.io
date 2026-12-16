@@ -1,10 +1,10 @@
 const PRODUCTS=[
 {id:'choc-babka',name:'Original Chocolate Babka',price:3,img:'assets/babka.svg',desc:'Pillowy brioche with a tahini-chocolate filling.',tag:'The Bun Trio'},
-{id:'sesame-babka',name:'Black Sesame Babka',price:3,img:'assets/babka.svg',desc:'Rich, nutty black sesame folded through buttery brioche.',tag:'The Bun Trio'},
-{id:'gochujang',name:'Gochujang Garlic Cheese Roll',price:3,img:'assets/hero.svg',desc:'Savoury brioche with cheese, garlic and Korean chilli paste.',tag:'The Bun Trio'},
+{id:'sesame-babka',name:'Black Sesame Babka',price:3,img:'assets/black-sesame-babka.svg',desc:'Rich, nutty black sesame folded through buttery brioche.',tag:'The Bun Trio'},
+{id:'gochujang',name:'Gochujang Garlic Cheese Roll',price:3,img:'assets/gochujang-roll.svg',desc:'Savoury brioche with cheese, garlic and Korean chilli paste.',tag:'The Bun Trio'},
 {id:'miso',name:'Miso Chocolate Cookie',price:2.5,img:'assets/cookies.svg',desc:'Dark chocolate chips with miso — sweet, salty, umami. The best seller.',tag:'Best seller'},
-{id:'biscoff',name:'Biscoff Cookie',price:2.5,img:'assets/cookies.svg',desc:'Buttery spice cookie topped with Biscoff biscuit and salted caramel.',tag:'The Cookies'},
-{id:'box',name:'The Baker Box',price:12.5,img:'assets/hero.svg',desc:'One of each — three buns and two cookies. Usually £14.',tag:'Bundle'}];
+{id:'biscoff',name:'Biscoff Cookie',price:2.5,img:'assets/biscoff-cookie.svg',desc:'Buttery spice cookie topped with Biscoff biscuit and salted caramel.',tag:'The Cookies'},
+{id:'box',name:'The Baker Box',price:12.5,img:'assets/baker-box.svg',desc:'One of each — three buns and two cookies. Usually £14.',tag:'Bundle'}];
 const cart={};
 const grid=document.getElementById('products');
 grid.innerHTML=PRODUCTS.filter(p=>p.id!=='box').map(p=>`<article class="card"><img src="${p.img}" alt="${p.name}" loading="lazy"><div class="pad"><span class="tag">${p.tag}</span><h3>${p.name}</h3><p>${p.desc}</p><span class="price">£${p.price.toFixed(2)}</span><div class="qty"><button data-dec="${p.id}" aria-label="Remove one ${p.name}">−</button><strong id="q-${p.id}">0</strong><button data-inc="${p.id}" aria-label="Add one ${p.name}">+</button></div></div></article>`).join('');
