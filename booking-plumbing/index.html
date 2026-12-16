@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--ink:#101820;--muted:#5d6b78;--accent:#d9510f;--accent-2:#f07b3f;--soft:#fdeee4;--line:#e0e6ec;--bg:#f2f4f7;--card:#ffffff;--gold:#ffb27a;--gold-dot:#d99a2b;--hero-bg:linear-gradient(165deg,#0b1622,#173a5c 135%);--logo-r:13px;--font-head:'Space Grotesk',system-ui,sans-serif;--font-body:'Inter',system-ui,sans-serif}
+:root{--ink:#101820;--muted:#4d5c69;--accent:#d9510f;--accent-2:#f07b3f;--soft:#fdeee4;--line:#e0e6ec;--bg:#f2f4f7;--card:#ffffff;--gold:#ffb27a;--gold-dot:#d99a2b;--hero-bg:linear-gradient(165deg,#0b1622,#173a5c 135%);--logo-r:13px;--font-head:'Space Grotesk',system-ui,sans-serif;--font-body:'Inter',system-ui,sans-serif}
 html{scroll-behavior:smooth}
 body{font-family:var(--font-body);background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:var(--font-head);font-weight:600;letter-spacing:-.01em;line-height:1.15}
@@ -100,7 +100,7 @@ main .sub{color:var(--muted);margin-bottom:28px;font-size:15px;max-width:560px}
 .av{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-weight:600;color:#fff;flex:0 0 54px;font-size:17px;font-family:var(--font-head)}
 .prov .grow{flex:1;min-width:0}
 .prov .name{font-weight:600;font-size:15.5px}
-.prov p{color:var(--muted);font-size:13px;margin-top:1px}
+.prov p{color:var(--muted);font-size:14px;margin-top:1px}
 .prov .meta{margin-top:9px;display:flex;gap:7px;flex-wrap:wrap}
 .chip{font-size:11.5px;font-weight:500;background:var(--bg);border:1px solid var(--line);color:var(--muted);padding:3px 9px;border-radius:99px}
 .chip.good{color:var(--accent);background:var(--soft);border-color:transparent;font-weight:600}
@@ -148,13 +148,13 @@ main .sub{color:var(--muted);margin-bottom:28px;font-size:15px;max-width:560px}
 .notice svg{flex:0 0 20px;margin-top:2px}
 .notice b{font-weight:600}
 .notice .nact{margin-top:10px;display:flex;gap:9px;flex-wrap:wrap}
-.mini-btn{border:1.5px solid var(--accent);background:#fff;color:var(--accent);border-radius:99px;padding:7px 15px;font-size:13px;font-weight:600;transition:.2s}
+.mini-btn{border:1.5px solid var(--accent);background:#fff;color:var(--accent);border-radius:99px;padding:7px 15px;font-size:14px;font-weight:600;transition:.2s}
 .mini-btn:hover{background:var(--accent);color:#fff}
 
 /* form */
 .frow{display:grid;grid-template-columns:1fr 1fr;gap:15px}
 .field{margin-bottom:16px}
-.field label{display:block;font-size:13px;font-weight:600;margin-bottom:7px}
+.field label{display:block;font-size:14px;font-weight:600;margin-bottom:7px}
 .field label span{color:var(--muted);font-weight:400}
 .field input,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:13px;padding:13px 15px;font:inherit;font-size:15px;outline:0;background:var(--card);color:var(--ink);transition:.2s}
 .field input:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3.5px var(--soft)}
@@ -163,7 +163,7 @@ main .sub{color:var(--muted);margin-bottom:28px;font-size:15px;max-width:560px}
 .field.bad .err{display:block}
 .remind{display:flex;gap:10px;flex-wrap:wrap;margin-top:2px}
 .remind .extra.sel{background:var(--accent)}
-.form-note{display:flex;gap:11px;font-size:13px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 17px;margin-top:6px}
+.form-note{display:flex;gap:11px;font-size:14px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 17px;margin-top:6px}
 .form-note svg{flex:0 0 18px;margin-top:2px}
 
 /* actions */
@@ -242,6 +242,67 @@ main .sub{color:var(--muted);margin-bottom:28px;font-size:15px;max-width:560px}
  .svc{padding:16px 17px}
  .svc .price b{font-size:18px}
 }
+
+/* ---------- premium clarity upgrade ---------- */
+body{font-size:16px;line-height:1.65}
+main .sub{font-size:15.5px}
+.svc p{font-size:14px}.svc .meta{font-size:14px}
+.prov p{font-size:13.5px}.chip{font-size:12px}
+.cal-note{font-size:13.5px}.legend{font-size:12.5px}.slot small{font-size:11.5px}
+.slot:disabled{color:#7c857c}
+.form-note{font-size:14px;color:var(--ink)}
+.foot{font-size:14px}
+.toprow{font-size:14px}
+.toprow a{white-space:nowrap;flex:0 0 auto}.toprow .pill{line-height:1.45}
+.ai-card .ai-sub{font-size:14px}.ai-answer{font-size:14.5px}
+.extras p{font-size:14px}
+.trust-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:-14px 0 30px}
+.trust-strip div{display:flex;gap:8px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 13px;font-size:12.5px;font-weight:600;line-height:1.4}
+.trust-strip svg{flex:0 0 17px;margin-top:1px}
+#extras{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.extra.addon{border-radius:16px;padding:15px 16px;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;height:100%}
+.extra.addon .an{font-weight:600;font-size:14.5px;line-height:1.35}
+.extra.addon .ad{font-size:12.5px;color:var(--muted);line-height:1.45;font-weight:400}
+.extra.addon.sel .ad{color:rgba(255,255,255,.88)}
+.extra.addon .am{font-size:14px;font-weight:600}
+.extra.addon .add-state{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;opacity:.85}
+.slot.wait{cursor:pointer;background:var(--card);border-style:dashed;color:var(--muted)}
+.slot.wait .t{text-decoration:line-through}
+.slot.wait small{color:var(--accent);font-weight:600}
+.slot.wait:hover{border-color:var(--accent);color:var(--ink);transform:translateY(-1px)}
+.banner{display:none;background:var(--soft);border:1.5px solid var(--accent-2);border-radius:16px;padding:16px 19px;font-size:14.5px;margin-bottom:20px}
+.banner.on{display:block}
+.card-box{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:22px;margin-top:26px}
+.card-box h3{font-size:20px;margin-bottom:5px}
+.card-box .cb-sub{color:var(--muted);font-size:14px;margin-bottom:16px}
+.sample-tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--soft);color:var(--accent);border:1px solid var(--line);padding:2px 8px;border-radius:99px;vertical-align:2px;margin-left:7px}
+.wl-flex{display:flex;gap:9px;flex-wrap:wrap;margin:4px 0 16px}
+.wl-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.wl-note{font-size:13.5px;color:var(--muted);margin-top:13px}
+.wl-done{display:none;background:var(--soft);border:1px solid var(--line);border-radius:15px;padding:16px 18px;font-size:14.5px}
+.wl-done.on{display:block}
+.order-box .srow{border-color:var(--line);padding:10px 0;font-size:14.5px}
+.order-box .srow span{opacity:1;color:var(--muted)}
+.order-box .srow span,.recap .srow span{flex:1 1 auto;min-width:0}
+.order-box .srow b,.recap .srow b{flex:0 0 auto}
+.order-box .srow.total b{color:var(--accent);font-size:17px}
+.order-box .srow.dep b{color:var(--accent)}
+.deadline-line{margin-top:14px;background:var(--soft);border:1px solid var(--line);border-radius:13px;padding:13px 16px;font-size:14px}
+.deadline-line.late{background:#fff8f7;border-color:#f0cfcb}
+.timeline{display:grid;gap:0;margin-top:14px}
+.timeline div{display:flex;gap:13px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.timeline div:last-child{border:0}
+.timeline b{flex:0 0 128px;color:var(--accent)}
+.msg-preview{margin-top:14px;background:var(--soft);border:1px solid var(--line);border-radius:16px 16px 16px 5px;padding:15px 18px;font-size:14px;max-width:520px}
+.msg-preview .mp-tag{display:block;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.policy-card details{border-bottom:1px solid var(--line);padding:4px 0}
+.policy-card details:last-child{border:0}
+.policy-card summary{cursor:pointer;font-weight:600;font-size:15px;padding:10px 0;list-style:none}
+.policy-card summary::-webkit-details-marker{display:none}
+.policy-card summary::after{content:'+';float:right;color:var(--accent);font-weight:700}
+.policy-card details[open] summary::after{content:'–'}
+.policy-card details p{color:var(--muted);font-size:14px;padding:0 0 13px;max-width:620px}
+@media(max-width:860px){.trust-strip{grid-template-columns:1fr 1fr}#extras{grid-template-columns:1fr}.wl-grid{grid-template-columns:1fr}.timeline b{flex-basis:104px}.card-box{padding:19px 17px}}
 </style></head><body class="theme-plumbing">
 <div class="wrap">
 <header class="hero">
@@ -252,19 +313,23 @@ main .sub{color:var(--muted);margin-bottom:28px;font-size:15px;max-width:560px}
   <h1>A plumber at your door, <em>booked in a minute.</em></h1>
   <p class="lede">Tell us the job, pick a time window that suits you, and we will confirm your engineer by text.</p>
   <div class="perks"><div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke="rgba(255,255,255,.45)"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5"/></svg>Fixed price agreed before we start</div><div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke="rgba(255,255,255,.45)"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5"/></svg>Engineer tracking text on the day</div><div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke="rgba(255,255,255,.45)"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5"/></svg>12-month workmanship guarantee</div></div>
-  <div class="summary"><h3>Your booking</h3>
+  <div class="summary"><h3>Your booking · sample</h3>
    <div class="srow"><span>Job</span><b id="sum-service">Not chosen yet</b></div>
    <div class="srow"><span>Engineer</span><b id="sum-provider">Not chosen yet</b></div>
    <div class="srow"><span>When</span><b id="sum-when">Not chosen yet</b></div>
    <div class="srow"><span>Duration</span><b id="sum-duration">—</b></div>
+   <div class="srow"><span>Add-ons</span><b id="sum-extras">None</b></div>
    <div class="srow total"><span>Total</span><b id="sum-price">—</b></div>
+   <div class="srow"><span>Deposit due today</span><b id="sum-deposit">—</b></div>
+   <div class="srow"><span>Balance later</span><b id="sum-balance">—</b></div>
   </div>
   <div class="hero-foot"><span>Open 7 days · Emergency callout 24/7</span><span>Demo by <a href="https://umairbuildsai.github.io/">Umair Builds AI</a></span></div>
  </div>
 </header>
 
 <main>
- <div class="toprow"><span class="pill">Interactive demo · sample data, no real booking is taken</span><a href="https://umairbuildsai.github.io/">More demos →</a></div>
+ <div class="toprow"><span class="pill">Interactive demo · sample business, prices &amp; availability — nothing is booked or charged</span><a href="https://umairbuildsai.github.io/">More demos →</a></div>
+ <div class="trust-strip"><div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg>Fixed price agreed before work starts</div><div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg>$49 deposit credited to your job</div><div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg>12-month workmanship guarantee</div><div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg>Engineer tracking text on the day</div></div>
  <nav class="stepper" id="stepper" aria-label="Booking progress"></nav>
  <p class="step-label" id="stepLabel">Step 1 of 4</p>
  <h2 id="stepTitle"></h2><p class="sub" id="stepSub"></p>
@@ -272,7 +337,7 @@ main .sub{color:var(--muted);margin-bottom:28px;font-size:15px;max-width:560px}
  <section class="panel" data-step="1">
   <div class="svc-list" id="services"></div>
   <div class="extras" id="extrasWrap" style="display:none">
-   <h3>While we’re there</h3><p>Optional — tap to add. The total updates instantly.</p>
+   <h3>While we’re there</h3><p>Optional add-ons — price and extra time shown up front. Tap to add, tap again to remove; total, duration and deposit update instantly.</p>
    <div class="extra-row" id="extras"></div>
   </div>
   <div class="ai-card">
@@ -284,9 +349,10 @@ main .sub{color:var(--muted);margin-bottom:28px;font-size:15px;max-width:560px}
  </section>
 
  <section class="panel" data-step="2"><div class="prov-grid" id="providers"></div>
-  <p style="color:var(--muted);font-size:13px;margin-top:18px">Each engineer’s real rota and days off are respected automatically — you will only ever see windows they can actually make.</p></section>
+  <p style="color:var(--muted);font-size:14px;margin-top:18px">Each engineer’s real rota and days off are respected automatically — you will only ever see windows they can actually make.</p></section>
 
  <section class="panel" data-step="3">
+  <div class="banner" id="reschedBanner" role="status"></div>
   <div class="cal-card">
    <div class="cal-head"><h3 id="calTitle"></h3>
     <div class="cal-nav">
@@ -299,6 +365,24 @@ main .sub{color:var(--muted);margin-bottom:28px;font-size:15px;max-width:560px}
   <div class="slots-head"><h3 id="slotsTitle">Available times</h3>
    <div class="legend"><span><i class="lg"></i>Available</span><span><i class="lg few"></i>Almost full</span><span><i class="lg booked"></i>Booked / unavailable</span></div></div>
   <div id="slotsWrap"></div>
+  <div class="card-box" id="waitlistCard">
+   <h3>Fully booked? Join the waitlist<span class="sample-tag">Sample</span></h3>
+   <p class="cb-sub" id="wlMeta">Pick a date above first, then join.</p>
+   <div id="wlForm">
+    <div class="wl-flex" id="wlFlex">
+     <button type="button" class="extra sel" data-flex="This day only" onclick="setFlex(this)">This day only</button>
+     <button type="button" class="extra" data-flex="Any day this week" onclick="setFlex(this)">Any day this week</button>
+     <button type="button" class="extra" data-flex="First available" onclick="setFlex(this)">First available</button>
+    </div>
+    <div class="wl-grid">
+     <div class="field"><label for="wl-name">Your name *</label><input id="wl-name" placeholder="e.g. Emma Wilson" autocomplete="name"><div class="err">Please enter your name.</div></div>
+     <div class="field"><label for="wl-phone">Phone for the text *</label><input id="wl-phone" placeholder="+1 555 000 1234" autocomplete="tel" inputmode="tel"><div class="err">Please enter a valid phone number (at least 7 digits).</div></div>
+    </div>
+    <button type="button" class="btn" id="wlJoin" onclick="joinWaitlist()">Join waitlist — no deposit</button>
+    <p class="wl-note">How it works in a live setup: if a visit window frees up, the first person on the list gets a text and <b>30 minutes to claim it</b> before it goes to the next person. No deposit to join, no obligation, entries expire after the day. Demo only — nothing is sent.</p>
+   </div>
+   <div class="wl-done" id="wlDone" role="status"></div>
+  </div>
  </section>
 
  <section class="panel" data-step="4">
@@ -310,13 +394,27 @@ main .sub{color:var(--muted);margin-bottom:28px;font-size:15px;max-width:560px}
    <div class="field"><label for="f-email">Email *</label><input id="f-email" placeholder="you@example.com" autocomplete="email" inputmode="email"><div class="err">Please enter a valid email address.</div></div>
    <div class="field"><label for="f-address">Property address *</label><input id="f-address" placeholder="Street, city, postcode" autocomplete="street-address"><div class="err">Please enter the full address so the engineer can find you.</div></div>
    <div class="field"><label>Describe the problem <span>(optional)</span></label><textarea id="f-notes" rows="3" placeholder="Where is the leak? Access notes, parking, gate codes…"></textarea></div>
-   <div class="field"><label>Send my reminder by</label>
+   <div class="field"><label>Confirmation &amp; reminders — send by</label>
     <div class="remind" id="remindRow">
      <button type="button" class="extra sel" data-remind="Text message">Text message</button>
      <button type="button" class="extra" data-remind="Email">Email</button>
      <button type="button" class="extra" data-remind="Text + email">Both</button>
-    </div></div>
-   <div class="form-note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Your details are only used for this visit — the engineer gets your address and a tracking text goes to your phone. Nothing is charged online in this demo.</span></div>
+    </div>
+    <div class="timeline" id="reminderTimeline"></div>
+    <div class="msg-preview" id="msgPreview"></div>
+   </div>
+<div class="card-box order-box" id="orderSummary"></div>
+   <div class="card-box policy-card">
+    <h3>Deposit, changes &amp; policies<span class="sample-tag">Sample policy</span></h3>
+    <p class="cb-sub">In plain English, before you confirm — a live business sets its own numbers here.</p>
+    <details><summary>Deposit — how much, and when?</summary><p>A flat $49 deposit secures your visit window and is credited in full against the job. If you decide not to go ahead after the fixed quote, the $49 covers the callout and diagnosis — that is the most you can lose. It is paid by secure card link at booking; card details are never stored by the business. In this demo no card is taken and $0 is charged.</p></details>
+    <details><summary>Reschedule or cancel — what does it cost?</summary><p>Free up to <b>4 hours before</b> your appointment, from the link in every confirmation and reminder — no phone call. Your exact deadline is shown in the order summary above. Rescheduling keeps your reference and moves your deposit across; your old time is only released once the new one is confirmed. Inside 4 hours, or for a no-show, the deposit is kept under this sample policy. Cancelling in time refunds the deposit to the original card within 5–10 business days.</p></details>
+    <details><summary>Waitlist — how does claiming work?</summary><p>Joining is free and takes no deposit. If a visit window frees up you are texted first and have 30 minutes to claim it; after that it is offered to the next person. Entries expire after the day you chose.</p></details>
+    <details><summary>Prices — could the total change?</summary><p>Guide prices include callout in the city. Your engineer confirms one fixed price before any work starts — if you say no, you only pay the $49 callout deposit already taken. Add-ons you tap are itemised in the order summary and can be removed free before your deadline.</p></details>
+    <details><summary>On the day</summary><p>Your engineer texts when on the way — please make sure someone over 18 is home and the work area is reachable. Parking or gate notes go in the booking notes.</p></details>
+    <details><summary>Your details &amp; privacy</summary><p>Used only to confirm, remind and manage this booking — never sold, never used for marketing. Sample names, prices and availability in this demo; refreshing the page resets everything.</p></details>
+   </div>
+      <div class="form-note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Your details are only used for this visit — the engineer gets your address and a tracking text goes to your phone. Nothing is charged online in this demo.</span></div>
   </form>
  </section>
 
@@ -326,7 +424,7 @@ main .sub{color:var(--muted);margin-bottom:28px;font-size:15px;max-width:560px}
   <button class="btn ghost" id="backBtn" onclick="goBack()">← Back</button>
   <button class="btn grow" id="nextBtn" onclick="next()">Continue →</button>
  </div>
- <p class="foot">Booking system demo built by <a href="https://umairbuildsai.github.io/">Umair Builds AI</a> · RapidFlow Plumbing is a sample business — no real bookings, payments or messages are sent.</p>
+ <p class="foot">Booking system demo built by <a href="https://umairbuildsai.github.io/">Umair Builds AI</a> · RapidFlow Plumbing is a sample business — sample names, prices and availability; no real bookings, payments or messages are sent, and refreshing resets the demo.</p>
 </main>
 </div>
 
@@ -338,9 +436,9 @@ main .sub{color:var(--muted);margin-bottom:28px;font-size:15px;max-width:560px}
 <div class="toast" id="toast"></div>
 
 <script>
-const C = {"bizName": "RapidFlow Plumbing", "refPrefix": "RF", "serviceWord": "Job", "providerWord": "Engineer", "payNote": "fixed on site", "closedDay": null, "closedNote": "", "blocked": [], "blockedLabel": "Unavailable", "fewLabel": "1 van left", "openLabel": "Van available", "slotNote": "Crossed-out windows are fully booked. In a live setup the rota updates the second a job is booked, so two customers are never promised the same engineer.", "confirmLabel": "Confirm visit ✓", "addressRequired": true, "doneMsg": "Your engineer is booked. A confirmation and tracking text would normally arrive on the day — this is a demo, so nothing was actually sent.", "cancelNote": "Plans change? Reschedule or cancel free of charge up to 4 hours before your window.", "titles": [["What do you need?", "Guide prices include callout within the city. The fixed price is agreed with you before any work starts."], ["Pick your engineer", "Choose a specialist, or take the first available engineer nearest to you."], ["Pick a date & time window", "Real rota availability for the next 45 days. We text you when your engineer is on the way."], ["Your details & address", "So your engineer can find you and keep you updated on the day."], ["", ""]], "services": [{"name": "Leak Repair", "desc": "Find and fix leaks in pipes, joints and fittings.", "duration": "1–2 hrs", "mins": 90, "price": 120, "from": true, "tag": "Most booked"}, {"name": "Blocked Drain", "desc": "Clear sinks, toilets and main drains — camera check included.", "duration": "1 hr", "mins": 60, "price": 95, "from": true}, {"name": "Water Heater Repair", "desc": "Diagnosis and repair of gas & electric heaters.", "duration": "1–2 hrs", "mins": 90, "price": 150, "from": true}, {"name": "Bathroom Installation", "desc": "Full install — bath, shower, toilet and tiling prep.", "duration": "1–3 days", "mins": 0, "price": 0, "note": "Survey visit first"}, {"name": "Emergency Callout", "desc": "Burst pipe or flooding — priority same-day visit.", "duration": "ASAP", "mins": 60, "price": 180, "from": true, "tag": "24/7"}, {"name": "Annual Service", "desc": "Boiler & plumbing health check with a written report.", "duration": "60 min", "mins": 60, "price": 110}], "extras": [{"name": "Replace isolation valves", "price": 45, "mins": 20}, {"name": "Drain camera survey", "price": 60, "mins": 30}, {"name": "Water pressure check", "price": 25, "mins": 10}], "providers": [{"name": "First available", "role": "Fastest visit — nearest engineer to you", "badge": "Recommended", "exp": "Any engineer", "off": null, "initials": "✦", "color": "linear-gradient(135deg,#d9510f,#f07b3f)"}, {"name": "Mike Torres", "role": "Master plumber · heating specialist", "badge": "Next: tomorrow", "exp": "14 yrs experience", "off": 0, "initials": "MT", "color": "linear-gradient(135deg,#173a5c,#2f639c)"}, {"name": "Sam Whitfield", "role": "Drainage & leak detection", "badge": "Next: tomorrow", "exp": "9 yrs experience", "off": 3, "initials": "SW", "color": "linear-gradient(135deg,#1d5c4d,#35967c)"}, {"name": "Alex Novak", "role": "Bathrooms & installations", "badge": "Next: tomorrow", "exp": "11 yrs experience", "off": 6, "initials": "AN", "color": "linear-gradient(135deg,#4a3a6e,#7a63ad)"}], "times": [{"t": "7–9 AM", "g": "Morning"}, {"t": "9–11 AM", "g": "Morning"}, {"t": "11 AM–1 PM", "g": "Midday"}, {"t": "1–3 PM", "g": "Afternoon"}, {"t": "3–5 PM", "g": "Afternoon"}, {"t": "5–7 PM", "g": "Evening"}, {"t": "7–9 PM", "g": "Evening"}], "ai": [{"q": "There’s water everywhere — what do I do?", "a": "Turn off the main stopcock first, then book an <b>Emergency Callout</b> (from $180). In a live setup the assistant would alert the on-call engineer immediately, day or night."}, {"q": "How much will it cost, exactly?", "a": "Guide prices include callout in the city. Your engineer confirms a <b>fixed price before starting</b> — if you don’t approve it, you only pay the callout already included in the guide price."}, {"q": "What if I need to cancel?", "a": "Reschedule or cancel free of charge up to <b>4 hours before</b> your window, straight from your confirmation link."}]};
+const C = {"bizName": "RapidFlow Plumbing", "refPrefix": "RF", "serviceWord": "Job", "providerWord": "Engineer", "payNote": "fixed on site", "closedDay": null, "closedNote": "", "blocked": [], "blockedLabel": "Unavailable", "fewLabel": "1 van left", "openLabel": "Van available", "slotNote": "Crossed-out windows are fully booked. In a live setup the rota updates the second a job is booked, so two customers are never promised the same engineer.", "confirmLabel": "Confirm visit ✓", "addressRequired": true, "doneMsg": "Your engineer is booked. A confirmation and tracking text would normally arrive on the day — this is a demo, so nothing was actually sent.", "cancelNote": "Plans change? Reschedule or cancel free of charge up to 4 hours before your window.", "titles": [["What do you need?", "Guide prices include callout within the city. The fixed price is agreed with you before any work starts."], ["Pick your engineer", "Choose a specialist, or take the first available engineer nearest to you."], ["Pick a date & time window", "Sample rota availability for the next 45 days. We text you when your engineer is on the way."], ["Your details & address", "So your engineer can find you and keep you updated on the day."], ["", ""]], "services": [{"name": "Leak Repair", "desc": "Find and fix leaks in pipes, joints and fittings.", "duration": "1–2 hrs", "mins": 90, "price": 120, "from": true, "tag": "Most booked"}, {"name": "Blocked Drain", "desc": "Clear sinks, toilets and main drains — camera check included.", "duration": "1 hr", "mins": 60, "price": 95, "from": true}, {"name": "Water Heater Repair", "desc": "Diagnosis and repair of gas & electric heaters.", "duration": "1–2 hrs", "mins": 90, "price": 150, "from": true}, {"name": "Bathroom Installation", "desc": "Full install — bath, shower, toilet and tiling prep.", "duration": "1–3 days", "mins": 0, "price": 0, "note": "Survey visit first"}, {"name": "Emergency Callout", "desc": "Burst pipe or flooding — priority same-day visit.", "duration": "ASAP", "mins": 60, "price": 180, "from": true, "tag": "24/7"}, {"name": "Annual Service", "desc": "Boiler & plumbing health check with a written report.", "duration": "60 min", "mins": 60, "price": 110}], "extras": [{"name": "Replace isolation valves", "price": 45, "mins": 20, "desc": "New valves so future repairs are simpler"}, {"name": "Drain camera survey", "price": 60, "mins": 30, "desc": "See inside the drain — recording included"}, {"name": "Water pressure check", "price": 25, "mins": 10, "desc": "Check pressure and flag hidden-leak risks"}], "providers": [{"name": "First available", "role": "Fastest visit — nearest engineer to you", "badge": "Recommended", "exp": "Any engineer", "off": null, "initials": "✦", "color": "linear-gradient(135deg,#d9510f,#f07b3f)"}, {"name": "Mike Torres", "role": "Master plumber · heating specialist", "badge": "Next: tomorrow", "exp": "14 yrs experience", "off": 0, "initials": "MT", "color": "linear-gradient(135deg,#173a5c,#2f639c)"}, {"name": "Sam Whitfield", "role": "Drainage & leak detection", "badge": "Next: tomorrow", "exp": "9 yrs experience", "off": 3, "initials": "SW", "color": "linear-gradient(135deg,#1d5c4d,#35967c)"}, {"name": "Alex Novak", "role": "Bathrooms & installations", "badge": "Next: tomorrow", "exp": "11 yrs experience", "off": 6, "initials": "AN", "color": "linear-gradient(135deg,#4a3a6e,#7a63ad)"}], "times": [{"t": "7–9 AM", "g": "Morning"}, {"t": "9–11 AM", "g": "Morning"}, {"t": "11 AM–1 PM", "g": "Midday"}, {"t": "1–3 PM", "g": "Afternoon"}, {"t": "3–5 PM", "g": "Afternoon"}, {"t": "5–7 PM", "g": "Evening"}, {"t": "7–9 PM", "g": "Evening"}], "ai": [{"q": "There’s water everywhere — what do I do?", "a": "Turn off the main stopcock first, then book an <b>Emergency Callout</b> (from $180). In a live setup the assistant would alert the on-call engineer immediately, day or night."}, {"q": "How much will it cost, exactly?", "a": "Guide prices include callout in the city. Your engineer confirms a <b>fixed price before starting</b> — if you don’t approve it, you only pay the callout already included in the guide price."}, {"q": "What if I need to cancel?", "a": "Reschedule or cancel free of charge up to <b>4 hours before</b> your window, straight from your confirmation link."}, {"q": "How does the deposit and waitlist work?", "a": "A flat <b>$49 deposit</b> secures your window and comes off the final bill — reschedule or cancel free up to <b>4 hours before</b> your window and it is refunded or moved. If the window you want is taken, tap it to join the <b>waitlist</b>: no deposit to join, and you get 30 minutes to claim it if an engineer frees up."}], "policy": {"depositType": "flat", "depositFlat": 49, "freeHours": 4, "balanceWhen": "on completion, by card or bank transfer", "waitNoun": "visit window", "arrive": "Your engineer texts when on the way — please make sure someone over 18 is home and the work area is reachable. Parking or gate notes go in the booking notes.", "depositLine": "A flat $49 deposit secures your visit window and is credited in full against the job. If you decide not to go ahead after the fixed quote, the $49 covers the callout and diagnosis — that is the most you can lose.", "priceLine": "Guide prices include callout in the city. Your engineer confirms one fixed price before any work starts — if you say no, you only pay the $49 callout deposit already taken.", "reminders": [["Straight away", "Confirmation with your booking reference and a one-tap manage link"], ["Evening before", "Your arrival window confirmed, with free changes until 4 hours before it"], ["On the way", "Tracking text with your engineer’s name and a live arrival estimate"]]}};
 const state = {step:1, service:null, extras:new Set(), provider:null, date:null, time:null, remind:'Text message',
-  calOffset:0, booking:null, rescheduling:false, taken:new Set()};
+  calOffset:0, booking:null, rescheduling:false, taken:new Set(), waitlistTime:null, waitlistFlex:'This day only'};
 const $ = s => document.querySelector(s);
 const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MONS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const MONF=['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -378,8 +476,10 @@ function renderServices(){
    </button>`).join('');
   $('#extrasWrap').style.display = state.service===null ? 'none' : 'block';
   $('#extras').innerHTML=C.extras.map((x,i)=>`
-   <button type="button" class="extra ${state.extras.has(i)?'sel':''}" onclick="toggleExtra(${i})" aria-pressed="${state.extras.has(i)}">
-    ${state.extras.has(i)?'✓ ':''}${x.name} <span class="xp">+${money(x.price)} · ${x.mins} min</span></button>`).join('');
+   <button type="button" class="extra addon ${state.extras.has(i)?'sel':''}" onclick="toggleExtra(${i})" aria-pressed="${state.extras.has(i)}" aria-label="${x.name}, add ${money(x.price)} and ${x.mins} minutes">
+    <span class="add-state">${state.extras.has(i)?'✓ Added — tap to remove':'+ Add'}</span>
+    <span class="an">${x.name}</span><span class="ad">${x.desc||''}</span>
+    <span class="am">+${money(x.price)} · adds ${x.mins} min</span></button>`).join('');
 }
 function pickService(i){ state.service=i; renderServices(); sync(); }
 function toggleExtra(i){ state.extras.has(i)?state.extras.delete(i):state.extras.add(i); renderServices(); sync(); }
@@ -464,11 +564,12 @@ function renderSlots(){
   wrap.innerHTML=Object.keys(groups).map(g=>`
    <div class="slot-group"><h4>${g}</h4><div class="slots">
    ${groups[g].map(t=>{ const st=slotState(state.date,t.t);
-     const dis=st.s==='booked'||st.s==='blocked';
+     if(st.s==='booked') return `<button type="button" class="slot wait" aria-label="${t.t} — booked, join the waitlist" onclick="pickWaitlist('${t.t}')"><span class="t">${t.t}</span><small>Booked · join waitlist</small></button>`;
+     const dis=st.s==='blocked';
      return `<button type="button" class="slot ${st.s==='few'?'few':''} ${state.time===t.t?'sel':''}" ${dis?'disabled':''}
        aria-label="${t.t} — ${st.label}" onclick="pickTime('${t.t}')"><span class="t">${t.t}</span><small>${state.time===t.t?'Selected':st.label}</small></button>`;}).join('')}
    </div></div>`).join('')+
-   `<p style="color:var(--muted);font-size:13px;margin-top:20px">${C.slotNote}</p>`;
+   `<p style="color:var(--muted);font-size:14px;margin-top:20px">${C.slotNote} Booked times are tappable — they join the waitlist below instead of wasting your click.</p>`;
 }
 function pickTime(t){ state.time=t; renderSlots(); sync(); }
 
@@ -501,8 +602,109 @@ function sync(){
     : 'Choose a '+C.serviceWord.toLowerCase();
   const dis=!validStep();
   $('#nextBtn').disabled=dis; $('#mNextBtn').disabled=dis;
+  const ex=[...state.extras];
+  $('#sum-extras').textContent=ex.length?ex.map(i=>C.extras[i].name).join(', '):'None';
+  $('#sum-deposit').textContent=depositText();
+  $('#sum-balance').textContent=balanceText();
+  if(state.service!==null&&depositAmount()) $('#mSummary').textContent=money(depositAmount())+' deposit today';
+  renderOrder(); renderReminderPreview(); renderWaitlistMeta(); renderRescheduleBanner();
   renderStepper();
 }
+
+/* ---------- deposit / deadline / waitlist / clarity ---------- */
+const P=C.policy;
+function totalPrice(){ if(state.service===null) return 0;
+  let t=C.services[state.service].price; state.extras.forEach(i=>t+=C.extras[i].price); return t; }
+function depositAmount(){ const t=totalPrice(); if(!t) return 0;
+  if(P.depositType==='flat') return Math.min(P.depositFlat,t);
+  let d=Math.round(t*P.depositPct/100); d=Math.max(P.depositMin,d);
+  if(P.depositMax) d=Math.min(P.depositMax,d); return Math.min(d,t); }
+function balanceAmount(){ return Math.max(0,totalPrice()-depositAmount()); }
+function parseStart(time){ const m=String(time).match(/^(\d+)(?::(\d+))?\s*(AM|PM)?/i); if(!m) return null;
+  const mer=m[3]||((String(time).match(/(AM|PM)\s*$/i)||[])[1]||'AM');
+  let hh=parseInt(m[1],10); const mm=m[2]?parseInt(m[2],10):0;
+  if(/PM/i.test(mer)&&hh<12)hh+=12; if(/AM/i.test(mer)&&hh===12)hh=0;
+  return {hh,mm}; }
+function apptDateTime(){ if(!state.date||!state.time) return null;
+  const s=parseStart(state.time); if(!s) return null;
+  const d=new Date(state.date+'T12:00:00'); d.setHours(s.hh,s.mm,0,0); return d; }
+function freeDeadline(){ const a=apptDateTime(); if(!a) return null;
+  return new Date(a.getTime()-P.freeHours*3600*1000); }
+function fmtDT(d){ if(!d) return '';
+  let hh=d.getHours(); const ap=hh>=12?'PM':'AM'; hh=hh%12||12;
+  return DAYS[d.getDay()]+' '+d.getDate()+' '+MONS[d.getMonth()]+', '+hh+':'+pad(d.getMinutes())+' '+ap; }
+function depositText(){ if(state.service===null) return '—';
+  const d=depositAmount(); return d?money(d):'$0 — no deposit'; }
+function balanceText(){ if(state.service===null) return '—';
+  if(!totalPrice()) return 'Quoted after survey';
+  return (C.services[state.service].from?'from ':'')+money(balanceAmount()); }
+function renderOrder(){
+  const box=$('#orderSummary'); if(!box) return;
+  if(state.service===null){ box.innerHTML='<h3>Order summary<span class="sample-tag">Sample prices</span></h3><p class="cb-sub" style="margin:0">Choose a '+C.serviceWord.toLowerCase()+' first — the full price, deposit and balance will be itemised here before you confirm.</p>'; return; }
+  const svc=C.services[state.service], dl=freeDeadline(), late=dl&&dl<new Date();
+  const addonRows=[...state.extras].map(i=>'<div class="srow"><span>+ '+esc(C.extras[i].name)+' ('+C.extras[i].mins+' min)</span><b>'+money(C.extras[i].price)+'</b></div>').join('');
+  box.innerHTML='<h3>Order summary<span class="sample-tag">Sample prices</span></h3>'
+   +'<div class="srow"><span>'+esc(svc.name)+' · '+durationText()+'</span><b>'+(svc.price?(svc.from?'from ':'')+money(svc.price):'Free')+'</b></div>'
+   +addonRows
+   +'<div class="srow total"><span>Total</span><b>'+priceText()+'</b></div>'
+   +'<div class="srow dep"><span>Deposit due today to secure it</span><b>'+depositText()+'</b></div>'
+   +'<div class="srow"><span>Balance '+P.balanceWhen+'</span><b>'+balanceText()+'</b></div>'
+   +'<p class="wl-note">'+esc(P.depositLine)+' In this demo no card is taken and $0 is charged — in a live setup the deposit is paid by secure card link and the balance is never charged early.</p>'
+   +(dl?'<div class="deadline-line'+(late?' late':'')+'"><b>'+(late?'Free-change window passed for this time.':'Free reschedule or cancel until '+fmtDT(dl)+'.</b>')+(late?' Inside '+P.freeHours+' hours the deposit is kept under this sample policy — pick a later time if you need flexibility.':' Your deposit is refunded in full or moved to the new time, automatically.')+'</div>'
+       :'<div class="deadline-line">Pick a date and time and your exact free-change deadline ('+P.freeHours+' hours before) will be shown here — before you pay anything.</div>');
+}
+function renderReminderPreview(){
+  const tl=$('#reminderTimeline'), pv=$('#msgPreview'); if(!tl||!pv) return;
+  tl.innerHTML=P.reminders.map(r=>'<div><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></div>').join('');
+  const nameEl=$('#f-name'), first=nameEl&&nameEl.value.trim()?nameEl.value.trim().split(' ')[0]:'Alex';
+  const svc=state.service!==null?C.services[state.service].name:'your '+C.serviceWord.toLowerCase();
+  const prov=state.provider!==null&&state.provider!==0?' with '+C.providers[state.provider].name:'';
+  const when=state.date?dateLabel(state.date)+(state.time?' at '+state.time:''):'your chosen date';
+  const dl=freeDeadline();
+  pv.innerHTML='<span class="mp-tag">Sample '+esc(state.remind.toLowerCase())+' — nothing is sent in this demo</span>'
+   +'Hi '+esc(first)+', you\u2019re booked for <b>'+esc(svc)+'</b>'+esc(prov)+' on <b>'+esc(when)+'</b> at '+esc(C.bizName)+'.'
+   +(dl?' Need to move it? Reschedule free until '+fmtDT(dl)+': [manage link]':'')
+   +'<br><span style="color:var(--muted)">Every message carries the same one-tap reschedule/cancel link. No marketing messages, ever.</span>';
+}
+function renderWaitlistMeta(){
+  const meta=$('#wlMeta'); if(!meta) return;
+  const prov=state.provider!==null?C.providers[state.provider].name:'first available';
+  meta.innerHTML=state.date
+    ? 'For <b>'+dateLabel(state.date)+'</b> with <b>'+esc(prov)+'</b>'+(state.waitlistTime?' — preferred time <b>'+esc(state.waitlistTime)+'</b>':'')+'. Tap any booked time above to pin a preference, or join for the whole day.'
+    : 'Pick a date above first, then join — or tap any booked time to pin your preferred '+P.waitNoun+'.';
+  const btn=$('#wlJoin'); if(btn) btn.disabled=!state.date;
+}
+function pickWaitlist(t){ state.waitlistTime=t; renderWaitlistMeta();
+  const card=$('#waitlistCard'); if(card) card.scrollIntoView({behavior:'smooth',block:'center'});
+  toast(t+' is booked — join the waitlist below and we\u2019ll offer it to you first if it frees up.'); }
+function setFlex(btn){ document.querySelectorAll('#wlFlex .extra').forEach(x=>x.classList.remove('sel'));
+  btn.classList.add('sel'); state.waitlistFlex=btn.dataset.flex; }
+function joinWaitlist(){
+  if(!state.date){ toast('Pick a date first, then join the waitlist.'); return; }
+  const name=$('#wl-name'), phone=$('#wl-phone'); let ok=true;
+  [[name,v=>v.length>=2],[phone,v=>v.replace(/[^0-9]/g,'').length>=7]].forEach(([el,fn])=>{
+    const good=fn(el.value.trim()); el.closest('.field').classList.toggle('bad',!good); if(!good)ok=false; });
+  if(!ok){ toast('Please add your name and a valid phone for the waitlist.'); return; }
+  const pos=2+(hash(state.date+'|'+state.provider+'|wl')%3);
+  $('#wlForm').style.display='none';
+  const done=$('#wlDone'); done.classList.add('on');
+  done.innerHTML='<b>You\u2019re on the waitlist, '+esc(name.value.trim().split(' ')[0])+' — position #'+pos+' (sample).</b><br>'
+   +'If a '+P.waitNoun+' frees up '+(state.waitlistTime?'at '+esc(state.waitlistTime)+' ':'')+'on '+dateLabel(state.date)+' ('+esc(state.waitlistFlex.toLowerCase())+'), you get a text first and <b>30 minutes to claim it</b> before it is offered to the next person. No deposit is taken to join, and the waitlist entry expires after that day. This is a demo — no message was sent.'
+   +'<div class="nact" style="margin-top:12px;display:flex;gap:9px;flex-wrap:wrap"><button type="button" class="mini-btn" onclick="leaveWaitlist()">Leave waitlist</button></div>';
+  toast('Waitlist joined (demo) — position #'+pos+'.');
+}
+function leaveWaitlist(){ $('#wlDone').classList.remove('on'); $('#wlDone').innerHTML='';
+  $('#wlForm').style.display=''; state.waitlistTime=null; renderWaitlistMeta();
+  toast('Removed from the waitlist.'); }
+function renderRescheduleBanner(){
+  const b=$('#reschedBanner'); if(!b) return;
+  const on=state.rescheduling&&state.booking;
+  b.classList.toggle('on',!!on);
+  if(on) b.innerHTML='<b>Rescheduling booking '+esc(state.booking.ref)+'.</b> Your current time ('+dateLabel(state.booking.date)+' · '+esc(state.booking.time)+') stays held until you confirm a new one — you can never lose both. Your deposit moves across automatically, the reference stays the same, and there is nothing extra to pay.';
+}
+const _nameEl=document.getElementById('f-name');
+if(_nameEl) _nameEl.addEventListener('input',renderReminderPreview);
+
 function goto(n){
   state.step=n;
   document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',+p.dataset.step===n));
@@ -527,7 +729,7 @@ function next(){
 }
 document.querySelectorAll('#remindRow .extra').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('#remindRow .extra').forEach(x=>x.classList.remove('sel'));
-  b.classList.add('sel'); state.remind=b.dataset.remind;
+  b.classList.add('sel'); state.remind=b.dataset.remind; renderReminderPreview();
 }));
 ['f-name','f-phone','f-email','f-address'].forEach(id=>{ const el=document.getElementById(id);
   if(el) el.addEventListener('input',()=>el.closest('.field').classList.remove('bad')); });
@@ -572,7 +774,10 @@ function recapRows(b){
    <div class="srow"><span>When</span><b>${dateLabel(b.date)} · ${b.time}</b></div>
    <div class="srow"><span>Duration</span><b>${durationText()}</b></div>
    ${b.address?`<div class="srow"><span>Address</span><b>${esc(b.address)}</b></div>`:''}
-   <div class="srow total"><span>Total</span><b>${priceText()}</b></div>`;
+   <div class="srow total"><span>Total</span><b>${priceText()}</b></div>
+   <div class="srow"><span>Deposit</span><b>${depositAmount()?money(depositAmount())+' (demo: $0 charged)':'$0 — no deposit'}</b></div>
+   <div class="srow"><span>Balance ${P.balanceWhen}</span><b>${balanceText()}</b></div>
+   ${freeDeadline()?`<div class="srow"><span>Free changes until</span><b>${fmtDT(freeDeadline())}</b></div>`:''}`;
 }
 function renderDone(wasReschedule){
   const b=state.booking, first=b.name.split(' ')[0];
@@ -585,14 +790,14 @@ function renderDone(wasReschedule){
    <div class="recap">${recapRows(b)}</div>
    <div class="reminder-note">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg>
-    <div><b>Reminder set.</b> A confirmation and a reminder the day before would be sent by ${b.remind.toLowerCase()} in a live setup. ${C.cancelNote}</div></div>
+    <div><b>Confirmation &amp; reminders set (${b.remind.toLowerCase()}).</b> In a live setup: confirmation straight away, then ${P.reminders[1][0].toLowerCase()} and ${P.reminders[2][0].toLowerCase()} — every message with a one-tap reschedule/cancel link. ${C.cancelNote} Your deposit moves with you if you reschedule; nothing extra to pay. Demo: nothing was sent or charged.</div></div>
    <div class="done-actions">
     <button type="button" class="btn" onclick="downloadICS()">Add to calendar</button>
     <button type="button" class="btn ghost" onclick="startReschedule()">Reschedule</button>
     <button type="button" class="btn danger-ghost" onclick="askCancel()">Cancel booking</button>
    </div>
    <div class="cancel-box" id="cancelBox">
-    <b>Cancel this booking?</b><br>The time will be released straight away and a cancellation message would be sent by ${b.remind.toLowerCase()}.
+    <b>Cancel this booking?</b><br>The time is released straight away, the waitlist is offered it automatically, and a cancellation message would be sent by ${b.remind.toLowerCase()}. ${freeDeadline()&&freeDeadline()>new Date()?'You are inside the free window, so the '+(depositAmount()?money(depositAmount()):'')+' deposit would be refunded to the original card within 5–10 business days.':'This is inside the '+P.freeHours+'-hour window, so under this sample policy the deposit would be kept.'}
     <div class="nact"><button type="button" class="mini-btn" style="border-color:#c81e1e;color:#c81e1e" onclick="doCancel()">Yes, cancel it</button>
     <button type="button" class="mini-btn" onclick="document.getElementById('cancelBox').classList.remove('on')">Keep my booking</button></div>
    </div>
@@ -602,12 +807,13 @@ function askCancel(){ document.getElementById('cancelBox').classList.add('on'); 
 function doCancel(){
   if(state.booking) state.taken.delete(state.booking.slotId);
   const ref=state.booking?state.booking.ref:'';
+  const dep=depositAmount(), dl=freeDeadline();
   state.booking=null; state.date=null; state.time=null;
   $('#doneWrap').innerHTML=`
    <div class="checkwrap"><div class="ring"></div><div class="core" style="background:#8a8f8a;box-shadow:none">
     <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></div></div>
    <h2>Booking cancelled</h2>
-   <p class="dsub">Reference ${ref} has been cancelled and the time released. No charge — this is a demo, so nothing was ever really booked.</p>
+   <p class="dsub">Reference ${ref} has been cancelled, the time released and offered to the waitlist. ${dep?(dl&&dl>new Date()?'The '+money(dep)+' deposit would be refunded to the original card within 5–10 business days.':'Inside the '+P.freeHours+'-hour window the '+money(dep)+' deposit would be kept under this sample policy.'):'No deposit was taken.'} Demo only — nothing was ever really booked or charged.</p>
    <div class="done-actions"><button type="button" class="btn" onclick="restart()">Book a new time</button>
    <a class="btn ghost" href="https://umairbuildsai.github.io/">See more demos</a></div>`;
   renderCalendar(); renderSlots(); sync();
@@ -615,14 +821,12 @@ function doCancel(){
 }
 function startReschedule(){
   state.rescheduling=true; state.time=null;
-  toast('Pick a new date and time — your details are kept.');
+  toast('Pick a new date and time — old time held, deposit moves across, details kept.');
   goto(3);
 }
 function downloadICS(){
   const b=state.booking; if(!b) return;
-  const m=b.time.match(/(\d+)(?::(\d+))?\s*(AM|PM)/i);
-  let hh=m?parseInt(m[1],10):9; const mm=m&&m[2]?parseInt(m[2],10):0;
-  if(m&&/PM/i.test(m[3])&&hh<12)hh+=12; if(m&&/AM/i.test(m[3])&&hh===12)hh=0;
+  const s=parseStart(b.time)||{hh:9,mm:0}; const hh=s.hh, mm=s.mm;
   const start=b.date.replace(/-/g,'')+'T'+pad(hh)+pad(mm)+'00';
   const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Umair Builds AI//Booking Demo//EN','BEGIN:VEVENT',
     'UID:'+b.ref+'@demo.umairbuildsai','DTSTAMP:'+start,'DTSTART:'+start,
@@ -636,7 +840,8 @@ function downloadICS(){
 function restart(){
   state.service=null; state.extras=new Set(); state.provider=null; state.date=null; state.time=null;
   state.booking=null; state.rescheduling=false;
-  ['f-name','f-phone','f-email','f-address','f-notes'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
+  ['f-name','f-phone','f-email','f-address','f-notes','wl-name','wl-phone'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
+  state.waitlistTime=null; leaveWaitlist();
   renderServices(); renderProviders(); renderCalendar(); renderSlots(); goto(1);
 }
 renderServices(); renderAI(); renderProviders(); renderCalendar(); renderSlots(); goto(1);
