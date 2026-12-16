@@ -72,7 +72,15 @@
 
 <button id="chatBtn" aria-label="Open assistant">Ask Clara's assistant</button>
 <div id="chat" hidden role="dialog" aria-label="Clara assistant"><div class="chat-head"><b>Clara's assistant</b><button id="chatClose" aria-label="Close">×</button></div>
-<div id="chatLog"><p class="bot">Hello! Ask me about the menu, prices, pickup or delivery.</p></div>
+<div id="chatLog" aria-live="polite"><p class="bot">Hello! Ask me about the menu, prices, pickup or delivery.</p></div>
+<div class="chat-suggestions" aria-label="Suggested questions">
+<button type="button" class="chat-chip" data-question="What is on the menu and what are the prices?">Menu &amp; prices</button>
+<button type="button" class="chat-chip" data-question="How do I order?">How do I order?</button>
+<button type="button" class="chat-chip" data-question="Where and when is pickup?">Pickup times</button>
+<button type="button" class="chat-chip" data-question="Do you deliver?">Delivery areas</button>
+<button type="button" class="chat-chip" data-question="How do I pay?">How do I pay?</button>
+<button type="button" class="chat-chip" data-question="What about allergies and ingredients?">Allergies</button>
+</div>
 <form id="chatForm"><input id="chatInput" placeholder="Ask a question…" autocomplete="off"><button>Send</button></form></div>
 <div class="mobilebar"><a href="#menu">Menu</a><a href="#order" class="mb-cta">Order</a><a href="https://www.instagram.com/clara.homebakes/">Instagram</a></div>
 <script src="app.js" defer></script></body></html>

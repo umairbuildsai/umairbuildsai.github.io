@@ -45,10 +45,12 @@ if(q.includes('order')||q.includes('when'))return 'Pre-orders close Tuesday at 1
 if(q.includes('allerg')||q.includes('ingredient')||q.includes('gluten')||q.includes('vegan'))return 'For allergens and ingredients, please message Clara directly before ordering — bakes are made in a home kitchen. A flourless chocolate cake (GF) has appeared on recent menus.';
 if(q.includes('pay'))return 'Payment details are sent when Clara confirms your order. Nothing is paid through this website.';
 return 'I can help with the menu, prices, pickup and delivery. For anything else, message Clara on Instagram @clara.homebakes.'}
+function ask(v){v=v.trim();if(!v)return;
+const me=document.createElement('p');me.className='me';me.textContent=v;
+const bot=document.createElement('p');bot.className='bot';bot.textContent=answer(v);
+log.append(me,bot);log.scrollTop=log.scrollHeight}
+document.querySelectorAll('.chat-chip').forEach(chip=>chip.addEventListener('click',()=>ask(chip.dataset.question||chip.textContent)));
 document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();
 const input=document.getElementById('chatInput'),v=input.value.trim();if(!v)return;
-log.innerHTML+=`<p class="me"></p><p class="bot"></p>`;
-log.children[log.children.length-2].textContent=v;
-log.children[log.children.length-1].textContent=answer(v);
-input.value='';log.scrollTop=log.scrollHeight});
+ask(v);input.value='';input.focus()});
 render();
