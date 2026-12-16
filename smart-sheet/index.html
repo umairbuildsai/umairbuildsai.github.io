@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Sheet — Interactive Spreadsheet &amp; Order Tracker | Umair Builds AI</title>
+<meta name="description" content="A live, editable smart spreadsheet demo by Umair Builds AI: formulas, filters, sorting, dashboards, bulk actions and CSV export for data entry, VA and automation work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#0e7c4a; --green-2:#12a15e; --green-dark:#075c35; --mint:#e7f6ee; --mint-2:#d3efdf;
+  --ink:#14211a; --muted:#5b6d62; --line:#dce7df; --line-2:#c9d9ce; --bg:#f3f7f4; --card:#ffffff;
+  --amber:#b45309; --amber-bg:#fef3c7; --blue:#1d4ed8; --blue-bg:#dbeafe; --red:#b91c1c; --red-bg:#fee2e2;
+  --shadow:0 24px 60px -24px rgba(7,60,35,.28),0 4px 16px -6px rgba(7,60,35,.12);
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+:focus-visible{outline:3px solid rgba(18,161,94,.55);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+.mono{font-family:'JetBrains Mono',monospace}
+
+/* ---------- Top bar ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:18px;height:66px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.02em}
+.brand-mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,var(--green-2),var(--green-dark));display:grid;place-items:center;box-shadow:0 8px 18px -8px rgba(14,124,74,.7);flex:none}
+.brand small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.brand span{font-size:16.5px;line-height:1.1}
+.nav{margin-left:auto;display:flex;align-items:center;gap:6px}
+.nav a{font-size:14px;font-weight:600;color:var(--muted);padding:8px 12px;border-radius:9px}
+.nav a:hover{color:var(--green-dark);background:var(--mint)}
+.nav a.btn{color:#fff}
+.nav a.btn:hover{background:linear-gradient(145deg,var(--green-2),var(--green));color:#fff}
+.brand small,.brand span{white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;border-radius:11px;padding:10px 16px;font-size:14px;font-weight:700;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s;white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:linear-gradient(145deg,var(--green-2),var(--green));color:#fff;box-shadow:0 10px 22px -10px rgba(14,124,74,.75)}
+.btn-primary:hover{box-shadow:0 14px 26px -10px rgba(14,124,74,.85)}
+.btn-ghost{background:#fff;border-color:var(--line-2);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--green);color:var(--green-dark);background:var(--mint)}
+.btn-sm{padding:8px 13px;font-size:13px;border-radius:9px}
+.btn svg{flex:none}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;padding:58px 0 34px;
+  background:
+    radial-gradient(720px 340px at 88% -60px,rgba(18,161,94,.20),transparent 65%),
+    radial-gradient(560px 300px at -80px 40px,rgba(18,161,94,.12),transparent 65%),
+    linear-gradient(rgba(14,124,74,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(14,124,74,.055) 1px,transparent 1px);
+  background-size:auto,auto,34px 34px,34px 34px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--mint-2);color:var(--green-dark);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:7px 13px;border-radius:999px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--green-2);box-shadow:0 0 0 4px var(--mint);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px var(--mint)}50%{box-shadow:0 0 0 6px var(--mint)}}
+.hero h1{font-size:clamp(36px,5.4vw,62px);line-height:1.04;letter-spacing:-.035em;font-weight:900;max-width:820px;margin:20px 0 16px}
+.hero h1 em{font-style:normal;color:var(--green);position:relative}
+.hero p.lead{font-size:clamp(16px,2vw,19px);color:var(--muted);max-width:760px;font-weight:500}
+.hero p.lead strong{color:var(--ink)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.hero-meta span{display:inline-flex;align-items:center;gap:7px}
+.hero-meta svg{color:var(--green)}
+
+/* ---------- Dashboard ---------- */
+.dash{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:10px 0 16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:0 10px 28px -20px rgba(7,60,35,.35);position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(var(--green-2),var(--green-dark))}
+.stat .label{font-size:11.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:7px}
+.stat .value{font-size:clamp(26px,3vw,34px);font-weight:900;letter-spacing:-.03em;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.stat .sub{font-size:13px;color:var(--muted);font-weight:500}
+.stat .sub b{color:var(--green-dark)}
+.stat.warn::before{background:linear-gradient(#f59e0b,#b45309)}
+
+/* ---------- Sheet shell ---------- */
+.sheet-card{background:var(--card);border:1px solid var(--line-2);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:22px}
+.sheet-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fff,#f7fbf8)}
+.doc-icon{width:42px;height:42px;border-radius:12px;background:var(--mint);border:1px solid var(--mint-2);display:grid;place-items:center;flex:none}
+.sheet-title{font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.sheet-sub{font-size:13px;color:var(--muted);font-weight:500;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.demo-badge{background:var(--amber-bg);color:var(--amber);border:1px solid #fcd34d;font-size:10.5px;font-weight:900;letter-spacing:.11em;padding:3px 8px;border-radius:999px;text-transform:uppercase}
+.saved{color:var(--green);font-weight:700;display:inline-flex;align-items:center;gap:5px}
+.head-actions{margin-left:auto;display:flex;gap:9px;flex-wrap:wrap}
+
+/* Toolbar */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:13px 20px;border-bottom:1px solid var(--line);background:#fbfdfc}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{border:1px solid var(--line-2);background:#fff;color:var(--muted);font-size:13px;font-weight:700;padding:7px 13px;border-radius:999px;cursor:pointer;display:inline-flex;gap:7px;align-items:center;transition:all .15s}
+.tab:hover{border-color:var(--green);color:var(--green-dark)}
+.tab.active{background:var(--green);border-color:var(--green);color:#fff}
+.tab .count{background:var(--mint);color:var(--green-dark);font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;font-variant-numeric:tabular-nums}
+.tab.active .count{background:rgba(255,255,255,.22);color:#fff}
+.search{margin-left:auto;position:relative;min-width:min(330px,100%)}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.search input{width:100%;padding:10px 14px 10px 38px;border:1px solid var(--line-2);border-radius:11px;background:#fff;font-size:14px;font-weight:500}
+.search input::placeholder{color:#93a69a}
+.search input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(18,161,94,.18)}
+
+/* Bulk bar */
+.bulkbar{display:none;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 20px;background:var(--green-dark);color:#eafff3;font-size:14px;font-weight:600}
+.bulkbar.show{display:flex}
+.bulkbar .btn{background:#fff;color:var(--green-dark);border-color:#fff}
+.bulkbar .btn.danger{background:transparent;color:#fecaca;border-color:rgba(254,202,202,.5)}
+.bulkbar .btn.plain{background:transparent;color:#eafff3;border-color:rgba(255,255,255,.4)}
+
+/* Formula bar */
+.formula-bar{display:flex;align-items:stretch;gap:0;border-bottom:1px solid var(--line);background:#fff;font-size:13.5px}
+.name-box{display:flex;align-items:center;justify-content:center;min-width:74px;padding:10px 12px;border-right:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--green-dark);background:var(--mint)}
+.fx{display:flex;align-items:center;padding:10px 12px;color:var(--muted);font-family:Georgia,serif;font-style:italic;font-size:16px;border-right:1px solid var(--line)}
+.formula-text{display:flex;align-items:center;gap:10px;padding:10px 14px;font-family:'JetBrains Mono',monospace;font-weight:600;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.formula-text::-webkit-scrollbar{display:none}
+.formula-text .result{color:var(--green);font-weight:700}
+.formula-text .hint{font-family:'Inter',sans-serif;color:var(--muted);font-weight:500;font-size:12.5px}
+
+/* Grid */
+.grid-scroll{overflow:auto;max-height:640px;overscroll-behavior:contain}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:1120px;table-layout:fixed;font-size:14px}
+thead th{position:sticky;top:0;z-index:5;background:#eef5f0}
+.col-letters th{top:0;height:26px;font-size:11px;font-weight:700;color:#7d9385;text-align:center;border-bottom:1px solid var(--line);border-right:1px solid #e3ede5;background:#f4f9f5;font-family:'JetBrains Mono',monospace;padding:3px 4px}
+.col-heads th{top:26px;text-align:left;font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--green-dark);padding:11px 12px;border-bottom:2px solid var(--mint-2);border-right:1px solid #e3ede5;cursor:pointer;user-select:none;white-space:nowrap}
+.col-heads th:hover{background:var(--mint)}
+.col-heads th .sort-arrow{color:var(--green);font-size:11px;margin-left:5px}
+.col-heads th.no-sort{cursor:default}
+.col-heads th.no-sort:hover{background:#eef5f0}
+tbody td{padding:0;border-bottom:1px solid #e8f0ea;border-right:1px solid #eef4ef;vertical-align:middle;background:#fff}
+tbody tr{transition:background .12s}
+tbody tr:hover td{background:#f7fbf8}
+tbody tr.selected-row td{background:var(--mint)}
+tbody tr.cancelled td{color:#9db3a5}
+tbody tr.cancelled .cell-input{color:#9db3a5;text-decoration:line-through}
+.row-gutter{width:64px;text-align:center;background:#f4f9f5!important;color:#7d9385;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;border-right:1px solid var(--line)!important}
+.gutter-in{display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 4px}
+input[type="checkbox"]{width:16px;height:16px;accent-color:var(--green);cursor:pointer;flex:none}
+.cell{padding:10px 12px;min-height:45px;display:flex;align-items:center}
+.cell.num{justify-content:flex-end;text-align:right;font-variant-numeric:tabular-nums}
+.cell-input{width:100%;border:none;background:transparent;font:inherit;font-weight:600;color:var(--ink);padding:10px 12px;min-height:45px;border-radius:0}
+.cell-input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--green);background:#fff}
+.cell-input.num{text-align:right;font-variant-numeric:tabular-nums}
+td.focused{box-shadow:inset 0 0 0 2px var(--green);position:relative;z-index:2}
+.order-id{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--green-dark);font-size:13px}
+.total-cell{font-weight:800;font-variant-numeric:tabular-nums}
+.total-cell small{display:block;font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:600;color:#8aa695}
+.status-select{border:none;background:transparent;cursor:pointer;padding:6px 4px;width:100%}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill-Paid{background:var(--mint);color:var(--green-dark)}
+.pill-Pending{background:var(--amber-bg);color:var(--amber)}
+.pill-Shipped{background:var(--blue-bg);color:var(--blue)}
+.pill-Cancelled{background:var(--red-bg);color:var(--red)}
+.status-wrap{display:flex;align-items:center;gap:2px;padding:6px 8px}
+.status-wrap select{appearance:none;-webkit-appearance:none;border:none;background:transparent;font-size:14px;font-weight:600;width:22px;height:30px;cursor:pointer;color:transparent;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235b6d62' stroke-width='3'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:center}
+.status-wrap select:focus{outline:none;box-shadow:0 0 0 2px var(--green);border-radius:7px}
+.row-actions{width:86px;text-align:center}
+.icon-btn{width:32px;height:32px;border-radius:9px;border:1px solid transparent;background:transparent;color:var(--muted);cursor:pointer;display:inline-grid;place-items:center;transition:all .13s}
+.icon-btn:hover{background:var(--mint);color:var(--green-dark);border-color:var(--mint-2)}
+.icon-btn.del:hover{background:var(--red-bg);color:var(--red);border-color:#fecaca}
+.empty-row td{text-align:center;padding:52px 20px;color:var(--muted);font-weight:600}
+.empty-row b{display:block;font-size:17px;color:var(--ink);margin-bottom:4px}
+tfoot td{background:#eef5f0;font-weight:800;padding:13px 12px;border-top:2px solid var(--mint-2);font-variant-numeric:tabular-nums}
+tfoot .num{text-align:right}
+.sheet-foot{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding:12px 20px;border-top:1px solid var(--line);background:#fbfdfc;font-size:13px;color:var(--muted);font-weight:600}
+.sheet-tab{display:inline-flex;align-items:center;gap:8px;background:var(--mint);color:var(--green-dark);font-weight:800;padding:6px 14px;border-radius:8px 8px 0 0;border:1px solid var(--mint-2);border-bottom:none}
+.sheet-foot .right{margin-left:auto;font-variant-numeric:tabular-nums}
+
+/* ---------- Chart + insights ---------- */
+.lower{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;margin-bottom:22px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 10px 28px -20px rgba(7,60,35,.35)}
+.panel h2{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.panel .panel-sub{font-size:13.5px;color:var(--muted);font-weight:500;margin:3px 0 20px}
+.bar-row{display:grid;grid-template-columns:150px 1fr 86px;gap:14px;align-items:center;padding:8px 0}
+.bar-row .bar-label{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{height:26px;background:#eef5f0;border-radius:8px;overflow:hidden}
+.bar-fill{height:100%;border-radius:8px;background:linear-gradient(90deg,var(--green),var(--green-2));transition:width .6s cubic-bezier(.22,1,.36,1);min-width:3px}
+.bar-row:nth-child(2) .bar-fill{background:linear-gradient(90deg,#0b6e43,#35b878)}
+.bar-row:nth-child(3) .bar-fill{background:linear-gradient(90deg,#12805a,#4cc38a)}
+.bar-row:nth-child(4) .bar-fill{background:linear-gradient(90deg,#1a8a6b,#6fd3a7)}
+.bar-row:nth-child(5) .bar-fill{background:linear-gradient(90deg,#2a9478,#8fdcbb)}
+.bar-val{font-size:13.5px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.status-mix{display:grid;gap:13px}
+.mix-row{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600}
+.mix-row .mix-track{flex:1;height:10px;background:#eef5f0;border-radius:99px;overflow:hidden}
+.mix-row .mix-fill{height:100%;border-radius:99px;transition:width .6s cubic-bezier(.22,1,.36,1)}
+.mix-row .mix-num{font-variant-numeric:tabular-nums;font-weight:800;min-width:64px;text-align:right}
+
+/* ---------- Proof section ---------- */
+.proof{padding:34px 0 10px}
+.proof h2{font-size:clamp(26px,3.6vw,38px);font-weight:900;letter-spacing:-.03em;max-width:680px}
+.proof .proof-lead{color:var(--muted);font-weight:500;max-width:720px;margin:10px 0 26px;font-size:16.5px}
+.proof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.proof-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:transform .18s,box-shadow .18s}
+.proof-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.proof-card .p-icon{width:46px;height:46px;border-radius:13px;background:var(--mint);border:1px solid var(--mint-2);display:grid;place-items:center;margin-bottom:15px}
+.proof-card h3{font-size:16.5px;font-weight:800;letter-spacing:-.01em;margin-bottom:6px}
+.proof-card p{font-size:14px;color:var(--muted);font-weight:500}
+.try-list{display:flex;flex-wrap:wrap;gap:9px;margin:24px 0 6px}
+.try-list span{background:#fff;border:1px dashed var(--line-2);color:var(--muted);font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px}
+.try-list b{color:var(--green-dark)}
+
+/* CTA + footer */
+.cta{margin:44px 0 0;background:linear-gradient(135deg,var(--green-dark),var(--green) 60%,var(--green-2));border-radius:24px;padding:clamp(30px,5vw,52px);color:#fff;position:relative;overflow:hidden}
+.cta::after{content:"";position:absolute;inset:auto -60px -120px auto;width:340px;height:340px;border-radius:50%;background:rgba(255,255,255,.10)}
+.cta h2{font-size:clamp(26px,3.8vw,40px);font-weight:900;letter-spacing:-.03em;max-width:640px;line-height:1.12;position:relative;z-index:1}
+.cta p{color:#d8f3e4;font-weight:500;max-width:600px;margin:12px 0 24px;position:relative;z-index:1}
+.cta .btn{background:#fff;color:var(--green-dark);position:relative;z-index:1;padding:13px 22px;font-size:15px}
+.cta .btn.outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+footer{padding:34px 0 44px;color:var(--muted);font-size:13.5px;font-weight:500;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
+footer .right{margin-left:auto}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);background:#0c2417;color:#eafff3;padding:14px 18px;border-radius:14px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:14px;box-shadow:0 22px 44px -14px rgba(0,0,0,.45);z-index:100;transition:transform .35s cubic-bezier(.22,1,.36,1);max-width:min(92vw,560px)}
+.toast.show{transform:translate(-50%,0)}
+.toast button{background:transparent;border:none;color:#6ee7a8;font-weight:800;cursor:pointer;font-size:14px;padding:2px 4px}
+.toast .t-icon{width:24px;height:24px;border-radius:50%;background:var(--green-2);display:grid;place-items:center;flex:none}
+
+@media(max-width:980px){
+  .dash{grid-template-columns:repeat(2,1fr)}
+  .lower{grid-template-columns:1fr}
+  .proof-grid{grid-template-columns:1fr 1fr}
+  .nav a:not(.btn){display:none}
+}
+@media(max-width:620px){
+  .wrap{width:calc(100% - 28px)}
+  .hero{padding:38px 0 26px}
+  .dash{grid-template-columns:1fr 1fr;gap:11px}
+  .stat{padding:16px}
+  .stat .value{font-size:23px}
+  .proof-grid{grid-template-columns:1fr}
+  .search{margin-left:0;width:100%}
+  .head-actions{margin-left:0;width:100%}
+  .head-actions .btn{flex:1;justify-content:center}
+  .bar-row{grid-template-columns:104px 1fr 72px;gap:10px}
+  .brand span{font-size:15px}
+  .nav .btn{padding:9px 11px;font-size:12.5px}
+  .topbar-in{gap:10px}
+  .brand{gap:8px}
+  .eyebrow{font-size:11px}
+  table{min-width:1040px}
+  .grid-scroll{max-height:560px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../" aria-label="Umair Builds AI — home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
+      </span>
+      <span><small>Umair Builds AI</small>Smart Sheet</span>
+    </a>
+    <nav class="nav" aria-label="Page">
+      <a href="#sheet">Live sheet</a>
+      <a href="#insights">Insights</a>
+      <a href="#proof">What it proves</a>
+      <a class="btn btn-primary btn-sm" href="../#contact">Hire for spreadsheet work</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow"><i></i> Live interactive demo — try it below</span>
+      <h1>A spreadsheet that <em>does the work</em> for you.</h1>
+      <p class="lead">This is a working smart sheet, not a screenshot. Edit any cell and the <strong>formulas, totals, dashboard and charts update instantly</strong> — the same kind of system I build for order tracking, data entry, VA admin and business automation.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#sheet">Open the live sheet
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14m0 0 6-6m-6 6-6-6"/></svg></a>
+        <button class="btn btn-ghost" type="button" id="heroExport">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          Export sample CSV</button>
+      </div>
+      <div class="hero-meta">
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>Live formulas</span>
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>Filters, search &amp; sorting</span>
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>Bulk actions</span>
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>Real CSV export</span>
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>No sign-up needed</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <!-- Dashboard -->
+    <section class="dash" aria-label="Summary dashboard">
+      <div class="stat">
+        <div class="label">Total revenue</div>
+        <div class="value" id="statRevenue">$0</div>
+        <div class="sub">Excludes cancelled · <b id="statPaidShare">—</b> already paid</div>
+      </div>
+      <div class="stat">
+        <div class="label">Orders</div>
+        <div class="value" id="statOrders">0</div>
+        <div class="sub" id="statOrdersSub">—</div>
+      </div>
+      <div class="stat">
+        <div class="label">Average order</div>
+        <div class="value" id="statAvg">$0</div>
+        <div class="sub">Per non-cancelled order</div>
+      </div>
+      <div class="stat warn">
+        <div class="label">Pending payment</div>
+        <div class="value" id="statPending">$0</div>
+        <div class="sub" id="statPendingSub">—</div>
+      </div>
+    </section>
+
+    <!-- Sheet -->
+    <section class="sheet-card" id="sheet" aria-label="Interactive orders spreadsheet">
+      <div class="sheet-head">
+        <div class="doc-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0e7c4a" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
+        </div>
+        <div>
+          <div class="sheet-title">Orders — Smart Sheet</div>
+          <div class="sheet-sub">
+            <span class="demo-badge">Demo · Sample data</span>
+            <span class="saved"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>All changes calculated live</span>
+          </div>
+        </div>
+        <div class="head-actions">
+          <button class="btn btn-ghost btn-sm" type="button" id="resetBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            Import sample</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="exportBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            Export CSV</button>
+          <button class="btn btn-primary btn-sm" type="button" id="addBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg>
+            Add row</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="tabs" id="filterTabs" role="tablist" aria-label="Filter by status"></div>
+        <label class="search">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="searchInput" placeholder="Search customer, product, order ID…" aria-label="Search orders">
+        </label>
+      </div>
+
+      <div class="bulkbar" id="bulkBar" aria-live="polite">
+        <span id="bulkText">0 rows selected</span>
+        <button class="btn btn-sm" type="button" id="bulkPaid">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>
+          Mark as paid</button>
+        <button class="btn btn-sm danger" type="button" id="bulkDelete">Delete selected</button>
+        <button class="btn btn-sm plain" type="button" id="bulkClear">Clear selection</button>
+      </div>
+
+      <div class="formula-bar" aria-live="polite">
+        <div class="name-box" id="nameBox">F2</div>
+        <div class="fx" aria-hidden="true">fx</div>
+        <div class="formula-text" id="formulaText"></div>
+      </div>
+
+      <div class="grid-scroll" id="gridScroll">
+        <table aria-label="Orders grid. Customer, product, quantity, price and date cells are editable.">
+          <colgroup><col style="width:64px"><col style="width:112px"><col style="width:168px"><col style="width:196px"><col style="width:72px"><col style="width:92px"><col style="width:104px"><col style="width:142px"><col style="width:158px"><col style="width:86px"></colgroup>
+          <thead>
+            <tr class="col-letters" aria-hidden="true">
+              <th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th></th>
+            </tr>
+            <tr class="col-heads" id="colHeads"></tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+          <tfoot id="tfoot"></tfoot>
+        </table>
+      </div>
+
+      <div class="sheet-foot">
+        <span class="sheet-tab">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 3v18"/></svg>
+          Orders</span>
+        <span>Click a column header to sort · Click any cell to see its formula</span>
+        <span class="right" id="rowCount"></span>
+      </div>
+    </section>
+
+    <!-- Insights -->
+    <section class="lower" id="insights">
+      <div class="panel">
+        <h2>Revenue by product</h2>
+        <p class="panel-sub">Top products by revenue (cancelled orders excluded). Updates as you edit the sheet.</p>
+        <div id="productChart"></div>
+      </div>
+      <div class="panel">
+        <h2>Order status mix</h2>
+        <p class="panel-sub">Where every order stands right now.</p>
+        <div class="status-mix" id="statusMix"></div>
+      </div>
+    </section>
+
+    <!-- Proof -->
+    <section class="proof" id="proof">
+      <h2>What this demo proves for your business</h2>
+      <p class="proof-lead">Spreadsheets, data entry and VA admin are only useful when the numbers are always right. This sheet shows the standard I work to — clean structure, live formulas, and zero manual re-typing.</p>
+      <div class="proof-grid">
+        <article class="proof-card">
+          <div class="p-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0e7c4a" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div>
+          <h3>Dashboards that stay correct</h3>
+          <p>Revenue, averages and pending payments recalculate from the data itself. Change a price once — every total, chart and summary follows. No stale numbers, no copy-paste errors.</p>
+        </article>
+        <article class="proof-card">
+          <div class="p-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0e7c4a" stroke-width="2"><path d="M13 2 4.5 12.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg></div>
+          <h3>Automation-ready structure</h3>
+          <p>Consistent IDs, dropdown statuses and formula columns are exactly what tools like n8n, Make and AI agents need to sync orders to email, WhatsApp, CRMs and invoices automatically.</p>
+        </article>
+        <article class="proof-card">
+          <div class="p-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0e7c4a" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg></div>
+          <h3>Clean, careful data entry</h3>
+          <p>Search, filters, sorting, bulk updates and one-click CSV export mean hundreds of rows stay organised and auditable — the daily work of a reliable VA, done properly.</p>
+        </article>
+      </div>
+      <div class="try-list" aria-label="Things to try">
+        <span><b>Try:</b> change a quantity</span>
+        <span><b>Try:</b> tick rows → Mark as paid</span>
+        <span><b>Try:</b> click “Total” to sort</span>
+        <span><b>Try:</b> search a customer name</span>
+        <span><b>Try:</b> export the CSV</span>
+      </div>
+    </section>
+
+    <section class="cta">
+      <h2>Need a sheet like this for your orders, leads or admin?</h2>
+      <p>I build smart spreadsheets, data-entry systems and automations that save hours every week — and I keep refining until it fits your business exactly.</p>
+      <a class="btn" href="../#contact">Start a project</a>
+      <a class="btn outline" href="../#projects" style="margin-left:8px">See more projects</a>
+    </section>
+
+    <footer>
+      <span><strong style="color:var(--ink)">Umair Builds AI</strong> — AI agents, automation &amp; smart systems</span>
+      <span class="right">Smart Sheet demo · Sample data only, no real customer information</span>
+    </footer>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span class="t-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2"><path d="M20 6 9 17l-5-5"/></svg></span>
+  <span id="toastText"></span>
+  <button type="button" id="toastAction" hidden>Undo</button>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------------- Sample data (demo only) ---------------- */
+var SAMPLE = [
+  {id:"ORD-1041", customer:"Sarah Mitchell",  product:"Wireless Headphones", qty:2,  price:89,  status:"Paid",      date:"2026-12-02"},
+  {id:"ORD-1042", customer:"James Carter",    product:"Smart Watch Band",    qty:5,  price:24,  status:"Shipped",   date:"2026-12-03"},
+  {id:"ORD-1043", customer:"Aisha Khan",      product:"Ceramic Dinner Set",  qty:1,  price:145, status:"Paid",      date:"2026-12-03"},
+  {id:"ORD-1044", customer:"Liam O'Connor",   product:"Wireless Headphones", qty:3,  price:89,  status:"Pending",   date:"2026-12-04"},
+  {id:"ORD-1045", customer:"Emma Wilson",     product:"Yoga Mat Pro",        qty:10, price:39,  status:"Paid",      date:"2026-12-05"},
+  {id:"ORD-1046", customer:"Noah Brown",      product:"Bluetooth Speaker",   qty:4,  price:64,  status:"Shipped",   date:"2026-12-06"},
+  {id:"ORD-1047", customer:"Olivia Davis",    product:"Ceramic Dinner Set",  qty:2,  price:145, status:"Pending",   date:"2026-12-07"},
+  {id:"ORD-1048", customer:"Lucas Meyer",     product:"Desk Lamp LED",       qty:6,  price:47,  status:"Paid",      date:"2026-12-08"},
+  {id:"ORD-1049", customer:"Mia Thompson",    product:"Yoga Mat Pro",        qty:8,  price:39,  status:"Cancelled", date:"2026-12-09"},
+  {id:"ORD-1050", customer:"Ethan Wright",    product:"Bluetooth Speaker",   qty:2,  price:64,  status:"Paid",      date:"2026-12-10"},
+  {id:"ORD-1051", customer:"Sophia Lee",      product:"Smart Watch Band",    qty:12, price:24,  status:"Pending",   date:"2026-12-11"},
+  {id:"ORD-1052", customer:"Ben Harris",      product:"Wireless Headphones", qty:1,  price:89,  status:"Paid",      date:"2026-12-12"},
+  {id:"ORD-1053", customer:"Grace Murphy",    product:"Desk Lamp LED",       qty:3,  price:47,  status:"Shipped",   date:"2026-12-13"},
+  {id:"ORD-1054", customer:"Omar Farouk",     product:"Ceramic Dinner Set",  qty:2,  price:145, status:"Pending",   date:"2026-12-14"}
+];
+var STATUSES = ["Paid","Pending","Shipped","Cancelled"];
+var STATUS_COLORS = {Paid:"#12a15e", Pending:"#f59e0b", Shipped:"#3b82f6", Cancelled:"#ef4444"};
+var COLUMNS = [
+  {key:"id",       letter:"A", label:"Order ID"},
+  {key:"customer", letter:"B", label:"Customer"},
+  {key:"product",  letter:"C", label:"Product"},
+  {key:"qty",      letter:"D", label:"Qty",   num:true},
+  {key:"price",    letter:"E", label:"Price", num:true},
+  {key:"total",    letter:"F", label:"Total", num:true},
+  {key:"status",   letter:"G", label:"Status"},
+  {key:"date",     letter:"H", label:"Date"}
+];
+
+var rows = clone(SAMPLE);
+var filter = "All";
+var search = "";
+var sortKey = null, sortDir = 1;
+var checked = {};              // id -> true
+var selected = {id: rows[0].id, col: "total"};   // formula-bar cell
+var undoSnapshot = null;
+
+function clone(x){ return JSON.parse(JSON.stringify(x)); }
+function $(id){ return document.getElementById(id); }
+function totalOf(r){ return (Number(r.qty)||0) * (Number(r.price)||0); }
+function money(n){
+  return "$" + Number(n).toLocaleString("en-US",{minimumFractionDigits:0, maximumFractionDigits:2});
+}
+function esc(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function fmtDate(iso){
+  var d = new Date(iso + "T00:00:00");
+  if (isNaN(d)) return iso;
+  return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+}
+
+/* ---------------- Derived view ---------------- */
+function visibleRows(){
+  var q = search.trim().toLowerCase();
+  var out = rows.filter(function(r){
+    if (filter !== "All" && r.status !== filter) return false;
+    if (!q) return true;
+    return (r.id+" "+r.customer+" "+r.product+" "+r.status).toLowerCase().indexOf(q) !== -1;
+  });
+  if (sortKey){
+    out = out.slice().sort(function(a,b){
+      var va = sortKey==="total" ? totalOf(a) : a[sortKey];
+      var vb = sortKey==="total" ? totalOf(b) : b[sortKey];
+      if (typeof va === "number" && typeof vb === "number") return (va-vb)*sortDir;
+      return String(va).localeCompare(String(vb)) * sortDir;
+    });
+  }
+  return out;
+}
+function rowNumberOf(id){
+  var vis = visibleRows();
+  for (var i=0;i<vis.length;i++) if (vis[i].id===id) return i+2; // header is row 1
+  return null;
+}
+function findRow(id){
+  for (var i=0;i<rows.length;i++) if (rows[i].id===id) return rows[i];
+  return null;
+}
+
+/* ---------------- Rendering ---------------- */
+function renderTabs(){
+  var counts = {All: rows.length};
+  STATUSES.forEach(function(s){ counts[s] = rows.filter(function(r){return r.status===s;}).length; });
+  var html = "";
+  ["All"].concat(STATUSES).forEach(function(s){
+    html += '<button type="button" role="tab" aria-selected="'+(filter===s)+'" class="tab'+(filter===s?" active":"")+'" data-filter="'+s+'">'
+          + s + '<span class="count">'+counts[s]+'</span></button>';
+  });
+  $("filterTabs").innerHTML = html;
+}
+
+function renderHeads(){
+  var html = '<th class="no-sort" style="text-align:center"><input type="checkbox" id="checkAll" aria-label="Select all visible rows"></th>';
+  COLUMNS.forEach(function(c){
+    var arrow = sortKey===c.key ? '<span class="sort-arrow">'+(sortDir===1?"▲":"▼")+'</span>' : "";
+    html += '<th data-sort="'+c.key+'" title="Sort by '+c.label+'" aria-sort="'+(sortKey===c.key?(sortDir===1?"ascending":"descending"):"none")+'"'
+          + (c.num ? ' style="text-align:right"' : '') + '>' + c.label + arrow + '</th>';
+  });
+  html += '<th class="no-sort" style="text-align:center">Actions</th>';
+  $("colHeads").innerHTML = html;
+  var vis = visibleRows();
+  var allChecked = vis.length>0 && vis.every(function(r){return checked[r.id];});
+  var ca = $("checkAll");
+  if (ca) ca.checked = allChecked;
+}
+
+function statusCell(r){
+  var opts = STATUSES.map(function(s){
+    return '<option value="'+s+'"'+(r.status===s?" selected":"")+'>'+s+'</option>';
+  }).join("");
+  return '<div class="status-wrap"><span class="pill pill-'+r.status+'">'+r.status+'</span>'
+       + '<select data-field="status" aria-label="Change status for '+esc(r.id)+'">'+opts+'</select></div>';
+}
+
+function renderBody(){
+  var vis = visibleRows();
+  var tbody = $("tbody");
+  if (!vis.length){
+    tbody.innerHTML = '<tr class="empty-row"><td colspan="10"><b>No orders match</b>'
+      + 'Try a different filter or search — or add a new row to get started.</td></tr>';
+  } else {
+    tbody.innerHTML = vis.map(function(r, i){
+      var sel = checked[r.id] ? " selected-row" : "";
+      var can = r.status==="Cancelled" ? " cancelled" : "";
+      function td(col, inner){
+        var foc = (selected.id===r.id && selected.col===col) ? ' class="focused"' : "";
+        return '<td'+foc+' data-col="'+col+'">'+inner+'</td>';
+      }
+      return '<tr data-id="'+esc(r.id)+'" class="'+(sel+can).trim()+'">'
+        + '<td class="row-gutter"><div class="gutter-in">'
+        +   '<input type="checkbox" data-check aria-label="Select row '+esc(r.id)+'"'+(checked[r.id]?" checked":"")+'>'
+        +   '<span>'+(i+2)+'</span></div></td>'
+        + td("id", '<div class="cell"><span class="order-id">'+esc(r.id)+'</span></div>')
+        + td("customer", '<input class="cell-input" data-field="customer" value="'+esc(r.customer)+'" aria-label="Customer for '+esc(r.id)+'">')
+        + td("product", '<input class="cell-input" data-field="product" value="'+esc(r.product)+'" aria-label="Product for '+esc(r.id)+'">')
+        + td("qty", '<input class="cell-input num" data-field="qty" type="number" min="0" step="1" value="'+esc(r.qty)+'" aria-label="Quantity for '+esc(r.id)+'">')
+        + td("price", '<input class="cell-input num" data-field="price" type="number" min="0" step="0.01" value="'+esc(r.price)+'" aria-label="Price for '+esc(r.id)+'">')
+        + td("total", '<div class="cell num total-cell" data-total><span>'+money(totalOf(r))+'</span></div>')
+        + td("status", statusCell(r))
+        + td("date", '<input class="cell-input" data-field="date" type="date" value="'+esc(r.date)+'" aria-label="Date for '+esc(r.id)+'">')
+        + '<td class="row-actions">'
+        +   '<button type="button" class="icon-btn" data-action="duplicate" title="Duplicate row" aria-label="Duplicate '+esc(r.id)+'">'
+        +     '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>'
+        +   '<button type="button" class="icon-btn del" data-action="delete" title="Delete row" aria-label="Delete '+esc(r.id)+'">'
+        +     '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m3 0-1 13a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1L6 7"/></svg></button>'
+        + '</td></tr>';
+    }).join("");
+  }
+
+  var visTotal = vis.filter(function(r){return r.status!=="Cancelled";})
+                    .reduce(function(s,r){return s+totalOf(r);},0);
+  var visQty = vis.reduce(function(s,r){return s+(Number(r.qty)||0);},0);
+  $("tfoot").innerHTML = '<tr><td></td><td colspan="2" style="padding-left:12px">Visible total'
+    + ' <span style="color:var(--muted);font-weight:600">(excl. cancelled)</span></td>'
+    + '<td class="num">'+visQty+'</td><td></td>'
+    + '<td class="num" style="color:var(--green-dark)">'+money(visTotal)+'</td>'
+    + '<td colspan="3"></td></tr>';
+  $("rowCount").textContent = "Showing " + vis.length + " of " + rows.length + " orders";
+}
+
+function renderDashboard(){
+  var active = rows.filter(function(r){return r.status!=="Cancelled";});
+  var revenue = active.reduce(function(s,r){return s+totalOf(r);},0);
+  var paid = rows.filter(function(r){return r.status==="Paid";})
+                 .reduce(function(s,r){return s+totalOf(r);},0);
+  var pendingRows = rows.filter(function(r){return r.status==="Pending";});
+  var pending = pendingRows.reduce(function(s,r){return s+totalOf(r);},0);
+  var shipped = rows.filter(function(r){return r.status==="Shipped";}).length;
+
+  $("statRevenue").textContent = money(revenue);
+  $("statPaidShare").textContent = revenue ? Math.round(paid/revenue*100)+"%" : "—";
+  $("statOrders").textContent = rows.length;
+  $("statOrdersSub").innerHTML = "<b>"+rows.filter(function(r){return r.status==="Paid";}).length+" paid</b> · "
+    + shipped + " shipped · " + rows.filter(function(r){return r.status==="Cancelled";}).length + " cancelled";
+  $("statAvg").textContent = active.length ? money(revenue/active.length) : "$0";
+  $("statPending").textContent = money(pending);
+  $("statPendingSub").innerHTML = pendingRows.length
+    ? "<b>"+pendingRows.length+" order"+(pendingRows.length>1?"s":"")+"</b> waiting for payment"
+    : "Nothing outstanding — all clear";
+}
+
+function renderCharts(){
+  var byProduct = {};
+  rows.forEach(function(r){
+    if (r.status==="Cancelled") return;
+    byProduct[r.product] = (byProduct[r.product]||0) + totalOf(r);
+  });
+  var items = Object.keys(byProduct).map(function(k){return {name:k, value:byProduct[k]};})
+    .sort(function(a,b){return b.value-a.value;}).slice(0,5);
+  var max = items.length ? items[0].value : 1;
+  $("productChart").innerHTML = items.length ? items.map(function(it){
+    return '<div class="bar-row"><span class="bar-label" title="'+esc(it.name)+'">'+esc(it.name)+'</span>'
+      + '<div class="bar-track"><div class="bar-fill" style="width:'+Math.max(3, it.value/max*100)+'%"></div></div>'
+      + '<span class="bar-val">'+money(it.value)+'</span></div>';
+  }).join("") : '<p style="color:var(--muted);font-weight:600">No revenue data yet — add an order above.</p>';
+
+  $("statusMix").innerHTML = STATUSES.map(function(s){
+    var n = rows.filter(function(r){return r.status===s;}).length;
+    var pct = rows.length ? n/rows.length*100 : 0;
+    return '<div class="mix-row"><span class="pill pill-'+s+'" style="min-width:104px;justify-content:center">'+s+'</span>'
+      + '<div class="mix-track"><div class="mix-fill" style="width:'+pct+'%;background:'+STATUS_COLORS[s]+'"></div></div>'
+      + '<span class="mix-num">'+n+' · '+Math.round(pct)+'%</span></div>';
+  }).join("");
+}
+
+function renderFormula(){
+  var r = findRow(selected.id);
+  if (!r){
+    $("nameBox").textContent = "—";
+    $("formulaText").innerHTML = '<span class="hint">Select a cell to see its value or formula</span>';
+    return;
+  }
+  var rn = rowNumberOf(r.id);
+  var col = COLUMNS.filter(function(c){return c.key===selected.col;})[0] || COLUMNS[5];
+  $("nameBox").textContent = col.letter + (rn || "?");
+  var html;
+  if (selected.col === "total"){
+    html = '<span>=D'+(rn||"?")+'*E'+(rn||"?")+'</span>'
+         + '<span class="result">→ '+money(totalOf(r))+'</span>'
+         + '<span class="hint">Qty × Price, calculated automatically</span>';
+  } else if (selected.col === "price"){
+    html = '<span>'+money(r.price)+'</span><span class="hint">Unit price — editable, totals update live</span>';
+  } else if (selected.col === "qty"){
+    html = '<span>'+esc(r.qty)+'</span><span class="hint">Quantity — editable, totals update live</span>';
+  } else if (selected.col === "date"){
+    html = '<span>'+esc(fmtDate(r.date))+'</span><span class="hint">'+esc(r.date)+'</span>';
+  } else {
+    html = '<span>'+esc(r[selected.col])+'</span>'
+         + '<span class="hint">'+col.label+' · '+esc(r.id)+'</span>';
+  }
+  $("formulaText").innerHTML = html;
+}
+
+function renderBulk(){
+  var ids = Object.keys(checked).filter(function(id){return checked[id] && findRow(id);});
+  $("bulkBar").classList.toggle("show", ids.length>0);
+  $("bulkText").textContent = ids.length + " row" + (ids.length===1?"":"s") + " selected";
+}
+
+function renderAll(){
+  renderTabs(); renderHeads(); renderBody();
+  renderDashboard(); renderCharts(); renderFormula(); renderBulk();
+}
+/* Light refresh that keeps input focus while typing */
+function refreshLive(rowEl, r){
+  if (rowEl){
+    var t = rowEl.querySelector("[data-total] span");
+    if (t) t.textContent = money(totalOf(r));
+  }
+  renderDashboard(); renderCharts(); renderFormula(); renderTabs();
+  var vis = visibleRows();
+  var visTotal = vis.filter(function(x){return x.status!=="Cancelled";})
+                    .reduce(function(s,x){return s+totalOf(x);},0);
+  var footTotal = $("tfoot").querySelectorAll("td")[4];
+  if (footTotal) footTotal.textContent = money(visTotal);
+}
+
+/* ---------------- Toast ---------------- */
+var toastTimer = null;
+function toast(msg, withUndo){
+  $("toastText").textContent = msg;
+  $("toastAction").hidden = !withUndo;
+  $("toast").classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ $("toast").classList.remove("show"); }, withUndo ? 6000 : 3400);
+}
+$("toastAction").addEventListener("click", function(){
+  if (undoSnapshot){
+    rows = undoSnapshot; undoSnapshot = null; checked = {};
+    renderAll(); toast("Restored — nothing was lost.");
+  }
+  $("toast").classList.remove("show");
+});
+
+/* ---------------- Events ---------------- */
+$("filterTabs").addEventListener("click", function(e){
+  var btn = e.target.closest("[data-filter]");
+  if (!btn) return;
+  filter = btn.getAttribute("data-filter");
+  renderAll();
+});
+$("searchInput").addEventListener("input", function(e){
+  search = e.target.value;
+  renderHeads(); renderBody(); renderFormula();
+});
+$("colHeads").addEventListener("click", function(e){
+  if (e.target.id === "checkAll"){
+    var vis = visibleRows();
+    vis.forEach(function(r){ checked[r.id] = e.target.checked; });
+    renderBody(); renderBulk();
+    return;
+  }
+  var th = e.target.closest("[data-sort]");
+  if (!th) return;
+  var key = th.getAttribute("data-sort");
+  if (sortKey === key) sortDir = -sortDir; else { sortKey = key; sortDir = 1; }
+  renderHeads(); renderBody(); renderFormula();
+});
+
+var tbody = $("tbody");
+tbody.addEventListener("focusin", function(e){
+  var tr = e.target.closest("tr[data-id]");
+  if (!tr) return;
+  var td = e.target.closest("td[data-col]");
+  if (td) selectCell(tr.getAttribute("data-id"), td.getAttribute("data-col"));
+});
+tbody.addEventListener("click", function(e){
+  var tr = e.target.closest("tr[data-id]");
+  if (!tr) return;
+  var id = tr.getAttribute("data-id");
+
+  var check = e.target.closest("[data-check]");
+  if (check){
+    checked[id] = check.checked;
+    tr.classList.toggle("selected-row", check.checked);
+    renderHeads(); renderBulk();
+    return;
+  }
+  var actionBtn = e.target.closest("[data-action]");
+  if (actionBtn){
+    if (actionBtn.getAttribute("data-action") === "delete") deleteRow(id);
+    else duplicateRow(id);
+    return;
+  }
+  var td = e.target.closest("td[data-col]");
+  if (td) selectCell(id, td.getAttribute("data-col"));
+});
+tbody.addEventListener("input", function(e){
+  var input = e.target.closest("[data-field]");
+  if (!input) return;
+  var tr = e.target.closest("tr[data-id]");
+  var r = findRow(tr.getAttribute("data-id"));
+  if (!r) return;
+  var field = input.getAttribute("data-field");
+  if (field === "qty" || field === "price"){
+    var v = parseFloat(input.value);
+    r[field] = isNaN(v) || v < 0 ? 0 : v;
+  } else if (field === "status"){
+    return; // handled on change
+  } else {
+    r[field] = input.value;
+  }
+  refreshLive(tr, r);
+});
+tbody.addEventListener("change", function(e){
+  var input = e.target.closest("[data-field]");
+  if (!input) return;
+  var tr = e.target.closest("tr[data-id]");
+  var r = findRow(tr.getAttribute("data-id"));
+  if (!r) return;
+  var field = input.getAttribute("data-field");
+  if (field === "status"){
+    r.status = input.value;
+    selected = {id: r.id, col: "status"};
+    renderAll();
+    toast(r.id + " marked as " + r.status + ".");
+  } else if (field === "qty" || field === "price"){
+    input.value = r[field];
+    renderBody(); renderFormula();
+  } else {
+    renderCharts(); renderFormula();
+  }
+});
+
+function selectCell(id, col){
+  selected = {id:id, col:col};
+  var prev = tbody.querySelector("td.focused");
+  if (prev) prev.classList.remove("focused");
+  var tr = tbody.querySelector('tr[data-id="'+CSS.escape(id)+'"]');
+  if (tr){
+    var td = tr.querySelector('td[data-col="'+col+'"]');
+    if (td) td.classList.add("focused");
+  }
+  renderFormula();
+}
+
+function nextId(){
+  var max = 1040;
+  rows.forEach(function(r){
+    var n = parseInt(String(r.id).replace(/\D/g,""), 10);
+    if (!isNaN(n) && n > max) max = n;
+  });
+  return "ORD-" + (max + 1);
+}
+function addRow(){
+  filter = "All"; search = ""; $("searchInput").value = "";
+  var today = new Date().toISOString().slice(0,10);
+  var r = {id: nextId(), customer:"New Customer", product:"Wireless Headphones",
+           qty:1, price:89, status:"Pending", date:today};
+  rows.push(r);
+  selected = {id:r.id, col:"customer"};
+  renderAll();
+  var tr = tbody.querySelector('tr[data-id="'+CSS.escape(r.id)+'"]');
+  if (tr){
+    tr.scrollIntoView({block:"nearest", behavior:"smooth"});
+    var input = tr.querySelector('[data-field="customer"]');
+    if (input){ input.focus(); input.select(); }
+  }
+  toast("Row " + r.id + " added — type the customer name to begin.");
+}
+function duplicateRow(id){
+  var idx = rows.findIndex(function(r){return r.id===id;});
+  if (idx < 0) return;
+  var copy = clone(rows[idx]);
+  copy.id = nextId();
+  rows.splice(idx+1, 0, copy);
+  selected = {id:copy.id, col:"id"};
+  renderAll();
+  toast(id + " duplicated as " + copy.id + ".");
+}
+function deleteRow(id){
+  undoSnapshot = clone(rows);
+  rows = rows.filter(function(r){return r.id!==id;});
+  delete checked[id];
+  if (selected.id === id && rows.length) selected = {id:rows[0].id, col:"total"};
+  renderAll();
+  toast(id + " deleted.", true);
+}
+
+$("addBtn").addEventListener("click", addRow);
+$("resetBtn").addEventListener("click", function(){
+  undoSnapshot = clone(rows);
+  rows = clone(SAMPLE);
+  filter = "All"; search = ""; $("searchInput").value = "";
+  sortKey = null; checked = {};
+  selected = {id:rows[0].id, col:"total"};
+  renderAll();
+  toast("Sample data imported — 14 demo orders restored.", true);
+});
+
+$("bulkPaid").addEventListener("click", function(){
+  var n = 0;
+  rows.forEach(function(r){
+    if (checked[r.id] && r.status !== "Paid"){ r.status = "Paid"; n++; }
+  });
+  checked = {};
+  renderAll();
+  toast(n ? n + " order" + (n>1?"s":"") + " marked as paid." : "Selected orders were already paid.");
+});
+$("bulkDelete").addEventListener("click", function(){
+  var ids = Object.keys(checked).filter(function(id){return checked[id];});
+  if (!ids.length) return;
+  undoSnapshot = clone(rows);
+  rows = rows.filter(function(r){return !checked[r.id];});
+  checked = {};
+  if (rows.length && !findRow(selected.id)) selected = {id:rows[0].id, col:"total"};
+  renderAll();
+  toast(ids.length + " row" + (ids.length>1?"s":"") + " deleted.", true);
+});
+$("bulkClear").addEventListener("click", function(){
+  checked = {};
+  renderHeads(); renderBody(); renderBulk();
+});
+
+/* ---------------- CSV export (real download) ---------------- */
+function exportCSV(){
+  var vis = visibleRows();
+  function cell(v){
+    var s = String(v == null ? "" : v);
+    return /[",\n]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s;
+  }
+  var lines = [["Order ID","Customer","Product","Qty","Price","Total","Status","Date"].join(",")];
+  vis.forEach(function(r){
+    lines.push([r.id, r.customer, r.product, r.qty, r.price, totalOf(r).toFixed(2), r.status, r.date]
+      .map(cell).join(","));
+  });
+  var blob = new Blob(["\uFEFF" + lines.join("\r\n")], {type:"text/csv;charset=utf-8"});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = "smart-sheet-orders.csv";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 800);
+  toast("CSV exported — " + vis.length + " order" + (vis.length===1?"":"s") + " downloaded.");
+}
+$("exportBtn").addEventListener("click", exportCSV);
+$("heroExport").addEventListener("click", exportCSV);
+
+renderAll();
+})();
+</script>
+</body>
+</html>

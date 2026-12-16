@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pipeline CRM — Interactive Demo | Umair Builds AI</title>
+<meta name="description" content="A premium interactive CRM pipeline demo: drag-and-drop Kanban, deal drawer, tasks, activity feed and CSV export. Sample data only. Built by Umair Builds AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0a1a; --bg2:#100e26; --panel:#16132e; --panel2:#1c1838; --panel3:#221d45;
+  --line:rgba(167,139,250,.16); --line2:rgba(167,139,250,.30);
+  --text:#eceaf8; --muted:#a5a0c8; --faint:#7c76a8;
+  --violet:#8b5cf6; --violet2:#a78bfa; --indigo:#6366f1; --cyan:#38bdf8;
+  --green:#34d399; --amber:#fbbf24; --red:#fb7185; --pink:#f472b6;
+  --radius:16px; --shadow:0 18px 50px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:
+  radial-gradient(900px 500px at 85% -10%,rgba(139,92,246,.20),transparent 60%),
+  radial-gradient(700px 420px at -10% 30%,rgba(99,102,241,.14),transparent 60%),
+  var(--bg);color:var(--text);font-size:15px;line-height:1.55;min-height:100vh;overflow-x:hidden}
+h1,h2,h3,.sora{font-family:'Sora','Inter',sans-serif;font-weight:700;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--violet2);outline-offset:2px;border-radius:6px}
+a{color:var(--violet2)}
+::selection{background:rgba(139,92,246,.45)}
+
+/* ---------- Layout ---------- */
+.app{display:flex;min-height:100vh}
+.sidebar{width:238px;flex:0 0 238px;background:linear-gradient(180deg,rgba(28,24,56,.92),rgba(16,14,38,.96));
+  border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:6px;
+  position:sticky;top:0;height:100vh;overflow-y:auto}
+.logo{display:flex;align-items:center;gap:11px;padding:2px 6px 18px}
+.logo-mark{width:38px;height:38px;border-radius:11px;flex:0 0 38px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--indigo),var(--violet) 55%,var(--pink));
+  box-shadow:0 8px 22px rgba(139,92,246,.45)}
+.logo-mark svg{width:20px;height:20px}
+.logo b{font-family:'Sora',sans-serif;font-weight:700;font-size:16px;display:block;line-height:1.2}
+.logo span{font-size:11.5px;color:var(--muted);display:block}
+.nav-label{font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);padding:14px 10px 6px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;color:var(--muted);
+  font-weight:500;font-size:14px;border:1px solid transparent;background:none;width:100%;text-align:left;transition:.18s}
+.nav-item svg{width:17px;height:17px;flex:0 0 17px}
+.nav-item:hover{color:var(--text);background:rgba(139,92,246,.10)}
+.nav-item.active{color:#fff;background:linear-gradient(90deg,rgba(99,102,241,.32),rgba(139,92,246,.20));border-color:var(--line2)}
+.nav-badge{margin-left:auto;font-size:11px;font-weight:600;background:rgba(139,92,246,.25);color:var(--violet2);
+  padding:1px 8px;border-radius:99px}
+.side-card{margin-top:auto;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.side-card h3{font-size:13.5px;margin-bottom:5px}
+.side-card p{font-size:12.5px;color:var(--muted);line-height:1.5}
+.side-card a{display:inline-block;margin-top:9px;font-size:12.5px;font-weight:600;text-decoration:none}
+.side-card a:hover{text-decoration:underline}
+.demo-pill{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:.1em;
+  color:#1a1030;background:linear-gradient(90deg,var(--amber),#f59e0b);padding:3px 10px;border-radius:99px}
+.demo-pill i{width:6px;height:6px;border-radius:50%;background:#1a1030;display:block}
+
+.main{flex:1;min-width:0;padding:22px 26px 40px;max-width:1560px;margin:0 auto;width:100%}
+.topbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.topbar .titles{min-width:0}
+.topbar h1{font-size:25px;display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.topbar .sub{color:var(--muted);font-size:13.5px;margin-top:2px}
+.search-box{margin-left:auto;position:relative;flex:0 1 330px;min-width:200px}
+.search-box svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--faint)}
+.search-box input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:10px 14px 10px 37px;font-size:14px;transition:.18s}
+.search-box input::placeholder{color:var(--faint)}
+.search-box input:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(139,92,246,.22)}
+.avatar{width:38px;height:38px;border-radius:50%;flex:0 0 38px;display:grid;place-items:center;font-weight:700;font-size:13px;
+  background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff;border:2px solid rgba(255,255,255,.25)}
+.menu-btn{display:none;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 11px}
+.menu-btn svg{width:18px;height:18px;display:block}
+
+/* ---------- KPI ---------- */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.kpi{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);
+  border-radius:var(--radius);padding:17px 18px;position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--accent,var(--violet))}
+.kpi .k-label{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);
+  display:flex;align-items:center;gap:7px}
+.kpi .k-label svg{width:15px;height:15px;color:var(--accent,var(--violet2))}
+.kpi .k-value{font-family:'Sora',sans-serif;font-weight:700;font-size:29px;margin:6px 0 2px;line-height:1.15}
+.kpi .k-note{font-size:12.5px;color:var(--muted)}
+.kpi .k-note b{color:var(--green);font-weight:600}
+
+/* ---------- Toolbar ---------- */
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.toolbar select{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:9px 12px;font-size:13.5px;font-weight:500}
+.toolbar select:focus{border-color:var(--violet)}
+.btn{display:inline-flex;align-items:center;gap:7px;border-radius:11px;padding:9px 15px;font-size:13.5px;font-weight:600;
+  border:1px solid var(--line2);background:var(--panel2);color:var(--text);transition:.18s;text-decoration:none}
+.btn svg{width:15px;height:15px}
+.btn:hover{border-color:var(--violet);background:var(--panel3);transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(90deg,var(--indigo),var(--violet));border-color:transparent;color:#fff;
+  box-shadow:0 8px 22px rgba(124,58,237,.38)}
+.btn.primary:hover{filter:brightness(1.12)}
+.btn.ghost{background:transparent}
+.toolbar .spacer{flex:1}
+.result-count{font-size:12.5px;color:var(--muted)}
+
+/* ---------- Board + side panels ---------- */
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 302px;gap:16px;align-items:start}
+.board-scroll{overflow-x:auto;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:var(--violet) transparent}
+.board-scroll::-webkit-scrollbar{height:8px}
+.board-scroll::-webkit-scrollbar-thumb{background:rgba(139,92,246,.5);border-radius:99px}
+.board{display:grid;grid-template-columns:repeat(5,minmax(204px,1fr));gap:12px;min-width:1064px}
+.column{background:rgba(22,19,46,.72);border:1px solid var(--line);border-radius:var(--radius);
+  padding:12px;min-height:420px;transition:.18s}
+.column.drag-over{border-color:var(--violet);background:rgba(99,102,241,.14);box-shadow:inset 0 0 0 1px var(--violet)}
+.col-head{display:flex;align-items:center;gap:8px;padding:2px 4px 11px}
+.col-dot{width:9px;height:9px;border-radius:50%;background:var(--dot);flex:0 0 9px;box-shadow:0 0 10px var(--dot)}
+.col-head h2{font-size:13.5px;font-weight:600}
+.col-count{font-size:11px;font-weight:700;background:rgba(255,255,255,.08);padding:1px 8px;border-radius:99px;color:var(--muted)}
+.col-sum{margin-left:auto;font-size:12px;font-weight:600;color:var(--muted)}
+.col-cards{display:flex;flex-direction:column;gap:10px;min-height:60px}
+.col-empty{border:1.5px dashed var(--line2);border-radius:12px;padding:18px 12px;text-align:center;
+  color:var(--faint);font-size:12.5px}
+
+.card{background:linear-gradient(165deg,var(--panel3),var(--panel2));border:1px solid var(--line);
+  border-radius:14px;padding:13px 14px;cursor:pointer;transition:.18s;position:relative}
+.card:hover{border-color:var(--line2);transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.38)}
+.card.dragging{opacity:.45;transform:rotate(2deg)}
+.card-top{display:flex;align-items:flex-start;gap:9px}
+.co-logo{width:34px;height:34px;border-radius:10px;flex:0 0 34px;display:grid;place-items:center;
+  font-weight:700;font-size:13px;color:#fff}
+.card h3{font-size:14.5px;line-height:1.3}
+.card .contact{font-size:12.5px;color:var(--muted)}
+.card-value{font-family:'Sora',sans-serif;font-weight:700;font-size:17px;margin:10px 0 8px}
+.card-value span{font-size:11px;color:var(--faint);font-weight:500;font-family:'Inter',sans-serif}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{font-size:11px;font-weight:600;padding:2px 9px;border-radius:99px;border:1px solid var(--line2);color:var(--muted)}
+.chip.src{color:var(--cyan);border-color:rgba(56,189,248,.35);background:rgba(56,189,248,.08)}
+.chip.hot{color:var(--amber);border-color:rgba(251,191,36,.4);background:rgba(251,191,36,.09)}
+.chip.overdue{color:var(--red);border-color:rgba(251,113,133,.45);background:rgba(251,113,133,.10)}
+.score-row{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);margin-bottom:11px}
+.score-bar{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+.score-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--indigo),var(--violet),var(--pink));transition:width .4s}
+.card-foot{display:flex;align-items:center;gap:6px;border-top:1px solid var(--line);padding-top:10px}
+.follow{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:5px;margin-right:auto}
+.follow svg{width:13px;height:13px}
+.move-btn{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:8px;width:28px;height:26px;
+  display:grid;place-items:center;color:var(--muted);transition:.15s;font-size:13px;line-height:1}
+.move-btn:hover:not(:disabled){background:rgba(139,92,246,.28);color:#fff;border-color:var(--violet)}
+.move-btn:disabled{opacity:.3;cursor:not-allowed}
+
+.panel{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);
+  border-radius:var(--radius);padding:16px;margin-bottom:16px}
+.panel h2{font-size:15px;display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.panel h2 svg{width:16px;height:16px;color:var(--violet2)}
+.panel .p-sub{font-size:12px;color:var(--muted);margin-bottom:12px}
+.task{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);align-items:flex-start}
+.task:first-of-type{border-top:none}
+.task input[type=checkbox]{width:17px;height:17px;margin-top:2px;accent-color:var(--violet);flex:0 0 17px;cursor:pointer}
+.task .t-title{font-size:13.5px;font-weight:500;line-height:1.4}
+.task.done .t-title{text-decoration:line-through;color:var(--faint)}
+.task .t-meta{font-size:11.5px;color:var(--muted)}
+.task .t-meta .od{color:var(--red);font-weight:600}
+.feed{display:flex;flex-direction:column}
+.feed-item{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:12.5px}
+.feed-item:first-child{border-top:none}
+.feed-dot{width:8px;height:8px;border-radius:50%;margin-top:6px;flex:0 0 8px;background:var(--violet)}
+.feed-item p{color:var(--muted);line-height:1.45}
+.feed-item p b{color:var(--text);font-weight:600}
+.feed-item time{display:block;font-size:11px;color:var(--faint);margin-top:1px}
+.empty-note{font-size:12.5px;color:var(--faint);padding:8px 0}
+
+/* ---------- Drawer / modal / toast ---------- */
+.scrim{position:fixed;inset:0;background:rgba(5,4,18,.66);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:.22s;z-index:60}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,94vw);background:var(--bg2);z-index:70;
+  border-left:1px solid var(--line2);box-shadow:var(--shadow);transform:translateX(105%);transition:transform .28s cubic-bezier(.32,.72,.24,1);
+  overflow-y:auto;padding:22px}
+.drawer.open{transform:none}
+.drawer-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:6px}
+.drawer-head h2{font-size:20px;line-height:1.25}
+.drawer-head .contact{color:var(--muted);font-size:13.5px}
+.icon-btn{margin-left:auto;background:var(--panel2);border:1px solid var(--line);border-radius:10px;width:34px;height:34px;
+  display:grid;place-items:center;flex:0 0 34px;font-size:16px;color:var(--muted)}
+.icon-btn:hover{color:#fff;border-color:var(--violet)}
+.d-section{margin-top:20px}
+.d-section>h3{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:10px}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.info-box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-width:0}
+.info-box label{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);display:block}
+.info-box div{font-size:13.5px;font-weight:600;margin-top:2px;overflow-wrap:anywhere}
+.stage-row{display:flex;gap:8px;flex-wrap:wrap}
+.stage-btn{font-size:12px;font-weight:600;padding:7px 12px;border-radius:99px;border:1px solid var(--line2);
+  background:transparent;color:var(--muted);transition:.15s}
+.stage-btn:hover{color:#fff;border-color:var(--violet)}
+.stage-btn.current{background:linear-gradient(90deg,var(--indigo),var(--violet));color:#fff;border-color:transparent}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:9px}
+.note p{font-size:13.5px}
+.note time{font-size:11px;color:var(--faint)}
+.inline-form{display:flex;gap:8px;margin-top:4px}
+.inline-form input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:9px 12px;font-size:13.5px}
+.inline-form input:focus{border-color:var(--violet)}
+.timeline{position:relative;padding-left:18px}
+.timeline::before{content:"";position:absolute;left:4px;top:6px;bottom:6px;width:2px;background:var(--line2);border-radius:2px}
+.tl-item{position:relative;padding:6px 0;font-size:13px;color:var(--muted)}
+.tl-item::before{content:"";position:absolute;left:-18px;top:12px;width:10px;height:10px;border-radius:50%;
+  background:var(--bg2);border:2.5px solid var(--violet)}
+.tl-item b{color:var(--text);font-weight:600}
+.tl-item time{display:block;font-size:11px;color:var(--faint)}
+
+.modal-wrap{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;pointer-events:none}
+.modal{background:var(--bg2);border:1px solid var(--line2);border-radius:20px;box-shadow:var(--shadow);
+  width:min(480px,100%);max-height:92dvh;overflow-y:auto;padding:24px;opacity:0;transform:translateY(14px) scale(.98);
+  transition:.24s;pointer-events:none}
+.modal-wrap.open{pointer-events:auto}
+.modal-wrap.open .modal{opacity:1;transform:none;pointer-events:auto}
+.modal h2{font-size:19px;margin-bottom:3px}
+.modal .m-sub{font-size:13px;color:var(--muted);margin-bottom:16px}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:12.5px;font-weight:600;margin-bottom:5px}
+.field label span{color:var(--red)}
+.field input,.field select{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-size:14px}
+.field input:focus,.field select:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(139,92,246,.2)}
+.field .err{display:none;font-size:12px;color:var(--red);margin-top:4px;font-weight:500}
+.field.invalid input{border-color:var(--red)}
+.field.invalid .err{display:block}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+
+.toasts{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:100;display:flex;flex-direction:column;gap:9px;align-items:center;width:min(440px,92vw)}
+.toast{background:linear-gradient(90deg,#241d4d,#1c1838);border:1px solid var(--violet);border-radius:13px;
+  padding:12px 17px;font-size:13.5px;font-weight:500;box-shadow:var(--shadow);display:flex;gap:9px;align-items:center;
+  animation:toastIn .28s cubic-bezier(.32,.72,.24,1);width:100%}
+.toast .t-ico{color:var(--green);font-weight:700}
+@keyframes toastIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.toast.leaving{opacity:0;transform:translateY(8px);transition:.3s}
+
+.footer{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);display:flex;gap:12px;flex-wrap:wrap;
+  align-items:center;font-size:12.5px;color:var(--muted)}
+.footer a{font-weight:600;text-decoration:none}
+.footer a:hover{text-decoration:underline}
+
+@media(max-width:1520px){.workspace{grid-template-columns:1fr}.side-panels{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{margin-bottom:0}}
+@media(max-width:900px){
+  .sidebar{position:fixed;left:0;top:0;z-index:90;transform:translateX(-105%);transition:transform .26s;box-shadow:var(--shadow)}
+  .sidebar.open{transform:none}
+  .menu-btn{display:block}
+  .avatar{display:none}
+  .kpis{grid-template-columns:1fr 1fr}
+  .main{padding:16px 14px 34px}
+  .search-box{order:3;flex-basis:100%}
+}
+@media(max-width:640px){
+  .kpis{grid-template-columns:1fr 1fr;gap:10px}
+  .kpi{padding:13px 14px}.kpi .k-value{font-size:22px}
+  .side-panels{grid-template-columns:1fr}
+  .field-row{grid-template-columns:1fr}
+  .topbar h1{font-size:20px}
+  .board{min-width:1064px}
+  .toolbar .btn{padding:8px 12px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="CRM navigation">
+    <div class="logo">
+      <div class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div>
+      <div><b>Pipeline CRM</b><span>by Umair Builds AI</span></div>
+    </div>
+    <span class="demo-pill" style="align-self:flex-start;margin:0 6px"><i></i>DEMO · SAMPLE DATA</span>
+    <p class="nav-label">Workspace</p>
+    <button class="nav-item active" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="18" rx="1.5"/><rect x="14" y="3" width="7" height="12" rx="1.5"/></svg>Pipeline<span class="nav-badge" id="navDealCount">14</span></button>
+    <button class="nav-item" type="button" data-scroll="tasksPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 5l1 1 2-2M4 11l1 1 2-2M4 17l1 1 2-2"/></svg>Tasks<span class="nav-badge" id="navTaskCount">0</span></button>
+    <button class="nav-item" type="button" data-scroll="activityPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg>Activity</button>
+    <button class="nav-item" type="button" id="navAddLead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5M18 5v6M15 8h6"/></svg>Add lead</button>
+    <p class="nav-label">Reports</p>
+    <button class="nav-item" type="button" id="navExport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>Export CSV</button>
+    <button class="nav-item" type="button" id="navReset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>Reset demo</button>
+    <div class="side-card">
+      <h3>Want this for your business?</h3>
+      <p>Custom CRM, automations and AI agents — built around how you actually sell. No bloated software you never open.</p>
+      <a href="../">← Back to Umair Builds AI</a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div class="titles">
+        <h1>Sales Pipeline <span class="demo-pill"><i></i>DEMO</span></h1>
+        <p class="sub">Drag cards between stages, click a deal for full detail. All companies below are fictional sample data.</p>
+      </div>
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" id="searchInput" placeholder="Search company or contact…" aria-label="Search deals">
+      </div>
+      <div class="avatar" title="Umair — demo workspace" aria-hidden="true">U</div>
+    </div>
+
+    <section class="kpis" aria-label="Pipeline key numbers">
+      <div class="kpi" style="--accent:#8b5cf6">
+        <p class="k-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M17 6.5c-.8-1.4-2.7-2-5-2-3 0-5 1.6-5 3.8 0 5.4 10 2.9 10 7.4 0 2.2-2 3.8-5 3.8-2.3 0-4.2-.8-5-2.2"/></svg>Pipeline value</p>
+        <p class="k-value" id="kpiPipeline">$0</p>
+        <p class="k-note">Open deals, not yet won</p>
+      </div>
+      <div class="kpi" style="--accent:#38bdf8">
+        <p class="k-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Open deals</p>
+        <p class="k-value" id="kpiOpen">0</p>
+        <p class="k-note" id="kpiOpenNote">across 4 active stages</p>
+      </div>
+      <div class="kpi" style="--accent:#34d399">
+        <p class="k-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Won</p>
+        <p class="k-value" id="kpiWon">$0</p>
+        <p class="k-note" id="kpiWonNote">0 deals closed</p>
+      </div>
+      <div class="kpi" style="--accent:#f472b6">
+        <p class="k-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Conversion</p>
+        <p class="k-value" id="kpiConv">0%</p>
+        <p class="k-note">Won ÷ all deals in pipeline</p>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <select id="sourceFilter" aria-label="Filter by lead source">
+        <option value="all">All sources</option>
+        <option>Website</option><option>Referral</option><option>Instagram</option>
+        <option>Google Ads</option><option>Walk-in</option><option>Email outreach</option>
+      </select>
+      <select id="sortSelect" aria-label="Sort deals">
+        <option value="default">Sort: default</option>
+        <option value="value-desc">Value: high → low</option>
+        <option value="value-asc">Value: low → high</option>
+        <option value="score-desc">Lead score: high → low</option>
+        <option value="followup">Follow-up: soonest first</option>
+      </select>
+      <span class="result-count" id="resultCount" role="status"></span>
+      <span class="spacer"></span>
+      <button class="btn ghost" id="resetBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>Reset demo</button>
+      <button class="btn" id="exportBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>Export CSV</button>
+      <button class="btn primary" id="addLeadBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add lead</button>
+    </div>
+
+    <div class="workspace">
+      <div class="board-scroll" aria-label="Kanban board, scrolls horizontally on small screens">
+        <div class="board" id="board"></div>
+      </div>
+      <div class="side-panels">
+        <section class="panel" id="tasksPanel" aria-label="Tasks">
+          <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 5l1 1 2-2M4 11l1 1 2-2M4 17l1 1 2-2"/></svg>Tasks</h2>
+          <p class="p-sub" id="taskSummary">Follow-ups that keep deals moving.</p>
+          <div id="taskList"></div>
+        </section>
+        <section class="panel" id="activityPanel" aria-label="Recent activity">
+          <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg>Recent activity</h2>
+          <p class="p-sub">Updates live as you work the pipeline.</p>
+          <div class="feed" id="activityFeed"></div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <span><b>Pipeline CRM</b> — interactive demo with fictional sample data. No real clients, no real numbers.</span>
+      <span style="margin-left:auto">Built by <a href="../">Umair Builds AI</a> · CRM · Automation · AI agents</span>
+    </footer>
+  </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Deal details" hidden>
+  <div id="drawerContent"></div>
+</aside>
+
+<div class="modal-wrap" id="modalWrap">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h2 id="modalTitle">Add a new lead</h2>
+    <p class="m-sub">It lands in the <b>New</b> stage with a follow-up task. Demo only — nothing is saved to a server.</p>
+    <form id="leadForm" novalidate>
+      <div class="field" id="f-company">
+        <label for="inCompany">Company <span>*</span></label>
+        <input id="inCompany" type="text" placeholder="e.g. Bright Dental Studio" autocomplete="off">
+        <p class="err">Please enter a company name.</p>
+      </div>
+      <div class="field-row">
+        <div class="field" id="f-contact">
+          <label for="inContact">Contact person <span>*</span></label>
+          <input id="inContact" type="text" placeholder="e.g. Sara Khan" autocomplete="off">
+          <p class="err">Please enter a contact name.</p>
+        </div>
+        <div class="field" id="f-email">
+          <label for="inEmail">Email <span>*</span></label>
+          <input id="inEmail" type="email" placeholder="name@company.com" autocomplete="off">
+          <p class="err">Please enter a valid email address.</p>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field" id="f-value">
+          <label for="inValue">Deal value (USD) <span>*</span></label>
+          <input id="inValue" type="number" min="1" step="any" placeholder="e.g. 1500">
+          <p class="err">Enter a value greater than 0.</p>
+        </div>
+        <div class="field">
+          <label for="inSource">Lead source</label>
+          <select id="inSource">
+            <option>Website</option><option>Referral</option><option>Instagram</option>
+            <option>Google Ads</option><option>Walk-in</option><option>Email outreach</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="inFollowup">Next follow-up date</label>
+        <input id="inFollowup" type="date">
+      </div>
+      <div class="modal-actions">
+        <button class="btn ghost" type="button" id="cancelLead">Cancel</button>
+        <button class="btn primary" type="submit">Add lead to pipeline</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+'use strict';
+const STAGES = [
+  {id:'new',       name:'New',       dot:'#38bdf8'},
+  {id:'contacted', name:'Contacted', dot:'#a78bfa'},
+  {id:'qualified', name:'Qualified', dot:'#fbbf24'},
+  {id:'proposal',  name:'Proposal',  dot:'#f472b6'},
+  {id:'won',       name:'Won',       dot:'#34d399'}
+];
+const STAGE_NAME = Object.fromEntries(STAGES.map(s => [s.id, s.name]));
+const LOGO_COLORS = ['#6366f1','#8b5cf6','#ec4899','#0ea5e9','#f59e0b','#10b981','#f43f5e','#7c3aed'];
+
+function dayOffset(n){ const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0,10); }
+function fmtMoney(n){ return '$' + Number(n).toLocaleString('en-US'); }
+function fmtDate(iso){
+  if(!iso) return '—';
+  const d = new Date(iso + 'T00:00:00');
+  return d.toLocaleDateString('en-GB', {day:'numeric', month:'short'});
+}
+function followLabel(iso){
+  const today = dayOffset(0);
+  if(iso < today) return {text:'Overdue · ' + fmtDate(iso), overdue:true};
+  if(iso === today) return {text:'Follow up today', overdue:false};
+  if(iso === dayOffset(1)) return {text:'Follow up tomorrow', overdue:false};
+  return {text:'Follow up ' + fmtDate(iso), overdue:false};
+}
+function shortFollow(iso){
+  if(iso < dayOffset(0)) return 'Overdue ' + fmtDate(iso);
+  if(iso === dayOffset(0)) return 'Follow up today';
+  if(iso === dayOffset(1)) return 'Tomorrow';
+  return fmtDate(iso);
+}
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c =>
+    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function initials(name){
+  return name.split(/\s+/).filter(Boolean).slice(0,2).map(w => w[0].toUpperCase()).join('');
+}
+function nowTime(){
+  return new Date().toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'});
+}
+
+let uid = 100;
+function seed(){
+  uid = 100;
+  const raw = [
+    ['Bright Dental Studio','Sara Malik','sara@brightdental.example','+1 555 014 2201',2400,'Website',82,'new',1,'Asked for online booking + reminders. Two locations.'],
+    ['Peak Fitness Club','Dan Ross','dan@peakfitness.example','+1 555 014 2202',1800,'Instagram',64,'new',2,'Replied to story poll about class bookings.'],
+    ['UrbanNest Realty','Priya Shah','priya@urbannest.example','+1 555 014 2203',5200,'Google Ads',71,'new',0,'Clicked ad for AI receptionist. 14 agents on team.'],
+    ['Copperline Coffee','Tom Beck','tom@copperline.example','+1 555 014 2204',950,'Walk-in',45,'new',-1,'Wants a simple site + loyalty sign-ups.'],
+    ['Harbor Legal Group','Emma Cole','emma@harborlegal.example','+1 555 014 2205',6800,'Referral',88,'contacted',1,'Referred by an existing client. Intake forms are the pain point.'],
+    ['Bloom Salon & Spa','Aisha Noor','aisha@bloomsalon.example','+1 555 014 2206',1300,'Instagram',58,'contacted',-2,'Sent price range. Waiting on her reply.'],
+    ['SwiftMove Logistics','Mark Doyle','mark@swiftmove.example','+1 555 014 2207',3900,'Email outreach',66,'contacted',3,'Opened proposal email twice. Fleet of 22 vans.'],
+    ['Northgate Clinics','Dr. Lena Hart','lena@northgate.example','+1 555 014 2208',8400,'Website',91,'qualified',0,'Budget approved. Needs patient intake + AI phone agent.'],
+    ['FreshCart Grocery','Omar Farouk','omar@freshcart.example','+1 555 014 2209',4600,'Referral',77,'qualified',2,'Three stores. Wants WhatsApp ordering automation.'],
+    ['Studio Nine Interiors','Mia Chen','mia@studionine.example','+1 555 014 2210',2750,'Instagram',73,'qualified',4,'Portfolio site + enquiry filtering. Likes premium design.'],
+    ['Atlas Property Mgmt','James Reed','james@atlaspm.example','+1 555 014 2211',12500,'Referral',94,'proposal',1,'Full proposal sent: CRM + AI receptionist + tenant portal.'],
+    ['GreenLeaf Landscaping','Noah Brooks','noah@greenleaf.example','+1 555 014 2212',3100,'Google Ads',69,'proposal',-1,'Quote sent for booking system. Chasing decision.'],
+    ['Velvet Touch Salon','Ruby Ali','ruby@velvettouch.example','+1 555 014 2213',2200,'Instagram',96,'won',-6,'Signed. Website + booking live, training done.'],
+    ['PrimeFit Gyms','Chris Lane','chris@primefit.example','+1 555 014 2214',5400,'Website',93,'won',-9,'Signed. Member onboarding automation running.']
+  ];
+  const deals = raw.map((r, i) => ({
+    id: i + 1, company: r[0], contact: r[1], email: r[2], phone: r[3],
+    value: r[4], source: r[5], score: r[6], stage: r[7], followup: dayOffset(r[8]),
+    color: LOGO_COLORS[i % LOGO_COLORS.length],
+    notes: [{text: r[9], when: 'Sample note'}],
+    activity: [
+      {text: 'Lead captured from <b>' + esc(r[5]) + '</b>', when: 'Sample activity'},
+      {text: 'Moved to <b>' + STAGE_NAME[r[7]] + '</b>', when: 'Sample activity'}
+    ]
+  }));
+  const tasks = [
+    {id:1, dealId:3,  title:'Call Priya — AI receptionist demo', due:dayOffset(0), done:false},
+    {id:2, dealId:8,  title:'Send Northgate intake-form draft', due:dayOffset(0), done:false},
+    {id:3, dealId:4,  title:'Chase Tom Beck on website quote', due:dayOffset(-1), done:false},
+    {id:4, dealId:11, title:'Atlas: confirm proposal review meeting', due:dayOffset(1), done:false},
+    {id:5, dealId:6,  title:'Follow up Bloom Salon price reply', due:dayOffset(-2), done:false},
+    {id:6, dealId:13, title:'Velvet Touch: 2-week check-in', due:dayOffset(3), done:true}
+  ];
+  const feed = [
+    {text:'<b>Atlas Property Mgmt</b> moved to Proposal', when:'Sample activity'},
+    {text:'New lead <b>UrbanNest Realty</b> from Google Ads', when:'Sample activity'},
+    {text:'<b>PrimeFit Gyms</b> marked Won — $5,400', when:'Sample activity'}
+  ];
+  return {deals, tasks, feed};
+}
+
+let state = seed();
+let openDealId = null;
+
+const $ = id => document.getElementById(id);
+const boardEl = $('board'), taskListEl = $('taskList'), feedEl = $('activityFeed');
+
+function toast(msg){
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.innerHTML = '<span class="t-ico">✓</span><span>' + esc(msg) + '</span>';
+  $('toasts').appendChild(t);
+  setTimeout(() => { t.classList.add('leaving'); setTimeout(() => t.remove(), 320); }, 3400);
+}
+function pushFeed(html){
+  state.feed.unshift({text: html, when: 'Today · ' + nowTime()});
+  renderFeed();
+}
+function dealById(id){ return state.deals.find(d => d.id === id); }
+
+/* ---------- KPI ---------- */
+function renderKpis(){
+  const open = state.deals.filter(d => d.stage !== 'won');
+  const won = state.deals.filter(d => d.stage === 'won');
+  $('kpiPipeline').textContent = fmtMoney(open.reduce((s,d) => s + d.value, 0));
+  $('kpiOpen').textContent = open.length;
+  $('kpiOpenNote').textContent = 'across 4 active stages · avg ' +
+    (open.length ? fmtMoney(Math.round(open.reduce((s,d) => s + d.value, 0) / open.length)) : '$0');
+  $('kpiWon').textContent = fmtMoney(won.reduce((s,d) => s + d.value, 0));
+  $('kpiWonNote').textContent = won.length + (won.length === 1 ? ' deal' : ' deals') + ' closed';
+  $('kpiConv').textContent = state.deals.length
+    ? Math.round(won.length / state.deals.length * 100) + '%' : '0%';
+  $('navDealCount').textContent = state.deals.length;
+}
+
+/* ---------- Board ---------- */
+function visibleDeals(){
+  const q = $('searchInput').value.trim().toLowerCase();
+  const src = $('sourceFilter').value;
+  const sort = $('sortSelect').value;
+  let list = state.deals.filter(d =>
+    (src === 'all' || d.source === src) &&
+    (!q || d.company.toLowerCase().includes(q) || d.contact.toLowerCase().includes(q)));
+  if(sort === 'value-desc') list.sort((a,b) => b.value - a.value);
+  else if(sort === 'value-asc') list.sort((a,b) => a.value - b.value);
+  else if(sort === 'score-desc') list.sort((a,b) => b.score - a.score);
+  else if(sort === 'followup') list.sort((a,b) => a.followup.localeCompare(b.followup));
+  return list;
+}
+
+function cardHtml(d){
+  const idx = STAGES.findIndex(s => s.id === d.stage);
+  const fl = followLabel(d.followup);
+  const hot = d.score >= 85;
+  return '<article class="card" draggable="true" tabindex="0" data-id="' + d.id + '" ' +
+    'aria-label="' + esc(d.company) + ', ' + fmtMoney(d.value) + ', stage ' + STAGE_NAME[d.stage] + '. Press Enter to open.">' +
+    '<div class="card-top"><div class="co-logo" style="background:' + d.color + '" aria-hidden="true">' + esc(initials(d.company)) + '</div>' +
+    '<div style="min-width:0"><h3>' + esc(d.company) + '</h3><p class="contact">' + esc(d.contact) + '</p></div></div>' +
+    '<p class="card-value">' + fmtMoney(d.value) + ' <span>deal value</span></p>' +
+    '<div class="chips"><span class="chip src">' + esc(d.source) + '</span>' +
+    (hot ? '<span class="chip hot">★ Hot lead</span>' : '') +
+    (fl.overdue && d.stage !== 'won' ? '<span class="chip overdue">Overdue</span>' : '') + '</div>' +
+    '<div class="score-row"><span>Score</span><div class="score-bar"><div class="score-fill" style="width:' + d.score + '%"></div></div><b>' + d.score + '</b></div>' +
+    '<div class="card-foot"><span class="follow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>' +
+    esc(d.stage === 'won' ? 'Closed ' + fmtDate(d.followup) : shortFollow(d.followup)) + '</span>' +
+    '<button type="button" class="move-btn" data-move="-1" data-id="' + d.id + '" ' + (idx === 0 ? 'disabled' : '') +
+      ' aria-label="Move ' + esc(d.company) + ' to previous stage" title="Previous stage">‹</button>' +
+    '<button type="button" class="move-btn" data-move="1" data-id="' + d.id + '" ' + (idx === STAGES.length - 1 ? 'disabled' : '') +
+      ' aria-label="Move ' + esc(d.company) + ' to next stage" title="Next stage">›</button>' +
+    '</div></article>';
+}
+
+function renderBoard(){
+  const list = visibleDeals();
+  $('resultCount').textContent = 'Showing ' + list.length + ' of ' + state.deals.length + ' deals';
+  boardEl.innerHTML = STAGES.map(stage => {
+    const inStage = list.filter(d => d.stage === stage.id);
+    const sum = inStage.reduce((s,d) => s + d.value, 0);
+    return '<section class="column" data-stage="' + stage.id + '" aria-label="' + stage.name + ' stage">' +
+      '<div class="col-head"><span class="col-dot" style="--dot:' + stage.dot + ';background:' + stage.dot + '"></span>' +
+      '<h2>' + stage.name + '</h2><span class="col-count">' + inStage.length + '</span>' +
+      '<span class="col-sum">' + fmtMoney(sum) + '</span></div>' +
+      '<div class="col-cards">' +
+      (inStage.length ? inStage.map(cardHtml).join('') : '<div class="col-empty">No deals here.<br>Drag a card in.</div>') +
+      '</div></section>';
+  }).join('');
+  wireCards();
+}
+
+function moveDeal(id, newStage, silent){
+  const d = dealById(id);
+  if(!d || d.stage === newStage) return;
+  const from = STAGE_NAME[d.stage];
+  d.stage = newStage;
+  d.activity.unshift({text:'Moved from <b>' + from + '</b> to <b>' + STAGE_NAME[newStage] + '</b>', when:'Today · ' + nowTime()});
+  renderBoard(); renderKpis();
+  if(openDealId === id) renderDrawer(d);
+  pushFeed('<b>' + esc(d.company) + '</b> moved ' + from + ' → ' + STAGE_NAME[newStage]);
+  if(!silent) toast(d.company + ' moved to ' + STAGE_NAME[newStage] +
+    (newStage === 'won' ? ' — ' + fmtMoney(d.value) + ' won. Nice.' : ''));
+}
+
+function wireCards(){
+  boardEl.querySelectorAll('.card').forEach(card => {
+    const id = Number(card.dataset.id);
+    card.addEventListener('click', e => {
+      if(e.target.closest('.move-btn')) return;
+      openDrawer(id);
+    });
+    card.addEventListener('keydown', e => {
+      if(e.key === 'Enter' && e.target === card) openDrawer(id);
+    });
+    card.addEventListener('dragstart', e => {
+      card.classList.add('dragging');
+      e.dataTransfer.setData('text/plain', String(id));
+      e.dataTransfer.effectAllowed = 'move';
+    });
+    card.addEventListener('dragend', () => card.classList.remove('dragging'));
+  });
+  boardEl.querySelectorAll('.move-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const d = dealById(Number(btn.dataset.id));
+      const idx = STAGES.findIndex(s => s.id === d.stage) + Number(btn.dataset.move);
+      if(idx >= 0 && idx < STAGES.length) moveDeal(d.id, STAGES[idx].id);
+    });
+  });
+  boardEl.querySelectorAll('.column').forEach(col => {
+    col.addEventListener('dragover', e => { e.preventDefault(); col.classList.add('drag-over'); });
+    col.addEventListener('dragleave', () => col.classList.remove('drag-over'));
+    col.addEventListener('drop', e => {
+      e.preventDefault();
+      col.classList.remove('drag-over');
+      const id = Number(e.dataTransfer.getData('text/plain'));
+      if(id) moveDeal(id, col.dataset.stage);
+    });
+  });
+}
+
+/* ---------- Tasks & feed ---------- */
+function renderTasks(){
+  const sorted = [...state.tasks].sort((a,b) =>
+    (a.done - b.done) || a.due.localeCompare(b.due));
+  const openCount = state.tasks.filter(t => !t.done).length;
+  $('navTaskCount').textContent = openCount;
+  $('taskSummary').textContent = openCount
+    ? openCount + ' open · tick one off and watch the feed update.'
+    : 'All caught up. Nothing overdue, nothing pending.';
+  taskListEl.innerHTML = sorted.length ? sorted.map(t => {
+    const d = dealById(t.dealId);
+    const overdue = !t.done && t.due < dayOffset(0);
+    return '<div class="task' + (t.done ? ' done' : '') + '">' +
+      '<input type="checkbox" data-task="' + t.id + '" ' + (t.done ? 'checked' : '') +
+        ' aria-label="Mark task done: ' + esc(t.title) + '">' +
+      '<div><p class="t-title">' + esc(t.title) + '</p>' +
+      '<p class="t-meta">' + (d ? esc(d.company) + ' · ' : '') +
+      (overdue ? '<span class="od">Overdue · ' + fmtDate(t.due) + '</span>'
+               : 'Due ' + fmtDate(t.due)) + '</p></div></div>';
+  }).join('') : '<p class="empty-note">No tasks yet. Add one from any deal.</p>';
+  taskListEl.querySelectorAll('input[data-task]').forEach(cb => {
+    cb.addEventListener('change', () => toggleTask(Number(cb.dataset.task), cb.checked));
+  });
+}
+function toggleTask(id, done){
+  const t = state.tasks.find(x => x.id === id);
+  if(!t) return;
+  t.done = done;
+  const d = dealById(t.dealId);
+  if(d) d.activity.unshift({text:(done ? 'Task completed: ' : 'Task reopened: ') + '<b>' + esc(t.title) + '</b>', when:'Today · ' + nowTime()});
+  renderTasks();
+  if(openDealId) { const od = dealById(openDealId); if(od) renderDrawer(od); }
+  pushFeed((done ? 'Task done: ' : 'Task reopened: ') + '<b>' + esc(t.title) + '</b>');
+  toast(done ? 'Task completed. One less follow-up to chase.' : 'Task reopened.');
+}
+function renderFeed(){
+  feedEl.innerHTML = state.feed.slice(0, 9).map(f =>
+    '<div class="feed-item"><span class="feed-dot"></span><p>' + f.text +
+    '<time>' + esc(f.when) + '</time></p></div>').join('');
+}
+
+/* ---------- Drawer ---------- */
+function renderDrawer(d){
+  const dealTasks = state.tasks.filter(t => t.dealId === d.id);
+  $('drawerContent').innerHTML =
+    '<div class="drawer-head"><div class="co-logo" style="background:' + d.color + ';width:44px;height:44px;flex-basis:44px;font-size:15px" aria-hidden="true">' + esc(initials(d.company)) + '</div>' +
+    '<div style="min-width:0"><h2>' + esc(d.company) + '</h2><p class="contact">' + esc(d.contact) + ' · ' + esc(d.source) + '</p></div>' +
+    '<button type="button" class="icon-btn" id="drawerClose" aria-label="Close deal details">✕</button></div>' +
+    '<div class="d-section"><h3>Deal</h3><div class="info-grid">' +
+      '<div class="info-box"><label>Value</label><div>' + fmtMoney(d.value) + '</div></div>' +
+      '<div class="info-box"><label>Lead score</label><div>' + d.score + ' / 100</div></div>' +
+      '<div class="info-box"><label>Email</label><div>' + esc(d.email) + '</div></div>' +
+      '<div class="info-box"><label>Phone</label><div>' + esc(d.phone) + '</div></div>' +
+      '<div class="info-box"><label>Next follow-up</label><div>' + esc(followLabel(d.followup).text) + '</div></div>' +
+      '<div class="info-box"><label>Source</label><div>' + esc(d.source) + '</div></div>' +
+    '</div></div>' +
+    '<div class="d-section"><h3>Stage — tap to move</h3><div class="stage-row">' +
+      STAGES.map(s => '<button type="button" class="stage-btn' + (s.id === d.stage ? ' current' : '') +
+        '" data-stage-btn="' + s.id + '">' + s.name + '</button>').join('') +
+    '</div></div>' +
+    '<div class="d-section"><h3>Tasks for this deal</h3>' +
+      (dealTasks.length ? dealTasks.map(t =>
+        '<div class="task' + (t.done ? ' done' : '') + '"><input type="checkbox" data-dtask="' + t.id + '" ' +
+        (t.done ? 'checked' : '') + ' aria-label="Mark task done: ' + esc(t.title) + '">' +
+        '<div><p class="t-title">' + esc(t.title) + '</p><p class="t-meta">Due ' + fmtDate(t.due) + '</p></div></div>').join('')
+        : '<p class="empty-note">No tasks on this deal yet.</p>') +
+      '<form class="inline-form" id="addTaskForm"><input id="newTaskTitle" type="text" placeholder="Add a task, e.g. Send demo video" aria-label="New task title">' +
+      '<button class="btn" type="submit">Add task</button></form></div>' +
+    '<div class="d-section"><h3>Notes</h3>' +
+      d.notes.map(n => '<div class="note"><p>' + esc(n.text) + '</p><time>' + esc(n.when) + '</time></div>').join('') +
+      '<form class="inline-form" id="addNoteForm"><input id="newNoteText" type="text" placeholder="Add a note…" aria-label="New note">' +
+      '<button class="btn" type="submit">Add note</button></form></div>' +
+    '<div class="d-section"><h3>Activity timeline</h3><div class="timeline">' +
+      d.activity.map(a => '<div class="tl-item">' + a.text + '<time>' + esc(a.when) + '</time></div>').join('') +
+    '</div></div>';
+
+  $('drawerClose').addEventListener('click', closeDrawer);
+  $('drawerContent').querySelectorAll('[data-stage-btn]').forEach(b =>
+    b.addEventListener('click', () => moveDeal(d.id, b.dataset.stageBtn)));
+  $('drawerContent').querySelectorAll('input[data-dtask]').forEach(cb =>
+    cb.addEventListener('change', () => toggleTask(Number(cb.dataset.dtask), cb.checked)));
+  $('addTaskForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const title = $('newTaskTitle').value.trim();
+    if(!title){ toast('Type the task first, then add it.'); return; }
+    state.tasks.push({id: ++uid, dealId: d.id, title, due: dayOffset(1), done:false});
+    d.activity.unshift({text:'Task added: <b>' + esc(title) + '</b>', when:'Today · ' + nowTime()});
+    renderTasks(); renderDrawer(d);
+    pushFeed('Task added for <b>' + esc(d.company) + '</b>: ' + esc(title));
+    toast('Task added for ' + d.company + '.');
+  });
+  $('addNoteForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const text = $('newNoteText').value.trim();
+    if(!text){ toast('Write the note first, then save it.'); return; }
+    d.notes.unshift({text, when:'Today · ' + nowTime()});
+    d.activity.unshift({text:'Note added', when:'Today · ' + nowTime()});
+    renderDrawer(d);
+    pushFeed('Note added on <b>' + esc(d.company) + '</b>');
+    toast('Note saved on ' + d.company + '.');
+  });
+}
+function openDrawer(id){
+  const d = dealById(id);
+  if(!d) return;
+  openDealId = id;
+  renderDrawer(d);
+  $('drawer').hidden = false;
+  requestAnimationFrame(() => {
+    $('drawer').classList.add('open');
+    $('scrim').classList.add('open');
+    const c = $('drawerClose'); if(c) c.focus();
+  });
+}
+function closeDrawer(){
+  openDealId = null;
+  $('drawer').classList.remove('open');
+  if(!$('modalWrap').classList.contains('open')) $('scrim').classList.remove('open');
+  setTimeout(() => { $('drawer').hidden = true; }, 300);
+}
+
+/* ---------- Add lead modal ---------- */
+function openModal(){
+  $('modalWrap').classList.add('open');
+  $('scrim').classList.add('open');
+  $('inFollowup').value = dayOffset(1);
+  setTimeout(() => $('inCompany').focus(), 60);
+}
+function closeModal(){
+  $('modalWrap').classList.remove('open');
+  if(openDealId === null) $('scrim').classList.remove('open');
+}
+function setInvalid(fieldId, bad){
+  $(fieldId).classList.toggle('invalid', bad);
+  return !bad;
+}
+$('leadForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const company = $('inCompany').value.trim();
+  const contact = $('inContact').value.trim();
+  const email = $('inEmail').value.trim();
+  const value = Number($('inValue').value);
+  const source = $('inSource').value;
+  const followup = $('inFollowup').value || dayOffset(1);
+  let ok = true;
+  ok = setInvalid('f-company', !company) && ok;
+  ok = setInvalid('f-contact', !contact) && ok;
+  ok = setInvalid('f-email', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) && ok;
+  ok = setInvalid('f-value', !(value > 0)) && ok;
+  if(!ok){ toast('A few fields need fixing — they are marked in red.'); return; }
+
+  const deal = {
+    id: ++uid, company, contact, email, phone: '—', value: Math.round(value),
+    source, score: 50, stage: 'new', followup,
+    color: LOGO_COLORS[state.deals.length % LOGO_COLORS.length],
+    notes: [{text:'Lead added manually in the demo.', when:'Today · ' + nowTime()}],
+    activity: [{text:'Lead created from <b>' + esc(source) + '</b>', when:'Today · ' + nowTime()}]
+  };
+  state.deals.unshift(deal);
+  state.tasks.push({id: ++uid, dealId: deal.id, title: 'First follow-up with ' + contact, due: followup, done:false});
+  $('leadForm').reset();
+  closeModal();
+  renderBoard(); renderKpis(); renderTasks();
+  pushFeed('New lead <b>' + esc(company) + '</b> added (' + fmtMoney(deal.value) + ')');
+  toast(company + ' added to New. Follow-up task created.');
+});
+
+/* ---------- Export / reset ---------- */
+function exportCsv(){
+  const head = ['Company','Contact','Email','Phone','Value (USD)','Source','Lead score','Stage','Next follow-up'];
+  const cell = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  const rows = state.deals.map(d =>
+    [d.company, d.contact, d.email, d.phone, d.value, d.source, d.score, STAGE_NAME[d.stage], d.followup].map(cell).join(','));
+  const csv = '﻿' + head.map(cell).join(',') + '\r\n' + rows.join('\r\n');
+  const url = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
+  const a = document.createElement('a');
+  a.href = url; a.download = 'crm-pipeline-demo.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 800);
+  pushFeed('Pipeline exported to <b>CSV</b> (' + state.deals.length + ' deals)');
+  toast('CSV downloaded — ' + state.deals.length + ' deals, ready for Sheets or Excel.');
+}
+function resetDemo(){
+  state = seed();
+  openDealId = null;
+  $('searchInput').value = '';
+  $('sourceFilter').value = 'all';
+  $('sortSelect').value = 'default';
+  closeDrawer(); closeModal();
+  renderAll();
+  toast('Demo reset — back to the original 14 sample deals.');
+}
+function renderAll(){ renderKpis(); renderBoard(); renderTasks(); renderFeed(); }
+
+/* ---------- Wiring ---------- */
+$('searchInput').addEventListener('input', renderBoard);
+$('sourceFilter').addEventListener('change', renderBoard);
+$('sortSelect').addEventListener('change', renderBoard);
+$('addLeadBtn').addEventListener('click', openModal);
+$('navAddLead').addEventListener('click', () => { $('sidebar').classList.remove('open'); openModal(); });
+$('cancelLead').addEventListener('click', closeModal);
+$('exportBtn').addEventListener('click', exportCsv);
+$('navExport').addEventListener('click', () => { $('sidebar').classList.remove('open'); exportCsv(); });
+$('resetBtn').addEventListener('click', resetDemo);
+$('navReset').addEventListener('click', () => { $('sidebar').classList.remove('open'); resetDemo(); });
+$('menuBtn').addEventListener('click', () => $('sidebar').classList.toggle('open'));
+$('scrim').addEventListener('click', () => { closeDrawer(); closeModal(); $('sidebar').classList.remove('open'); });
+document.querySelectorAll('[data-scroll]').forEach(b => b.addEventListener('click', () => {
+  $('sidebar').classList.remove('open');
+  const el = $(b.dataset.scroll);
+  if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+}));
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape'){ closeDrawer(); closeModal(); $('sidebar').classList.remove('open'); }
+});
+
+renderAll();
+</script>
+</body>
+</html>

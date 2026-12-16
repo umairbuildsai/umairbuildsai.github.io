@@ -67,3 +67,9 @@ The 14 projects below are sample demos built to show what Umair Builds AI can bu
 
 ## Interactive service demos
 - [All 16 service demos](https://umairbuildsai.github.io/service-demos/) — run every service yourself: full custom AI agent, AI receptionist, AI calling agent, AI chatbot, automation & reminders, mobile apps, backend & APIs, website + AI assistant, modern website, admin panel, booking system, lead generation, marketing, social media, Meta Ads and Telegram Ads — each with an executable workflow canvas and a live simulator
+
+## CRM and sheets projects
+- [CRM & Sheets hub](https://umairbuildsai.github.io/crm-sheets/) — three interactive projects: CRM pipeline, smart spreadsheet, lead follow-up tracker
+- [CRM Pipeline](https://umairbuildsai.github.io/crm-pipeline/) — drag-and-drop sales pipeline, contact drawer, notes, tasks, CSV export (sample data)
+- [Smart Sheet](https://umairbuildsai.github.io/smart-sheet/) — editable spreadsheet with live formulas, dashboard, charts, bulk actions, CSV export (sample data)
+- [Lead Tracker](https://umairbuildsai.github.io/lead-tracker/) — enquiry inbox connected to a sheet, AI-suggested replies, lead scores, follow-up reminders (sample data)

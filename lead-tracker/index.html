@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lead Follow-up Sheet — Umair Builds AI</title>
+<meta name="description" content="Demo CRM-lite: every enquiry from website, WhatsApp, Instagram and Google in one sheet — with AI replies, qualify scores and follow-up reminders.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FFF7EA;--cream2:#FFFDF7;--paper:#FFFFFF;--ink:#17302F;--muted:#657572;
+  --teal:#0F3D3E;--teal2:#14655F;--teal-soft:#E2EFEA;--orange:#E85D26;--orange2:#FF7A3D;
+  --orange-soft:#FFE8DA;--line:#EADFCB;--line2:#E3D5BC;--gold:#C98A1B;
+  --green:#17845B;--red:#C33B2E;--radius:20px;
+  --shadow:0 18px 45px rgba(15,61,62,.10),0 3px 10px rgba(15,61,62,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:
+  radial-gradient(900px 480px at 88% -10%,#FFE2C4 0,transparent 55%),
+  radial-gradient(800px 520px at -10% 0,#DDEEE6 0,transparent 55%),var(--cream);
+  color:var(--ink);font-weight:500;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-radius:8px}
+::selection{background:var(--orange);color:#fff}
+.wrap{max-width:1320px;margin:0 auto;padding:0 20px 56px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);background:rgba(255,247,234,.88);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1320px;margin:0 auto;padding:13px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);font-weight:800;letter-spacing:-.02em}
+.mark{width:38px;height:38px;border-radius:11px;background:var(--teal);color:#FFD9A8;display:grid;place-items:center;font-family:Fraunces,serif;font-size:20px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.14)}
+.brand small{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);font-weight:800}
+.demo{font-size:11px;font-weight:800;letter-spacing:.14em;color:#8A4A00;background:#FFE3B8;border:1px dashed #D99A35;padding:5px 10px;border-radius:999px}
+.top-actions{margin-left:auto;display:flex;gap:9px;flex-wrap:wrap}
+.btn{border:1px solid var(--line2);background:var(--paper);padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;transition:.18s;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{transform:translateY(-1px);border-color:var(--teal2);box-shadow:0 8px 18px rgba(15,61,62,.10)}
+.btn.primary{background:var(--teal);color:#FFF3DF;border-color:var(--teal)}
+.btn.orange{background:var(--orange);color:#fff;border-color:var(--orange)}
+.btn.small{padding:8px 12px;font-size:13px;border-radius:10px}
+.btn.ghost{background:transparent}
+
+/* hero */
+.hero{padding:34px 0 20px;display:grid;grid-template-columns:1.35fr .65fr;gap:24px;align-items:end}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);margin-bottom:10px}
+h1{font-family:Fraunces,serif;font-size:clamp(36px,5vw,58px);line-height:1.02;letter-spacing:-.02em;color:var(--teal);font-weight:700}
+h1 em{color:var(--orange);font-style:normal}
+.lede{margin-top:14px;color:#465C59;font-size:17px;max-width:680px;font-weight:500}
+.hero-card{background:var(--teal);color:#EAF4EF;border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero-card:after{content:"";position:absolute;right:-44px;top:-44px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#FF7A3D55,transparent 70%)}
+.hero-card h2{font-family:Fraunces,serif;font-size:21px;margin-bottom:8px;color:#FFE3B8}
+.hero-card p{font-size:14px;color:#CDE0D9;position:relative;z-index:1}
+.flow{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;position:relative;z-index:1}
+.flow span{font-size:12px;font-weight:700;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);padding:5px 9px;border-radius:999px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:8px 0 18px}
+.stat{background:var(--cream2);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 6px 18px rgba(15,61,62,.05);position:relative;overflow:hidden}
+.stat:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--orange)}
+.stat:nth-child(2):before{background:var(--teal2)}.stat:nth-child(3):before{background:var(--gold)}.stat:nth-child(4):before{background:var(--green)}
+.stat label{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.stat b{display:block;font-family:Fraunces,serif;font-size:38px;line-height:1.1;color:var(--teal);margin-top:4px}
+.stat p{font-size:13px;color:var(--muted);font-weight:600}
+.stat p.up{color:var(--green)}
+
+/* toolbar */
+.toolbar{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;box-shadow:0 6px 18px rgba(15,61,62,.05);margin-bottom:16px}
+.search{flex:1 1 240px;display:flex;align-items:center;gap:9px;background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:0 13px}
+.search input{border:0;background:transparent;outline:none;padding:11px 0;width:100%;font-weight:600}
+.search input::placeholder{color:#93A19D}
+.pills{display:flex;gap:7px;flex-wrap:wrap}
+.pill{border:1px solid var(--line2);background:#fff;padding:8px 13px;border-radius:999px;font-weight:700;font-size:13px;transition:.15s}
+.pill:hover{border-color:var(--teal2)}
+.pill.on{background:var(--teal);color:#FFE9C9;border-color:var(--teal)}
+.viewtog{margin-left:auto;display:flex;background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:3px}
+.viewtog button{border:0;background:transparent;padding:7px 14px;border-radius:9px;font-weight:800;font-size:13px;color:var(--muted)}
+.viewtog button.on{background:var(--paper);color:var(--teal);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+
+/* layout */
+.grid{display:grid;grid-template-columns:360px 1fr 320px;gap:16px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.panel-head{padding:16px 18px 12px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #F1E7D2}
+.panel-head h2{font-family:Fraunces,serif;font-size:20px;color:var(--teal)}
+.panel-head .sub{font-size:12.5px;color:var(--muted);font-weight:600}
+.count-badge{margin-left:auto;background:var(--orange);color:#fff;font-size:12px;font-weight:800;min-width:26px;height:26px;border-radius:999px;display:grid;place-items:center;padding:0 7px}
+.linkbtn{margin-left:auto;border:0;background:none;color:var(--teal2);font-weight:800;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+
+/* inbox list */
+.list{max-height:760px;overflow:auto}
+.lead{width:100%;text-align:left;border:0;border-bottom:1px solid #F4EBD8;background:#fff;padding:15px 17px;display:flex;gap:12px;transition:.15s;position:relative}
+.lead:hover{background:#FFF9EE}
+.lead.sel{background:var(--teal-soft);box-shadow:inset 4px 0 0 var(--orange)}
+.avatar{width:44px;height:44px;flex:0 0 44px;border-radius:13px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:15px}
+.lead-main{min-width:0;flex:1}
+.lead-top{display:flex;align-items:center;gap:7px}
+.lead-name{font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--orange);flex:0 0 9px;box-shadow:0 0 0 3px var(--orange-soft)}
+.time{margin-left:auto;font-size:12px;color:var(--muted);font-weight:700;white-space:nowrap}
+.lead-msg{font-size:13.5px;color:#556864;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;font-weight:500}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tag{font-size:11px;font-weight:800;letter-spacing:.03em;padding:3px 8px;border-radius:999px;background:var(--cream);border:1px solid var(--line);color:#6B5A38}
+.tag.ch-WhatsApp{background:#E2F4E6;border-color:#BFE3CB;color:#14663E}
+.tag.ch-Instagram{background:#FBE7F0;border-color:#F3C6DA;color:#8E2A56}
+.tag.ch-Google{background:#E7EDFB;border-color:#C6D4F5;color:#2C4B9B}
+.tag.ch-Website{background:var(--teal-soft);border-color:#BEDAD2;color:var(--teal)}
+.tag.st-Booked{background:#E2F4E6;color:var(--green);border-color:#BFE3CB}
+.tag.st-Lost{background:#FBE9E6;color:var(--red);border-color:#F2C4BC}
+.tag.st-Replied{background:#FFF1D6;color:#8A5A00;border-color:#F0D9A8}
+.tag.hot{background:var(--orange-soft);color:#9A3B0E;border-color:#FFC9A8}
+.empty{padding:38px 22px;text-align:center;color:var(--muted);font-weight:600}
+.empty b{display:block;font-family:Fraunces,serif;font-size:20px;color:var(--teal);margin-bottom:6px}
+
+/* detail */
+.detail{padding:22px}
+.detail-top{display:flex;gap:15px;align-items:flex-start;flex-wrap:wrap}
+.avatar.big{width:58px;height:58px;flex-basis:58px;border-radius:17px;font-size:20px}
+.detail-top h2{font-family:Fraunces,serif;font-size:29px;line-height:1.1;color:var(--teal)}
+.contact{color:var(--muted);font-size:14px;font-weight:600;margin-top:3px}
+.value{margin-left:auto;text-align:right}
+.value label{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.value b{display:block;font-family:Fraunces,serif;font-size:27px;color:var(--orange)}
+.section{margin-top:22px}
+.section>h3{font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:9px}
+.section>h3:after{content:"";flex:1;height:1px;background:var(--line)}
+.bubble{background:var(--cream);border:1px solid var(--line);border-radius:16px 16px 16px 5px;padding:16px 18px;font-size:15.5px}
+.bubble small{display:block;margin-top:9px;color:var(--muted);font-weight:700;font-size:12.5px}
+.score-row{display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,#FFF9EE,#EFF6F1);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.score-num{font-family:Fraunces,serif;font-size:40px;color:var(--teal);line-height:1}
+.score-num small{font-size:16px;color:var(--muted)}
+.meter{flex:1}
+.meter-track{height:12px;background:#E9DFC9;border-radius:999px;overflow:hidden}
+.meter-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--teal2),#2FA36B 55%,var(--orange));transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.meter-label{font-size:13px;font-weight:700;color:#4B605C;margin-top:7px}
+.reasons{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ai-box{border:1.5px solid #BFDCD3;background:linear-gradient(180deg,#F4FAF6,#fff);border-radius:16px;padding:16px}
+.ai-head{display:flex;align-items:center;gap:9px;margin-bottom:10px;flex-wrap:wrap}
+.ai-badge{background:var(--teal);color:#FFE3B8;font-size:11px;font-weight:800;letter-spacing:.1em;padding:4px 9px;border-radius:999px}
+.ai-head span{font-size:13px;color:var(--muted);font-weight:700}
+.ai-box textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;padding:13px 14px;min-height:112px;resize:vertical;font-weight:500;line-height:1.55}
+.ai-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+.pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pipe{border:1.5px solid var(--line2);background:#fff;border-radius:13px;padding:11px 6px;font-weight:800;font-size:13.5px;transition:.15s;color:#5B6E6A}
+.pipe:hover{border-color:var(--teal2);transform:translateY(-1px)}
+.pipe.on[data-s="New"]{background:#EAF1FB;border-color:#7FA3E0;color:#24488F}
+.pipe.on[data-s="Replied"]{background:#FFF1D6;border-color:#E2B45C;color:#7A5000}
+.pipe.on[data-s="Booked"]{background:#E2F4E6;border-color:#4CAF7D;color:#0E5C38}
+.pipe.on[data-s="Lost"]{background:#FBE9E6;border-color:#E08A7D;color:#8F2A1D}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line2);background:#fff;padding:9px 15px;border-radius:999px;font-weight:800;font-size:13.5px;transition:.15s}
+.chip:hover{border-color:var(--orange);color:#9A3B0E}
+.chip.on{background:var(--orange);border-color:var(--orange);color:#fff}
+.reminder-note{font-size:13.5px;color:var(--muted);font-weight:600;margin-top:9px}
+
+/* right rail */
+.rail{display:grid;gap:16px}
+.follow{padding:13px 16px;border-bottom:1px solid #F4EBD8;display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;border-top:0;border-left:0;border-right:0;background:#fff}
+.follow:hover{background:#FFF9EE}
+.when{flex:0 0 62px;text-align:center;background:var(--orange-soft);color:#9A3B0E;border-radius:11px;padding:7px 3px;font-size:11.5px;font-weight:800;line-height:1.25}
+.when.today{background:var(--orange);color:#fff}
+.follow b{font-size:14px;display:block}
+.follow p{font-size:12.5px;color:var(--muted);font-weight:600}
+.follow .done{margin-left:auto;border:1px solid var(--line2);background:#fff;border-radius:9px;width:30px;height:30px;flex:0 0 30px;font-weight:800;color:var(--green)}
+.follow .done:hover{background:#E2F4E6;border-color:#4CAF7D}
+.log{padding:6px 0;max-height:340px;overflow:auto}
+.log-item{display:flex;gap:11px;padding:10px 17px;font-size:13.5px}
+.log-dot{width:9px;height:9px;border-radius:50%;background:var(--teal2);margin-top:6px;flex:0 0 9px}
+.log-item:nth-child(odd) .log-dot{background:var(--orange)}
+.log-item p{font-weight:600;color:#41534F}
+.log-item time{font-size:12px;color:var(--muted);font-weight:700;white-space:nowrap;margin-left:auto}
+
+/* sheet view */
+.sheet-wrap{display:none}
+.sheet-wrap.show{display:block}
+.grid.hide{display:none}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:#8A7A58;background:#FFF6E4;padding:12px 15px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:13px 15px;border-bottom:1px solid #F4EBD8;font-weight:600;vertical-align:middle}
+tbody tr{cursor:pointer;transition:.12s}
+tbody tr:hover{background:#FFF9EE}
+tbody tr.sel{background:var(--teal-soft)}
+.sheet-scroll{overflow-x:auto}
+.score-pill{font-weight:800;color:var(--teal)}
+.note-bar{margin-top:16px;background:var(--teal);color:#D9EAE2;border-radius:16px;padding:16px 20px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:14.5px}
+.note-bar b{color:#FFE3B8;font-family:Fraunces,serif;font-size:18px}
+.note-bar a{color:#FFB27D;font-weight:800}
+footer{margin-top:26px;text-align:center;color:var(--muted);font-size:13.5px;font-weight:600}
+
+/* modal + toast */
+.overlay{position:fixed;inset:0;background:rgba(15,45,45,.55);backdrop-filter:blur(4px);z-index:60;display:none;place-items:center;padding:18px}
+.overlay.show{display:grid}
+.modal{background:var(--cream2);border-radius:22px;max-width:520px;width:100%;padding:26px;box-shadow:0 30px 70px rgba(0,0,0,.3);max-height:92vh;overflow:auto}
+.modal h2{font-family:Fraunces,serif;font-size:27px;color:var(--teal)}
+.modal>p{color:var(--muted);font-size:14px;font-weight:600;margin:5px 0 18px}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line2);border-radius:12px;padding:11px 13px;background:#fff;font-weight:600}
+.field textarea{min-height:82px;resize:vertical}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.modal-actions{display:flex;gap:9px;margin-top:18px}
+.modal-actions .btn{flex:1;justify-content:center;padding:13px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);background:var(--teal);color:#FFF1D8;padding:14px 22px;border-radius:14px;font-weight:700;box-shadow:0 18px 40px rgba(0,0,0,.28);z-index:80;transition:transform .35s cubic-bezier(.2,.9,.3,1.2);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.toast b{color:#FFB27D}
+
+@media(max-width:1080px){
+  .grid{grid-template-columns:330px 1fr}
+  .rail{grid-column:1/-1;grid-template-columns:1fr 1fr}
+  .hero{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .wrap{padding:0 14px 44px}
+  .stats{grid-template-columns:1fr 1fr}
+  .grid{grid-template-columns:1fr}
+  .rail{grid-template-columns:1fr}
+  .list{max-height:430px}
+  .pipeline{grid-template-columns:1fr 1fr}
+  .frow{grid-template-columns:1fr}
+  .value{margin-left:0;text-align:left}
+  .viewtog{margin-left:0}
+  .top-actions{margin-left:0}
+  .detail{padding:18px}
+  .stat b{font-size:31px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#" aria-label="Umair Builds AI">
+      <span class="mark">U</span>
+      <span>Umair Builds AI<small>Lead Follow-up Sheet</small></span>
+    </a>
+    <span class="demo">DEMO · SAMPLE DATA</span>
+    <div class="top-actions">
+      <button class="btn small" id="markReadBtn" type="button">✓ Mark all read</button>
+      <button class="btn small" id="exportBtn" type="button">⬇ Export CSV</button>
+      <button class="btn small orange" id="addBtn" type="button">+ Add enquiry</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Enquiry inbox → connected sheet</p>
+      <h1>No enquiry<br>gets <em>forgotten</em> again.</h1>
+      <p class="lede">Website, WhatsApp, Instagram and Google enquiries land in one sheet. The AI drafts the reply, scores how serious the lead is, and reminds you to follow up — you just approve and send.</p>
+    </div>
+    <aside class="hero-card">
+      <h2>How it works</h2>
+      <p>Try it below: open an enquiry, copy the AI reply, move it through the pipeline and set a follow-up. Stats, the sheet and the activity log update live.</p>
+      <div class="flow"><span>1 · Enquiry arrives</span><span>2 · AI scores + drafts</span><span>3 · You reply</span><span>4 · Follow-up reminder</span><span>5 · Booked</span></div>
+    </aside>
+  </section>
+
+  <section class="stats" aria-label="Live stats">
+    <div class="stat"><label>New today</label><b id="stNew">–</b><p class="up" id="stNewSub">enquiries received</p></div>
+    <div class="stat"><label>Avg. response</label><b id="stAvg">–</b><p>from enquiry to first reply</p></div>
+    <div class="stat"><label>Booked</label><b id="stBooked">–</b><p id="stBookedSub">jobs / appointments won</p></div>
+    <div class="stat"><label>Conversion</label><b id="stConv">–</b><p id="stConvSub">enquiry → booked</p></div>
+  </section>
+
+  <div class="toolbar">
+    <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search name, service or area…" aria-label="Search enquiries"></label>
+    <div class="pills" id="channelPills" role="group" aria-label="Filter by channel"></div>
+    <div class="viewtog" role="group" aria-label="View">
+      <button type="button" id="viewInbox" class="on">Inbox</button>
+      <button type="button" id="viewSheet">Sheet</button>
+    </div>
+  </div>
+
+  <!-- INBOX VIEW -->
+  <div class="grid" id="inboxGrid">
+    <section class="panel" aria-label="Enquiry inbox">
+      <div class="panel-head">
+        <div><h2>Inbox</h2><p class="sub" id="inboxSub"></p></div>
+        <span class="count-badge" id="unreadBadge" title="Unread">0</span>
+      </div>
+      <div class="list" id="leadList"></div>
+    </section>
+
+    <section class="panel" aria-label="Enquiry detail">
+      <div class="detail" id="detail"></div>
+    </section>
+
+    <div class="rail">
+      <section class="panel" aria-label="Follow-ups">
+        <div class="panel-head"><div><h2>Follow-ups</h2><p class="sub">Reminders you scheduled</p></div><span class="count-badge" id="followBadge">0</span></div>
+        <div id="followList"></div>
+      </section>
+      <section class="panel" aria-label="Activity log">
+        <div class="panel-head"><div><h2>Activity</h2><p class="sub">Everything, logged automatically</p></div></div>
+        <div class="log" id="logList"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- SHEET VIEW -->
+  <section class="panel sheet-wrap" id="sheetWrap" aria-label="Sheet view">
+    <div class="panel-head"><div><h2>The sheet</h2><p class="sub">Same data, spreadsheet view — syncs to Google Sheets in the real build. Click a row to open it.</p></div></div>
+    <div class="sheet-scroll">
+      <table>
+        <thead><tr><th>Enquiry</th><th>Service</th><th>Channel</th><th>Area</th><th>Score</th><th>Status</th><th>Est. value</th><th>Follow-up</th><th>Received</th></tr></thead>
+        <tbody id="sheetBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="note-bar">
+    <b>Built by Umair Builds AI</b>
+    <span>This is a working demo with sample enquiries. In a real setup it connects to your website form, WhatsApp, Instagram and Google profile — and every row lands in your Google Sheet automatically.</span>
+  </div>
+  <footer>Lead Follow-up Sheet · Demo project by Umair Builds AI · Sample data only — no real customers</footer>
+</main>
+
+<!-- ADD MODAL -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <form class="modal" id="addForm">
+    <h2 id="modalTitle">Add an enquiry</h2>
+    <p>For walk-ins and phone calls — log it here and it joins the same pipeline.</p>
+    <div class="frow">
+      <div class="field"><label for="fName">Name *</label><input id="fName" required placeholder="e.g. Sarah Mitchell"></div>
+      <div class="field"><label for="fPhone">Phone / email</label><input id="fPhone" placeholder="07700 900123"></div>
+    </div>
+    <div class="frow">
+      <div class="field"><label for="fChannel">Channel</label>
+        <select id="fChannel"><option>Website</option><option>WhatsApp</option><option>Instagram</option><option>Google</option></select></div>
+      <div class="field"><label for="fService">Service wanted</label><input id="fService" placeholder="e.g. Boiler repair"></div>
+    </div>
+    <div class="frow">
+      <div class="field"><label for="fArea">Area</label><input id="fArea" placeholder="e.g. Leeds"></div>
+      <div class="field"><label for="fValue">Est. value (£)</label><input id="fValue" type="number" min="0" step="10" placeholder="250"></div>
+    </div>
+    <div class="field"><label for="fMsg">Their message</label><textarea id="fMsg" placeholder="What did they ask for?"></textarea></div>
+    <div class="modal-actions">
+      <button type="button" class="btn ghost" id="cancelAdd">Cancel</button>
+      <button type="submit" class="btn orange">Add to sheet</button>
+    </div>
+  </form>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const COLORS = ["#0F3D3E","#E85D26","#14655F","#C98A1B","#7A4E9E","#2C4B9B","#B03A5B","#17845B"];
+const initials = n => n.split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase();
+const money = v => "£" + Number(v||0).toLocaleString("en-GB");
+
+let leads = [
+ {id:1,name:"Sarah Mitchell",service:"Boiler repair — no heating",channel:"WhatsApp",area:"Leeds",contact:"07700 900412",time:"12 min ago",today:true,unread:true,status:"New",score:94,value:280,response:null,follow:null,
+  msg:"Hi, our boiler stopped working this morning and the house is freezing. Can someone come today? We're in Headingley, LS6.",
+  reasons:["Urgent need","Gave postcode area","Asked for today"],
+  reply:"Hi Sarah, sorry to hear that — no heating is no fun. We have an engineer in Headingley this afternoon. Would 3:30pm work for a diagnostic visit? It's a fixed £60 call-out, deducted from the repair if you go ahead."},
+ {id:2,name:"James Okafor",service:"Full bathroom refit quote",channel:"Website",area:"Manchester",contact:"james.o@email.com",time:"38 min ago",today:true,unread:true,status:"New",score:88,value:6500,response:null,follow:null,
+  msg:"Hello, we want a full bathroom refit — new suite, tiling, walk-in shower. House in Didsbury. Could you visit this week to quote? Budget is ready to go.",
+  reasons:["Budget ready","Specific scope","Visit requested"],
+  reply:"Hi James, thanks for the detail — a full refit with walk-in shower is exactly our kind of job. I can visit Thursday 10am or Friday 4pm to measure up and give you a fixed quote. Which suits you best?"},
+ {id:3,name:"Priya Sharma",service:"Dental check-up + whitening",channel:"Google",area:"Birmingham",contact:"07700 900887",time:"1 hr ago",today:true,unread:true,status:"New",score:81,value:340,response:null,follow:null,
+  msg:"Hi, I found you on Google. I'd like a check-up and teeth whitening before a wedding in 3 weeks. Do you have evening appointments?",
+  reasons:["Deadline (wedding)","Two treatments","Evenings suit clinic"],
+  reply:"Hi Priya, congratulations on the wedding! We have evening slots Tuesday and Thursday this week. Whitening needs two visits, so starting this week is perfect timing. Shall I book Tuesday 6:20pm for your check-up?"},
+ {id:4,name:"Emma Wilson",service:"Balayage + cut",channel:"Instagram",area:"Bristol",contact:"@emma.w.hair",time:"2 hrs ago",today:true,unread:false,status:"Replied",score:76,value:145,response:9,follow:"Tomorrow",
+  msg:"Hey! Love your balayage work 😍 How much for balayage + cut on long hair, and do you have anything Saturday?",
+  reasons:["Saw portfolio","Named service","Weekend intent"],
+  reply:"Hi Emma, thank you! Balayage + cut on long hair is £145 including toner and finish. Saturday is fully booked, but I have Friday 2pm or next Saturday 11am. Want me to hold one for you?"},
+ {id:5,name:"David Hughes",service:"Blocked drain — urgent",channel:"Google",area:"Cardiff",contact:"07700 900231",time:"3 hrs ago",today:true,unread:false,status:"Booked",score:92,value:190,response:6,follow:null,
+  msg:"Drain blocked and water backing up into the kitchen. Need someone ASAP please, CF24.",
+  reasons:["Emergency","Postcode given","High intent"],
+  reply:"Hi David, we can be with you within 2 hours. Fixed price to clear a standard blockage is £120–£190 depending on access. Our engineer will text you when he's 20 minutes away."},
+ {id:6,name:"Fatima Khan",service:"Kitchen extension electrics",channel:"Website",area:"London",contact:"fatima.k@email.com",time:"5 hrs ago",today:true,unread:false,status:"Replied",score:84,value:2400,response:22,follow:"Today",
+  msg:"We're building a kitchen extension in Walthamstow and need first-fix and second-fix electrics, plus certification. Start date is in 4 weeks.",
+  reasons:["Project timeline","Certification aware","High value"],
+  reply:"Hi Fatima, thanks for getting in touch. We cover first-fix, second-fix and full certification for extensions. Could I pop round this week to see the plans and give you a fixed quote?"},
+ {id:7,name:"Tom Becker",service:"Invisalign consultation",channel:"Instagram",area:"Edinburgh",contact:"@tombecker",time:"Yesterday",today:false,unread:false,status:"Replied",score:69,value:3200,response:41,follow:"+3 days",
+  msg:"How much is Invisalign roughly and do you do payment plans? My teeth aren't terrible, just the front ones.",
+  reasons:["Price shopping","Payment plan interest","No deadline"],
+  reply:"Hi Tom, most cases here are £2,800–£3,600 depending on complexity, and yes — 0% monthly plans are available. A free consultation with a 3D scan gives you the exact price. Want me to book you in?"},
+ {id:8,name:"Lucy Hart",service:"Deep clean — 3 bed house",channel:"WhatsApp",area:"Sheffield",contact:"07700 900654",time:"Yesterday",today:false,unread:false,status:"Booked",score:79,value:210,response:14,follow:null,
+  msg:"Hi, moving out end of month and need an end-of-tenancy deep clean, 3 bed house in S11. Do you bring your own products?",
+  reasons:["Move-out deadline","Property size given","Ready to book"],
+  reply:"Hi Lucy, yes — we bring everything, including oven cleaning kit. A 3-bed end-of-tenancy clean is £210 fixed, with a re-clean guarantee for your deposit. What date do you hand the keys back?"},
+ {id:9,name:"Ahmed Raza",service:"Roof leak repair",channel:"Website",area:"Glasgow",contact:"07700 900978",time:"Yesterday",today:false,unread:true,status:"New",score:86,value:450,response:null,follow:null,
+  msg:"Water coming through bedroom ceiling when it rains, semi in G41. Can you inspect this week and quote for repair?",
+  reasons:["Active leak","Inspection requested","Area given"],
+  reply:"Hi Ahmed, a leak like that usually means slipped tiles or failed flashing — we can inspect this week, take photos so you see exactly what's wrong, and quote fixed before any work. Thursday or Friday better?"},
+ {id:10,name:"Grace Nolan",service:"Gel nails + pedicure",channel:"Instagram",area:"Liverpool",contact:"@grace.nails.fan",time:"2 days ago",today:false,unread:false,status:"Lost",score:52,value:65,response:58,follow:null,
+  msg:"Price for gel nails and pedi please? Just looking around atm x",
+  reasons:["Just browsing","Low value","No date given"],
+  reply:"Hi Grace, gel nails are £35 and a pedicure £30, or £60 together. We have appointments most days this week if you'd like to book in."},
+ {id:11,name:"Mark Thompson",service:"Annual boiler service",channel:"Google",area:"Newcastle",contact:"mark.t@email.com",time:"2 days ago",today:false,unread:false,status:"Booked",score:73,value:95,response:18,follow:null,
+  msg:"Boiler service due, Worcester combi, NE3. Any availability next week? Mornings preferred.",
+  reasons:["Repeat-type job","Preference given","Flexible week"],
+  reply:"Hi Mark, we have Tuesday 9am or Wednesday 10:30am next week. Service is £95 including safety checks and a digital certificate. Shall I book Tuesday?"},
+ {id:12,name:"Sofia Rossi",service:"Bridal hair trial",channel:"WhatsApp",area:"Bath",contact:"07700 900345",time:"3 days ago",today:false,unread:false,status:"Replied",score:90,value:480,response:11,follow:"Tomorrow",
+  msg:"Hello! Getting married in September in Bath, bridal party of 5. I'd love a trial first — do you travel to venues?",
+  reasons:["Party of 5","Wedding date set","Trial requested"],
+  reply:"Hi Sofia, congratulations! Yes, we travel to venues across Bath and Somerset. A trial is £60 and bridal party packages start at £480 for five. Shall we book your trial first so you can relax about the day?"}
+];
+
+let selectedId = 1, channelFilter = "All", query = "", replyVariant = 0;
+let activity = [
+ {text:"New enquiry from Sarah Mitchell (WhatsApp) — score 94",time:"12 min ago"},
+ {text:"AI drafted replies for 3 new enquiries",time:"38 min ago"},
+ {text:"David Hughes moved to Booked · £190",time:"2 hrs ago"},
+ {text:"Follow-up reminder set for Fatima Khan — today",time:"4 hrs ago"},
+ {text:"Sheet synced — 12 rows up to date",time:"5 hrs ago"}
+];
+
+const lead = () => leads.find(l => l.id === selectedId);
+const filtered = () => leads.filter(l =>
+  (channelFilter === "All" || l.channel === channelFilter) &&
+  (l.name + " " + l.service + " " + l.area + " " + l.channel).toLowerCase().includes(query.toLowerCase()));
+
+function toast(html){
+  const t = $("#toast"); t.innerHTML = html; t.classList.add("show");
+  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove("show"), 3200);
+}
+function log(text){
+  activity.unshift({text, time:"Just now"});
+  renderLog();
+}
+function scoreWord(s){ return s>=85 ? "Hot lead — reply fast" : s>=70 ? "Warm — likely to book" : s>=55 ? "Cool — needs a nudge" : "Low intent — low priority"; }
+
+function renderStats(){
+  const today = leads.filter(l=>l.today).length;
+  const replied = leads.filter(l=>l.response!=null);
+  const avg = replied.length ? Math.round(replied.reduce((a,l)=>a+l.response,0)/replied.length) : 0;
+  const booked = leads.filter(l=>l.status==="Booked");
+  $("#stNew").textContent = today;
+  $("#stNewSub").textContent = leads.filter(l=>l.unread).length + " still unread";
+  $("#stAvg").textContent = avg ? avg + " min" : "—";
+  $("#stBooked").textContent = booked.length;
+  $("#stBookedSub").textContent = money(booked.reduce((a,l)=>a+l.value,0)) + " in booked work";
+  $("#stConv").textContent = leads.length ? Math.round(booked.length/leads.length*100) + "%" : "—";
+  $("#stConvSub").textContent = booked.length + " of " + leads.length + " enquiries booked";
+  $("#unreadBadge").textContent = leads.filter(l=>l.unread).length;
+  $("#inboxSub").textContent = filtered().length + " shown · " + leads.length + " total";
+}
+
+function renderPills(){
+  const chans = ["All","Website","WhatsApp","Instagram","Google"];
+  $("#channelPills").innerHTML = chans.map(c=>{
+    const n = c==="All" ? leads.length : leads.filter(l=>l.channel===c).length;
+    return `<button type="button" class="pill ${channelFilter===c?"on":""}" data-ch="${c}">${c} · ${n}</button>`;
+  }).join("");
+  document.querySelectorAll("[data-ch]").forEach(b=>b.onclick=()=>{channelFilter=b.dataset.ch;renderAll();});
+}
+
+function renderList(){
+  const rows = filtered();
+  $("#leadList").innerHTML = rows.length ? rows.map((l,i)=>`
+    <button type="button" class="lead ${l.id===selectedId?"sel":""}" data-id="${l.id}" aria-label="Open enquiry from ${esc(l.name)}">
+      <span class="avatar" style="background:${COLORS[l.id%COLORS.length]}">${initials(l.name)}</span>
+      <span class="lead-main">
+        <span class="lead-top"><span class="lead-name">${esc(l.name)}</span>${l.unread?'<span class="dot" title="Unread"></span>':""}<span class="time">${esc(l.time)}</span></span>
+        <span class="lead-msg">${esc(l.msg)}</span>
+        <span class="tags">
+          <span class="tag ch-${l.channel}">${l.channel}</span>
+          <span class="tag st-${l.status}">${l.status}</span>
+          ${l.score>=85?`<span class="tag hot">★ ${l.score} hot</span>`:`<span class="tag">Score ${l.score}</span>`}
+          ${l.follow?`<span class="tag">↻ ${esc(l.follow)}</span>`:""}
+        </span>
+      </span>
+    </button>`).join("")
+  : `<div class="empty"><b>No enquiries found</b>Try a different search or channel.</div>`;
+  document.querySelectorAll(".lead").forEach(b=>b.onclick=()=>selectLead(+b.dataset.id));
+}
+
+function variantReply(l){
+  const first = l.name.split(" ")[0];
+  const variants = [
+    l.reply,
+    `Hi ${first}, thanks for your message about ${l.service.toLowerCase()}. We can help with that — I have availability this week. Would you like me to book you in, or shall I send prices first?`,
+    `Hi ${first}, quick one from us — we still have slots this week for ${l.service.toLowerCase()} in ${l.area}. Reply here and I'll get you booked in today.`
+  ];
+  return variants[replyVariant % variants.length];
+}
+
+function renderDetail(){
+  const l = lead();
+  if(!l){ $("#detail").innerHTML = `<div class="empty"><b>Select an enquiry</b>Pick one from the inbox.</div>`; return; }
+  $("#detail").innerHTML = `
+    <div class="detail-top">
+      <span class="avatar big" style="background:${COLORS[l.id%COLORS.length]}">${initials(l.name)}</span>
+      <div>
+        <h2>${esc(l.name)}</h2>
+        <p class="contact">${esc(l.service)} · ${esc(l.area)} · ${esc(l.contact)}</p>
+        <div class="tags"><span class="tag ch-${l.channel}">${l.channel}</span><span class="tag st-${l.status}">${l.status}</span><span class="tag">${esc(l.time)}</span></div>
+      </div>
+      <div class="value"><label>Est. value</label><b>${money(l.value)}</b></div>
+    </div>
+
+    <div class="section"><h3>Their message</h3>
+      <div class="bubble">${esc(l.msg)}<small>via ${l.channel} · ${esc(l.time)}</small></div>
+    </div>
+
+    <div class="section"><h3>AI qualify score</h3>
+      <div class="score-row">
+        <div class="score-num">${l.score}<small>/100</small></div>
+        <div class="meter">
+          <div class="meter-track"><div class="meter-fill" style="width:${l.score}%"></div></div>
+          <p class="meter-label">${scoreWord(l.score)}</p>
+          <div class="reasons">${l.reasons.map(r=>`<span class="tag">✓ ${esc(r)}</span>`).join("")}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section"><h3>AI suggested reply</h3>
+      <div class="ai-box">
+        <div class="ai-head"><span class="ai-badge">✦ AI DRAFT</span><span>Edit it, copy it, send it — nothing sends without you.</span></div>
+        <textarea id="replyText" aria-label="Suggested reply">${esc(variantReply(l))}</textarea>
+        <div class="ai-actions">
+          <button type="button" class="btn small orange" id="copyBtn">⧉ Copy reply</button>
+          <button type="button" class="btn small" id="regenBtn">↻ Another version</button>
+          <button type="button" class="btn small primary" id="sendBtn">Mark as replied →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section"><h3>Pipeline status</h3>
+      <div class="pipeline">${["New","Replied","Booked","Lost"].map(s=>
+        `<button type="button" class="pipe ${l.status===s?"on":""}" data-s="${s}">${s==="Booked"?"✓ ":s==="Lost"?"✕ ":""}${s}</button>`).join("")}
+      </div>
+    </div>
+
+    <div class="section"><h3>Follow-up reminder</h3>
+      <div class="chips">${["Today","Tomorrow","+3 days"].map(w=>
+        `<button type="button" class="chip ${l.follow===w?"on":""}" data-w="${w}">${w}</button>`).join("")}
+        ${l.follow?`<button type="button" class="chip" data-w="">Clear</button>`:""}
+      </div>
+      <p class="reminder-note">${l.follow ? `↻ Reminder set: <b>${esc(l.follow)}</b> — it appears in the Follow-ups panel.` : "No reminder yet. If they go quiet, this is what brings them back."}</p>
+    </div>`;
+
+  $("#copyBtn").onclick = async () => {
+    const text = $("#replyText").value;
+    try{ await navigator.clipboard.writeText(text); }
+    catch(e){ $("#replyText").select(); document.execCommand("copy"); }
+    toast(`<b>Copied.</b> Paste it into ${esc(l.channel)} and send.`);
+    log(`AI reply copied for ${l.name}`);
+  };
+  $("#regenBtn").onclick = () => { replyVariant++; renderDetail(); toast("New version drafted — pick the tone you like."); };
+  $("#sendBtn").onclick = () => setStatus(l, "Replied", true);
+  document.querySelectorAll(".pipe").forEach(b=>b.onclick=()=>setStatus(l,b.dataset.s));
+  document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{
+    l.follow = b.dataset.w || null;
+    if(l.follow){ toast(`<b>Reminder set</b> — follow up with ${esc(l.name.split(" ")[0])} ${esc(l.follow.toLowerCase())}.`); log(`Follow-up set for ${l.name} — ${l.follow}`); }
+    else { toast("Reminder cleared."); log(`Follow-up cleared for ${l.name}`); }
+    renderAll();
+  });
+}
+
+function setStatus(l, s, fromSend){
+  const was = l.status;
+  l.status = s; l.unread = false;
+  if((s==="Replied"||s==="Booked") && l.response==null) l.response = Math.max(2, Math.round(4 + Math.random()*8));
+  if(s==="Booked") l.follow = null;
+  if(was !== s){
+    log(`${l.name} moved ${was} → ${s}${s==="Booked" ? " · " + money(l.value) : ""}`);
+    toast(s==="Booked" ? `<b>Booked!</b> ${esc(l.name)} · ${money(l.value)} added to your stats.`
+        : fromSend ? `<b>Marked replied.</b> Response time logged — nice and fast.`
+        : `<b>${esc(l.name)}</b> is now ${s}.`);
+  }
+  renderAll();
+}
+
+function selectLead(id){
+  selectedId = id; replyVariant = 0;
+  const l = lead();
+  if(l && l.unread){ l.unread = false; log(`Opened enquiry from ${l.name} (${l.channel})`); }
+  renderAll();
+  if(window.innerWidth <= 760) $("#detail").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function renderFollows(){
+  const rows = leads.filter(l=>l.follow && l.status!=="Booked" && l.status!=="Lost");
+  const order = {"Today":0,"Tomorrow":1,"+3 days":2};
+  rows.sort((a,b)=>order[a.follow]-order[b.follow]);
+  $("#followBadge").textContent = rows.length;
+  $("#followList").innerHTML = rows.length ? rows.map(l=>`
+    <div class="follow">
+      <span class="when ${l.follow==="Today"?"today":""}">${esc(l.follow)}</span>
+      <button type="button" style="border:0;background:none;text-align:left;flex:1;min-width:0" data-open="${l.id}">
+        <b>${esc(l.name)}</b><p>${esc(l.service)} · ${money(l.value)}</p>
+      </button>
+      <button type="button" class="done" data-done="${l.id}" title="Mark follow-up done" aria-label="Mark follow-up with ${esc(l.name)} done">✓</button>
+    </div>`).join("")
+  : `<div class="empty"><b>All clear</b>No follow-ups scheduled. Set one from any enquiry.</div>`;
+  document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>selectLead(+b.dataset.open));
+  document.querySelectorAll("[data-done]").forEach(b=>b.onclick=()=>{
+    const l = leads.find(x=>x.id===+b.dataset.done);
+    l.follow = null; log(`Follow-up done — ${l.name}`); toast(`<b>Done.</b> Follow-up with ${esc(l.name.split(" ")[0])} ticked off.`); renderAll();
+  });
+}
+
+function renderLog(){
+  $("#logList").innerHTML = activity.slice(0,14).map(a=>`
+    <div class="log-item"><span class="log-dot"></span><p>${esc(a.text)}</p><time>${esc(a.time)}</time></div>`).join("");
+}
+
+function renderSheet(){
+  $("#sheetBody").innerHTML = filtered().map(l=>`
+    <tr data-id="${l.id}" class="${l.id===selectedId?"sel":""}" tabindex="0">
+      <td><b>${esc(l.name)}</b>${l.unread?' <span class="dot" style="display:inline-block"></span>':""}<br><span style="color:var(--muted);font-size:12.5px">${esc(l.contact)}</span></td>
+      <td>${esc(l.service)}</td>
+      <td><span class="tag ch-${l.channel}">${l.channel}</span></td>
+      <td>${esc(l.area)}</td>
+      <td class="score-pill">${l.score}${l.score>=85?" ★":""}</td>
+      <td><span class="tag st-${l.status}">${l.status}</span></td>
+      <td>${money(l.value)}</td>
+      <td>${l.follow ? "↻ " + esc(l.follow) : "—"}</td>
+      <td>${esc(l.time)}</td>
+    </tr>`).join("") || `<tr><td colspan="9" style="text-align:center;color:var(--muted)">No enquiries match.</td></tr>`;
+  document.querySelectorAll("#sheetBody tr[data-id]").forEach(r=>{
+    const open = ()=>{ selectLead(+r.dataset.id); setView("inbox"); };
+    r.onclick = open;
+    r.onkeydown = e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); open(); } };
+  });
+}
+
+function renderAll(){ renderStats(); renderPills(); renderList(); renderDetail(); renderFollows(); renderLog(); renderSheet(); }
+
+function setView(v){
+  $("#viewInbox").classList.toggle("on", v==="inbox");
+  $("#viewSheet").classList.toggle("on", v==="sheet");
+  $("#inboxGrid").classList.toggle("hide", v==="sheet");
+  $("#sheetWrap").classList.toggle("show", v==="sheet");
+}
+$("#viewInbox").onclick = ()=>setView("inbox");
+$("#viewSheet").onclick = ()=>{ setView("sheet"); renderSheet(); toast("Same enquiries, spreadsheet view — <b>click a row</b> to open it."); };
+$("#search").addEventListener("input", e=>{ query = e.target.value; renderStats(); renderList(); renderSheet(); });
+
+$("#markReadBtn").onclick = ()=>{
+  const n = leads.filter(l=>l.unread).length;
+  leads.forEach(l=>l.unread=false);
+  log(n ? `Marked ${n} enquiries as read` : "Inbox already all read");
+  toast(n ? `<b>All read.</b> ${n} unread cleared.` : "Nothing unread — inbox zero.");
+  renderAll();
+};
+
+$("#exportBtn").onclick = ()=>{
+  const head = ["Name","Service","Channel","Area","Contact","Score","Status","Est. value (£)","Follow-up","Received"];
+  const rows = leads.map(l=>[l.name,l.service,l.channel,l.area,l.contact,l.score,l.status,l.value,l.follow||"",l.time]);
+  const csv = [head,...rows].map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+  a.download = "lead-follow-up-sheet.csv";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+  log(`Exported ${leads.length} enquiries to CSV`);
+  toast(`<b>CSV exported</b> — ${leads.length} enquiries, ready for Excel or Google Sheets.`);
+};
+
+/* add modal */
+const overlay = $("#overlay");
+$("#addBtn").onclick = ()=>{ overlay.classList.add("show"); $("#fName").focus(); };
+$("#cancelAdd").onclick = ()=>overlay.classList.remove("show");
+overlay.addEventListener("click", e=>{ if(e.target===overlay) overlay.classList.remove("show"); });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") overlay.classList.remove("show"); });
+
+$("#addForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  const name = $("#fName").value.trim(); if(!name) return;
+  const service = $("#fService").value.trim() || "General enquiry";
+  const msg = $("#fMsg").value.trim() || `Hi, I'd like to ask about ${service.toLowerCase()}.`;
+  const score = Math.min(96, 58 + Math.min(24, Math.round(msg.length/6)) + (/\d/.test(msg)?8:0));
+  const l = {
+    id: Math.max(...leads.map(x=>x.id))+1, name, service,
+    channel: $("#fChannel").value, area: $("#fArea").value.trim() || "—",
+    contact: $("#fPhone").value.trim() || "—", time:"Just now", today:true,
+    unread:true, status:"New", score, value:+$("#fValue").value||0,
+    response:null, follow:null, msg,
+    reasons:["Logged manually", msg.length>60?"Detailed message":"Short message", "Needs first reply"],
+    reply:`Hi ${name.split(" ")[0]}, thanks for getting in touch about ${service.toLowerCase()}. We can help with that — would you like me to book you in this week, or send prices first?`
+  };
+  leads.unshift(l); selectedId = l.id; replyVariant = 0;
+  channelFilter = "All"; query = ""; $("#search").value = "";
+  overlay.classList.remove("show"); e.target.reset();
+  log(`New enquiry added — ${name} (${l.channel}), score ${score}`);
+  toast(`<b>${esc(name)} added</b> to the sheet — AI reply drafted, score ${score}.`);
+  renderAll();
+});
+
+renderAll();
+</script>
+</body>
+</html>
