@@ -14,7 +14,7 @@
 - [AI Receptionist](https://umairbuildsai.github.io/services/ai-receptionist/): An AI receptionist that answers calls, qualifies enquiries and books appointments.
 - [Custom AI Agent](https://umairbuildsai.github.io/services/custom-ai-agent/): Custom agents built on n8n, including WhatsApp, support and lead-generation agents.
 - [AI Chatbot](https://umairbuildsai.github.io/services/ai-chatbot/): Chat agents for websites and messaging channels.
-- [Automation](https://umairbuildsai.github.io/services/automation/): Business workflow automation systems.
+- [Automation](https://umairbuildsai.github.io/services/automation/): Business workflow automation systems. Includes n8n workflow proof: a master pipeline turning 5 SKUs into 35 marketing assets with Vision AI quality checks and Google Sheets logging, plus sequential image-editing workflows.
 - [Booking System](https://umairbuildsai.github.io/services/booking-system/): Online booking with confirmations.
 - [Lead Generation](https://umairbuildsai.github.io/services/lead-generation/): Agents that capture and qualify leads.
 - [Mobile Apps](https://umairbuildsai.github.io/services/mobile-apps/): Mobile app development.
@@ -61,3 +61,6 @@ The 14 projects below are sample demos built to show what Umair Builds AI can bu
 - [Dental clinics](https://umairbuildsai.github.io/dental-clinics/)
 - [Salons](https://umairbuildsai.github.io/salons/)
 - [Home services](https://umairbuildsai.github.io/home-services/)
+
+## Automation workflow demos
+- [n8n workflows](https://umairbuildsai.github.io/n8n-workflows/) — six n8n automation demos: product image pipeline with Vision AI QA, lead generation system, social media automation, AI receptionist, enquiry agent, review follow-ups
