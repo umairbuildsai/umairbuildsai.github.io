@@ -29,7 +29,7 @@
 
 ## Sample demos
 
-The 14 projects below are sample demos built to show what Umair Builds AI can build. They are demonstrations, not client case studies.
+The 53 live projects on this site are built to show what Umair Builds AI can build. They are demonstrations, not client case studies.
 
 - [Marsh & Parsons rebuild — sample demo](https://umairbuildsai.github.io/marsh-parsons/): Estate agency demo with property listings, search, valuation and an AI assistant.
 - [BrightSmile Dental Studio — sample demo](https://umairbuildsai.github.io/dental/): Dental clinic demo with booking and an AI assistant.
