@@ -1,3 +1,4 @@
+try{localStorage.removeItem('claraOrders')}catch(e){}
 const PRODUCTS=[
 {id:'choc-babka',name:'Original Chocolate Babka',price:3,img:'assets/babka.svg',desc:'Pillowy brioche with a tahini-chocolate filling.',tag:'The Bun Trio'},
 {id:'sesame-babka',name:'Black Sesame Babka',price:3,img:'assets/black-sesame-babka.svg',desc:'Rich, nutty black sesame folded through buttery brioche.',tag:'The Bun Trio'},
@@ -29,7 +30,6 @@ if(!f.get('name').trim()||!f.get('phone').trim()){err.textContent='Please add yo
 if(method.value==='Delivery'&&!f.get('address').trim()){err.textContent='Please add your delivery address.';return}
 err.textContent='';
 const order={name:f.get('name'),phone:f.get('phone'),method:method.value,slot:slot.value,address:f.get('address')||'',notes:f.get('notes')||'',items,total:total.toFixed(2),at:new Date().toISOString()};
-const list=JSON.parse(localStorage.getItem('claraOrders')||'[]');list.push(order);localStorage.setItem('claraOrders',JSON.stringify(list));
 const msg=`Hello Clara! I'd like to order:%0A${items.map(encodeURIComponent).join('%0A')}%0ATotal: £${total.toFixed(2)}%0AName: ${encodeURIComponent(order.name)}%0APhone: ${encodeURIComponent(order.phone)}%0A${encodeURIComponent(order.method)} — ${encodeURIComponent(order.slot)}${order.address?'%0AAddress: '+encodeURIComponent(order.address):''}${order.notes?'%0ANotes: '+encodeURIComponent(order.notes):''}`;
 window.open('https://wa.me/447356017870?text='+msg,'_blank')});
 const burger=document.getElementById('burger'),nav=document.getElementById('nav');
