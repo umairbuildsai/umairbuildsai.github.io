@@ -5,20 +5,22 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const stamp=()=>new Date().toTimeString().slice(0,8);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const state={scenario:CFG.scenarios[0],volume:CFG.volume.def,running:false,records:[...CFG.records],done:0,score:CFG.scoreStart,fields:{}};
-function toast(msg){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t)}t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),3400)}
+function toast(msg){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');t.setAttribute('aria-live','polite');document.body.appendChild(t)}t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),3400)}
 function feed(msg,ok){const f=$('#feed');if(!f)return;const d=document.createElement('div');d.innerHTML=`<span class="t">${stamp()}</span>${ok?'<span class="ok">✓</span> ':''}${esc(msg)}`;f.prepend(d);while(f.children.length>14)f.lastChild.remove()}
 function setField(k,v){state.fields[k]=v;const el=$('#fields');if(!el)return;el.innerHTML=Object.entries(state.fields).map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')||'<dt>Status</dt><dd>Waiting</dd>'}
 function bumpScore(n,label){state.score=Math.max(0,Math.min(100,state.score+n));const m=$('#scoreMeter');if(m)m.style.width=state.score+'%';const v=$('#scoreVal');if(v)v.textContent=state.score+'/100';if(label)setField(label,state.score+'/100')}
 function addRecord(row){state.records.unshift(row);renderRecords(true);state.done++;const d=$('#doneCount');if(d)d.textContent=state.done}
 function renderRecords(flash){const tb=$('#recordsBody');if(!tb)return;tb.innerHTML=state.records.slice(0,8).map((r,i)=>`<tr class="${flash&&i===0?'newrow':''}">${r.map((c,j)=>`<td>${j===r.length-1?`<span class="badge ${/paid|booked|done|won|live|confirmed|qualified/i.test(c)?'green':/due|pending|waiting|review/i.test(c)?'amber':'cyan'}">${esc(c)}</span>`:esc(c)}</td>`).join('')}</tr>`).join('')}
 function renderChart(vals){const c=$('#chart');if(!c)return;const max=Math.max(...vals.map(v=>v[1]),1);c.innerHTML=vals.map(([l,v])=>`<div class="barwrap"><div class="bar" style="height:${Math.max(5,v/max*118)}px" title="${esc(l)}: ${v}"></div><span>${esc(l)}</span></div>`).join('')}
-function animateCounters(){$$('[data-count]').forEach(el=>{const target=parseFloat(el.dataset.count),dec=+(el.dataset.dec||0),pre=el.dataset.pre||'',suf=el.dataset.suf||'';const t0=performance.now();function tick(t){const p=Math.min(1,(t-t0)/1300),e=1-Math.pow(1-p,3);el.textContent=pre+(target*e).toFixed(dec).replace(/\B(?=(\d{3})+(?!\d))/g,',')+suf;if(p<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)})}
+function animateCounters(){$$('[data-count]').forEach(el=>{const target=parseFloat(el.dataset.count)||0,dec=+(el.dataset.dec||0),pre=el.dataset.pre||'',suf=el.dataset.suf||'';const t0=performance.now();function tick(t){const p=Math.min(1,(t-t0)/1300),e=1-Math.pow(1-p,3);el.textContent=pre+(target*e).toFixed(dec).replace(/\B(?=(\d{3})+(?!\d))/g,',')+suf;if(p<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)})}
 /* ---------- workflow canvas ---------- */
 let wfRunning=false;
 async function runWorkflow(fast){
-  if(wfRunning)return;wfRunning=true;
-  const btn=$('#exec');btn.disabled=true;btn.textContent='Executing…';
-  $$('.node').forEach(n=>n.classList.remove('done','run'));const log=$('#log');log.innerHTML='';
+  if(wfRunning)return false;wfRunning=true;
+  const btn=$('#exec'),log=$('#log');
+  if(!btn||!log){wfRunning=false;return false}
+  btn.disabled=true;btn.textContent='Executing…';
+  $$('.node').forEach(n=>n.classList.remove('done','run'));log.innerHTML='';
   const nodes=$$('.node');
   for(let i=0;i<nodes.length;i++){
     nodes[i].classList.add('run');nodes[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
@@ -32,7 +34,7 @@ async function runWorkflow(fast){
   }
   log.innerHTML+=`<div class="ok">✓ Execution finished in ${(nodes.length*(fast?0.26:0.56)).toFixed(1)}s — ${esc(CFG.resultTitle.toLowerCase())} ready. 0 errors.</div>`;
   log.scrollTop=1e6;btn.disabled=false;btn.textContent='▶ Execute workflow again';wfRunning=false;
-  toast('Workflow executed — every step completed, 0 errors');
+  toast('Workflow executed — every step completed, 0 errors');return true;
 }
 function inspectNode(i){
   $$('.node').forEach((n,j)=>n.classList.toggle('sel',i===j));
@@ -44,8 +46,8 @@ function inspectNode(i){
 /* ---------- shared chat engine ---------- */
 function chatEngine(opts){
   const sim=$('#simBody');
-  sim.innerHTML=`<div class="seg" id="chanSeg" style="margin-bottom:14px">${opts.channels.map((c,i)=>`<button class="${i===0?'on':''}">${esc(c)}</button>`).join('')}</div>
-  <div class="chatlog" id="cl"></div><div class="chips" id="chips"></div>
+  sim.innerHTML=`<div class="seg" id="chanSeg" style="margin-bottom:14px">${opts.channels.map((c,i)=>`<button class="${i===0?'on':''}" aria-pressed="${i===0}">${esc(c)}</button>`).join('')}</div>
+  <div class="chatlog" id="cl" aria-live="polite" aria-label="Conversation"></div><div class="chips" id="chips"></div>
   <div class="inrow"><input id="ci" placeholder="Type like a customer…" aria-label="Customer message"><button class="btn" id="cs">Send</button></div>`;
   const cl=$('#cl');let channel=opts.channels[0],stage=0,slot=null;
   const add=(t,c)=>{const d=document.createElement('div');d.className='msg '+c;d.textContent=t;cl.appendChild(d);cl.scrollTop=1e6;return d};
@@ -53,7 +55,7 @@ function chatEngine(opts){
   add(`Connected on ${channel} · replies in under 5 seconds`,'sys');
   add(opts.greet(state.scenario),'bot');
   chips(opts.prompts);
-  $$('#chanSeg button').forEach(b=>b.onclick=()=>{$$('#chanSeg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');channel=b.textContent;add(`Switched to ${channel} — same brain, same booking calendar.`,'sys');feed(`Channel switched to ${channel}`);setField('Channel',channel)});
+  $$('#chanSeg button').forEach(b=>b.onclick=()=>{$$('#chanSeg button').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false')});b.classList.add('on');b.setAttribute('aria-pressed','true');channel=b.textContent;add(`Switched to ${channel} — same brain, same booking calendar.`,'sys');feed(`Channel switched to ${channel}`);setField('Channel',channel)});
   function reply(qRaw){
     const q=qRaw.toLowerCase();let a='',next=null;
     const slotMatch=qRaw.match(/(tomorrow|today|saturday|friday|monday)[^a-z0-9]*(1[0-2]|[1-9])(?::([0-5]\d))?\s*(am|pm)?/i);
@@ -100,14 +102,14 @@ function callEngine(outbound){
     if(playing)return;playing=true;const btn=$('#playCall');btn.disabled=true;btn.textContent='Call in progress…';
     $('#wave').classList.add('playing');
     const ds=$$('#tr div');ds.forEach(d=>d.classList.remove('on'));
-    let sec=0;const timer=setInterval(()=>{sec++;$('#callTimer').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')},1000);
+    let sec=0;const timer=setInterval(()=>{sec++;const ct=$('#callTimer');if(!ct){clearInterval(timer);return}ct.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')},1000);
     setField('Call status','Live');feed(outbound?'Dialling 6 calls in parallel':'Incoming call answered in 1 ring',true);
     for(let i=0;i<ds.length;i++){ds[i].classList.add('on');ds[i].scrollIntoView({behavior:'smooth',block:'nearest'});
       if(i===2)setField('Intent',outbound?'Confirm appointment':'Book appointment');
       if(i===4){setField('Outcome','Booked / confirmed');bumpScore(12,'Call score')}
       await wait(1150)}
-    clearInterval(timer);$('#wave').classList.remove('playing');
-    $('#callOutcome').innerHTML=`<div class="note" style="border-color:rgba(34,197,94,.5)">✓ Call complete — ${outbound?'18 confirmed, 3 rebooked, 2 questions answered, full report sent to owner.':'Appointment booked, confirmation text sent, caller added to the owner daily list.'}</div>`;
+    clearInterval(timer);const wv=$('#wave');if(!wv){playing=false;return}wv.classList.remove('playing');
+    const co=$('#callOutcome');if(!co){playing=false;return}co.innerHTML=`<div class="note" style="border-color:rgba(34,197,94,.5)">✓ Call complete — ${outbound?'18 confirmed, 3 rebooked, 2 questions answered, full report sent to owner.':'Appointment booked, confirmation text sent, caller added to the owner daily list.'}</div>`;
     addRecord(outbound?['Call batch #24','24 appointments','18 confirmed','Done']:[state.scenario.customer,state.scenario.job,'Fri 14:30','Booked']);
     feed('Call logged with transcript + outcome',true);toast('Call complete — booked and logged');
     btn.disabled=false;btn.textContent='▶ Play it again';playing=false;
@@ -130,11 +132,11 @@ function automationEngine(){
   $('#runDay').onclick=async()=>{
     if(running)return;running=true;const btn=$('#runDay');btn.disabled=true;
     const ds=$$('#dayRows div');ds.forEach(d=>d.classList.remove('on'));
-    for(let i=0;i<ds.length;i++){ds[i].classList.add('on');$('#dayClock').textContent='Simulated time '+jobs[i][0];
+    for(let i=0;i<ds.length;i++){ds[i].classList.add('on');const dc=$('#dayClock');if(!dc){running=false;return}dc.textContent='Simulated time '+jobs[i][0];
       feed(jobs[i][1]+' — done automatically',true);setField('Last automation',jobs[i][1]);bumpScore(3,'Automation health');
       if(i===4)addRecord(['Quote follow-up','Yesterday lead','Replied yes','Won']);
       await wait(780)}
-    $('#dayClock').textContent='Day complete — 0 manual chases';
+    const dc2=$('#dayClock');if(dc2)dc2.textContent='Day complete — 0 manual chases';
     toast('Full day ran itself — owner only read the report');
     btn.disabled=false;btn.textContent='▶ Run the day again';running=false;
   };
@@ -143,7 +145,7 @@ function automationEngine(){
 function phoneEngine(){
   const sim=$('#simBody');
   sim.innerHTML=`<div class="phone"><div class="scr"><div class="notch"></div><div id="appBody" style="flex:1"></div>
-  <nav class="phonenav">${['Home','Book','Offers','Profile'].map((t,i)=>`<button class="${i===0?'on':''}" data-tab="${t}">${t}</button>`).join('')}</nav></div></div>
+  <nav class="phonenav">${['Home','Book','Offers','Profile'].map((t,i)=>`<button class="${i===0?'on':''}" data-tab="${t}" aria-pressed="${i===0}">${t}</button>`).join('')}</nav></div></div>
   <p class="sub" style="text-align:center;margin-top:16px">Tap through the app like a customer — booking, offers and push reminders all work.</p>`;
   const body=$('#appBody');let booked=null;
   const screens={
@@ -160,9 +162,9 @@ function phoneEngine(){
       <button class="btn orange" id="pushBtn" style="width:100%;justify-content:center">Send a push now</button>`,
     Profile:()=>`<div class="kicker">Profile</div><h3 style="font-family:Anton,sans-serif;font-weight:400;font-size:27px;margin:8px 0 14px">${esc(state.scenario.customer)}</h3>
       <dl class="kv"><dt>Visits</dt><dd>6</dd><dt>Total spent</dt><dd>$640</dd><dt>Loyalty points</dt><dd>320</dd><dt>Next reward</dt><dd>Free add-on</dd></dl>
-      <div class="meter"><i style="width:64%"></i></div><p style="color:var(--muted);font-size:12.5px">64% to next reward — repeat customers on autopilot.</p>`
+      <div class="meter"><i style="width:64%"></i></div><p style="color:var(--muted);font-size:13px">64% to next reward — repeat customers on autopilot.</p>`
   };
-  function show(tab){$$('.phonenav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));body.innerHTML=screens[tab]();
+  function show(tab){$$('.phonenav button').forEach(b=>{const on=b.dataset.tab===tab;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});body.innerHTML=screens[tab]();
     if(tab==='Book')$$('#appSlots button').forEach(b=>b.onclick=()=>{$$('#appSlots button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');booked=b.textContent;
       $('#appMsg').innerHTML=`✓ Booked for <b style="color:#fff">${esc(booked)}</b>. Push reminder set, owner panel updated.`;
       setField('App booking',booked);addRecord([state.scenario.customer,'App booking',booked,'Booked']);feed('App booking confirmed — '+booked,true);toast('Booked inside the app')});
@@ -183,15 +185,15 @@ function apiEngine(){
   sim.innerHTML=`<div class="ep">${Object.keys(eps).map((k,i)=>`<button class="${i===1?'on':''}">${k}</button>`).join('')}</div>
   <pre id="apiOut">Pick an endpoint — real JSON comes back, with status and timing.</pre>
   <div class="grid3" style="margin-top:16px">
-    <div class="appcard"><b id="apiMs">—</b><br><span style="color:var(--muted);font-size:12.5px">response time</span></div>
-    <div class="appcard"><b>99.9%</b><br><span style="color:var(--muted);font-size:12.5px">uptime target</span></div>
-    <div class="appcard"><b id="apiReq">0</b><br><span style="color:var(--muted);font-size:12.5px">requests this session</span></div></div>`;
+    <div class="appcard"><b id="apiMs">—</b><br><span style="color:var(--muted);font-size:13px">response time</span></div>
+    <div class="appcard"><b>99.9%</b><br><span style="color:var(--muted);font-size:13px">uptime target</span></div>
+    <div class="appcard"><b id="apiReq">0</b><br><span style="color:var(--muted);font-size:13px">requests this session</span></div></div>`;
   let req=0;
   $$('.ep button').forEach(b=>b.onclick=async()=>{
     $$('.ep button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
-    const e=eps[b.textContent];$('#apiOut').textContent=b.textContent+'\n→ sending…';
-    await wait(320);req++;
-    $('#apiOut').textContent=b.textContent+'\n→ '+e.s+(e.s<300?' OK':'')+' · '+e.ms+'ms · auth verified · rate limit 100/min\n\n'+JSON.stringify(e.body,null,2);
+    const e=eps[b.textContent];const out=$('#apiOut');if(!out)return;out.textContent=b.textContent+'\n→ sending…';
+    await wait(320);if(!document.body.contains(out))return;req++;
+    out.textContent=b.textContent+'\n→ '+e.s+(e.s<300?' OK':'')+' · '+e.ms+'ms · auth verified · rate limit 100/min\n\n'+JSON.stringify(e.body,null,2);
     $('#apiMs').textContent=e.ms+'ms';$('#apiReq').textContent=req;
     setField('Last endpoint',b.textContent);setField('Status',e.s+' · '+e.ms+'ms');feed(b.textContent+' → '+e.s+' in '+e.ms+'ms',true);
     if(b.textContent.startsWith('POST /bookings'))addRecord(['BK-1042','API booking','Fri 14:30','Confirmed']);
@@ -203,11 +205,11 @@ function siteEngine(withAI){
   const secs=['Hero + offer','Services + prices','Reviews','Gallery','Online booking','FAQ','Map + contact'];
   const themes=[['Midnight Red','#0d0d12','#e10600'],['Clean Light','#f6f4ef','#b45309'],['Deep Teal','#0a1514','#14b8a6'],['Royal Violet','#120d1f','#8b5cf6']];
   sim.innerHTML=`<div class="builder"><div>
-    <label style="font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--faint)">THEME</label>
+    <div style="font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--muted)">THEME</div>
     <div class="seg" id="themeSeg" style="margin:9px 0 18px">${themes.map((t,i)=>`<button class="${i===0?'on':''}">${t[0]}</button>`).join('')}</div>
-    <label style="font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--faint)">SECTIONS — TAP TO TOGGLE</label>
+    <div style="font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--muted)">SECTIONS — TAP TO TOGGLE</div>
     <div class="chips" id="secTg">${secs.map(s=>`<button style="border-color:var(--orange)">${s} ✓</button>`).join('')}</div>
-    <label style="font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--faint)">DEVICE</label>
+    <div style="font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--muted)">DEVICE</div>
     <div class="seg" id="devSeg" style="margin-top:9px"><button class="on">Desktop</button><button>Mobile</button></div>
     <div class="gauge" style="margin-top:22px">
       ${[['Performance',97],['SEO',100],['Accessibility',96]].map(g=>`<div class="g"><div class="ring" style="--p:${g[1]}"><b>${g[1]}</b></div><span>${g[0]}</span></div>`).join('')}
@@ -216,13 +218,13 @@ function siteEngine(withAI){
   const on=secs.map(()=>true);let theme=themes[0];
   function draw(){
     const body=$('#siteBody');body.parentElement.style.background=theme[1];
-    const dark=theme[0]!=='Clean Light';const ink=dark?'#f5f5f7':'#1c1917',mut=dark?'#a7a7b3':'#57534e';
+    const dark=theme[0]!=='Clean Light';const ink=dark?'#f5f5f7':'#1c1917',mut=dark?'#b8b8c4':'#57534e';
     body.innerHTML=secs.filter((s,i)=>on[i]).map(s=>{
-      if(s.startsWith('Hero'))return `<div style="padding:14px 0 20px"><div style="color:${theme[2]};font-weight:800;font-size:11px;letter-spacing:.18em">${esc(state.scenario.area.toUpperCase())}</div>
+      if(s.startsWith('Hero'))return `<div style="padding:14px 0 20px"><div style="color:${theme[2]};font-weight:700;font-size:11.5px;letter-spacing:.12em">${esc(state.scenario.area.toUpperCase())}</div>
         <div style="font-family:Anton,sans-serif;font-size:34px;line-height:1.08;color:${ink};margin:8px 0">${esc(state.scenario.headline)}</div>
         <p style="color:${mut};font-size:14px">${esc(state.scenario.job)} · ${esc(state.scenario.price)} · booked online in seconds.</p>
         <button class="btn small" style="background:${theme[2]};margin-top:14px" id="siteBook">Book now</button>
-        ${withAI?`<button class="btn small ghost" style="margin-top:14px;margin-left:8px" id="siteAsk">Ask the AI assistant</button>`:''}</div>`;
+        ${withAI?`<button class="btn small ghost" style="margin-top:14px;margin-left:8px;color:${ink};border-color:${dark?'#343444':'#d6d0c2'}" id="siteAsk">Ask the AI assistant</button>`:''}</div>`;
       if(s.startsWith('Services'))return `<div style="padding:15px 0;border-top:1px solid ${dark?'#262633':'#e7e2d9'}"><b style="color:${ink}">Services + prices</b><p style="color:${mut};font-size:13.5px">${esc(state.scenario.includes)} — prices shown, no guessing, no “call for quote”.</p></div>`;
       if(s.startsWith('Reviews'))return `<div style="padding:15px 0;border-top:1px solid ${dark?'#262633':'#e7e2d9'}"><b style="color:${ink}">★★★★★ 4.9 from real customers</b><p style="color:${mut};font-size:13.5px">“Booked at 11pm, confirmed in seconds.” — sample review layout</p></div>`;
       if(s.startsWith('Online'))return `<div style="padding:15px 0;border-top:1px solid ${dark?'#262633':'#e7e2d9'}"><b style="color:${ink}">Online booking</b><div class="slots" style="margin-top:10px">${['Tomorrow 10:00','Tomorrow 14:30','Sat 11:00'].map(t=>`<button class="siteSlot">${t}</button>`).join('')}</div></div>`;
@@ -241,12 +243,12 @@ function siteEngine(withAI){
 function adminEngine(){
   const sim=$('#simBody');
   let rows=[['A. Khan','Haircut + beard',45,'Paid'],['S. Lee','Full service',120,'Paid'],['M. Ahmed','Consultation',50,'Due'],['J. Smith','Repair job',180,'Paid'],['R. Patel','New booking',95,'Due']];
-  sim.innerHTML=`<div class="inrow" style="margin-bottom:15px"><input id="admSearch" placeholder="Search customer or job…"><button class="btn orange" id="admAdd">+ Add job</button></div>
+  sim.innerHTML=`<div class="inrow" style="margin-bottom:15px"><input id="admSearch" placeholder="Search customer or job…" aria-label="Search customer or job"><button class="btn orange" id="admAdd">+ Add job</button></div>
   <div style="overflow-x:auto"><table><thead><tr><th>Customer</th><th>Job</th><th>Amount</th><th>Status</th><th></th></tr></thead><tbody id="admBody"></tbody></table></div>
   <div class="grid3" style="margin-top:18px">
-    <div class="appcard"><b id="admPaid" style="font-family:Anton,sans-serif;font-size:26px">—</b><br><span style="color:var(--muted);font-size:12.5px">collected</span></div>
-    <div class="appcard"><b id="admDue" style="font-family:Anton,sans-serif;font-size:26px">—</b><br><span style="color:var(--muted);font-size:12.5px">still due</span></div>
-    <div class="appcard"><b id="admProfit" style="font-family:Anton,sans-serif;font-size:26px">—</b><br><span style="color:var(--muted);font-size:12.5px">profit after expenses</span></div></div>`;
+    <div class="appcard"><b id="admPaid" style="font-family:Anton,sans-serif;font-size:26px">—</b><br><span style="color:var(--muted);font-size:13px">collected</span></div>
+    <div class="appcard"><b id="admDue" style="font-family:Anton,sans-serif;font-size:26px">—</b><br><span style="color:var(--muted);font-size:13px">still due</span></div>
+    <div class="appcard"><b id="admProfit" style="font-family:Anton,sans-serif;font-size:26px">—</b><br><span style="color:var(--muted);font-size:13px">profit after expenses</span></div></div>`;
   function draw(){
     const q=($('#admSearch').value||'').toLowerCase();
     $('#admBody').innerHTML=rows.map((r,i)=>({r,i})).filter(({r})=>!q||(r[0]+r[1]).toLowerCase().includes(q))
@@ -274,14 +276,14 @@ function bookingEngine(){
   <div class="cal" id="weekCal"></div>
   <h3 style="margin:22px 0 10px">Choose a time — only free slots exist here</h3>
   <div class="slots" id="bkSlots"></div>
-  <div class="inrow" style="margin-top:18px"><input id="bkName" placeholder="Customer name" value="${esc(state.scenario.customer)}"><input id="bkPhone" placeholder="Phone / WhatsApp"></div>
+  <div class="inrow" style="margin-top:18px"><input id="bkName" aria-label="Customer name" placeholder="Customer name" value="${esc(state.scenario.customer)}"><input id="bkPhone" aria-label="Phone or WhatsApp" placeholder="Phone / WhatsApp"></div>
   <div class="cta-row"><button class="btn orange" id="bkConfirm" disabled>Confirm booking</button><span id="bkMsg" style="color:var(--muted);font-size:14px"></span></div>`;
   let selDay=2,selSlot=null;
   function drawCal(){
-    $('#weekCal').innerHTML=days.map((d,i)=>`<div class="day ${i===6?'off':''} ${i===selDay?'today':''}" data-day="${i}" style="cursor:pointer">
+    $('#weekCal').innerHTML=days.map((d,i)=>`<div class="day ${i===6?'off':''} ${i===selDay?'today':''}" data-day="${i}" style="cursor:pointer" tabindex="0" role="button" aria-label="${d}${i===6?' — day off':''}" aria-pressed="${i===selDay}">
       <b>${d}</b>${i===6?'<span class="bk" style="background:rgba(225,6,0,.15);color:#fca5a5">Day off</span>':
       `<span class="bk">${2+(i*3)%5} booked</span><span class="bk" style="background:rgba(255,109,58,.14);color:#fdba74">${3+(i*2)%4} free</span>`}</div>`).join('');
-    $$('#weekCal .day').forEach(el=>el.onclick=()=>{if(+el.dataset.day===6){toast('Sunday is a day off — customers never see it');return}selDay=+el.dataset.day;selSlot=null;drawCal();drawSlots()});
+    $$('#weekCal .day').forEach(el=>{el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}};el.onclick=()=>{if(+el.dataset.day===6){toast('Sunday is a day off — customers never see it');return}selDay=+el.dataset.day;selSlot=null;const c0=$('#bkConfirm');if(c0)c0.disabled=true;const m0=$('#bkMsg');if(m0)m0.textContent='';drawCal();drawSlots()}});
   }
   function drawSlots(){
     const times=['09:00','09:45','10:30','11:15','12:00','13:00','13:45','14:30','15:15','16:00','16:45','17:30'];
@@ -289,8 +291,9 @@ function bookingEngine(){
     $$('#bkSlots button:not(:disabled)').forEach(b=>b.onclick=()=>{$$('#bkSlots button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');selSlot=b.textContent;
       const c=$('#bkConfirm');c.disabled=false;$('#bkMsg').textContent=days[selDay]+' '+selSlot+' selected'});
   }
-  $$('#staffSeg button').forEach(b=>b.onclick=()=>{$$('#staffSeg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');selSlot=null;drawSlots();feed('Showing availability for '+b.textContent)});
+  $$('#staffSeg button').forEach(b=>b.onclick=()=>{$$('#staffSeg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');selSlot=null;$('#bkConfirm').disabled=true;$('#bkMsg').textContent='';drawSlots();feed('Showing availability for '+b.textContent)});
   $('#bkConfirm').onclick=()=>{
+    if(!selSlot){toast('Pick a time first');return}
     const name=$('#bkName').value.trim()||state.scenario.customer;
     $('#bkMsg').innerHTML=`✓ Booked <b style="color:#fff">${esc(name)} · ${days[selDay]} ${esc(selSlot)}</b> — confirmation + reminder scheduled, slot blocked everywhere.`;
     setField('Booking',days[selDay]+' '+selSlot);addRecord([name,state.scenario.job,days[selDay]+' '+selSlot,'Booked']);
@@ -322,8 +325,8 @@ function pipelineEngine(){
   $('#runPipe').onclick=async()=>{
     if(running)return;running=true;const btn=$('#runPipe');btn.disabled=true;
     const steps=['Defining ideal customer profile…','Researching 120 real businesses…','Checking websites, reviews, ads…','Scoring fit + intent…','Top 23 qualified — outreach queued','Follow-ups scheduled automatically'];
-    for(const s of steps){$('#pipeMsg').textContent=s;feed(s,true);await wait(720)}
-    $('#pipeMsg').textContent='Done — 23 qualified, outreach + follow-ups running. Replies come straight to you.';
+    for(const s of steps){const pm=$('#pipeMsg');if(!pm){running=false;return}pm.textContent=s;feed(s,true);await wait(720)}
+    const pm2=$('#pipeMsg');if(pm2)pm2.textContent='Done — 23 qualified, outreach + follow-ups running. Replies come straight to you.';
     bumpScore(15,'Pipeline health');toast('Pipeline built — qualified leads, not a raw list');
     btn.disabled=false;btn.textContent='▶ Run research again';running=false;
   };
@@ -334,16 +337,16 @@ function funnelEngine(kind){
   const sim=$('#simBody');
   const isMeta=kind==='meta',isTg=kind==='telegram';
   sim.innerHTML=`
-  <label style="font-weight:700;font-size:14px">Monthly budget: <span class="rangeval" id="fBv">$600</span></label>
+  <label for="fB" style="font-weight:600;font-size:14.5px">Monthly budget: <span class="rangeval" id="fBv">$600</span></label>
   <input type="range" id="fB" min="150" max="3000" step="50" value="600">
-  <label style="font-weight:700;font-size:14px;display:block;margin-top:14px">Average job value: <span class="rangeval" id="fJv">$250</span></label>
+  <label for="fJ" style="font-weight:600;font-size:14.5px;display:block;margin-top:14px">Average job value: <span class="rangeval" id="fJv">$250</span></label>
   <input type="range" id="fJ" min="40" max="1500" step="10" value="250">
-  <label style="font-weight:700;font-size:14px;display:block;margin-top:14px">Area radius: <span class="rangeval" id="fRv">10 km</span></label>
+  <label for="fR" style="font-weight:600;font-size:14.5px;display:block;margin-top:14px">Area radius: <span class="rangeval" id="fRv">10 km</span></label>
   <input type="range" id="fR" min="3" max="40" step="1" value="10">
   <div class="grid3" style="margin-top:20px">
-    <div class="appcard"><b id="fReach" style="font-family:Anton,sans-serif;font-size:28px">—</b><br><span style="color:var(--muted);font-size:12.5px">people reached / mo</span></div>
-    <div class="appcard"><b id="fLeads" style="font-family:Anton,sans-serif;font-size:28px">—</b><br><span style="color:var(--muted);font-size:12.5px">estimated leads / mo</span></div>
-    <div class="appcard"><b id="fRev" style="font-family:Anton,sans-serif;font-size:28px">—</b><br><span style="color:var(--muted);font-size:12.5px">potential revenue</span></div></div>
+    <div class="appcard"><b id="fReach" style="font-family:Anton,sans-serif;font-size:28px">—</b><br><span style="color:var(--muted);font-size:13px">people reached / mo</span></div>
+    <div class="appcard"><b id="fLeads" style="font-family:Anton,sans-serif;font-size:28px">—</b><br><span style="color:var(--muted);font-size:13px">estimated leads / mo</span></div>
+    <div class="appcard"><b id="fRev" style="font-family:Anton,sans-serif;font-size:28px">—</b><br><span style="color:var(--muted);font-size:13px">potential revenue</span></div></div>
   <div id="fCreatives" style="margin-top:18px"></div>
   <div class="cta-row"><button class="btn orange" id="fLaunch">▶ Launch test campaign</button><span style="color:var(--muted);font-size:13.5px">Demo estimate only — real numbers depend on your market and offer.</span></div>`;
   const creatives=isTg?[['Channel fit','Right niche channels, daily posting'],['Ad copy','Clear offer, one tap to join'],['Tracking','Views · clicks · joins reported']]
@@ -365,6 +368,7 @@ function funnelEngine(kind){
     const steps=['Audience built for your area','Creatives launched — testing every angle','First leads within hours','Instant AI reply sent to every lead','Weak ads switched off automatically','Winner scaled — cost per lead reported'];
     for(const s of steps){feed(s,true);await wait(760)}
     $$('[data-creative]').forEach((el,i)=>{el.textContent=i===1?'Winner · scaled':'Paused';el.className='badge '+(i===1?'green':'red')});
+    if(!$('#fB')){running=false;return}
     addRecord(['Test campaign','$'+$('#fB').value+' budget',$('#fLeads').textContent+' leads','Live']);
     toast('Campaign live — leads answered instantly by AI');
     btn.disabled=false;btn.textContent='▶ Launch again';running=false;
@@ -373,7 +377,7 @@ function funnelEngine(kind){
 /* ---------- social media ---------- */
 function socialEngine(){
   const sim=$('#simBody');
-  sim.innerHTML=`<div class="inrow"><textarea id="sp" rows="2" placeholder="Write one post idea…">Weekend offer: 20% off all services, this Saturday only</textarea></div>
+  sim.innerHTML=`<div class="inrow"><textarea id="sp" rows="2" aria-label="Post idea" placeholder="Write one post idea…">Weekend offer: 20% off all services, this Saturday only</textarea></div>
   <div class="cta-row"><button class="btn orange" id="gen8">Make 8 platform versions</button>
   <button class="btn ghost" id="sched8" disabled>Schedule all 8</button></div>
   <div id="outs"></div>`;
@@ -409,9 +413,9 @@ function telegramEngine(){
     <td><span class="badge ${c[2]>=85?'green':'amber'}">${c[2]}/100</span></td><td style="color:var(--muted)">${esc(c[3])}</td>
     <td><button class="btn small ghost" data-post="${i}">Post ad</button></td></tr>`).join('')}</tbody></table></div>
   <div class="note">Sample channels for the demo. Your real channels are matched to your niche, posted daily, and views, clicks and joins are reported with numbers you can verify.</div>
-  <div class="grid3"><div class="appcard"><b style="font-family:Anton,sans-serif;font-size:27px" id="tgViews">133,747</b><br><span style="color:var(--muted);font-size:12.5px">views tracked</span></div>
-  <div class="appcard"><b style="font-family:Anton,sans-serif;font-size:27px" id="tgClicks">7,538</b><br><span style="color:var(--muted);font-size:12.5px">clicks tracked</span></div>
-  <div class="appcard"><b style="font-family:Anton,sans-serif;font-size:27px" id="tgJoins">380</b><br><span style="color:var(--muted);font-size:12.5px">joins reported</span></div></div>`;
+  <div class="grid3"><div class="appcard"><b style="font-family:Anton,sans-serif;font-size:27px" id="tgViews">133,747</b><br><span style="color:var(--muted);font-size:13px">views tracked</span></div>
+  <div class="appcard"><b style="font-family:Anton,sans-serif;font-size:27px" id="tgClicks">7,538</b><br><span style="color:var(--muted);font-size:13px">clicks tracked</span></div>
+  <div class="appcard"><b style="font-family:Anton,sans-serif;font-size:27px" id="tgJoins">380</b><br><span style="color:var(--muted);font-size:13px">joins reported</span></div></div>`;
   $$('[data-post]').forEach(b=>b.onclick=()=>{const c=ch[+b.dataset.post];b.textContent='✓ Posted';b.disabled=true;
     feed('Ad posted in '+c[0]+' — tracking live',true);setField('Last channel',c[0]);
     addRecord([c[0],'Daily ad','Tracking','Live']);toast('Ad live — views and clicks tracked')});
@@ -433,17 +437,18 @@ function initROI(){
 /* ---------- controls + init ---------- */
 function initControls(){
   const seg=$('#scenarioSeg');
-  if(seg){seg.innerHTML=CFG.scenarios.map((s,i)=>`<button class="${i===0?'on':''}">${esc(s.name)}</button>`).join('');
-    $$('#scenarioSeg button').forEach((b,i)=>b.onclick=()=>{$$('#scenarioSeg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  if(seg){seg.innerHTML=CFG.scenarios.map((s,i)=>`<button class="${i===0?'on':''}" aria-pressed="${i===0}">${esc(s.name)}</button>`).join('');
+    $$('#scenarioSeg button').forEach((b,i)=>b.onclick=()=>{$$('#scenarioSeg button').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false')});b.classList.add('on');b.setAttribute('aria-pressed','true');
       state.scenario=CFG.scenarios[i];setField('Business type',state.scenario.name);feed('Scenario switched to '+state.scenario.name+' — simulator updated');initSimulator()})}
   const vol=$('#volRange');
   if(vol){vol.value=state.volume;const show=()=>{$('#volVal').textContent=vol.value+' '+CFG.volume.unit;state.volume=+vol.value;
     setField('Volume',vol.value+' '+CFG.volume.unit)};vol.oninput=show;show()}
-  $$('.switch').forEach(sw=>sw.onclick=()=>{sw.classList.toggle('on');feed(sw.dataset.label+' '+(sw.classList.contains('on')?'enabled':'paused'))});
+  $$('.switch').forEach(sw=>{sw.setAttribute('role','switch');sw.setAttribute('aria-checked',sw.classList.contains('on'));sw.onclick=()=>{sw.classList.toggle('on');sw.setAttribute('aria-checked',sw.classList.contains('on'));feed(sw.dataset.label+' '+(sw.classList.contains('on')?'enabled':'paused'))}});
   const runAll=$('#runAll');
   if(runAll)runAll.onclick=async()=>{runAll.disabled=true;runAll.textContent='Running full simulation…';
     document.getElementById('canvasBox').scrollIntoView({behavior:'smooth'});
-    await runWorkflow(false);
+    const ran=await runWorkflow(false);
+    if(!ran){runAll.disabled=false;runAll.textContent='▶ Run full simulation';return}
     document.getElementById('commandCenter').scrollIntoView({behavior:'smooth'});
     toast('Full simulation complete — check the live data below');
     runAll.disabled=false;runAll.textContent='▶ Run full simulation again'};
@@ -471,7 +476,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   setField('Business type',state.scenario.name);setField('Status','Demo live');
   const m=$('#scoreMeter');if(m)m.style.width=state.score+'%';
   const exec=$('#exec');if(exec)exec.onclick=()=>runWorkflow(false);
-  $$('.node').forEach((n,i)=>n.onclick=()=>inspectNode(i));
-  inspectNode(0);
+  $$('.node').forEach((n,i)=>{n.onclick=()=>inspectNode(i);n.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inspectNode(i)}}});
+  if($$('.node').length)inspectNode(0);
   feed('Demo loaded — pick a scenario, then run the simulation',true);
 });

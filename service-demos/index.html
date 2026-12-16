@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#08080a"><link rel="icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/service-demos/assets/app.css">
 <title>All 16 Service Demos — Full Interactive Products | Umair Builds AI</title>
 <meta name="description" content="Run all 16 Umair Builds AI services as full interactive products: AI agents, receptionist, calling agent, chatbot, automation, mobile apps, backend, website + AI, admin panel, booking, lead generation, marketing, social media, Meta Ads and Telegram Ads.">
@@ -23,7 +23,7 @@
 <div class="kpi"><div class="v">2023</div><div class="l">automation since</div><div class="d">n8n + GoHighLevel</div></div></div></section>
 <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>n8n</span><span>GoHighLevel</span><span>WhatsApp</span><span>Google Calendar</span><span>Google Sheets</span><span>Meta Ads</span><span>Telegram</span><span>Stripe</span><span>Gmail</span><span>Instagram</span><span>Facebook</span><span>OpenAI</span><span>Vapi Voice</span><span>CRM</span><span>Webhooks</span><span>REST APIs</span><span>n8n</span><span>GoHighLevel</span><span>WhatsApp</span><span>Google Calendar</span><span>Google Sheets</span><span>Meta Ads</span><span>Telegram</span><span>Stripe</span><span>Gmail</span><span>Instagram</span><span>Facebook</span><span>OpenAI</span><span>Vapi Voice</span><span>CRM</span><span>Webhooks</span><span>REST APIs</span></div></div>
 <div class="searchrow"><input id="demoSearch" placeholder="Search demos — try “booking”, “ads”, “receptionist”…" aria-label="Search demos">
-<div class="seg" id="catSeg"><button class="on">All</button><button class="">AI Agents</button><button class="">Automation</button><button class="">Websites</button><button class="">Systems</button><button class="">Build</button><button class="">Growth</button></div></div>
+<div class="seg" id="catSeg" role="group" aria-label="Filter by category"><button class="on" aria-pressed="true">All</button><button class="" aria-pressed="false">AI Agents</button><button class="" aria-pressed="false">Automation</button><button class="" aria-pressed="false">Websites</button><button class="" aria-pressed="false">Systems</button><button class="" aria-pressed="false">Build</button><button class="" aria-pressed="false">Growth</button></div></div>
 <p class="sub" id="demoCount">Showing all 16 demos</p>
 <div class="cards" id="demoCards"><a class="card" href="/service-demos/custom-ai-agent/" data-cat="AI Agents" data-search="full custom ai agent one agent. every channel. no enquiry left waiting. ai agents">
         <span class="no">01 · AI Agents · $1,000–$3,000</span><h3>Full Custom AI Agent</h3><p>One agent. Every channel. No enquiry left waiting.</p>
@@ -80,7 +80,7 @@
 <section class="panel"><h3>Your bundle</h3><p class="sub">Updates live as you toggle.</p>
 <div class="roi-out"><div class="box"><div class="v" id="bundleCount">0</div><div class="l">services selected</div></div>
 <div class="box"><div class="v" id="bundleTotal">$0</div><div class="l">starting estimate</div></div></div>
-<ul class="checklist" id="bundleItems" style="margin-top:18px"><li style="color:var(--muted)">Nothing selected yet — toggle services on the left.</li></ul>
+<ul class="checklist" id="bundleItems" style="margin-top:18px"><li class="plain" style="color:var(--muted)">Nothing selected yet — toggle services on the left.</li></ul>
 <div class="cta-row"><a class="btn" href="/#contact">Get this bundle quoted</a></div>
 <div class="note">Estimate uses mid-range starting points from each service price. Your exact quote depends on scope — confirmed before work starts, no surprises.</div></section>
 </div></section>
@@ -96,12 +96,12 @@ function filterDemos(){const q=document.getElementById('demoSearch').value.toLow
  cards.forEach(c=>{const show=(cat==='All'||c.dataset.cat===cat)&&c.dataset.search.includes(q);c.style.display=show?'':'none';if(show)n++});
  document.getElementById('demoCount').textContent='Showing '+n+' of 16 demos';}
 document.getElementById('demoSearch').addEventListener('input',filterDemos);
-document.querySelectorAll('#catSeg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#catSeg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cat=b.textContent;filterDemos()});
+document.querySelectorAll('#catSeg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#catSeg button').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false')});b.classList.add('on');b.setAttribute('aria-pressed','true');cat=b.textContent;filterDemos()});
 const bundle=new Map();
-document.querySelectorAll('[data-bundle]').forEach(sw=>sw.onclick=()=>{sw.classList.toggle('on');
+document.querySelectorAll('[data-bundle]').forEach(sw=>{sw.setAttribute('role','switch');sw.setAttribute('aria-checked','false');sw.onclick=()=>{sw.classList.toggle('on');sw.setAttribute('aria-checked',sw.classList.contains('on'));
  if(sw.classList.contains('on'))bundle.set(sw.dataset.bundle,+sw.dataset.cost);else bundle.delete(sw.dataset.bundle);
  const total=[...bundle.values()].reduce((a,b)=>a+b,0);
  document.getElementById('bundleCount').textContent=bundle.size;
  document.getElementById('bundleTotal').textContent='$'+total.toLocaleString();
- document.getElementById('bundleItems').innerHTML=bundle.size?[...bundle.keys()].map(k=>'<li>'+k+'</li>').join(''):'<li style="color:var(--muted)">Nothing selected yet — toggle services on the left.</li>';});
+ document.getElementById('bundleItems').innerHTML=bundle.size?[...bundle.keys()].map(k=>'<li>'+k+'</li>').join(''):'<li class="plain" style="color:var(--muted)">Nothing selected yet — toggle services on the left.</li>';}});
 </script></body></html>
