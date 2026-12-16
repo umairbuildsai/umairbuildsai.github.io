@@ -1,217 +1,114 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Calling Agent — Live Interactive Demo | Umair Builds AI</title>
-<meta name="description" content="It calls back, confirms, and fills your calendar. Run the interactive AI Calling Agent demo: execute the workflow, inspect every step, then try the live simulator. Built by Umair, AI Engineer &amp; Agent Builder.">
-<link rel="canonical" href="https://umairbuildsai.github.io/service-demos/ai-calling-agent/">
-<meta property="og:title" content="AI Calling Agent — Live Interactive Demo | Umair Builds AI">
-<meta property="og:description" content="It calls back, confirms, and fills your calendar.">
-<meta property="og:type" content="website"><meta property="og:url" content="https://umairbuildsai.github.io/service-demos/ai-calling-agent/">
-<meta name="theme-color" content="#0A0A0B"><link rel="icon" href="/favicon.png">
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08080a"><link rel="icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<style>*{margin:0;padding:0;box-sizing:border-box}:root{--bg:#0A0A0B;--panel:#131316;--panel2:#1a1a1f;--red:#E10600;--orange:#ff6d3a;--text:#f4f4f5;--muted:#a1a1aa;--line:#26262c;--green:#22c55e;--canvas:#17171b;--node:#232329}
-html{scroll-behavior:smooth}body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}a{color:inherit}
-.wrap{max-width:1340px;margin:0 auto;padding:0 20px}header{position:sticky;top:0;background:rgba(10,10,11,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:50}
-.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0;gap:12px}.logo{font-family:Anton,sans-serif;letter-spacing:.04em;font-size:20px;text-decoration:none}.logo em{color:var(--red);font-style:normal}
-.nav a.back{color:var(--muted);text-decoration:none;font-size:14px;font-weight:600}.nav a.back:hover{color:#fff}
-.hero{padding:52px 0 6px}.kicker{color:var(--red);font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:12px}
-h1{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(36px,6vw,66px);line-height:1.05;margin:14px 0}h1 em{color:var(--red);font-style:normal}
-.lede{color:var(--muted);max-width:820px;font-size:17px}.price{display:inline-block;margin-top:16px;border:1px solid var(--red);color:#fff;border-radius:999px;padding:7px 16px;font-weight:700;font-size:14px}
-.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;border:0;border-radius:12px;padding:13px 22px;font-weight:700;cursor:pointer;font-size:15px}
-.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}.btn:hover{filter:brightness(1.15)}
-.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:18px 0 6px;scrollbar-width:thin}.tabs a{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;text-decoration:none}.tabs a.on{background:var(--red);border-color:var(--red);color:#fff}
-.canvas-box{margin:22px 0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--canvas)}
-.canvas-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
-.canvas-bar b{font-size:15px}.pill{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12px;color:var(--muted)}.pill i{color:var(--green);font-style:normal}
-.exec{background:var(--orange);color:#fff;border:0;border-radius:10px;padding:11px 20px;font-weight:800;cursor:pointer;font-size:14px}.exec:disabled{opacity:.55;cursor:wait}
-.canvas{padding:34px 22px;background-image:radial-gradient(#2c2c34 1.2px,transparent 1.2px);background-size:24px 24px;overflow-x:auto}
-.flow{display:flex;align-items:stretch;gap:0;min-width:980px}
-.node{flex:1;background:var(--node);border:1.5px solid #3a3a44;border-radius:14px;padding:16px 14px;position:relative;transition:.3s;cursor:pointer}
-.node .ic{width:38px;height:38px;border-radius:10px;background:#2e2e38;display:flex;align-items:center;justify-content:center;font-family:Anton,sans-serif;color:var(--orange);font-size:17px;margin-bottom:10px}
-.node b{display:block;font-size:14.5px;line-height:1.35}.node span{color:var(--muted);font-size:12.5px;line-height:1.4;display:block;margin-top:3px}
-.node .st{position:absolute;top:10px;right:12px;font-size:14px;color:var(--green);opacity:0}
-.node.run{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,109,58,.25)}.node.done{border-color:var(--green)}.node.done .st{opacity:1}
-.link{width:44px;flex:none;align-self:center;height:2px;background:#4b4b57;position:relative}.link:after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left-color:#4b4b57}
-.link.on{background:var(--green)}.link.on:after{border-left-color:var(--green)}
-.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;margin:22px 0 10px}
-.panel{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:22px}.panel h2{font-family:Anton,sans-serif;font-weight:400;font-size:26px;margin-bottom:6px}.panel p.sub{color:var(--muted);font-size:14.5px;margin-bottom:16px}
-.log{background:#0d0d10;border:1px solid var(--line);border-radius:14px;padding:16px;font-family:'JetBrains Mono',monospace;font-size:13px;min-height:190px;color:#c9c9d1}
-.log div{padding:3px 0}.log .t{color:var(--orange)}.log .ok{color:var(--green)}
-.result li{list-style:none;padding:11px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center}.result li:before{content:"✓";color:var(--green);font-weight:800}
-.chatlog{display:flex;flex-direction:column;gap:10px;max-height:320px;overflow-y:auto;padding-right:4px}
-.msg{max-width:85%;padding:11px 15px;border-radius:16px;font-size:14.5px}.msg.me{align-self:flex-end;background:var(--red);color:#fff;border-bottom-right-radius:4px}.msg.bot{align-self:flex-start;background:var(--panel2);border:1px solid var(--line);border-bottom-left-radius:4px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.chips button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:13px}.chips button:hover{border-color:var(--red)}
-.inrow{display:flex;gap:10px}.inrow input,.inrow textarea{flex:1;background:#0d0d10;border:1px solid var(--line);border-radius:12px;color:#fff;padding:12px 14px;font-size:14.5px;font-family:inherit}
-.slots{display:flex;flex-wrap:wrap;gap:9px}.slots button{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 15px;cursor:pointer;font-weight:600}.slots button.sel{background:var(--red);border-color:var(--red);color:#fff}.slots button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
-.bars{display:flex;align-items:flex-end;gap:10px;height:120px;margin-top:16px}.bar{flex:1;background:linear-gradient(180deg,var(--orange),var(--red));border-radius:8px 8px 0 0;min-height:8px;transition:height .5s}
-label.sl{display:block;margin:14px 0 4px;font-weight:600;font-size:14px}input[type=range]{width:100%;accent-color:var(--red)}
-.big{font-family:Anton,sans-serif;font-size:40px}.muted{color:var(--muted);font-size:13.5px}
-.phone{max-width:300px;margin:0 auto;border:2px solid #3a3a44;border-radius:36px;padding:18px 16px;background:#0d0d10}
-.phone .scr{background:var(--panel2);border-radius:22px;padding:18px;min-height:380px}
-.ep{display:flex;gap:8px;flex-wrap:wrap}.ep button{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 14px;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:13px}.ep button:hover{border-color:var(--orange)}
-pre{background:#0d0d10;border:1px solid var(--line);border-radius:14px;padding:16px;font-size:13px;overflow-x:auto;color:#a7f3c9;margin-top:14px;min-height:150px}
-.transcript div{padding:10px 0;border-bottom:1px solid var(--line);opacity:.25;transition:.3s}.transcript div.on{opacity:1}.transcript b{color:var(--orange)}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:26px 0 50px}
-.card{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:24px;text-decoration:none;display:block;transition:.25s}.card:hover{border-color:var(--red);transform:translateY(-3px)}
-.card .no{color:var(--red);font-family:'JetBrains Mono',monospace;font-size:13px}.card h3{font-family:Anton,sans-serif;font-weight:400;font-size:24px;margin:8px 0 6px}.card p{color:var(--muted);font-size:14.5px}
-.card .mini{display:flex;align-items:center;gap:5px;margin:16px 0 4px}.card .mini i{width:26px;height:26px;border:1.5px solid #4b4b57;border-radius:7px;display:block}.card .mini i:last-child{border-color:var(--red)}.card .mini s{text-decoration:none;color:#4b4b57}
-.card .try{color:var(--orange);font-weight:700;font-size:14px}
-footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);font-size:14px;margin-top:30px}
-.note{border:1px dashed #4b4b57;border-radius:14px;padding:14px 18px;color:var(--muted);font-size:13.5px;margin:18px 0}
-@media(max-width:900px){.grid{grid-template-columns:1fr}.flow{min-width:860px}}
-</style></head><body>
-<header><div class="wrap nav"><a class="logo" href="/">UMAIR BUILDS <em>AI</em></a><span><a class="back" href="/service-demos/">← All 16 service demos</a> &nbsp;·&nbsp; <a class="back" href="/n8n-workflows/">n8n workflows</a></span></div></header>
-<main class="wrap">
-<section class="hero"><span class="kicker">Service demo 3 of 16 · Live &amp; interactive</span>
+<link rel="stylesheet" href="/service-demos/assets/app.css">
+<title>AI Calling Agent — Full Interactive Product Demo | Umair Builds AI</title>
+<meta name="description" content="It calls back, confirms, and fills your calendar. Run the full AI Calling Agent product demo: live simulator, workflow execution, real data tables, ROI calculator and deliverables. Built by Umair, AI Engineer &amp; Agent Builder.">
+<link rel="canonical" href="https://umairbuildsai.github.io/service-demos/ai-calling-agent/">
+<meta property="og:title" content="AI Calling Agent — Full Interactive Product Demo | Umair Builds AI">
+<meta property="og:description" content="It calls back, confirms, and fills your calendar."><meta property="og:type" content="website">
+<meta property="og:url" content="https://umairbuildsai.github.io/service-demos/ai-calling-agent/">
+</head><body><header><div class="wrap nav"><a class="logo" href="/">UMAIR BUILDS <em>AI</em></a>
+<nav class="navlinks"><a href="/service-demos/">All 16 demos</a><a href="/n8n-workflows/">n8n workflows</a><a href="/#services">Services</a><a href="/#projects">Projects</a><a href="/#contact">Contact</a></nav></div></header><main class="wrap">
+<section class="hero"><div class="crumb"><a href="/">Home</a> / <a href="/service-demos/">Service demos</a> / AI Calling Agent</div>
+<div style="margin-top:18px"><span class="kicker">Demo 3 of 16 · AI Agents · Full product simulation</span></div>
 <h1>AI Calling Agent<em>.</em></h1>
-<p class="lede"><b style="color:#e4e4e7">It calls back, confirms, and fills your calendar.</b><br>Outbound AI voice calls that confirm appointments, chase no-shows, rebook cancellations and handle routine questions by phone.</p>
-<span class="price">$350–$1,200</span>
-<div class="cta-row"><button class="btn" onclick="document.getElementById('exec').click()">▶ Run this demo</button><a class="btn ghost" href="/services/ai-calling-agent/">Full service details</a><a class="btn ghost" href="/#contact">Get this for my business</a></div>
-</section>
-<nav class="tabs" aria-label="All service demos"><a href="/service-demos/custom-ai-agent/" class="">1. Full Custom AI Agent</a><a href="/service-demos/ai-receptionist/" class="">2. AI Receptionist</a><a href="/service-demos/ai-calling-agent/" class="on">3. AI Calling Agent</a><a href="/service-demos/ai-chatbot/" class="">4. AI Chatbot</a><a href="/service-demos/automation/" class="">5. Automation &amp; Reminders</a><a href="/service-demos/mobile-apps/" class="">6. Mobile Apps</a><a href="/service-demos/backend-apis/" class="">7. Backend &amp; APIs</a><a href="/service-demos/website-ai-assistant/" class="">8. Website + AI Assistant</a><a href="/service-demos/website/" class="">9. Modern Website</a><a href="/service-demos/admin-panel/" class="">10. Admin Panel / Dashboard</a><a href="/service-demos/booking-system/" class="">11. Booking System Setup</a><a href="/service-demos/lead-generation/" class="">12. Lead Generation</a><a href="/service-demos/marketing/" class="">13. Marketing</a><a href="/service-demos/social-media/" class="">14. Social Media Management</a><a href="/service-demos/meta-ads/" class="">15. Meta Ads</a><a href="/service-demos/telegram-ads/" class="">16. Telegram Ads</a></nav>
-<section class="canvas-box" aria-label="AI Calling Agent workflow canvas">
-<div class="canvas-bar"><b>AI Calling Agent — system flow</b><span class="pill"><i>●</i> Active · demo data</span><button class="exec" id="exec">▶ Execute workflow</button></div>
-<div class="canvas"><div class="flow"><div class="node" title="Click to inspect"><span class="st">✓</span><div class="ic">1</div><b>Call List</b><span>today&#x27;s appointments</span></div><div class="link"></div><div class="node" title="Click to inspect"><span class="st">✓</span><div class="ic">2</div><b>AI Dials</b><span>many calls at once</span></div><div class="link"></div><div class="node" title="Click to inspect"><span class="st">✓</span><div class="ic">3</div><b>Confirms / Rebooks</b><span>natural conversation</span></div><div class="link"></div><div class="node" title="Click to inspect"><span class="st">✓</span><div class="ic">4</div><b>Handles Questions</b><span>price · parking · prep</span></div><div class="link"></div><div class="node" title="Click to inspect"><span class="st">✓</span><div class="ic">5</div><b>Updates Calendar</b><span>instantly</span></div><div class="link"></div><div class="node" title="Click to inspect"><span class="st">✓</span><div class="ic">6</div><b>Call Report</b><span>every outcome logged</span></div></div></div>
-</section>
-<div class="grid">
-<section class="panel" id="sim"><h2>Try it yourself</h2><p class="sub">This simulator runs in your browser with sample data — the real build connects to your calendar, sheet, CRM and channels.</p><div id="simBody"></div></section>
-<section class="panel"><h2>Execution log</h2><p class="sub">Press Execute workflow and watch every step run. Click any node to inspect it.</p>
-<div class="log" id="log"><div><span class="t">ready</span> Waiting to execute…</div></div>
-<h2 style="margin-top:24px">Calling result</h2><ul class="result"><li>18 confirmed</li><li>3 rebooked</li><li>No-shows cut down</li><li>Full call report</li></ul></section>
-</div>
-<div class="note">Demo with sample data — no real customer information is used or stored. Your live version is built around your services, prices, calendar and channels, with changes until you are 100% satisfied.</div>
-<div class="cta-row"><a class="btn" href="/service-demos/ai-chatbot/">Next demo: AI Chatbot →</a><a class="btn ghost" href="/service-demos/">All 16 demos</a></div>
-</main>
-<footer><div class="wrap">Umair Builds AI — AI Engineer &amp; Agent Builder. Automation since 2023 on n8n and GoHighLevel. <a href="/#contact" style="color:var(--orange)">Start with one small task and check my work.</a></div></footer>
-<script type="application/json" id="cfg">{"nodes": [["Call List", "today's appointments"], ["AI Dials", "many calls at once"], ["Confirms / Rebooks", "natural conversation"], ["Handles Questions", "price \u00b7 parking \u00b7 prep"], ["Updates Calendar", "instantly"], ["Call Report", "every outcome logged"]], "logs": ["Call list loaded \u2014 24 appointments", "Dialling 6 calls in parallel", "18 confirmed for tomorrow", "3 rebooked to new slots", "2 asked routine questions \u2014 answered", "Report sent to owner"], "result": ["Calling result", "18 confirmed", "3 rebooked", "No-shows cut down", "Full call report"], "widget": "call", "prompts": ["Call Sophie live: +1 775 490 0541"]}</script>
-<script>
-const CFG=JSON.parse(document.getElementById('cfg').textContent);
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let running=false;
-function stamp(){const d=new Date();return d.toTimeString().slice(0,8)}
-async function runDemo(){
- if(running)return;running=true;const btn=$('#exec');btn.disabled=true;btn.textContent='Executing…';
- $$('.node').forEach(n=>n.classList.remove('done','run'));$$('.link').forEach(l=>l.classList.remove('on'));
- const log=$('#log');log.innerHTML='';
- const nodes=$$('.node'),links=$$('.link');
- for(let i=0;i<nodes.length;i++){
-   nodes[i].classList.add('run');
-   log.innerHTML+=`<div><span class="t">${stamp()}</span> ▶ ${CFG.logs[i]}</div>`;log.scrollTop=1e6;
-   await new Promise(r=>setTimeout(r,650));
-   nodes[i].classList.remove('run');nodes[i].classList.add('done');
-   if(links[i])links[i].classList.add('on');
- }
- log.innerHTML+=`<div class="ok">✓ Execution finished — ${CFG.result[0].toLowerCase()} ready.</div>`;
- btn.disabled=false;btn.textContent='▶ Execute workflow again';running=false;
- document.getElementById('sim').scrollIntoView({behavior:'smooth',block:'center'});
-}
-$('#exec').addEventListener('click',runDemo);
-$$('.node').forEach((n,i)=>n.addEventListener('click',()=>{
- const log=$('#log');log.innerHTML=`<div><span class="t">node</span> ${CFG.nodes[i][0]}</div><div>${CFG.nodes[i][1]}</div><div class="ok">${CFG.logs[i]}</div>`;
-}));
-// --- simulators ---
-const sim=$('#simBody');
-function chatWidget(prompts,greet){
- sim.innerHTML=`<div class="chatlog" id="cl"></div><div class="chips">${prompts.map(p=>`<button>${p}</button>`).join('')}</div><div class="inrow"><input id="ci" placeholder="Type like a customer…"><button class="btn" id="cs">Send</button></div>`;
- const cl=$('#cl');
- const add=(t,c)=>{cl.innerHTML+=`<div class="msg ${c}">${t}</div>`;cl.scrollTop=1e6};
- add(greet,'bot');
- function reply(q){
-   q=q.toLowerCase();let a="Got it — I've noted that and sent it to the owner. Anything else I can help with?";
-   if(/price|cost|much|quote/.test(q))a="Happy to help with pricing. Tell me what you need and your area, and I'll give you an exact quote — no guessing.";
-   else if(/book|appointment|saturday|tomorrow|slot/.test(q))a="I can book that now. I have tomorrow 10:00, tomorrow 14:30 and Saturday 11:00 free — which suits you?";
-   else if(/10:00|14:30|11:00|saturday|tomorrow/.test(q))a="Booked ✓ Confirmation sent to your phone. The owner has your details in the sheet already.";
-   else if(/area|based|where|cover/.test(q))a="Yes, we cover your area. Share your postcode and I'll confirm the nearest slot.";
-   else if(/open|sunday|hours/.test(q))a="We're open 7 days, and I answer here 24/7 — even when the shop is closed.";
-   else if(/hello|hi/.test(q))a="Hello! Ask me about prices, services or booking — I reply in seconds.";
-   setTimeout(()=>add(a,'bot'),550);
- }
- function send(v){if(!v.trim())return;add(v,'me');reply(v)}
- $$('#simBody .chips button').forEach(b=>b.onclick=()=>send(b.textContent));
- $('#cs').onclick=()=>{send($('#ci').value);$('#ci').value=''};
- $('#ci').addEventListener('keydown',e=>{if(e.key==='Enter')$('#cs').click()});
-}
-function callWidget(){
- const lines=[["AI","Hello, thanks for calling. How can I help today?"],["Caller","Hi, I need an appointment this week."],["AI","Of course. I have Thursday 10:00 or Friday 14:30 — which works?"],["Caller","Friday 14:30 please."],["AI","Booked for Friday 14:30. I've sent a confirmation text. Anything else?"],["Caller","That's perfect, thank you."],["AI","You're welcome — see you Friday."]];
- sim.innerHTML=`<div class="transcript">${lines.map(l=>`<div><b>${l[0]}:</b> ${l[1]}</div>`).join('')}</div><div class="cta-row"><button class="btn" id="play">▶ Play the call</button><a class="btn ghost" href="tel:+17754900541">Call Sophie live +1 775 490 0541</a></div>`;
- $('#play').onclick=async()=>{const ds=$$('.transcript div');ds.forEach(d=>d.classList.remove('on'));for(const d of ds){d.classList.add('on');await new Promise(r=>setTimeout(r,900))}};
-}
-function timelineWidget(){
- const rows=[["Booking created","Reminders scheduled automatically"],["24 hours before","Reminder sent on WhatsApp"],["Customer replies","Confirmed ✓ — calendar updated"],["Job completed","Review request sent"],["Evening","Owner gets the daily report"]];
- sim.innerHTML=`<div class="transcript">${rows.map(r=>`<div><b>${r[0]}</b> — ${r[1]}</div>`).join('')}</div><div class="cta-row"><button class="btn" id="play">▶ Run the day</button></div>`;
- $('#play').onclick=async()=>{const ds=$$('.transcript div');ds.forEach(d=>d.classList.remove('on'));for(const d of ds){d.classList.add('on');await new Promise(r=>setTimeout(r,800))}};
-}
-function phoneWidget(){
- sim.innerHTML=`<div class="phone"><div class="scr"><div class="kicker">Your Business App</div><h3 style="font-family:Anton;font-weight:400;font-size:26px;margin:8px 0">Book in seconds</h3><div class="slots" id="ps"></div><p class="muted" id="pm" style="margin-top:14px">Pick a time — watch the confirmation.</p></div></div>`;
- const ps=$('#ps');["Today 16:00","Today 17:30","Tomorrow 09:00","Tomorrow 11:00","Sat 10:00","Sat 12:30"].forEach(t=>{
-  const b=document.createElement('button');b.textContent=t;b.onclick=()=>{$$('#ps button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');$('#pm').innerHTML=`✓ Booked for <b style="color:#fff">${t}</b>. Push reminder set — see you then.`};ps.appendChild(b)});
-}
-function apiWidget(){
- const eps={"GET /services":{status:200,ms:42,data:[{id:1,name:"Consultation",price:50},{id:2,name:"Full service",price:120}]},
- "POST /bookings":{status:201,ms:84,data:{booking_id:"BK-1042",slot:"Fri 14:30",confirmed:true,confirmation_sent:true}},
- "GET /customers/7":{status:200,ms:38,data:{id:7,name:"Sample Customer",visits:6,total_spent:640}},
- "POST /payments":{status:200,ms:121,data:{payment:"paid",amount:120,receipt_sent:true}}};
- sim.innerHTML=`<div class="ep">${Object.keys(eps).map(k=>`<button>${k}</button>`).join('')}</div><pre id="out">Pick an endpoint — real JSON comes back.</pre>`;
- $$('.ep button').forEach(b=>b.onclick=()=>{const e=eps[b.textContent];$('#out').textContent=b.textContent+"\n→ "+e.status+" OK · "+e.ms+"ms\n\n"+JSON.stringify(e.data,null,2)});
-}
-function siteWidget(){
- const secs=["Hero + offer","Services + prices","Reviews","Gallery","Booking","FAQ"];
- sim.innerHTML=`<div class="chips" id="tg">${secs.map(s=>`<button class="on" style="border-color:var(--red)">${s} ✓</button>`).join('')}</div><div id="prev" style="border:1px solid var(--line);border-radius:16px;padding:20px;background:#0d0d10"></div><p class="muted" style="margin-top:12px">Toggle sections — this is how your pages are built: only what brings enquiries.</p>`;
- const state=secs.map(()=>true);
- function draw(){$('#prev').innerHTML=secs.filter((s,i)=>state[i]).map(s=>`<div style="padding:12px 0;border-bottom:1px solid var(--line)"><b>${s}</b><div class="muted">${s.startsWith('Hero')?'Your offer, clear in 3 seconds.':s.startsWith('Book')?'One tap to book — confirmation instant.':'Built to build trust and bring enquiries.'}</div></div>`).join('')||'<span class="muted">Empty page — turn sections back on.</span>'}
- $$('#tg button').forEach((b,i)=>b.onclick=()=>{state[i]=!state[i];b.textContent=secs[i]+(state[i]?' ✓':'');b.style.borderColor=state[i]?'var(--red)':'var(--line)';draw()});draw();
-}
-function adminWidget(){
- let rows=[["A. Khan","Haircut + beard",45,"Paid"],["S. Lee","Full service",120,"Paid"],["M. Ahmed","Consultation",50,"Due"],["J. Smith","Repair job",180,"Paid"]];
- sim.innerHTML=`<table><thead><tr><th>Customer</th><th>Job</th><th>Amount</th><th>Status</th></tr></thead><tbody id="tb"></tbody></table><div class="bars" id="bars"></div><div class="cta-row"><button class="btn" id="add">+ Add a job</button><span class="big" id="tot" style="font-size:30px"></span></div>`;
- function draw(){$('#tb').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>$${r[2]}</td><td style="color:${r[3]=='Paid'?'var(--green)':'var(--orange)'}">${r[3]}</td></tr>`).join('');
-  const paid=rows.filter(r=>r[3]=='Paid').reduce((a,r)=>a+r[2],0),due=rows.filter(r=>r[3]!='Paid').reduce((a,r)=>a+r[2],0);
-  $('#tot').textContent=`Paid $${paid} · Due $${due}`;
-  $('#bars').innerHTML=rows.slice(-7).map(r=>`<div class="bar" style="height:${Math.max(12,r[2]/2)}px"></div>`).join('')}
- $('#add').onclick=()=>{const names=["R. Patel","T. Brown","N. Ali","K. Jones"];rows.push([names[rows.length%4],"New booking",60+((rows.length*37)%140),rows.length%3?'Paid':'Due']);draw()};
- draw();
-}
-function bookingWidget(){
- sim.innerHTML=`<p class="muted" style="margin-bottom:12px">Only free times are shown. Busy, breaks and days off are blocked automatically.</p><div class="slots" id="bs"></div><div class="cta-row"><button class="btn" id="cf" disabled style="opacity:.5">Confirm booking</button></div><p id="bm" class="muted"></p>`;
- let sel=null;const bs=$('#bs');
- ["09:00","09:45","10:30","11:15","13:00","13:45","14:30","15:15","16:00","16:45"].forEach((t,i)=>{
-  const b=document.createElement('button');b.textContent=t;if(i==2||i==6){b.disabled=true;b.title='Booked'}
-  b.onclick=()=>{$$('#bs button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=t;const c=$('#cf');c.disabled=false;c.style.opacity=1};bs.appendChild(b)});
- $('#cf').onclick=()=>{$('#bm').innerHTML=`✓ Booked for <b style="color:#fff">${sel}</b>. Confirmation sent to customer and owner, slot blocked, reminder scheduled.`};
-}
-function pipelineWidget(){
- const leads=[["Bright Dental — London","No website, 84 reviews",92],["City Cuts Salon","DM bookings only",88],["ProFix Plumbing","Bad website, hiring",85],["GreenLeaf Landscaping","Ads running, no CRM",81],["Old Town Bakery","Instagram only",64]];
- sim.innerHTML=`<table><thead><tr><th>Business</th><th>Signal</th><th>Score</th></tr></thead><tbody id="lb"></tbody></table><div class="cta-row"><button class="btn" id="qual">▶ Qualify + start outreach</button></div><p class="muted" id="lm">Sample pipeline — your real list is researched for your market.</p>`;
- $('#lb').innerHTML=leads.map(l=>`<tr><td>${l[0]}</td><td>${l[1]}</td><td>—</td></tr>`).join('');
- $('#qual').onclick=async()=>{const trs=$$('#lb tr');for(let i=0;i<trs.length;i++){trs[i].children[2].innerHTML=`<b style="color:${leads[i][2]>80?'var(--green)':'var(--orange)'}">${leads[i][2]}/100</b>`;await new Promise(r=>setTimeout(r,450))}
-  $('#lm').textContent='Top 4 qualified — outreach + follow-ups running automatically. Replies come straight to you.'};
-}
-function funnelWidget(){
- sim.innerHTML=`<label class="sl">Monthly budget: $<span id="bv">600</span></label><input type="range" id="b" min="150" max="3000" step="50" value="600">
- <label class="sl">Average job value: $<span id="jv">250</span></label><input type="range" id="j" min="40" max="1500" step="10" value="250">
- <div style="display:flex;gap:34px;flex-wrap:wrap;margin-top:18px"><div><div class="big" id="leads">—</div><div class="muted">estimated leads / month</div></div><div><div class="big" id="rev">—</div><div class="muted">potential revenue</div></div></div>
- <p class="muted" style="margin-top:10px">Demo estimate only — real numbers depend on your market and offer.</p>`;
- function calc(){const b=+$('#b').value,j=+$('#j').value;$('#bv').textContent=b;$('#jv').textContent=j;
-  const leads=Math.max(3,Math.round(b/28));$('#leads').textContent=leads;$('#rev').textContent='$'+(leads*j).toLocaleString()}
- $('#b').oninput=calc;$('#j').oninput=calc;calc();
-}
-function socialWidget(){
- sim.innerHTML=`<div class="inrow"><textarea id="sp" rows="2" placeholder="Write one post idea… e.g. Weekend offer: 20% off all services">Weekend offer: 20% off all services, this Saturday only</textarea></div>
- <div class="cta-row"><button class="btn" id="gen">Make 8 versions</button></div><div id="outs"></div>`;
- $('#gen').onclick=()=>{const t=$('#sp').value.trim()||'Your offer here';
-  const v=[["Instagram hook",t+" — save this post."],["Facebook",t+". Message us to book your slot."],["Reel script","Stop scrolling. "+t+". Link in bio."],["Story","Today only: "+t+" → tap to book"],["Google post",t+". Book online in seconds."],["WhatsApp broadcast",t+" — reply YES to reserve."],["TikTok caption",t+" #localbusiness"],["Email subject","This weekend only: "+t]];
-  $('#outs').innerHTML=v.map(x=>`<div style="padding:11px 0;border-bottom:1px solid var(--line)"><b style="color:var(--orange)">${x[0]}:</b> ${x[1]}</div>`).join('')};
-}
-function telegramWidget(){
- const ch=[["Crypto Signals Daily","182K members",94],["Trading Community EN","96K members",89],["Business Growth Hub","54K members",82],["Local Deals Channel","31K members",74]];
- sim.innerHTML=`<table><thead><tr><th>Channel</th><th>Audience</th><th>Fit</th></tr></thead><tbody>${ch.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td><b style="color:var(--green)">${c[2]}/100</b></td></tr>`).join('')}</tbody></table>
- <div class="note">Sample channels for the demo. Your real channels are matched to your niche, and views, clicks and joins are reported with numbers.</div>`;
-}
-const W={chat:()=>chatWidget(CFG.prompts.length?CFG.prompts:["What are your prices?","I want to book"],"Hello! I'm the AI assistant. Ask me anything — prices, services or booking."),
-call:callWidget,timeline:timelineWidget,phone:phoneWidget,api:apiWidget,site:siteWidget,admin:adminWidget,booking:bookingWidget,
-pipeline:pipelineWidget,funnel:funnelWidget,social:socialWidget,ads:funnelWidget,telegram:telegramWidget};
-(W[CFG.widget]||W.chat)();
-</script>
+<p class="lede"><b>It calls back, confirms, and fills your calendar.</b><br>Outbound AI voice calls that confirm appointments, chase no-shows, rebook cancellations and handle routine questions by phone. This page is not a brochure — it is the product, running in your browser. Change the business type, run the workflow, use the simulator like a customer, and watch the data, inspector and records update live.</p>
+<span class="pricechip">$350–$1,200 <span>· start with one small task and check my work</span></span>
+<div class="cta-row"><button class="btn" onclick="document.getElementById('runAll').click()">▶ Run full simulation</button>
+<a class="btn ghost" href="/services/ai-calling-agent/">Full service details</a><a class="btn ghost" href="/#contact">Get this for my business</a></div>
+<div class="kpis"><div class="kpi"><div class="v">6×</div><div class="l">parallel calls</div><div class="d">at the same time</div></div><div class="kpi"><div class="v">18/24</div><div class="l">confirmed per batch</div><div class="d">demo numbers</div></div><div class="kpi"><div class="v">3</div><div class="l">rebooked automatically</div><div class="d">empty slots filled</div></div><div class="kpi"><div class="v">100%</div><div class="l">outcomes logged</div><div class="d">full call report</div></div></div></section>
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>n8n</span><span>GoHighLevel</span><span>WhatsApp</span><span>Google Calendar</span><span>Google Sheets</span><span>Meta Ads</span><span>Telegram</span><span>Stripe</span><span>Gmail</span><span>Instagram</span><span>Facebook</span><span>OpenAI</span><span>Vapi Voice</span><span>CRM</span><span>Webhooks</span><span>REST APIs</span><span>n8n</span><span>GoHighLevel</span><span>WhatsApp</span><span>Google Calendar</span><span>Google Sheets</span><span>Meta Ads</span><span>Telegram</span><span>Stripe</span><span>Gmail</span><span>Instagram</span><span>Facebook</span><span>OpenAI</span><span>Vapi Voice</span><span>CRM</span><span>Webhooks</span><span>REST APIs</span></div></div><nav class="tabs" aria-label="All service demos"><a href="/service-demos/custom-ai-agent/" class="">1. Full Custom AI Agent</a><a href="/service-demos/ai-receptionist/" class="">2. AI Receptionist</a><a href="/service-demos/ai-calling-agent/" class="on">3. AI Calling Agent</a><a href="/service-demos/ai-chatbot/" class="">4. AI Chatbot</a><a href="/service-demos/automation/" class="">5. Automation &amp; Reminders</a><a href="/service-demos/mobile-apps/" class="">6. Mobile Apps</a><a href="/service-demos/backend-apis/" class="">7. Backend &amp; APIs</a><a href="/service-demos/website-ai-assistant/" class="">8. Website + AI Assistant</a><a href="/service-demos/website/" class="">9. Modern Website</a><a href="/service-demos/admin-panel/" class="">10. Admin Panel / Dashboard</a><a href="/service-demos/booking-system/" class="">11. Booking System Setup</a><a href="/service-demos/lead-generation/" class="">12. Lead Generation</a><a href="/service-demos/marketing/" class="">13. Marketing</a><a href="/service-demos/social-media/" class="">14. Social Media Management</a><a href="/service-demos/meta-ads/" class="">15. Meta Ads</a><a href="/service-demos/telegram-ads/" class="">16. Telegram Ads</a></nav>
+<section class="section" id="commandCenter"><div class="sec-head"><span class="kicker">Live product</span>
+<h2>Use it like a <em>customer.</em></h2><p>Pick a business type on the left, then use the product in the middle. Everything you do updates the inspector, activity feed and records — exactly like the live build updates your sheet, CRM and calendar.</p></div>
+<div class="command">
+<aside class="panel ctl"><h3>Control room</h3><p class="sub">Configure the demo, then run it.</p>
+<label>Business type</label><div class="seg" id="scenarioSeg"></div>
+<label>Volume — <span class="rangeval" id="volVal"></span></label><input type="range" id="volRange" min="5" max="300" step="5">
+<label>Automations</label>
+<div class="switchrow"><span>Instant reply</span><button class="switch on" data-label="Instant reply" aria-label="Toggle instant reply"></button></div>
+<div class="switchrow"><span>Follow-ups</span><button class="switch on" data-label="Follow-ups" aria-label="Toggle follow-ups"></button></div>
+<div class="switchrow"><span>Owner alerts</span><button class="switch on" data-label="Owner alerts" aria-label="Toggle owner alerts"></button></div>
+<div class="switchrow"><span>Daily report</span><button class="switch on" data-label="Daily report" aria-label="Toggle daily report"></button></div>
+<button class="btn orange" id="runAll" style="width:100%;justify-content:center;margin-top:22px">▶ Run full simulation</button>
+<p class="sub" style="margin:14px 0 0">Runs the 10-step workflow below, then brings you back here to use the product.</p></aside>
+<section class="panel" id="sim"><div class="simhead"><div><h3>AI Calling Agent — live simulator</h3><p class="sub" style="margin:0">Sample data. Your build connects to your real calendar, sheet, CRM and channels.</p></div>
+<span class="livepill"><i></i> LIVE DEMO</span></div><div id="simBody"></div></section>
+<aside class="panel inspector"><h3>Live inspector</h3><p class="sub">What the system captured, as it happens.</p>
+<label style="font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--faint)">SYSTEM / LEAD SCORE — <span id="scoreVal" class="rangeval">62/100</span></label>
+<div class="meter"><i id="scoreMeter" style="width:62%"></i></div>
+<dl class="kv" id="fields" style="margin:16px 0"><dt>Status</dt><dd>Waiting</dd></dl>
+<h3 style="margin-top:20px">Activity feed</h3><div class="feed" id="feed"></div>
+<div class="note" style="margin-bottom:0"><b style="color:#fff" id="doneCount">0</b> new records created in this session — see the live data table below.</div></aside>
+</div></section>
+<section class="section"><div class="sec-head"><span class="kicker">Under the hood</span>
+<h2>The workflow, <em>executing.</em></h2><p>Ten connected steps, like the real n8n / GoHighLevel build. Press execute and watch data move node to node. Click any node to inspect its type, input, output and failure handling.</p></div>
+<div class="canvas-box" id="canvasBox"><div class="canvas-bar"><b>AI Calling Agent — system workflow</b>
+<span class="livepill"><i></i> Active · demo data</span><button class="btn orange small" id="exec">▶ Execute workflow</button></div>
+<div class="canvas"><div class="flow"><div class="node" title="Click to inspect"><span class="st">✓</span><div class="ic">1</div><b>Call List</b><span>today&#x27;s appointments</span><span class="items"></span></div><div class="node" title="Click to inspect"><span class="st">✓</span><div class="ic">2</div><b>AI Dials</b><span>many calls at once</span><span class="items"></span></div><div class="node" title="Click to inspect"><span class="st">✓</span><div class="ic">3</div><b>Check + Validate</b><span>rules, duplicates, spam guard</span><span class="items"></span></div><div class="node" title="Click to inspect"><span class="st">✓</span><div class="ic">4</div><b>Confirms / Rebooks</b><span>natural conversation</span><span class="items"></span></div><div class="node" title="Click to inspect"><span class="st">✓</span><div class="ic">5</div><b>Handles Questions</b><span>price · parking · prep</span><span class="items"></span></div><div class="node" title="Click to inspect"><span class="st">✓</span><div class="ic">6</div><b>Save + Sync</b><span>sheet, CRM, calendar updated</span><span class="items"></span></div><div class="node" title="Click to inspect"><span class="st">✓</span><div class="ic">7</div><b>Updates Calendar</b><span>instantly</span><span class="items"></span></div><div class="node" title="Click to inspect"><span class="st">✓</span><div class="ic">8</div><b>Call Report</b><span>every outcome logged</span><span class="items"></span></div><div class="node" title="Click to inspect"><span class="st">✓</span><div class="ic">9</div><b>Save + Sync</b><span>sheet, CRM, calendar updated</span><span class="items"></span></div><div class="node" title="Click to inspect"><span class="st">✓</span><div class="ic">10</div><b>Owner Alert</b><span>instant notification + report</span><span class="items"></span></div></div></div></div>
+<div class="grid2"><section class="panel"><h3>Execution log</h3><p class="sub">Every step, timestamped. Zero errors is the standard.</p><div class="log" id="log"><div><span class="t">ready</span> Waiting to execute…</div></div></section>
+<section class="panel" id="nodeDetail"></section></div></section>
+<section class="section"><div class="sec-head"><span class="kicker">Live data</span>
+<h2>Records + weekly <em>activity.</em></h2><p>Use the simulator above and new records appear here instantly — the same way bookings, leads and payments land in your sheet and CRM.</p></div>
+<div class="grid2" style="margin-top:22px"><section class="panel"><h3>Latest records</h3><p class="sub">Newest first, updated live from the simulator.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>Who / what</th><th>Detail</th><th>When / value</th><th>Status</th></tr></thead><tbody id="recordsBody"></tbody></table></div></section>
+<section class="panel"><h3>Weekly activity</h3><p class="sub">Enquiries, bookings and completions by day (demo data).</p><div class="bars" id="chart"></div>
+<ul class="checklist" style="margin-top:18px"><li>18 confirmed</li><li>3 rebooked</li><li>No-shows cut down</li><li>Full call report</li></ul></section></div></section>
+<section class="section"><div class="sec-head"><span class="kicker">Before / after</span><h2>What actually <em>changes.</em></h2></div>
+<div class="ba"><div class="col before"><h3 style="color:#fca5a5">Without this system</h3><ul><li>Enquiries wait hours — or never get answered</li><li>Bookings and details scattered across chats and notebooks</li><li>Follow-ups depend on memory and free time</li><li>No clear record of what came in, what converted, what is due</li></ul></div>
+<div class="col after"><h3 style="color:#86efac">With AI Calling Agent</h3><ul><li>18 confirmed</li><li>3 rebooked</li><li>No-shows cut down</li><li>Full call report</li><li>Every step logged — you see exactly what happened</li></ul></div></div></section>
+<section class="section"><div class="panel"><div class="sec-head"><span class="kicker">ROI calculator</span>
+<h2>What is it worth to <em>you?</em></h2><p>Move the sliders to your real numbers. Demo estimate — your live results depend on your market, offer and volume.</p></div>
+<div class="roi" style="margin-top:22px"><div>
+<label style="font-weight:700">Enquiries / opportunities per month: <span class="rangeval" id="roiVolV"></span></label>
+<input type="range" id="roiVol" min="10" max="600" step="10" value="120">
+<label style="font-weight:700;display:block;margin-top:16px">Average job value: <span class="rangeval" id="roiValV"></span></label>
+<input type="range" id="roiVal" min="30" max="2000" step="10" value="250">
+<label style="font-weight:700;display:block;margin-top:16px">Manual hours saved per week: <span class="rangeval" id="roiHrsV"></span></label>
+<input type="range" id="roiHrs" min="1" max="40" step="1" value="8"></div>
+<div class="roi-out">
+<div class="box"><div class="v" id="roiSaved">—</div><div class="l">extra revenue captured / month</div></div>
+<div class="box"><div class="v" id="roiYear">—</div><div class="l">extra revenue / year</div></div>
+<div class="box"><div class="v" id="roiTime">—</div><div class="l">manual hours saved / month</div></div>
+<div class="box"><div class="v" id="roiPayback">—</div><div class="l">estimated payback time</div></div>
+</div></div></div></section>
+<section class="section"><div class="sec-head"><span class="kicker">Everything included</span>
+<h2>Eight things this build <em>does.</em></h2></div><div class="featgrid"><div class="feat"><div class="ic">01</div><h3>Call List</h3><p>today&#x27;s appointments — configured around your real business, not a template.</p></div><div class="feat"><div class="ic">02</div><h3>AI Dials</h3><p>many calls at once — configured around your real business, not a template.</p></div><div class="feat"><div class="ic">03</div><h3>Confirms / Rebooks</h3><p>natural conversation — configured around your real business, not a template.</p></div><div class="feat"><div class="ic">04</div><h3>Handles Questions</h3><p>price · parking · prep — configured around your real business, not a template.</p></div><div class="feat"><div class="ic">05</div><h3>Hundreds of confirmation calls in parallel</h3><p>Hundreds of confirmation calls in parallel</p></div><div class="feat"><div class="ic">06</div><h3>Rebooks cancellations into empty slots automatically</h3><p>Rebooks cancellations into empty slots automatically</p></div><div class="feat"><div class="ic">07</div><h3>Answers routine questions: price</h3><p>Answers routine questions: price, parking, preparation</p></div><div class="feat"><div class="ic">08</div><h3>Every outcome logged</h3><p>Every outcome logged — confirmed, rebooked, no answer</p></div></div></section>
+<section class="section"><div class="grid2">
+<section class="panel"><h3>What you receive</h3><p class="sub">Complete build, handed over properly.</p>
+<ul class="checklist"><li>Full working system, configured with your real services and prices</li>
+<li>Connected to your calendar, sheet / CRM and channels</li>
+<li>Screen-recording walkthrough you can replay any time</li>
+<li>Changes until you are 100% satisfied</li>
+<li>One month of fixes and small tweaks included</li>
+<li>Full code / workflow access — it is yours, not rented</li></ul></section>
+<section class="panel"><h3>Connects with</h3><p class="sub">Your existing tools stay. This plugs into them.</p>
+<div class="pills"><span>n8n</span><span>GoHighLevel</span><span>WhatsApp</span><span>Google Calendar</span><span>Google Sheets</span><span>Gmail</span><span>Instagram</span><span>Facebook</span><span>Meta Ads</span><span>Stripe</span><span>Telegram</span><span>Your CRM</span><span>Your website</span></div>
+<div class="note">No tool you use listed here? If it has an API or webhook, it can almost certainly be connected — ask before assuming no.</div></section>
+</div></section>
+<section class="section"><div class="sec-head"><span class="kicker">How it gets built</span><h2>From small task to <em>live system.</em></h2></div>
+<div class="steps">
+<div class="step"><div class="no">01</div><div class="when">Day 1</div><h3>Small task first</h3><p>You give one small task and check my work before any bigger commitment.</p></div>
+<div class="step"><div class="no">02</div><div class="when">Day 1–2</div><h3>Your real details</h3><p>Services, prices, hours, areas and rules — the system only says what is true.</p></div>
+<div class="step"><div class="no">03</div><div class="when">Day 2–4</div><h3>Build + connect</h3><p>Workflow built and connected to your calendar, sheet, CRM and channels.</p></div>
+<div class="step"><div class="no">04</div><div class="when">Day 4–5</div><h3>Test together</h3><p>You test it like a customer. Every button, every reply, every booking.</p></div>
+<div class="step"><div class="no">05</div><div class="when">Live</div><h3>Launch + report</h3><p>Goes live with daily reports. Changes until 100% satisfied.</p></div>
+</div></section>
+<section class="section"><div class="sec-head"><span class="kicker">Questions</span><h2>Before you <em>ask.</em></h2></div>
+<div style="margin-top:20px">
+<details><summary>Is this demo using real customer data?</summary><p>No. Everything on this page runs in your browser with sample data. Your live build uses your real services, prices, calendar and channels, and your customer data stays in your own sheet / CRM.</p></details>
+<details><summary>What does $350–$1,200 include?</summary><p>The complete build described above: configuration with your real details, connections to your tools, testing with you, a screen-recording walkthrough, changes until you are 100% satisfied, and one month of fixes. Final scope is confirmed in writing before work starts.</p></details>
+<details><summary>Do I need to be technical?</summary><p>No. You receive a simple daily list / report and a walkthrough video. If you can read WhatsApp, you can run this.</p></details>
+<details><summary>What if it does not work for my business?</summary><p>Start with one small task first and check my work. You judge the quality on real work before any bigger commitment.</p></details>
+<details><summary>How fast can it go live?</summary><p>Most builds go live in 3–5 days once your services, prices and access are ready. Bigger custom systems are scoped with a fixed date before starting.</p></details>
+</div></section>
+<div class="finalcta"><span class="kicker">Ready when you are</span><h2>Want this running for <em>your business?</em></h2>
+<p class="lede" style="margin:0 auto">Give me one small task first and check my work. Fixed scope, fixed date, updates in writing with screen-recording walkthroughs.</p>
+<div class="cta-row" style="justify-content:center"><a class="btn" href="/#contact">Start with a small task</a>
+<a class="btn ghost" href="/service-demos/ai-chatbot/">Next demo: AI Chatbot →</a></div></div>
+</main><footer><div class="wrap">Umair Builds AI — AI Engineer &amp; Agent Builder. Automation since 2023 on n8n and GoHighLevel.
+<a href="/#contact" style="color:var(--orange);font-weight:700">Start with one small task and check my work.</a></div></footer>
+<script type="application/json" id="cfg">{"widget": "call-out", "nodes": [["Call List", "today's appointments", "Trigger", "previous step output", "next step input"], ["AI Dials", "many calls at once", "AI Agent", "previous step output", "next step input"], ["Check + Validate", "rules, duplicates, spam guard", "IF / Filter", "raw input", "clean record"], ["Confirms / Rebooks", "natural conversation", "Calendar", "previous step output", "next step input"], ["Handles Questions", "price \u00b7 parking \u00b7 prep", "Action", "previous step output", "next step input"], ["Save + Sync", "sheet, CRM, calendar updated", "Database", "routed task", "saved record"], ["Updates Calendar", "instantly", "Database", "previous step output", "next step input"], ["Call Report", "every outcome logged", "Report", "previous step output", "next step input"], ["Save + Sync", "sheet, CRM, calendar updated", "Database", "routed task", "saved record"], ["Owner Alert", "instant notification + report", "Notify", "saved record", "owner informed"]], "logs": ["Call list loaded \u2014 24 appointments", "Dialling 6 calls in parallel", "18 confirmed for tomorrow", "3 rebooked to new slots", "2 asked routine questions \u2014 answered", "Report sent to owner", "Validation passed \u2014 no duplicates, no spam", "Routed to the correct branch automatically", "Saved to sheet + CRM + calendar in sync", "Owner notified with full details"], "nodeItems": ["1 item", "1 item", "checked", "2 slots", "routed", "booked", "saved", "sent", "logged", "reported"], "resultTitle": "Calling result", "scenarios": [{"name": "Home Services", "job": "appointment", "price": "$80", "area": "the whole city and nearby suburbs", "hours": "Mon\u2013Sat 8am\u20137pm", "includes": "visit, full job, cleanup and guarantee check", "customer": "Sarah Mitchell", "headline": "Booked today. Done properly."}, {"name": "Clinic / Salon", "job": "appointment", "price": "$80", "area": "the local area, 15 minutes around", "hours": "Mon\u2013Sat 9am\u20138pm", "includes": "consultation, treatment and aftercare advice", "customer": "Emma Wilson", "headline": "Look good. Feel better. Book in seconds."}, {"name": "Restaurant / Retail", "job": "appointment", "price": "$80", "area": "the neighbourhood and delivery zone", "hours": "every day 10am\u201310pm", "includes": "order, preparation and confirmation updates", "customer": "James Carter", "headline": "Order ahead. Skip the queue."}], "channels": [], "prompts": ["Call Sophie live: +1 775 490 0541"], "records": [["Call batch #24", "24 appointments", "18 confirmed", "Done"], ["Call batch #23", "19 appointments", "15 confirmed", "Done"], ["No-show rescue", "6 calls", "4 rebooked", "Done"]], "chart": [["Mon", 42], ["Tue", 58], ["Wed", 51], ["Thu", 74], ["Fri", 88], ["Sat", 96], ["Sun", 63]], "scoreStart": 62, "configNoun": "services, prices and calendar", "volume": {"def": 40, "unit": "enquiries/week"}, "roi": {"capture": 0.22, "cost": 750}, "callLinesIn": [["AI", "Hello, thanks for calling. How can I help today?"], ["Caller", "Hi, I need an appointment this week."], ["AI", "Of course. I have Thursday 10:00 or Friday 14:30 \u2014 which works for you?"], ["Caller", "Friday 14:30 please."], ["AI", "Booked for Friday 14:30. I have sent a confirmation text with the details."], ["Caller", "That is perfect, thank you."], ["AI", "You are welcome \u2014 see you Friday."]], "callLinesOut": [["AI", "Hello, this is a reminder call about your appointment tomorrow at 10:00."], ["Customer", "Yes, I will be there."], ["AI", "Perfect, you are confirmed. Shall I send parking details by text?"], ["Customer", "Yes please."], ["AI", "Sent. If anything changes, reply to that text any time."], ["Customer", "Great, thanks."], ["AI", "See you tomorrow."]]}</script>
+<script src="/service-demos/assets/app.js" defer></script>
 </body></html>
