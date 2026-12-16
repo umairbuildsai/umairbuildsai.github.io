@@ -124,6 +124,15 @@ pre.json .k{color:#93c5fd}
 .card .meta{margin-top:12px;font:600 12px "JetBrains Mono",monospace;color:#8b8b98}
 .sec-title{font-family:Anton,sans-serif;font-weight:400;font-size:30px;margin:44px 0 4px}
 .sec-sub{color:var(--muted);margin-bottom:18px}
+.proof-grid{display:grid;gap:18px;margin:14px 0 10px}
+.proof-card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:var(--text);transition:.2s}
+.proof-card:hover{border-color:rgba(255,109,58,.55);transform:translateY(-2px)}
+.proof-card img{display:block;width:100%;height:auto;background:#0E0E10}
+.proof-in{padding:20px 22px}
+.proof-in .tag{color:var(--orange);font-weight:700;font-size:11px;letter-spacing:.13em;text-transform:uppercase}
+.proof-in h3{font-size:19px;margin:6px 0}
+.proof-in p{color:var(--muted);font-size:14px}
+.proof-in .view{display:inline-block;margin-top:12px;font-weight:700;color:#ffb08a;font-size:13.5px}
 .cta{background:linear-gradient(135deg,#1a0505,#131316);border:1px solid rgba(225,6,0,.4);border-radius:20px;padding:34px;margin-bottom:60px;text-align:center}
 .cta h2{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(26px,4vw,40px)}
 .cta p{color:var(--muted);margin:10px auto 20px;max-width:620px}
@@ -167,7 +176,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
   <section class="hero">
     <span class="kicker">n8n Automation · Built since 2023</span>
     <h1>Open the canvas.<br>Run the <em>execution.</em></h1>
-    <p class="lede">These are not screenshots and not a slideshow. Each system below is a <b>real workflow canvas</b> — drag it, zoom it, click any node to see its parameters and the exact data moving through it, then press <b>Execute workflow</b> and watch items flow node to node, branch by branch.</p>
+    <p class="lede">The canvas below is not a screenshot and not a slideshow. Each system is a <b>real workflow canvas</b> — drag it, zoom it, click any node to see its parameters and the exact data moving through it, then press <b>Execute workflow</b> and watch items flow node to node, branch by branch.</p>
     <div class="how"><span><b>Drag</b> canvas to pan</span><span><b>Click a node</b> to inspect its data</span><span><b>Drag a node</b> to rearrange</span><span><b>Execute</b> to run it live</span></div>
   </section>
 
@@ -197,6 +206,13 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
     </div>
     <div class="exec-log" id="execLog"><span class="t">[ready]</span> Pick a workflow and press Execute workflow. The execution log will appear here, node by node.</div>
   </section>
+
+  <h2 class="sec-title" id="real-workflows" style="scroll-margin-top:84px">My real workflows — straight from my n8n</h2>
+  <p class="sec-sub">These two are screenshots of my own marketing automation, taken from my backup. Click either one to see it full size.</p>
+  <div class="proof-grid">
+    <a class="proof-card" href="/assets/n8n-marketing-workflow-master.svg" target="_blank" rel="noopener"><img src="/assets/n8n-marketing-workflow-master.svg" alt="Umair's real n8n master pipeline workflow — 5 SKUs to 35 marketing assets with Vision AI quality check and Google Sheets log" loading="lazy" decoding="async" width="1572" height="595"><div class="proof-in"><div class="tag">My real workflow · Marketing assets</div><h3>Master Pipeline: 5 SKUs to 35 assets + Vision AI QA</h3><p>Product rows in, AI-generated marketing assets out — Vision AI checks every asset against the original, routes it to Approved, Manual Review or Rejected, and logs the result in Google Sheets.</p><span class="view">View workflow full size ↗</span></div></a>
+    <a class="proof-card" href="/assets/n8n-marketing-workflow-tracks.svg" target="_blank" rel="noopener"><img src="/assets/n8n-marketing-workflow-tracks.svg" alt="Umair's real n8n image editing workflows — five-round sequential editing, multi-reference image realism and text-poster layer recomposition" loading="lazy" decoding="async" width="1460" height="662"><div class="proof-in"><div class="tag">My real workflow · Image editing</div><h3>Sequential editing and image realism tracks</h3><p>Five-round sequential image editing, multi-reference image realism, and small-scale text-poster layer recomposition — each step generated, downloaded and uploaded automatically.</p><span class="view">View workflow full size ↗</span></div></a>
+  </div>
 
   <h2 class="sec-title">All six workflows</h2>
   <p class="sec-sub">Tap any card to load it on the canvas above.</p>
