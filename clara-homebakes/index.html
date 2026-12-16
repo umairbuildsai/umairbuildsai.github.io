@@ -1,0 +1,78 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clara Homebakes | Fresh Home Bakes in SE16, London</title>
+<meta name="description" content="Clara Homebakes is a small home bakery in SE16 London. Weekly pre-orders for babka buns, miso cookies, Biscoff cookies and the Baker Box. Pickup in SE16, free local delivery to Surrey Quays, Canada Water and Rotherhithe.">
+<link rel="canonical" href="https://umairbuildsai.github.io/clara-homebakes/">
+<meta property="og:title" content="Clara Homebakes — A little something, freshly baked"><meta property="og:description" content="Weekly home bakes in SE16. Babka, cookies and the Baker Box, made in small batches."><meta property="og:type" content="website"><meta property="og:image" content="assets/hero.svg">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Bakery","name":"Clara Homebakes","servesCuisine":"Bakery","address":{"@type":"PostalAddress","addressLocality":"London","postalCode":"SE16","addressCountry":"GB"},"telephone":"+447356017870","sameAs":["https://www.instagram.com/clara.homebakes/"],"priceRange":"£"}</script>
+</head><body>
+<div class="strip">Weekly pre-orders close Tuesday 10pm · Fresh bakes Thursday · SE16 London</div>
+<header><a class="logo" href="#top"><img class="logo-img" src="assets/logo.svg" alt="Clara's Homebakes logo" width="52" height="52"><span>Clara<em>Homebakes</em></span></a>
+<nav id="nav"><a href="menu.html">Menu</a><a href="#how">How to order</a><a href="about.html">Our story</a><a href="gallery.html">Gallery</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav>
+<a class="btn small" href="#order">Order this week</a><button id="burger" aria-label="Open menu" aria-expanded="false">☰</button></header>
+
+<main id="top">
+<section class="hero"><div class="hero-copy"><p class="eyebrow">Small batches · Big love · SE16</p>
+<h1>A little something,<br><i>freshly baked.</i></h1>
+<p class="lead">Babka buns, miso cookies and small-batch treats from a home kitchen in SE16 — baked to order every week, never sitting on a shelf.</p>
+<div class="cta"><a class="btn" href="#menu">See this week's menu</a><a class="btn ghost" href="#how">How ordering works</a></div>
+<ul class="ticks"><li>Pre-order by Tuesday 10pm</li><li>Pickup Thursday in SE16</li><li>Free delivery locally*</li></ul></div>
+<figure class="hero-img"><img src="assets/hero.svg" alt="Chocolate babka, cheese roll and sesame cookies on a cream table" width="1200" height="900" fetchpriority="high"><figcaption>From our kitchen to your table</figcaption></figure></section>
+
+<section id="menu" class="section"><p class="eyebrow">01 — This week</p><h2>What's baking <i>this week?</i></h2>
+<p class="sub">The Bun Trio, the cookies, and one box with everything. Add what you like — your order list builds itself below.</p>
+<div class="grid" id="products"></div>
+<div class="box"><div><h3>The Baker Box — £12.50</h3><p>One of each: three buns and two cookies. Usually £14, together £12.50.</p></div><button class="btn" data-add="box">Add the Baker Box</button></div>
+</section>
+
+<section id="how" class="section alt"><p class="eyebrow">02 — Ordering</p><h2>Simple as <i>Thursday.</i></h2>
+<div class="steps"><div><b>1</b><h3>Choose your bakes</h3><p>Pick from the weekly menu and add them to your list.</p></div>
+<div><b>2</b><h3>Send your order</h3><p>Fill the short form — it opens WhatsApp with everything ready. Payment details come with confirmation.</p></div>
+<div><b>3</b><h3>Thursday, fresh</h3><p>Pickup in SE16, 8–10am or 5–8pm. Free delivery 11am–2pm in Surrey Quays, Canada Water and Rotherhithe.</p></div></div>
+<p class="note">*Free delivery areas as posted on Instagram. Pre-orders close Tuesday at 10pm so every bake is made for someone.</p></section>
+
+<section id="order" class="section"><p class="eyebrow">03 — Your order</p><h2>Your list, <i>ready to send.</i></h2>
+<div class="order-wrap"><div class="cart"><h3>Your bakes</h3><div id="cartItems"><p class="empty">Nothing yet — add something from the menu above.</p></div><div class="total"><span>Total</span><strong id="total">£0.00</strong></div></div>
+<form id="orderForm" novalidate>
+<label>Your name<input name="name" required autocomplete="name" placeholder="e.g. Alex"></label>
+<label>Phone / WhatsApp<input name="phone" required autocomplete="tel" placeholder="07…"></label>
+<label>Pickup or delivery<select name="method" id="method"><option value="Pickup SE16">Pickup — SE16</option><option value="Delivery">Delivery — Surrey Quays / Canada Water / Rotherhithe</option></select></label>
+<label>Time slot<select name="slot" id="slot"></select></label>
+<label id="addrWrap" hidden>Delivery address<input name="address" placeholder="House, street, postcode"></label>
+<label>Notes / allergies<textarea name="notes" rows="3" placeholder="Anything we should know? Please ask us about allergens."></textarea></label>
+<p class="err" id="err" role="alert"></p>
+<button class="btn wide" type="submit">Send order on WhatsApp</button>
+<p class="note">This sends a request, not a confirmed booking. Clara confirms your order and payment details personally.</p></form></div></section>
+
+<section id="story" class="section story"><figure><img src="assets/kitchen.svg" alt="Hands shaping brioche dough in a home kitchen" loading="lazy" width="960" height="1200"></figure>
+<div><p class="eyebrow">04 — Our story</p><h2>From a home kitchen,<br><i>with care.</i></h2>
+<p>Clara Homebakes started the simple way: baking for neighbours in SE16 and posting the week's menu on Instagram. The miso cookie became the best seller, the babka buns followed, and Thursday became bake day.</p>
+<p>Everything is made in small batches, to order. When the list closes on Tuesday night, we know exactly what to bake — so nothing is wasted and everything is fresh.</p>
+<a class="btn ghost" href="https://www.instagram.com/clara.homebakes/" target="_blank" rel="noopener">Follow @clara.homebakes</a></div></section>
+
+<section class="section alt"><p class="eyebrow">05 — Also from the kitchen</p><h2>More bakes <i>you may meet</i></h2>
+<div class="more"><span>Flourless Chocolate Cake (GF) — £3 / slice</span><span>Carrot Cake — £3.20 / slice</span><span>Banana Pecan Bread</span><span>Cinnamon Bun</span><span>Salt Bread</span><span>Chocolate Cherry Cake</span></div>
+<p class="note">Menus change week to week. These have appeared on recent menus — check Instagram for this week's full list.</p></section>
+
+<section id="faq" class="section"><p class="eyebrow">06 — Questions</p><h2>Good <i>questions</i></h2>
+<details><summary>When do I order by?</summary><p>Pre-orders close Tuesday at 10pm for Thursday bakes.</p></details>
+<details><summary>Where do I pick up?</summary><p>Pickup is in SE16, Thursday 8–10am or 5–8pm. The exact pickup point is confirmed with your order.</p></details>
+<details><summary>Do you deliver?</summary><p>Yes — free delivery Thursday 11am–2pm to Surrey Quays, Canada Water and Rotherhithe, as posted on Instagram.</p></details>
+<details><summary>How do I pay?</summary><p>Payment details are sent when Clara confirms your order. Nothing is paid through this website.</p></details>
+<details><summary>What about allergies?</summary><p>Please ask before ordering — message Clara about ingredients and allergens for any item. Bakes are made in a home kitchen.</p></details>
+</section>
+</main>
+
+<footer><div class="logo"><img class="logo-img" src="assets/logo.svg" alt="Clara's Homebakes logo" width="52" height="52"><span>Clara<em>Homebakes</em></span></div>
+<p>Home bakery · SE16, London · <a href="https://www.instagram.com/clara.homebakes/">@clara.homebakes</a> · <a href="tel:+447356017870">+44 7356 017870</a></p>
+<p class="note">Logo recreated from Clara's Instagram profile picture; photography shown for design approval and will be replaced with Clara's own Instagram photos before launch. Menu and prices from Clara's Instagram posts, December 2026 — confirm this week's menu before ordering.</p><p class="note"><a href="menu.html">Menu</a> · <a href="custom-cakes.html">Custom cake enquiry</a> · <a href="allergens.html">Allergens</a> · <a href="privacy.html">Privacy</a> · <a href="admin.html">Owner list (demo)</a></p></footer>
+
+<button id="chatBtn" aria-label="Open assistant">Ask Clara's assistant</button>
+<div id="chat" hidden role="dialog" aria-label="Clara assistant"><div class="chat-head"><b>Clara's assistant</b><button id="chatClose" aria-label="Close">×</button></div>
+<div id="chatLog"><p class="bot">Hello! Ask me about the menu, prices, pickup or delivery.</p></div>
+<form id="chatForm"><input id="chatInput" placeholder="Ask a question…" autocomplete="off"><button>Send</button></form></div>
+<div class="mobilebar"><a href="#menu">Menu</a><a href="#order" class="mb-cta">Order</a><a href="https://www.instagram.com/clara.homebakes/">Instagram</a></div>
+<script src="app.js" defer></script></body></html>

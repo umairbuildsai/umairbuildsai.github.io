@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Clara's Homebakes logo">
+<circle cx="200" cy="200" r="196" fill="#ffffff"/>
+<circle cx="200" cy="200" r="188" fill="none" stroke="#A64F43" stroke-width="3"/>
+<g transform="translate(200 190) scale(0.86) translate(-200 -190)"><!-- chef hat -->
+<g fill="#fff" stroke="#49332D" stroke-width="5" stroke-linejoin="round">
+<path d="M145 128c-28-6-42-30-32-52 8-19 31-27 48-19 7-18 28-28 47-21 20 7 29 27 23 45 17 4 27 20 22 37-5 18-24 27-42 23H160c-6 0-11-5-15-13z"/>
+<rect x="148" y="128" width="104" height="24" rx="8"/>
+</g>
+<!-- hair -->
+<path d="M148 152c-14 42-8 86 14 112l18-14c-14-28-16-62-8-98zM252 152c14 42 8 86-14 112l-18-14c14-28 16-62 8-98z" fill="#6B3F2A"/>
+<!-- face -->
+<ellipse cx="200" cy="198" rx="52" ry="58" fill="#F6C9A0"/>
+<circle cx="180" cy="196" r="5" fill="#49332D"/><circle cx="220" cy="196" r="5" fill="#49332D"/>
+<path d="M172 182q8-6 16 0M212 182q8-6 16 0" fill="none" stroke="#49332D" stroke-width="4" stroke-linecap="round"/>
+<path d="M184 224q16 14 32 0" fill="none" stroke="#A64F43" stroke-width="5" stroke-linecap="round"/>
+<circle cx="162" cy="216" r="9" fill="#E8A08A" opacity=".7"/><circle cx="238" cy="216" r="9" fill="#E8A08A" opacity=".7"/>
+<!-- neckerchief + apron -->
+<path d="M168 258h64l-32 34z" fill="#A64F43"/>
+<path d="M150 286q50-22 100 0l14 54H136z" fill="#F7F1E8" stroke="#49332D" stroke-width="4"/>
+<path d="M168 316h64" stroke="#A99A82" stroke-width="4"/>
+</g><text x="200" y="368" text-anchor="middle" font-family="Georgia,serif" font-size="25" font-weight="600" fill="#49332D">Clara's Homebakes</text>
+</svg>

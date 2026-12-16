@@ -1,0 +1,10 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clara Homebakes — Owner order list (demo)</title><meta name="robots" content="noindex"><link rel="stylesheet" href="style.css"></head>
+<body><section class="section"><p class="eyebrow">Owner list · Demo</p><h2>Every order, <i>one clean list.</i></h2>
+<p class="sub">Orders sent from this website appear here automatically: name, phone, bakes, total, pickup or delivery slot. In the live version this list goes to Clara's own sheet.</p>
+<div id="list"></div><p><a class="btn ghost" href="index.html">Back to website</a></p></section>
+<script>
+const demo=[{name:'Demo — Alex',phone:'07••• •••123',method:'Pickup SE16',slot:'Thursday pickup 8–10am',items:['1 x Miso Chocolate Cookie (£2.50)','1 x Original Chocolate Babka (£3.00)'],total:'5.50'}];
+const real=JSON.parse(localStorage.getItem('claraOrders')||'[]');
+const all=[...real,...demo];
+document.getElementById('list').innerHTML=all.map(o=>`<div class="cart" style="margin-bottom:1rem"><div class="cart-row"><span><b>${o.name}</b> · ${o.phone}</span><b>£${o.total}</b></div><p>${o.items.join('<br>')}</p><p class="note">${o.method} — ${o.slot}${o.address?' · '+o.address:''}</p></div>`).join('');
+</script></body></html>
