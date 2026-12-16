@@ -4,85 +4,202 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>n8n Automation Workflows — Umair Builds AI</title>
-<meta name="description" content="Six important n8n automation workflows Umair builds for businesses: product image pipeline with Vision AI QA, lead generation system, social media automation, AI receptionist, enquiry agent and review follow-ups.">
+<meta name="description" content="Real n8n workflow canvases Umair builds: product image pipeline with Vision AI QA, lead generation system, social media automation, AI receptionist, enquiry agent and review follow-ups. Open a workflow, inspect every node, run the execution.">
 <link rel="canonical" href="https://umairbuildsai.github.io/n8n-workflows/">
 <meta property="og:title" content="n8n Automation Workflows — Umair Builds AI">
-<meta property="og:description" content="Product image pipeline, lead generation, social automation, AI receptionist and more — built on n8n, running 24/7.">
+<meta property="og:description" content="Open the canvas. Inspect every node. Run the execution. Six automation systems built on n8n since 2023.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://umairbuildsai.github.io/n8n-workflows/">
 <meta name="theme-color" content="#0A0A0B">
 <link rel="icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#0A0A0B;--panel:#131316;--panel2:#1a1a1f;--red:#E10600;--text:#f4f4f5;--muted:#a1a1aa;--line:#26262c;--green:#22c55e}
-body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6}
+:root{--bg:#0A0A0B;--panel:#131316;--panel2:#1a1a1f;--red:#E10600;--orange:#ff6d3a;--text:#f4f4f5;--muted:#a1a1aa;--line:#26262c;--green:#22c55e;--canvas:#17171b;--node:#232329;--node-line:#3a3a44}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
 a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;background:rgba(10,10,11,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+.wrap{max-width:1340px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:rgba(10,10,11,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:50}
 .nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
 .logo{font-family:Anton,sans-serif;letter-spacing:.04em;font-size:20px;text-decoration:none}
 .logo em{color:var(--red);font-style:normal}
 .nav a.back{color:var(--muted);text-decoration:none;font-size:14px;font-weight:600}
 .nav a.back:hover{color:#fff}
-.hero{padding:64px 0 36px}
+.hero{padding:56px 0 8px}
 .kicker{color:var(--red);font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:12px}
 h1{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(38px,6vw,68px);line-height:1.05;margin:14px 0}
 h1 em{color:var(--red);font-style:normal}
-.lede{color:var(--muted);max-width:720px;font-size:17px}
-.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 22px}
-.tabs button{background:var(--panel);color:var(--muted);border:1px solid var(--line);padding:10px 16px;border-radius:999px;font:600 14px Inter,sans-serif;cursor:pointer}
+.lede{color:var(--muted);max-width:780px;font-size:17px}
+.lede b{color:#e4e4e7}
+.how{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px}
+.how span{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 13px;font-size:13px;color:#d4d4d8}
+.how b{color:var(--orange)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 16px}
+.tabs button{background:var(--panel);color:var(--muted);border:1px solid var(--line);padding:10px 16px;border-radius:999px;font:600 14px Inter,sans-serif;cursor:pointer;transition:.2s}
 .tabs button:hover{color:#fff;border-color:#3a3a42}
 .tabs button[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px;margin-bottom:26px}
-.panel h2{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(26px,4vw,38px);line-height:1.15}
-.tag{display:inline-block;color:var(--red);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
-.desc{color:var(--muted);max-width:820px;margin:10px 0 6px}
-.benefits{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
-.benefits span{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:6px 12px;font-size:13px;color:#d4d4d8}
-.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin:26px 0 8px}
-.node{flex:1 1 128px;min-width:128px;background:#0f0f12;border:1px solid var(--line);border-radius:14px;padding:14px 12px;position:relative;transition:border-color .3s,box-shadow .3s,transform .3s}
-.node .ic{font-size:20px;display:block;margin-bottom:6px}
-.node b{display:block;font-size:13.5px;line-height:1.35}
-.node small{color:var(--muted);font-size:12px;line-height:1.4;display:block;margin-top:3px}
-.node.active{border-color:var(--red);box-shadow:0 0 0 1px var(--red),0 10px 30px rgba(225,6,0,.18);transform:translateY(-3px)}
-.node.done{border-color:rgba(34,197,94,.55)}
-.arrow{align-self:center;color:var(--red);font-weight:700;padding:0 5px;flex:0 0 auto}
-.runbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
-.run{background:var(--red);color:#fff;border:0;border-radius:999px;padding:12px 24px;font:700 15px Inter,sans-serif;cursor:pointer}
-.run:disabled{opacity:.55;cursor:wait}
-.log{flex:1 1 320px;background:#0f0f12;border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:13.5px;color:#d4d4d8;min-height:48px}
-.log b{color:var(--green)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:10px 0 50px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;text-align:left;cursor:pointer;color:var(--text);font-family:Inter,sans-serif}
-.card:hover{border-color:#3a3a42}
+/* ---------- editor shell ---------- */
+.editor{border:1px solid #33333d;border-radius:18px;overflow:hidden;background:var(--canvas);box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.editor-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:#1e1e24;border-bottom:1px solid #33333d;padding:10px 14px}
+.wf-title{display:flex;align-items:center;gap:10px;min-width:0}
+.wf-title .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);flex:0 0 auto}
+.wf-title b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wf-title small{color:var(--muted);font-size:12px;white-space:nowrap}
+.bar-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill{font:600 12px Inter,sans-serif;color:#d4d4d8;background:#2a2a32;border:1px solid #3a3a44;border-radius:999px;padding:6px 12px}
+.pill.on{color:#86efac;border-color:rgba(34,197,94,.5)}
+.execute{background:linear-gradient(180deg,#ff7a45,#f0512e);color:#fff;border:0;border-radius:8px;padding:9px 18px;font:700 14px Inter,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(240,81,46,.35)}
+.execute:hover{filter:brightness(1.07)}
+.execute:disabled{opacity:.6;cursor:wait}
+.editor-main{display:grid;grid-template-columns:minmax(0,1fr) 348px}
+.canvas-wrap{position:relative;height:660px;overflow:hidden;background:radial-gradient(circle,#2e2e37 1.1px,transparent 1.2px) 0 0/22px 22px,var(--canvas);cursor:grab;touch-action:none}
+.canvas-wrap.panning{cursor:grabbing}
+.world{position:absolute;left:0;top:0;width:1640px;height:900px;transform-origin:0 0}
+.world svg.edges{position:absolute;inset:0;width:1640px;height:900px;overflow:visible}
+.edge{fill:none;stroke:#6b6b78;stroke-width:2}
+.edge.hot{stroke:var(--orange);stroke-width:2.6}
+.edge.done-edge{stroke:rgba(34,197,94,.75)}
+.edge.dim{stroke:#3a3a44;stroke-dasharray:5 6}
+.edge-label{font:600 11px Inter,sans-serif;fill:#d4d4d8}
+.edge-label-bg{fill:#26262e;stroke:#3a3a44}
+.packet{fill:#ffb08a;stroke:#ff6d3a;stroke-width:2;filter:drop-shadow(0 0 6px rgba(255,109,58,.9))}
+.sticky{position:absolute;border-radius:10px;pointer-events:none}
+.sticky .s-head{font:700 13px Inter,sans-serif;color:#fff;padding:8px 14px;border-radius:10px 10px 0 0}
+.sticky .s-body{padding:8px 14px;font-size:12px;color:rgba(255,255,255,.75);line-height:1.5}
+.node{position:absolute;width:184px;background:var(--node);border:1.5px solid var(--node-line);border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:center;cursor:pointer;user-select:none;box-shadow:0 8px 24px rgba(0,0,0,.45);transition:border-color .25s,box-shadow .25s}
+.node:hover{border-color:#555562}
+.node.selected{border-color:var(--orange);box-shadow:0 0 0 1.5px var(--orange),0 12px 32px rgba(255,109,58,.22)}
+.node.running{border-color:var(--orange);box-shadow:0 0 0 1.5px var(--orange),0 0 26px rgba(255,109,58,.45)}
+.node.done{border-color:rgba(34,197,94,.65)}
+.node .ic{width:42px;height:42px;flex:0 0 auto;border-radius:10px;background:#2c2c34;display:grid;place-items:center}
+.node .ic svg{width:24px;height:24px}
+.node .nt{min-width:0}
+.node b{display:block;font-size:13px;line-height:1.3;font-weight:700}
+.node small{display:block;color:var(--muted);font-size:11px;line-height:1.35;margin-top:2px}
+.port{position:absolute;width:11px;height:11px;border-radius:50%;background:#17171b;border:2px solid #8b8b98;z-index:2}
+.port.in{left:-7px;top:50%;transform:translateY(-50%)}
+.port.out{right:-7px}
+.port.hot{border-color:var(--orange);background:var(--orange)}
+.node .status{position:absolute;top:-10px;right:-8px;width:22px;height:22px;border-radius:50%;display:none;place-items:center;font-size:12px;font-weight:800;color:#fff;z-index:3}
+.node.done .status{display:grid;background:var(--green)}
+.node.running .status{display:grid;background:transparent}
+.node.running .status::after{content:"";width:16px;height:16px;border-radius:50%;border:2.5px solid rgba(255,109,58,.3);border-top-color:var(--orange);animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.node .items{position:absolute;bottom:-11px;right:8px;background:#14532d;color:#bbf7d0;border:1px solid rgba(34,197,94,.55);font:700 10.5px "JetBrains Mono",monospace;border-radius:999px;padding:1px 8px;display:none;z-index:3}
+.node.done .items{display:block}
+.zoomctl{position:absolute;left:14px;bottom:14px;display:flex;gap:6px;align-items:center;background:rgba(30,30,36,.92);border:1px solid #3a3a44;border-radius:10px;padding:5px;z-index:5}
+.zoomctl button{width:32px;height:32px;border-radius:7px;border:0;background:#2c2c34;color:#e4e4e7;font:700 16px Inter,sans-serif;cursor:pointer}
+.zoomctl button:hover{background:#3a3a44}
+.zoomctl .zlabel{font:600 12px "JetBrains Mono",monospace;color:var(--muted);min-width:46px;text-align:center}
+.canvas-hint{position:absolute;right:14px;bottom:14px;background:rgba(30,30,36,.88);border:1px solid #33333d;color:var(--muted);font-size:11.5px;border-radius:8px;padding:6px 10px;z-index:5}
+/* inspector */
+.inspector{background:#1b1b21;border-left:1px solid #33333d;padding:18px;overflow-y:auto;max-height:660px}
+.inspector .tag{color:var(--orange);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.inspector h2{font-size:20px;line-height:1.3;margin:6px 0 8px}
+.inspector p{color:var(--muted);font-size:13.5px}
+.benefits{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+.benefits span{border:1px solid #33333d;background:#232329;border-radius:999px;padding:5px 11px;font-size:12px;color:#d4d4d8}
+.insp-sec{margin-top:18px}
+.insp-sec h3{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.param{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid #26262e;font-size:13px}
+.param span{color:var(--muted)}
+.param b{font-weight:600;text-align:right}
+pre.json{background:#121216;border:1px solid #2c2c34;border-radius:10px;padding:12px;font:12px/1.65 "JetBrains Mono",monospace;color:#c9e7c9;overflow-x:auto;white-space:pre}
+pre.json .k{color:#93c5fd}
+.io-grid{display:grid;gap:12px}
+.exec-log{border-top:1px solid #33333d;background:#141419;padding:12px 16px;font:12.5px/1.9 "JetBrains Mono",monospace;color:#b9b9c4;max-height:168px;overflow-y:auto}
+.exec-log .t{color:#6b6b78}
+.exec-log .ok{color:#4ade80;font-weight:600}
+.exec-log .run-line{color:#ffb08a}
+/* below */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:14px 0 50px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;text-align:left;cursor:pointer;color:var(--text);font-family:Inter,sans-serif;transition:.2s}
+.card:hover{border-color:rgba(255,109,58,.55);transform:translateY(-2px)}
+.card .tag{color:var(--orange);font-weight:700;font-size:11px;letter-spacing:.13em;text-transform:uppercase}
 .card h3{font-size:18px;margin:6px 0}
 .card p{color:var(--muted);font-size:14px}
+.card .meta{margin-top:12px;font:600 12px "JetBrains Mono",monospace;color:#8b8b98}
+.sec-title{font-family:Anton,sans-serif;font-weight:400;font-size:30px;margin:44px 0 4px}
+.sec-sub{color:var(--muted);margin-bottom:18px}
 .cta{background:linear-gradient(135deg,#1a0505,#131316);border:1px solid rgba(225,6,0,.4);border-radius:20px;padding:34px;margin-bottom:60px;text-align:center}
 .cta h2{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(26px,4vw,40px)}
 .cta p{color:var(--muted);margin:10px auto 20px;max-width:620px}
 .btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:13px 28px;border-radius:999px}
 footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px}
-@media(max-width:640px){.panel{padding:20px}.node{flex-basis:calc(50% - 14px)}.arrow{display:none}.flow{gap:10px}}
-@media(prefers-reduced-motion:reduce){.node{transition:none}}
+@media(max-width:980px){.editor-main{grid-template-columns:1fr}.inspector{border-left:0;border-top:1px solid #33333d;max-height:none}.canvas-wrap{height:540px}}
+@media(max-width:640px){.canvas-wrap{height:480px}.canvas-hint{display:none}.wf-title small{display:none}.hero{padding-top:40px}}
+@media(prefers-reduced-motion:reduce){.node{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" fill="currentColor"/></symbol>
+<symbol id="i-sheet" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 9h16M4 15h16M12 9v12" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4-2v-4L3 5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-loop" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-drive" viewBox="0 0 24 24"><path d="M8.5 3h7L22 14l-3.5 6h-13L2 14 8.5 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 3 15 14M2 14h20" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-ai" viewBox="0 0 24 24"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z" fill="currentColor"/><circle cx="19" cy="18" r="2" fill="currentColor"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></symbol>
+<symbol id="i-switch" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5" fill="currentColor"/><circle cx="19" cy="5" r="2.5" fill="currentColor"/><circle cx="19" cy="12" r="2.5" fill="currentColor"/><circle cx="19" cy="19" r="2.5" fill="currentColor"/><path d="M7.5 12h4M11.5 12c3 0 3-7 5-7M11.5 12h5M11.5 12c3 0 3 7 5 7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8.5 12.5 2.5 2.5 5-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-4.4-7.6L21 3l-1.2 4.2c.8 1.4 1.2 3 1.2 4.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 10.5h7M8.5 14h4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 16v-5a6 6 0 1 0-12 0v5l-2 3h16l-2-3zM10 21a2.2 2.2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.3-.8L12 3z" fill="currentColor"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="2" fill="currentColor"/><path d="m4 19 5-5 3 3 4-4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-form" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 8h6M9 12h6M9 16h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5a3.5 3.5 0 0 1 0 6.5M17.5 14.5a6.5 6.5 0 0 1 4 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5zM3 13l9 5 9-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+</defs></svg>
 <header><div class="wrap nav"><a class="logo" href="/">UMAIR BUILDS <em>AI</em></a><a class="back" href="/#projects">← All live projects</a></div></header>
 <main class="wrap">
   <section class="hero">
     <span class="kicker">n8n Automation · Built since 2023</span>
-    <h1>Workflows that run<br>your business <em>while you sleep.</em></h1>
-    <p class="lede">Six important automation systems I build on n8n. Pick one and press <b>Run demo</b> — watch every step execute, exactly how the real workflow moves data from trigger to result.</p>
+    <h1>Open the canvas.<br>Run the <em>execution.</em></h1>
+    <p class="lede">These are not screenshots and not a slideshow. Each system below is a <b>real workflow canvas</b> — drag it, zoom it, click any node to see its parameters and the exact data moving through it, then press <b>Execute workflow</b> and watch items flow node to node, branch by branch.</p>
+    <div class="how"><span><b>Drag</b> canvas to pan</span><span><b>Click a node</b> to inspect its data</span><span><b>Drag a node</b> to rearrange</span><span><b>Execute</b> to run it live</span></div>
   </section>
 
   <div class="tabs" id="tabs" role="group" aria-label="Choose a workflow"></div>
 
-  <section class="panel" id="panel" aria-live="polite"></section>
+  <section class="editor" id="editor" aria-label="Workflow editor">
+    <div class="editor-bar">
+      <div class="wf-title"><span class="dot"></span><b id="wfName">Workflow</b><small id="wfMeta"></small></div>
+      <div class="bar-actions">
+        <span class="pill on" id="activePill">● Active</span>
+        <span class="pill" id="execPill">No execution yet</span>
+        <button type="button" class="execute" id="execBtn">▶ Execute workflow</button>
+      </div>
+    </div>
+    <div class="editor-main">
+      <div class="canvas-wrap" id="canvasWrap">
+        <div class="world" id="world"></div>
+        <div class="zoomctl">
+          <button type="button" id="zoomOut" aria-label="Zoom out">−</button>
+          <span class="zlabel" id="zlabel">100%</span>
+          <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
+          <button type="button" id="zoomFit" aria-label="Fit view" title="Fit view">⛶</button>
+        </div>
+        <div class="canvas-hint">Drag to pan · Ctrl + scroll to zoom · Click a node for its data</div>
+      </div>
+      <aside class="inspector" id="inspector" aria-live="polite"></aside>
+    </div>
+    <div class="exec-log" id="execLog"><span class="t">[ready]</span> Pick a workflow and press Execute workflow. The execution log will appear here, node by node.</div>
+  </section>
 
-  <h2 style="font-family:Anton,sans-serif;font-weight:400;font-size:30px;margin:8px 0 4px">All six workflows</h2>
-  <p style="color:var(--muted);margin-bottom:18px">Tap any card to load it above and run the demo.</p>
+  <h2 class="sec-title">All six workflows</h2>
+  <p class="sec-sub">Tap any card to load it on the canvas above.</p>
   <div class="grid" id="grid"></div>
 
   <section class="cta">
@@ -91,76 +208,357 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
     <a class="btn" href="/#contact">Start your automation ↗</a>
   </section>
 </main>
-<footer><div class="wrap">Umair Builds AI — AI Engineer &amp; Agent Builder. Automation systems built on n8n since 2023.</div></footer>
-
+<footer><div class="wrap">Umair Builds AI — AI Engineer &amp; Agent Builder. Automation systems built on n8n since 2023. Canvas demos use sample data; your build runs on your real tools.</div></footer>
 <script>
+const N=(id,x,y,icon,color,title,sub,type,items,params,input,output)=>({id,x,y,icon,color,title,sub,type,items,params,input,output});
 const WORKFLOWS=[
-{id:"product-images",tag:"Marketing automation · Real build",title:"Product Image Pipeline + Vision AI QA",
- desc:"One product sheet in, a full set of marketing assets out. The workflow reads pending products, generates seven asset types per SKU, then a Vision AI checks every generated image against the original and routes it to Approved, Manual Review or Rejected — with the full log written back to the sheet. Built for e-commerce and ads teams who shoot product photos again and again.",
- benefits:["5 SKUs → 35 assets in one run","Vision AI quality check on every image","Approved / review / rejected routing","Full log in Google Sheets"],
- nodes:[["📋","Read product sheet","Pending SKUs from Google Sheets"],["🔁","Loop products","One product at a time"],["🎨","Generate 7 assets","AI image generation per SKU"],["👁️","Vision AI QA","Generated vs original compared"],["🚦","Route by verdict","Approved · review · rejected"],["📊","Write QA log","Status back into the sheet"]],
- log:["Reading 5 pending SKUs from the sheet…","Generating 7 assets per product — 35 images…","Vision AI checking every image against the original…","Routing: approved, manual review, rejected…","<b>Done — 35 assets generated, QA log written to the sheet.</b>"]},
-{id:"lead-generation",tag:"Lead generation system",title:"Lead Capture → Instant Reply → Booked",
- desc:"The system behind fast-growing service businesses. A lead arrives from an ad, website form or DM — the workflow replies in seconds, asks the qualifying questions, books the appointment into the calendar, saves everything to CRM and sheet, sends reminders, and reports to the owner. No lead waits, no lead is forgotten.",
- benefits:["Reply in under 5 seconds, 24/7","Qualifying questions asked automatically","Booking straight into the calendar","Owner report for every lead"],
- nodes:[["🎯","Lead arrives","Ad, form or DM"],["⚡","Instant AI reply","Seconds, not hours"],["❓","Qualify","Budget, need, timeline"],["📅","Book appointment","Calendar slot confirmed"],["🗂️","CRM + sheet","Every detail saved"],["🔔","Reminders + report","Client reminded, owner informed"]],
- log:["New lead received from the ad…","AI replied in 4 seconds and asked the qualifying questions…","Lead qualified — appointment booked into the calendar…","Saved to CRM and sheet, reminders scheduled…","<b>Done — lead booked and owner notified. Zero manual work.</b>"]},
-{id:"social-automation",tag:"Social media automation",title:"One Post → Eight Posts → Every Platform",
- desc:"Write one post, get eight. The workflow rewrites your content in different styles for each platform, creates the matching visuals, and publishes everything automatically — Instagram, Facebook, LinkedIn, X, TikTok and more — on schedule, while you do the actual work.",
+{id:"product-images",name:"Master Pipeline — Product Images + Vision AI QA",tag:"Marketing automation · Real build from my backup",
+ title:"Product Image Pipeline + Vision AI QA",
+ desc:"One product sheet in, a full set of marketing assets out. This is my real backup workflow: it reads pending products, builds seven asset tasks per SKU, generates the images, then a Vision AI checks every generated image against the original and routes it to Approved, Manual Review or Rejected — with the full QA log written back to the sheet.",
+ benefits:["5 SKUs → 35 assets in one run","Vision AI QA on every image","Approved / review / rejected routing","Full log in Google Sheets"],
+ stickies:[[36,28,1568,150,"#4c1d95","Master Pipeline: 5 SKUs → 35 Assets + Vision AI QA","Seedream 3.5 (image generation) · Data Sheet 2.1 Turbo (automated QA routing) · Google Sheets live log"],
+           [36,348,330,42,"#713f12","QA routing — nothing ships unchecked",""]],
+ nodes:[
+  N("trigger",70,300,"bolt","#ff6d3a","Manual Trigger","Execute workflow","Manual Trigger",1,{Event:"Manual execution"},null,{startedAt:"2026-12-16T18:00:00+05:00"}),
+  N("sheet",300,300,"sheet","#34a853","Get Product Rows","Google Sheets · read","Google Sheets",5,{Document:"Product Assets",Sheet:"SKUs",Operation:"Get rows"},{startedAt:"…"},[{sku:"SKU-001",status:"pending"},{sku:"SKU-002",status:"pending"},"… 5 rows"]),
+  N("filter",530,300,"filter","#facc15","Filter Pending Products","IF status = pending","Filter",5,{Condition:"status equals pending"},{rows:5},{pending:5,skipped:0}),
+  N("append",530,110,"sheet","#34a853","Append Row in Sheet","Run log started","Google Sheets",1,{Sheet:"Run Log",Operation:"Append row"},{pending:5},{runId:"run_8f31",logged:true}),
+  N("build",760,190,"code","#60a5fa","Build 7 Asset Tasks","Code · 5 SKUs × 7","Code",35,{Language:"JavaScript",Mode:"Run once for all items"},{skus:5},{tasks:35,types:["hero","lifestyle","detail","scale","packaging","social","ad"]}),
+  N("loop",990,300,"loop","#a78bfa","Loop Over Items","Split in batches of 1","Loop Over Items",35,{BatchSize:1},{tasks:35},{currentTask:"SKU-001 / hero"}),
+  N("gen",1220,190,"ai","#f472b6","Seedream 3.5 Generate","HTTP · image generation","HTTP Request",35,{Method:"POST",Model:"Seedream 3.5",Size:"2048 × 2048"},{sku:"SKU-001",asset:"hero"},{imageUrl:"https://…/sku-001-hero.png"}),
+  N("download",1220,410,"image","#38bdf8","Download Generated PNG","HTTP · binary file","HTTP Request",35,{ResponseFormat:"File"},{imageUrl:"https://…/sku-001-hero.png"},{file:"sku-001-hero.png",sizeKb:1840}),
+  N("prepare",990,520,"code","#60a5fa","Prepare Vision Payload","Original + generated pair","Code",35,{PairBy:"sku + asset type"},{generated:35},{pairs:35}),
+  N("vision",760,520,"eye","#2dd4bf","Vision AI QA Check","Generated vs original","AI Agent · Vision",35,{Checks:"logo, colour, shape, text, realism"},{pairs:35},{verdicts:{approved:28,review:5,rejected:2}}),
+  N("parse",530,520,"code","#60a5fa","Parse QA Verdict","Score + reason","Code",35,{Output:"score, verdict, reason"},{verdicts:"…"},{score:0.94,verdict:"approved"}),
+  N("switch",300,520,"switch","#fb923c","Route by QA Status","Switch · 3 outputs","Switch",35,{Rules:"approved / review / rejected"},{items:35},{approved:28,manualReview:5,rejected:2}),
+  N("approved",70,400,"drive","#facc15","Copy to Approved","Google Drive folder","Google Drive",28,{Folder:"Assets / Approved"},{items:28},{copied:28}),
+  N("review",70,540,"users","#facc15","Copy to Manual Review","Human checks these","Google Drive",5,{Folder:"Assets / Manual Review"},{items:5},{copied:5}),
+  N("rejected",70,680,"drive","#f87171","Copy to Rejected","Never reaches ads","Google Drive",2,{Folder:"Assets / Rejected"},{items:2},{copied:2}),
+  N("log",400,760,"sheet","#34a853","Write QA Status","Google Sheets · update","Google Sheets",35,{Sheet:"QA Log",Operation:"Update rows"},{routed:35},{written:35,status:"complete"})
+ ],
+ edges:[["trigger","sheet"],["sheet","filter"],["filter","append"],["filter","build"],["build","loop"],["loop","gen"],["gen","download"],["download","prepare"],["prepare","vision"],["vision","parse"],["parse","switch"],["switch","approved","approved",0],["switch","review","manual review",1],["switch","rejected","rejected",2],["approved","log"],["review","log"],["rejected","log"]],
+ order:["trigger","sheet","filter","append","build","loop","gen","download","prepare","vision","parse","switch","approved","review","rejected","log"],
+ dimEdges:[]},
+{id:"lead-generation",name:"Lead Generation System — Capture to Booked",tag:"Lead generation system",
+ title:"Lead Capture → Instant Reply → Booked",
+ desc:"The system behind fast-growing service businesses. A lead arrives from an ad, website form or DM — the workflow replies in seconds, asks the qualifying questions, books the appointment into the calendar, saves everything to CRM and sheet, sends reminders, and reports to the owner. Unqualified leads are not dropped; they go into a nurture sequence.",
+ benefits:["Reply in under 5 seconds, 24/7","Qualifying questions automatically","Booking straight into the calendar","Owner report for every lead"],
+ stickies:[[36,28,1568,140,"#7f1d1d","Speed to lead wins the job","Most businesses reply in hours. This system replies in seconds, while the customer is still looking at your ad."]],
+ nodes:[
+  N("webhook",70,320,"bolt","#ff6d3a","Lead Webhook","Ad / form / DM arrives","Webhook",1,{Path:"/lead-capture",Method:"POST"},null,{name:"Sarah",service:"Boiler repair",source:"Meta ad"}),
+  N("reply",300,320,"chat","#25d366","Instant AI Reply","WhatsApp · under 5 sec","WhatsApp + AI Agent",1,{Channel:"WhatsApp",Tone:"Friendly, short"},{lead:"Sarah"},{message:"Hi Sarah, thanks for reaching out…",sentInSec:4}),
+  N("qualify",530,320,"ai","#f472b6","Qualify the Lead","Budget · need · timeline","AI Agent",1,{Questions:"service, postcode, urgency, budget"},{conversation:"…"},{qualified:true,urgency:"today",budget:"£300–500"}),
+  N("ifq",760,320,"switch","#fb923c","Qualified?","IF node · 2 outputs","IF",1,{Condition:"qualified is true"},{qualified:true},{branch:"true"}),
+  N("book",990,180,"cal","#60a5fa","Book Appointment","Google Calendar","Google Calendar",1,{Calendar:"Jobs",Duration:"60 min"},{slot:"Tomorrow 10:00"},{eventId:"evt_91",confirmed:true}),
+  N("crm",1220,180,"db","#a78bfa","Save to CRM + Sheet","GoHighLevel · Sheets","GoHighLevel",1,{Pipeline:"New Leads",Stage:"Booked"},{lead:"Sarah"},{contactId:"c_4821",sheetRow:214}),
+  N("remind",1410,180,"bell","#facc15","Reminders Scheduled","Day before + 1 hour","Schedule + WhatsApp",1,{Reminders:"24h and 1h before"},{eventId:"evt_91"},{reminders:2}),
+  N("nurture",990,480,"mail","#38bdf8","Nurture Sequence","Not ready yet? Follow up","Email + WhatsApp",1,{Sequence:"3 messages over 7 days"},{qualified:false},{sequenceStarted:true}),
+  N("sheet2",1220,480,"sheet","#34a853","Log to Sheet","Every lead recorded","Google Sheets",1,{Sheet:"All Leads"},{lead:"…"},{row:215}),
+  N("report",1220,680,"chart","#2dd4bf","Owner Report","Instant summary","Telegram / Email",1,{SendTo:"Owner"},{result:"booked"},{report:"Sarah booked tomorrow 10:00, boiler repair"})
+ ],
+ edges:[["webhook","reply"],["reply","qualify"],["qualify","ifq"],["ifq","book","true",0],["ifq","nurture","false",1],["book","crm"],["crm","remind"],["nurture","sheet2"],["remind","report"],["sheet2","report"]],
+ order:["webhook","reply","qualify","ifq","book","crm","remind","report"],
+ dimEdges:["ifq>nurture","nurture>sheet2","sheet2>report"]},
+{id:"social-automation",name:"Social Media Automation — 1 Post to 8",tag:"Social media automation",
+ title:"One Post → Eight Posts → Every Platform",
+ desc:"Write one post, get eight. The workflow rewrites your content in a different style for each platform, creates matching visuals in parallel, schedules everything at the right time, and publishes automatically — Instagram, Facebook, LinkedIn, TikTok and more — while you do the actual work.",
  benefits:["1 post becomes 8 platform versions","Captions rewritten per platform","Auto-posting on schedule","Weeks of content from one idea"],
- nodes:[["✍️","One post in","Your idea or draft"],["🧠","AI rewrites ×8","Style per platform"],["🖼️","Visuals created","Matching image per post"],["🗓️","Schedule set","Best time per platform"],["🚀","Auto-publish","All platforms, hands-free"],["📈","Report","What posted, what performed"]],
- log:["One draft received…","AI created 8 platform versions with matching visuals…","Scheduled across Instagram, Facebook, LinkedIn and more…","Publishing automatically at the set times…","<b>Done — a week of content from a single post.</b>"]},
-{id:"ai-receptionist",tag:"AI receptionist workflow",title:"Missed Call → Text Back → Booking",
- desc:"Every missed call is a customer calling your competitor next. This workflow catches the missed call, texts the caller back within seconds, answers their questions with AI, books the appointment, and logs the whole conversation — so the front desk never loses a job again.",
- benefits:["Missed calls answered by text in seconds","AI answers price and service questions","Appointment booked automatically","Full conversation logged"],
- nodes:[["📞","Call missed","Nobody could pick up"],["💬","Instant text back","“Sorry we missed you…”"],["🤖","AI conversation","Questions answered"],["📅","Booking made","Slot locked in calendar"],["🗂️","Logged","CRM + sheet updated"],["🔔","Team notified","Owner sees it instantly"]],
- log:["Missed call detected…","Text-back sent within seconds…","AI answered the questions and offered slots…","Appointment booked and logged…","<b>Done — a missed call turned into a booked job.</b>"]},
-{id:"enquiry-agent",tag:"Enquiry agent workflow",title:"Website + WhatsApp Enquiries, One Brain",
- desc:"Customers ask the same questions on your website and WhatsApp at 2pm and 2am. One AI agent answers both, from your real prices and services, captures name, number and need, books where it can, and hands hot enquiries to you with a summary — never inventing a price.",
+ stickies:[[36,28,1568,140,"#312e81","One idea in. A week of content out.","Different platforms need different words. The AI rewrites for each one instead of copy-pasting the same caption everywhere."]],
+ nodes:[
+  N("trigger",70,320,"form","#ff6d3a","New Post Trigger","Sheet row / form submit","Google Sheets Trigger",1,{Watch:"New row in Content sheet"},null,{idea:"Missed calls lose jobs",niche:"plumbing"}),
+  N("rewrite",300,320,"ai","#f472b6","AI Rewrites × 8","Style per platform","AI Agent",8,{Platforms:"IG, FB, LinkedIn, TikTok, X…"},{idea:"…"},{versions:8}),
+  N("visuals",530,180,"image","#38bdf8","Create Visuals","Matching image per post","HTTP · Image AI",8,{Format:"4:5 and 9:16"},{versions:8},{images:8}),
+  N("captions",530,480,"code","#60a5fa","Captions + Hashtags","Per platform rules","Code",8,{Rules:"length, hooks, hashtags"},{versions:8},{captions:8}),
+  N("schedule",760,320,"clock","#facc15","Schedule Queue","Best time per platform","Schedule",8,{Window:"Next 7 days"},{posts:8},{queued:8}),
+  N("split",990,320,"switch","#fb923c","Split by Platform","Route each version","Switch",8,{Routes:"4 platforms shown"},{queued:8},{instagram:2,facebook:2,linkedin:2,tiktok:2}),
+  N("ig",1220,110,"send","#f472b6","Publish Instagram","Auto-post","HTTP Request",2,{Account:"@yourbusiness"},{posts:2},{published:2}),
+  N("fb",1220,260,"send","#60a5fa","Publish Facebook","Page post","HTTP Request",2,{Page:"Your Business Page"},{posts:2},{published:2}),
+  N("li",1220,410,"send","#38bdf8","Publish LinkedIn","Professional angle","HTTP Request",2,{Account:"Company page"},{posts:2},{published:2}),
+  N("tt",1220,560,"send","#e4e4e7","Publish TikTok","Short-form version","HTTP Request",2,{Account:"@yourbusiness"},{posts:2},{published:2}),
+  N("report",1410,320,"chart","#2dd4bf","Content Report","What posted, where","Google Sheets",1,{Sheet:"Content Log"},{published:8},{logged:8})
+ ],
+ edges:[["trigger","rewrite"],["rewrite","visuals"],["rewrite","captions"],["visuals","schedule"],["captions","schedule"],["schedule","split"],["split","ig","instagram",0],["split","fb","facebook",1],["split","li","linkedin",2],["split","tt","tiktok",3],["ig","report"],["fb","report"],["li","report"],["tt","report"]],
+ order:["trigger","rewrite","visuals","captions","schedule","split","ig","fb","li","tt","report"],
+ dimEdges:[]},
+{id:"ai-receptionist",name:"AI Receptionist — Missed Call to Booking",tag:"AI receptionist workflow",
+ title:"Missed Call → Text Back → Booking",
+ desc:"Every missed call is a customer calling your competitor next. This workflow catches the missed call, looks the caller up, texts back within seconds, answers questions with AI, books the appointment, and logs the whole conversation. Callers who only wanted information still get a full answer — and you still get the lead.",
+ benefits:["Missed calls texted back in seconds","AI answers price and service questions","Appointment booked automatically","Full conversation logged"],
+ stickies:[[36,28,1568,140,"#064e3b","The front desk that never misses","Nights, weekends, lunch breaks, busy lines — every caller gets an answer and a chance to book."]],
+ nodes:[
+  N("missed",70,320,"phone","#ff6d3a","Missed Call Webhook","Phone system event","Webhook",1,{Event:"call.missed"},null,{caller:"+44 7700 900123",time:"21:42"}),
+  N("lookup",300,180,"users","#a78bfa","Look Up Caller","CRM · new or returning?","GoHighLevel",1,{SearchBy:"phone number"},{caller:"+44 7700 900123"},{known:false,type:"new lead"}),
+  N("textback",300,480,"chat","#25d366","Instant Text Back","SMS / WhatsApp","WhatsApp",1,{Delay:"Under 10 seconds"},{caller:"…"},{message:"Sorry we missed your call — how can we help?",sent:true}),
+  N("chat",530,320,"ai","#f472b6","AI Conversation","Answers + asks","AI Agent",1,{Knowledge:"services, prices, areas"},{reply:"Boiler service price?"},{answer:"£85, includes safety check",wantsBooking:true}),
+  N("ifb",760,320,"switch","#fb923c","Wants to Book?","IF node · 2 outputs","IF",1,{Condition:"wantsBooking is true"},{wantsBooking:true},{branch:"true"}),
+  N("calendar",990,180,"cal","#60a5fa","Book in Calendar","Real availability only","Google Calendar",1,{CheckConflicts:true},{slot:"Friday 09:00"},{booked:true,eventId:"evt_77"}),
+  N("confirm",1220,180,"check","#22c55e","Send Confirmation","Details + reminder set","WhatsApp",1,{Include:"date, time, address"},{eventId:"evt_77"},{confirmed:true}),
+  N("faq",990,480,"chat","#38bdf8","Answer + Save Lead","Info given, lead kept","AI Agent + CRM",1,{SaveLead:true},{question:"…"},{answered:true,leadSaved:true}),
+  N("crm",1220,480,"db","#a78bfa","Log Conversation","CRM + sheet","GoHighLevel",1,{Pipeline:"Enquiries"},{conversation:"…"},{logged:true}),
+  N("notify",1410,320,"bell","#facc15","Notify Team","Owner sees it instantly","Telegram / Email",1,{SendTo:"Owner + team"},{result:"booked"},{notified:true})
+ ],
+ edges:[["missed","lookup"],["missed","textback"],["lookup","chat"],["textback","chat"],["chat","ifb"],["ifb","calendar","yes",0],["ifb","faq","just asking",1],["calendar","confirm"],["faq","crm"],["confirm","notify"],["crm","notify"]],
+ order:["missed","lookup","textback","chat","ifb","calendar","confirm","notify"],
+ dimEdges:["ifb>faq","faq>crm","crm>notify"]},
+{id:"enquiry-agent",name:"Enquiry Agent — Website + WhatsApp, One Brain",tag:"Enquiry agent workflow",
+ title:"Website + WhatsApp Enquiries, One Brain",
+ desc:"Customers ask the same questions on your website and WhatsApp at 2pm and 2am. Both channels feed one AI agent that answers from your real price list — it checks the sheet before quoting, never invents a price — captures the details, books where it can, and escalates hot enquiries to you with a summary.",
  benefits:["Website and WhatsApp, one agent","Answers from your real price list","Hot enquiries flagged to you","Every enquiry in one sheet"],
- nodes:[["🌐","Enquiry arrives","Website or WhatsApp"],["🧠","AI agent answers","Real prices, real services"],["📝","Details captured","Name, number, need"],["📅","Book or escalate","Slot booked / owner alerted"],["🗂️","One sheet","All enquiries organised"],["🌙","24/7 cover","Nights and weekends included"]],
- log:["Enquiry received on WhatsApp at 11:42pm…","Agent answered from the real price list…","Details captured and appointment offered…","Summary sent to the owner…","<b>Done — answered, captured and organised while you slept.</b>"]},
-{id:"review-followup",tag:"Reviews + follow-up automation",title:"Job Done → Review → Repeat Customer",
- desc:"The cheapest marketing there is. When a job finishes, the workflow thanks the customer, asks for a Google review at the right moment, follows up politely if they forget, reminds them when the next service is due, and sends you a daily summary. More reviews, more repeat work, no chasing.",
+ stickies:[[36,28,1568,140,"#500724","One brain, every channel","Update your prices in one sheet and the agent is correct everywhere — website, WhatsApp, day and night."]],
+ nodes:[
+  N("web",70,180,"globe","#38bdf8","Website Chat Trigger","Chat widget message","Webhook",1,{Channel:"Website"},null,{message:"How much is a balayage?",channel:"website"}),
+  N("wa",70,480,"chat","#25d366","WhatsApp Trigger","Incoming message","WhatsApp Trigger",1,{Channel:"WhatsApp"},null,{message:"Do you have Saturday slots?",channel:"whatsapp"}),
+  N("merge",300,320,"layers","#a78bfa","Normalise Message","One format for both","Code",1,{Fields:"channel, sender, text"},{message:"…"},{channel:"website",text:"How much is a balayage?"}),
+  N("prices",530,110,"sheet","#34a853","Price List Lookup","Real prices from sheet","Google Sheets",1,{Sheet:"Services & Prices"},{service:"balayage"},{price:"£120–160",duration:"3h"}),
+  N("agent",530,380,"ai","#f472b6","AI Enquiry Agent","Answers + captures","AI Agent",1,{Rule:"Never invent a price"},{question:"balayage price"},{answer:"£120–160 depending on length",name:"Emma",phone:"captured"}),
+  N("capture",760,320,"form","#facc15","Capture Details","Name · number · need","Code",1,{Required:"name, phone, service"},{answer:"…"},{lead:{name:"Emma",service:"balayage"}}),
+  N("ifhot",990,320,"switch","#fb923c","Ready to Book?","IF node · 2 outputs","IF",1,{Condition:"readyToBook is true"},{readyToBook:true},{branch:"true"}),
+  N("book",1220,180,"cal","#60a5fa","Book Appointment","Calendar slot held","Google Calendar",1,{HoldMinutes:15},{slot:"Saturday 11:00"},{booked:true}),
+  N("escalate",1220,480,"bell","#fb923c","Escalate to Owner","Summary + transcript","Telegram / Email",1,{Include:"summary, phone, need"},{lead:"Emma"},{ownerAlerted:true}),
+  N("sheet",1410,320,"sheet","#34a853","One Enquiry Sheet","Everything organised","Google Sheets",1,{Sheet:"Enquiries"},{lead:"…"},{row:342,status:"booked"})
+ ],
+ edges:[["web","merge"],["wa","merge"],["merge","agent"],["agent","prices"],["prices","agent"],["agent","capture"],["capture","ifhot"],["ifhot","book","yes",0],["ifhot","escalate","needs human",1],["book","sheet"],["escalate","sheet"]],
+ order:["web","merge","agent","prices","capture","ifhot","book","sheet"],
+ dimEdges:["wa>merge","ifhot>escalate","escalate>sheet"]},
+{id:"review-followup",name:"Reviews + Follow-up Automation",tag:"Reviews + follow-up automation",
+ title:"Job Done → Review → Repeat Customer",
+ desc:"The cheapest marketing there is. When a job finishes, the workflow waits for the right moment, thanks the customer, asks for a Google review, follows up politely only if they forget, reminds them when the next service is due, and sends you a daily summary. More reviews, more repeat work, no chasing.",
  benefits:["Review requests sent automatically","Polite follow-ups, never spammy","Next-service reminders","Daily summary for the owner"],
- nodes:[["✅","Job completed","Marked done in your system"],["🙏","Thank-you message","Sent automatically"],["⭐","Review request","Google review link"],["🔁","Gentle follow-up","Only if no review yet"],["⏰","Service reminder","When the next one is due"],["📊","Daily summary","Reviews + bookings reported"]],
- log:["Job marked complete…","Thank-you and review request sent…","Follow-up scheduled in case they forget…","Next-service reminder set…","<b>Done — reviews and repeat bookings on autopilot.</b>"]}
+ stickies:[[36,28,1568,140,"#422006","Reviews are the new word of mouth","Happy customers mean to leave a review. This system asks at the right moment so they actually do."]],
+ nodes:[
+  N("done",70,320,"check","#22c55e","Job Completed","Marked done in your system","Webhook / CRM Trigger",1,{Event:"job.completed"},null,{customer:"Mr Patel",job:"Boiler service"}),
+  N("wait",300,320,"clock","#facc15","Wait 2 Hours","Right moment to ask","Wait",1,{Duration:"2 hours"},{job:"…"},{resumed:true}),
+  N("thanks",530,180,"chat","#25d366","Thank-You Message","WhatsApp","WhatsApp",1,{Tone:"Warm, short"},{customer:"Mr Patel"},{sent:true}),
+  N("review",530,480,"star","#fbbf24","Review Request","Google review link","WhatsApp / Email",1,{Link:"Google review page"},{customer:"Mr Patel"},{sent:true,linkClicked:true}),
+  N("ifr",760,320,"switch","#fb923c","Review Left?","IF node · 2 outputs","IF",1,{CheckAfter:"48 hours"},{reviewed:true},{branch:"true"}),
+  N("referral",990,180,"users","#a78bfa","Thank + Referral Ask","Happy customers refer","WhatsApp",1,{Offer:"Refer a friend"},{review:"5 stars"},{sent:true}),
+  N("followup",990,480,"mail","#38bdf8","Gentle Follow-Up","Only if no review yet","Email / WhatsApp",1,{MaxFollowUps:1},{reviewed:false},{sent:true}),
+  N("reminder",1220,480,"bell","#facc15","Next Service Reminder","When it is due again","Schedule",1,{In:"11 months"},{job:"Boiler service"},{reminderSet:"2027-11-16"}),
+  N("summary",1410,320,"chart","#2dd4bf","Daily Summary","Reviews + bookings","Email / Telegram",1,{SendAt:"20:00 daily"},{today:"…"},{summary:"3 reviews, 2 repeat bookings"})
+ ],
+ edges:[["done","wait"],["wait","thanks"],["wait","review"],["thanks","ifr"],["review","ifr"],["ifr","referral","yes",0],["ifr","followup","not yet",1],["followup","reminder"],["referral","summary"],["reminder","summary"]],
+ order:["done","wait","thanks","review","ifr","referral","summary"],
+ dimEdges:["ifr>followup","followup>reminder","reminder>summary"]}
 ];
-let current=0,timer=null;
-const tabs=document.getElementById('tabs'),panel=document.getElementById('panel'),grid=document.getElementById('grid');
+
+const $=s=>document.querySelector(s);
+const tabs=$('#tabs'),grid=$('#grid'),wrap=$('#canvasWrap'),world=$('#world'),insp=$('#inspector'),logEl=$('#execLog');
+const NW=184,NH=64,WORLD_W=1640,WORLD_H=900;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=0,view={x:0,y:0,k:1},selected=null,running=false,execCount=0,runToken=0;
+const nodeEls={},edgeEls={};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,reduced?0:ms));
+const wf=()=>WORKFLOWS[cur];
+const byId=id=>wf().nodes.find(n=>n.id===id);
+
 WORKFLOWS.forEach((w,i)=>{
-  const b=document.createElement('button');b.type='button';b.textContent=(i+1)+'. '+w.title.split('→')[0].trim();
-  b.setAttribute('aria-pressed',i===0?'true':'false');b.onclick=()=>select(i,true);tabs.appendChild(b);
+  const b=document.createElement('button');b.type='button';
+  b.textContent=(i+1)+'. '+w.title.split('→')[0].trim();
+  b.setAttribute('aria-pressed',i===0?'true':'false');
+  b.onclick=()=>selectWorkflow(i);tabs.appendChild(b);
   const c=document.createElement('button');c.type='button';c.className='card';
-  c.innerHTML='<span class="tag">'+w.tag+'</span><h3>'+w.title+'</h3><p>'+w.desc.split('.')[0]+'.</p>';
-  c.onclick=()=>{select(i,true);window.scrollTo({top:panel.offsetTop-90,behavior:'smooth'})};grid.appendChild(c);
+  c.innerHTML='<span class="tag">'+esc(w.tag)+'</span><h3>'+esc(w.title)+'</h3><p>'+esc(w.desc.split('.')[0])+'.</p><div class="meta">'+w.nodes.length+' nodes · '+w.edges.length+' connections · click to open canvas</div>';
+  c.onclick=()=>{selectWorkflow(i);$('#editor').scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'})};
+  grid.appendChild(c);
 });
-function select(i,reset){
-  current=i;clearTimeout(timer);
-  [...tabs.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i?'true':'false'));
-  const w=WORKFLOWS[i];
-  panel.innerHTML='<span class="tag">Workflow '+(i+1)+' of 6 · '+w.tag+'</span><h2>'+w.title+'</h2><p class="desc">'+w.desc+'</p>'
-   +'<div class="benefits">'+w.benefits.map(x=>'<span>'+x+'</span>').join('')+'</div>'
-   +'<div class="flow">'+w.nodes.map((n,j)=>(j?'<span class="arrow">→</span>':'')+'<div class="node" data-node="'+j+'"><span class="ic">'+n[0]+'</span><b>'+n[1]+'</b><small>'+n[2]+'</small></div>').join('')+'</div>'
-   +'<div class="runbar"><button type="button" class="run" id="runBtn">▶ Run demo</button><div class="log" id="log">Press Run demo to watch this workflow execute step by step.</div></div>';
-  document.getElementById('runBtn').onclick=run;
+
+function portY(node,edge){
+  const outs=wf().edges.filter(e=>e[0]===node.id);
+  if(outs.length<=1)return NH/2;
+  const idx=(edge[3]!=null?edge[3]:outs.indexOf(edge));
+  return NH*(idx+1)/(outs.length+1);
 }
-function run(){
-  const w=WORKFLOWS[current],btn=document.getElementById('runBtn'),log=document.getElementById('log');
-  const nodes=[...panel.querySelectorAll('.node')];
-  btn.disabled=true;btn.textContent='Running…';
-  nodes.forEach(n=>n.classList.remove('active','done'));
-  let step=0;
-  const tick=()=>{
-    if(step>0){nodes[step-1].classList.remove('active');nodes[step-1].classList.add('done')}
-    if(step>=nodes.length){log.innerHTML=w.log[w.log.length-1];btn.disabled=false;btn.textContent='↻ Run again';return}
-    nodes[step].classList.add('active');
-    log.innerHTML=w.log[Math.min(step,w.log.length-2)];
-    step++;timer=setTimeout(tick,950);
-  };
-  tick();
+function edgePath(e){
+  const a=byId(e[0]),b=byId(e[1]);
+  const x1=a.x+NW,y1=a.y+portY(a,e),x2=b.x,y2=b.y+NH/2;
+  const dx=Math.max(60,Math.abs(x2-x1)/2);
+  return 'M'+x1+','+y1+' C'+(x1+dx)+','+y1+' '+(x2-dx)+','+y2+' '+x2+','+y2;
 }
-select(0);
+function drawEdges(){
+  const svg=world.querySelector('svg.edges');if(!svg)return;
+  wf().edges.forEach(e=>{
+    const key=e[0]+'>'+e[1],p=edgeEls[key];if(!p)return;
+    p.setAttribute('d',edgePath(e));
+    const lab=svg.querySelector('[data-label="'+key+'"]');
+    if(lab&&p.getTotalLength){const pt=p.getPointAtLength(p.getTotalLength()/2);
+      lab.setAttribute('transform','translate('+pt.x+','+pt.y+')');}
+  });
+}
+function render(){
+  const w=wf();runToken++;running=false;selected=null;
+  $('#execBtn').disabled=false;$('#execBtn').textContent='▶ Execute workflow';
+  $('#wfName').textContent=w.name;
+  $('#wfMeta').textContent=w.nodes.length+' nodes · '+w.edges.length+' connections';
+  $('#execPill').textContent='No execution yet';
+  [...tabs.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===cur?'true':'false'));
+  let html='<svg class="edges" viewBox="0 0 '+WORLD_W+' '+WORLD_H+'">';
+  w.edges.forEach(e=>{
+    const key=e[0]+'>'+e[1],dim=w.dimEdges.includes(key)?' dim':'';
+    html+='<path class="edge'+dim+'" data-edge="'+key+'" d=""/>';
+    if(e[2]){const tw=e[2].length*6.6+16;
+      html+='<g data-label="'+key+'"><rect class="edge-label-bg" x="'+(-tw/2)+'" y="-11" width="'+tw+'" height="22" rx="11"/><text class="edge-label" text-anchor="middle" dy="4">'+esc(e[2])+'</text></g>';}
+  });
+  html+='</svg>';
+  w.stickies.forEach(s=>{
+    html+='<div class="sticky" style="left:'+s[0]+'px;top:'+s[1]+'px;width:'+s[2]+'px;height:'+s[3]+'px;background:'+s[4]+'22;border:1px solid '+s[4]+'66">'
+      +'<div class="s-head" style="background:'+s[4]+'">'+esc(s[5])+'</div><div class="s-body">'+esc(s[6])+'</div></div>';
+  });
+  w.nodes.forEach(n=>{
+    const outs=w.edges.filter(e=>e[0]===n.id);
+    let ports='<span class="port in"></span>';
+    if(outs.length<=1)ports+='<span class="port out" style="top:50%;transform:translateY(-50%)"></span>';
+    else outs.forEach((e,i)=>{ports+='<span class="port out" style="top:'+(100*(i+1)/(outs.length+1))+'%;transform:translateY(-50%)"></span>'});
+    html+='<div class="node" data-node="'+n.id+'" style="left:'+n.x+'px;top:'+n.y+'px" tabindex="0" role="button" aria-label="'+esc(n.title)+'">'
+      +ports+'<span class="status">✓</span><span class="items">'+n.items+(n.items===1?' item':' items')+'</span>'
+      +'<span class="ic" style="color:'+n.color+'"><svg><use href="#i-'+n.icon+'"/></svg></span>'
+      +'<span class="nt"><b>'+esc(n.title)+'</b><small>'+esc(n.sub)+'</small></span></div>';
+  });
+  world.innerHTML=html;
+  Object.keys(nodeEls).forEach(k=>delete nodeEls[k]);
+  Object.keys(edgeEls).forEach(k=>delete edgeEls[k]);
+  world.querySelectorAll('.node').forEach(el=>{nodeEls[el.dataset.node]=el;attachNode(el)});
+  world.querySelectorAll('.edge').forEach(el=>{edgeEls[el.dataset.edge]=el});
+  drawEdges();fit();showWorkflowInspector();
+  logEl.innerHTML='<span class="t">[ready]</span> '+esc(w.name)+' loaded — '+w.nodes.length+' nodes. Press Execute workflow to run it.';
+}
+function applyView(){
+  world.style.transform='translate('+view.x+'px,'+view.y+'px) scale('+view.k+')';
+  $('#zlabel').textContent=Math.round(view.k*100)+'%';
+}
+function fit(){
+  const r=wrap.getBoundingClientRect();
+  const nodes=wf().nodes;
+  const minX=Math.min(...nodes.map(n=>n.x))-70,maxX=Math.max(...nodes.map(n=>n.x+NW))+70;
+  const minY=Math.min(...nodes.map(n=>n.y),...wf().stickies.map(s=>s[1]))-30;
+  const maxY=Math.max(...nodes.map(n=>n.y+NH+30))+40;
+  view.k=Math.min(r.width/(maxX-minX),r.height/(maxY-minY),1.05);
+  view.x=(r.width-(maxX-minX)*view.k)/2-minX*view.k;
+  view.y=(r.height-(maxY-minY)*view.k)/2-minY*view.k;
+  applyView();
+}
+function zoom(f,cx,cy){
+  const r=wrap.getBoundingClientRect();
+  cx=cx==null?r.width/2:cx;cy=cy==null?r.height/2:cy;
+  const k2=Math.min(1.8,Math.max(.22,view.k*f));
+  view.x=cx-(cx-view.x)*(k2/view.k);view.y=cy-(cy-view.y)*(k2/view.k);view.k=k2;applyView();
+}
+$('#zoomIn').onclick=()=>zoom(1.25);
+$('#zoomOut').onclick=()=>zoom(.8);
+$('#zoomFit').onclick=fit;
+wrap.addEventListener('wheel',e=>{
+  if(!e.ctrlKey&&!e.metaKey)return;
+  e.preventDefault();const r=wrap.getBoundingClientRect();
+  zoom(e.deltaY<0?1.12:.89,e.clientX-r.left,e.clientY-r.top);
+},{passive:false});
+/* pan */
+let pan=null;
+wrap.addEventListener('pointerdown',e=>{
+  if(e.target.closest('.node')||e.target.closest('.zoomctl'))return;
+  pan={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y};
+  wrap.classList.add('panning');wrap.setPointerCapture(e.pointerId);
+});
+wrap.addEventListener('pointermove',e=>{
+  if(!pan)return;view.x=pan.vx+(e.clientX-pan.x);view.y=pan.vy+(e.clientY-pan.y);applyView();
+});
+['pointerup','pointercancel'].forEach(ev=>wrap.addEventListener(ev,()=>{pan=null;wrap.classList.remove('panning')}));
+/* node drag + select */
+function attachNode(el){
+  el.addEventListener('pointerdown',e=>{
+    e.stopPropagation();
+    const n=byId(el.dataset.node);
+    const start={x:e.clientX,y:e.clientY,nx:n.x,ny:n.y,moved:false};
+    el.setPointerCapture(e.pointerId);
+    const move=ev=>{
+      const dx=(ev.clientX-start.x)/view.k,dy=(ev.clientY-start.y)/view.k;
+      if(Math.abs(ev.clientX-start.x)+Math.abs(ev.clientY-start.y)>5)start.moved=true;
+      if(start.moved){n.x=start.nx+dx;n.y=start.ny+dy;
+        el.style.left=n.x+'px';el.style.top=n.y+'px';drawEdges();}
+    };
+    const up=()=>{
+      el.removeEventListener('pointermove',move);el.removeEventListener('pointerup',up);
+      if(!start.moved)selectNode(n.id);
+    };
+    el.addEventListener('pointermove',move);el.addEventListener('pointerup',up);
+  });
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectNode(el.dataset.node)}});
+}
+function jsonHtml(obj){
+  if(obj==null)return '<pre class="json">— trigger node, no input —</pre>';
+  const s=JSON.stringify(obj,null,2);
+  return '<pre class="json">'+esc(s).replace(/&quot;([^&]+?)&quot;:/g,'<span class="k">"$1"</span>:')+'</pre>';
+}
+function showWorkflowInspector(){
+  const w=wf();
+  insp.innerHTML='<span class="tag">Workflow '+(cur+1)+' of 6 · '+esc(w.tag)+'</span><h2>'+esc(w.title)+'</h2><p>'+esc(w.desc)+'</p>'
+    +'<div class="benefits">'+w.benefits.map(b=>'<span>'+esc(b)+'</span>').join('')+'</div>'
+    +'<div class="insp-sec"><h3>How to explore</h3><p>Click any node on the canvas to see its type, parameters, and the exact input and output data. Then press <b style="color:#ffb08a">Execute workflow</b> and watch items flow through the connections.</p></div>';
+}
+function selectNode(id){
+  selected=id;const n=byId(id);
+  Object.values(nodeEls).forEach(el=>el.classList.toggle('selected',el.dataset.node===id));
+  const params=Object.entries(n.params).map(([k,v])=>'<div class="param"><span>'+esc(k)+'</span><b>'+esc(v)+'</b></div>').join('');
+  insp.innerHTML='<span class="tag">Node · '+esc(n.type)+'</span><h2>'+esc(n.title)+'</h2><p>'+esc(n.sub)+'</p>'
+    +'<div class="insp-sec"><h3>Parameters</h3>'+params+'</div>'
+    +'<div class="insp-sec io-grid"><div><h3>Input data</h3>'+jsonHtml(n.input)+'</div>'
+    +'<div><h3>Output data · '+n.items+(n.items===1?' item':' items')+'</h3>'+jsonHtml(n.output)+'</div></div>';
+}
+function selectWorkflow(i){cur=i;render()}
+/* execution */
+function packet(edgeKey,dur){
+  return new Promise(res=>{
+    const p=edgeEls[edgeKey];if(!p||reduced)return res();
+    const svg=world.querySelector('svg.edges');
+    const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('r','6');c.setAttribute('class','packet');svg.appendChild(c);
+    p.classList.add('hot');
+    const len=p.getTotalLength(),t0=performance.now();
+    const step=t=>{
+      const f=Math.min(1,(t-t0)/dur),pt=p.getPointAtLength(len*f);
+      c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y);
+      if(f<1)requestAnimationFrame(step);
+      else{c.remove();p.classList.remove('hot');p.classList.add('done-edge');res();}
+    };
+    requestAnimationFrame(step);
+  });
+}
+async function execute(){
+  if(running)return;running=true;const token=++runToken,w=wf();
+  const btn=$('#execBtn');btn.disabled=true;btn.textContent='Executing…';
+  Object.values(nodeEls).forEach(el=>el.classList.remove('done','running'));
+  Object.values(edgeEls).forEach(el=>el.classList.remove('done-edge','hot'));
+  execCount++;const t0=performance.now();
+  const stamp=()=>'<span class="t">['+((performance.now()-t0)/1000).toFixed(2)+'s]</span> ';
+  logEl.innerHTML=stamp()+'<span class="run-line">Execution #'+execCount+' started</span> — '+esc(w.name);
+  const doneSet=new Set();
+  for(const id of w.order){
+    if(token!==runToken)return;
+    const n=byId(id),el=nodeEls[id];
+    const incoming=w.edges.filter(e=>e[1]===id&&doneSet.has(e[0])&&!w.dimEdges.includes(e[0]+'>'+e[1]));
+    await Promise.all(incoming.map(e=>packet(e[0]+">"+e[1],340)));
+    if(token!==runToken)return;
+    el.classList.add('running');selectNode(id);
+    logEl.innerHTML+='<br>'+stamp()+esc(n.title)+' <span class="t">('+esc(n.type)+')</span> running…';
+    logEl.scrollTop=logEl.scrollHeight;
+    await sleep(260);if(token!==runToken)return;
+    el.classList.remove('running');el.classList.add('done');doneSet.add(id);
+    logEl.innerHTML+='<br>'+stamp()+'<span class="ok">✓ '+esc(n.title)+'</span> — '+n.items+(n.items===1?' item':' items')+' output';
+    logEl.scrollTop=logEl.scrollHeight;
+  }
+  const secs=((performance.now()-t0)/1000).toFixed(1);
+  logEl.innerHTML+='<br>'+stamp()+'<span class="ok">Execution finished successfully</span> in '+secs+'s — '+doneSet.size+' nodes executed.';
+  logEl.scrollTop=logEl.scrollHeight;
+  $('#execPill').textContent='Last execution: success · '+secs+'s';
+  btn.disabled=false;btn.textContent='↻ Execute again';running=false;
+}
+$('#execBtn').onclick=execute;
+let resizeT;addEventListener('resize',()=>{clearTimeout(resizeT);resizeT=setTimeout(fit,180)});
+const qs=new URLSearchParams(location.search);
+const wfParam=parseInt(qs.get('wf')||'1',10);
+if(wfParam>=1&&wfParam<=WORKFLOWS.length)cur=wfParam-1;
+render();
+if(qs.get('node')&&byId(qs.get('node')))selectNode(qs.get('node'));
+if(qs.get('run')==='1'){setTimeout(()=>{$('#editor').scrollIntoView();execute()},350)}
 </script>
 </body>
 </html>
