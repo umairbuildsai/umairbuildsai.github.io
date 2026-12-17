@@ -538,9 +538,9 @@ input[type=range].lab-range{width:100%;accent-color:var(--accent);margin-top:14p
 .strip{display:flex;gap:0;overflow-x:auto;margin-top:16px;border-radius:16px;background:var(--bg-deep);padding:26px 10px;scrollbar-width:thin;position:relative}
 .strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:12px;background:repeating-linear-gradient(90deg,#fff 0 16px,transparent 16px 34px);opacity:.9}
 .strip::before{top:7px}.strip::after{bottom:7px}
-.strip figure{flex:0 0 240px;margin:0 5px;position:relative}
+.strip .strip-frame{flex:0 0 240px;margin:0 5px;position:relative}
 .strip img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:6px}
-.strip figcaption{font:600 10.5px "IBM Plex Mono",monospace;letter-spacing:.16em;color:var(--muted);padding:8px 2px 0;text-transform:uppercase}
+.strip .strip-cap{display:block;font:600 10.5px "IBM Plex Mono",monospace;letter-spacing:.16em;color:var(--muted);padding:8px 2px 0;text-transform:uppercase}
 /* render queue */
 .queue{display:grid;gap:10px;margin-top:16px}
 .qrow{display:grid;grid-template-columns:150px 1fr 64px;gap:14px;align-items:center;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
@@ -549,7 +549,7 @@ input[type=range].lab-range{width:100%;accent-color:var(--accent);margin-top:14p
 .qrow output{text-align:right;color:var(--accent-soft)}
 .render-big{font:800 clamp(38px,6vw,76px)/1 Archivo;text-transform:uppercase;margin-top:8px}
 .render-big b{color:transparent;-webkit-text-stroke:1.5px var(--accent-soft)}
-@media(max-width:900px){.lab-card{grid-column:span 12}.scope-wrap{grid-template-columns:1fr 1fr}.qrow{grid-template-columns:104px 1fr 54px}.strip figure{flex-basis:190px}}
+@media(max-width:900px){.lab-card{grid-column:span 12}.scope-wrap{grid-template-columns:1fr 1fr}.qrow{grid-template-columns:104px 1fr 54px}.strip .strip-frame{flex-basis:190px}}
 @media(max-width:560px){.scope-wrap{grid-template-columns:1fr}.wheel i{width:74px;height:74px}.cam-thumbs{grid-template-columns:repeat(2,1fr)}}
 @media(prefers-reduced-motion:reduce){.wave i,.meters i,#hud .dot{animation:none!important}}
 
@@ -629,8 +629,8 @@ section{content-visibility:auto;contain-intrinsic-size:auto 900px}
 .mini-clip.cut{background:linear-gradient(180deg,var(--accent),var(--accent-deep));color:#fff}
 .mini-play{position:absolute;top:8px;bottom:8px;width:2px;background:#FFD23F;left:14px}
 .mini-marker{position:absolute;top:6px;width:10px;height:10px;background:#FFD23F;transform:rotate(45deg)}
-.strip figure{cursor:pointer;border-radius:8px}
-.strip figure[aria-selected="true"]{outline:3px solid var(--accent);outline-offset:3px}
+.strip .strip-frame{cursor:pointer;border-radius:8px}
+.strip .strip-frame[aria-selected="true"]{outline:3px solid var(--accent);outline-offset:3px}
 .strip-nav{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
 .qbar{height:14px}
 .fmt{cursor:pointer;text-align:left;color:#fff;font:inherit;padding:0;width:100%}
@@ -996,7 +996,7 @@ html.theme-anim body,html.theme-anim header,html.theme-anim .lab-card,html.theme
     <article class="lab-card wide">
       <p class="lab-tag">Storyboard / Film Strip</p><h3>Frames before the film</h3>
       <p>Selected frames from the work above, laid out like a strip of film. Scroll sideways through the story.</p>
-      <div class="strip" id="filmStrip"></div>
+      <div class="strip" id="filmStrip" role="listbox" aria-label="Storyboard frames"></div>
     </article>
 
     <article class="lab-card wide">
@@ -1619,8 +1619,10 @@ function __initDeferred(){/* premium motion */
      camMain.style.transform='scale(1.06)';setTimeout(()=>camMain.style.transform='scale(1)',260)});
    camThumbs.appendChild(b)})}
  const strip=document.getElementById('filmStrip');
- if(strip){posterIds.forEach((id,i)=>{const f=document.createElement('figure');
-   f.innerHTML='<img decoding="async" src="'+thumb(id)+'" alt="Storyboard frame '+(i+1)+'" loading="lazy"><figcaption>Frame '+String(i+1).padStart(2,'0')+' / Scene '+(i+1)+'</figcaption>';
+ if(strip){posterIds.forEach((id,i)=>{const f=document.createElement('div');
+   f.className='strip-frame';f.setAttribute('role','option');f.setAttribute('aria-selected',i===0?'true':'false');
+   f.setAttribute('aria-label','Storyboard frame '+(i+1));f.tabIndex=i===0?0:-1;
+   f.innerHTML='<img decoding="async" src="'+thumb(id)+'" alt="" loading="lazy"><span class="strip-cap">Frame '+String(i+1).padStart(2,'0')+' / Scene '+(i+1)+'</span>';
    strip.appendChild(f)})}
  /* captions */
  const capStage=document.getElementById('capStage'),capText=document.getElementById('capText');
@@ -1955,12 +1957,12 @@ function __initDeferred(){/* premium motion */
    nav.innerHTML='<button type="button" id="stripPrev">Previous frame</button><button type="button" id="stripNext">Next frame</button>';
    card.appendChild(nav);
    let sel=0;
-   const select=i=>{const frames=$$('#filmStrip figure');if(!frames.length)return;
+   const select=i=>{const frames=$$('#filmStrip .strip-frame');if(!frames.length)return;
      sel=(i+frames.length)%frames.length;
      frames.forEach((f,j)=>{f.setAttribute('aria-selected',j===sel?'true':'false');f.tabIndex=j===sel?0:-1;});
      frames[sel].scrollIntoView({behavior:reduced?'auto':'smooth',inline:'center',block:'nearest'});
      status(st,'Frame '+String(sel+1).padStart(2,'0')+' selected / scene '+(sel+1));};
-   setTimeout(()=>{$$('#filmStrip figure').forEach((f,i)=>{f.setAttribute('role','option');
+   setTimeout(()=>{$$('#filmStrip .strip-frame').forEach((f,i)=>{
      f.addEventListener('click',()=>select(i));
      f.addEventListener('keydown',e=>{if(e.key==='ArrowRight')select(i+1);if(e.key==='ArrowLeft')select(i-1);
        if(e.key==='Enter'||e.key===' '){e.preventDefault();select(i);}});});
