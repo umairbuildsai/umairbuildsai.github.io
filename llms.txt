@@ -46,6 +46,24 @@ The 53 live projects on this site are built to show what Umair Builds AI can bui
 - [Northgate Online Booking — sample demo](https://umairbuildsai.github.io/booking-dental/): Dental online booking demo.
 - [RapidFlow Online Booking — sample demo](https://umairbuildsai.github.io/booking-plumbing/): Plumbing online booking demo.
 
+## Prices
+
+- AI Receptionist: $250-$600
+- AI Calling Agent: $350-$1,200
+- Full Custom AI Agent: $1,000-$3,000
+- AI Chatbot / Automation: $150-$400
+- Website: $150-$600
+- Website + AI Assistant: $200-$800
+- Admin Panel: $200-$500
+- Booking System: $100-$250
+- Mobile App: $500-$1,200
+- Backend and APIs: $300-$900
+- Social Media Management: $300-$1,000/month
+- Meta Ads management: $100-$250/month plus ad spend
+- Telegram Ads: $75/month
+
+Exact price depends on scope and is agreed clearly before work starts. Most projects go live within 1 to 7 business days of starting. Umair works fully remote with clients worldwide, over text, email and WhatsApp.
+
 ## Voice demo
 
 - Sophie, the AI receptionist voice demo, can be tried by calling +1 775 490 0541. She answers calls, qualifies buyers and books viewings with a natural voice.
