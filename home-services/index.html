@@ -206,6 +206,27 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px}
 
 .try-actions{display:flex;flex-direction:column;gap:12px}
 .try-actions .btn{width:100%;min-height:58px;font-size:15.5px}
+
+/* fix pass: prices, stat wrap, tap targets, contrast */
+.kicker,.proof-tag{color:#FF6B63}
+.brand{min-height:48px;padding:6px 0}
+.nav-cta{min-height:48px}
+.foot-links a{min-height:44px;display:inline-flex;align-items:center;padding:10px 0}
+.faq-item summary{min-height:56px}
+.final-alt a{display:inline-flex;align-items:center;min-height:44px;padding:8px 0}
+.hero-points li{flex:1 1 180px;min-width:0}
+.hero-points b{white-space:nowrap}
+.price-note{border-left:3px solid var(--red);background:var(--panel);padding:16px 20px;color:var(--ink2);font-size:15.5px;line-height:1.7;margin:22px 0 0;max-width:860px}
+.price-note strong{color:#fff}
+.price-note a{color:#FF6B63;font-weight:700}
+@media(max-width:720px){
+  .hero-points{display:grid;grid-template-columns:1fr;gap:12px}
+  .hero-points li{flex:none}
+  .brand svg{height:24px}
+  .nav-right{gap:12px}
+  .foot-links{gap:4px 22px}
+  .cost-card{padding:26px 22px}
+}
 </style>
 <link rel="canonical" href="https://umairbuildsai.github.io/home-services/">
 <meta property="og:type" content="website">
@@ -246,7 +267,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px}
         <a class="btn" href="https://wa.me/923290955410" target="_blank" rel="noopener" aria-label="Contact Umair on WhatsApp to get this for your business">Get this for my business <span class="arr" aria-hidden="true">&#8599;</span></a>
         <a class="btn btn-ghost" href="#proof" aria-label="See the live demos and proof">See the proof</a>
       </div>
-      <p class="hero-note">Message Umair on WhatsApp or email. Tell him what your business needs first — the price is quoted after that, not before.</p>
+      <p class="hero-note">Prices: AI Receptionist $250–$600 · Website + AI Assistant $200–$800 · Automation & Reminders $150–$400. Message me on WhatsApp or email with what your business needs and I quote the exact scope in writing.</p>
       <ul class="hero-points"><li><b>24<i>/7</i></b> answering</li><li><b>Live</b> sample plumbing site — try the assistant</li><li><b>Booking</b> sample included</li></ul>
     </div>
 
@@ -278,12 +299,12 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px}
       <p class="lede">Live samples you can open and test yourself — the same standard your business gets. Every sample below is labelled as a sample or demo.</p>
     </div>
     <div class="proof-grid">
-      <a class="proof-card" href="https://umairbuildsai.github.io/precision-plumbing/" target="_blank" rel="noopener" aria-label="Open Precision Plumbing website we built">
+      <a class="proof-card" href="https://umairbuildsai.github.io/precision-plumbing/" target="_blank" rel="noopener" aria-label="Open Precision Plumbing website I built">
         <div class="proof-media flow" aria-hidden="true"><div class="flow-row"><span class="dot"></span><b>Website</b> 10 pages</div><div class="flow-row"><span class="dot"></span><b>AI assistant</b> 24/7</div><div class="flow-row"><span class="dot"></span><b>PageSpeed</b> 100 / 98</div></div>
         <div class="proof-in">
           <div class="proof-tag">Plumbing · Website + assistant · Built project</div>
           <h3>Precision Plumbing website</h3>
-          <p>A complete premium website we built for a Thornbury, Bristol plumbing company — services, areas, real reviews, quote form and an <strong>AI assistant</strong> answering enquiries day and night. Google PageSpeed: 100 desktop, 98 mobile, SEO 100.</p>
+          <p>A complete premium website I built for a Thornbury, Bristol plumbing company — services, areas, real reviews, quote form and an <strong>AI assistant</strong> answering enquiries day and night. Google PageSpeed: 100 desktop, 98 mobile, SEO 100.</p>
           <span class="proof-try">View live website <span aria-hidden="true">&#8599;</span></span>
         </div>
       </a>
@@ -353,6 +374,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px}
       </div>
     </div>
     <p class="cost-note">It does not replace your engineers. <strong>It makes sure no job waits</strong> — emergencies reach you immediately, and routine work is booked and logged while you are on the tools.</p>
+      <p class="price-note"><strong>Prices, plainly:</strong> AI Receptionist <strong>$250–$600</strong> · Website + AI Assistant <strong>$200–$800</strong> · Automation &amp; Reminders <strong>$150–$400</strong> · Booking System <strong>$100–$250</strong> · AI Calling Agent (outbound) <strong>$350–$1,200</strong> + per-minute running costs. Bundle note: a website ($150–$600) and a receptionist ($250–$600) bought separately start at $400 combined; the Website + AI bundle starts at $200 because setup is shared. Final quote agreed in writing before anything is built.</p>
   </div>
 </section>
 
@@ -377,10 +399,10 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px}
       <h2>Before you <em>ask.</em></h2>
     </div>
     <div class="faq">
-      <details class="faq-item"><summary>Will it work with our job software and phones?</summary><div class="faq-a"><p>Agents connect with WhatsApp, Gmail, Twilio, HubSpot and Google Calendar, and jobs can be logged to a sheet or your CRM. Tell Umair what you use and he will confirm the exact setup before anything is built.</p></div></details>
+      <details class="faq-item"><summary>Will it work with our job software and phones?</summary><div class="faq-a"><p>Agents connect with WhatsApp, Gmail, Twilio, HubSpot and Google Calendar, and jobs can be logged to a sheet or your CRM. Tell Umair what you use and I will confirm the exact setup before anything is built.</p></div></details>
       <details class="faq-item"><summary>What happens with a real emergency, or a caller who wants a person?</summary><div class="faq-a"><p>The assistant spots emergencies and high-value jobs straight away and alerts you or your on-call engineer by SMS or WhatsApp, with the address, job details and full conversation attached.</p></div></details>
-      <details class="faq-item"><summary>What does it cost?</summary><div class="faq-a"><p>There is no fixed price on this page because it depends on what you need — calls and messages only, or website, booking and admin too. Message Umair with what you need and he quotes you directly. No price is agreed until you have seen exactly what is included.</p></div></details>
-      <details class="faq-item"><summary>Who builds it, and where?</summary><div class="faq-a"><p>Umair Zaheer, founder of Umair Builds AI — an AI Engineer and Agent Builder who has built every type of AI agent himself on n8n. He works with clients all over the world, fully remote, over text, email and WhatsApp.</p></div></details>
+      <details class="faq-item"><summary>What does it cost?</summary><div class="faq-a"><p>AI Receptionist $250–$600, Website + AI Assistant $200–$800, Automation & Reminders $150–$400, Booking System $100–$250, AI Calling Agent $350–$1,200 plus per-minute running costs. The exact quote depends on what you need — calls and messages only, or website, booking and admin too — and is agreed in writing before anything is built.</p></div></details>
+      <details class="faq-item"><summary>Who builds it, and where?</summary><div class="faq-a"><p>I'm Umair Zaheer, founder of Umair Builds AI — an AI Engineer and Agent Builder. I have built every type of AI agent myself on n8n, and I work with clients all over the world, fully remote, over text, email and WhatsApp.</p></div></details>
     </div>
   </div>
 </section>
@@ -389,7 +411,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px}
   <div class="wrap">
     <span class="kicker">One message is enough</span>
     <h2 id="finalHeadline">Want this answering for <em>your business?</em></h2>
-    <p>Try the FlowRight sample first. Then message Umair and tell him what your business needs — he replies personally.</p>
+    <p>Try the FlowRight sample first. Then message Umair and tell me what your business needs — I reply personally.</p>
     <a class="btn" href="https://wa.me/923290955410" target="_blank" rel="noopener" aria-label="Contact Umair on WhatsApp to get this for your business">WhatsApp Umair <span class="arr" aria-hidden="true">&#8599;</span></a>
     <p class="final-alt">Prefer email? <a href="mailto:umairbuildsai@gmail.com">umairbuildsai@gmail.com</a></p>
   </div>
@@ -404,6 +426,8 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px}
       <a href="https://umairbuildsai.github.io/#projects" target="_blank" rel="noopener">Projects</a>
       <a href="mailto:umairbuildsai@gmail.com">Email</a>
       <a href="https://wa.me/923290955410" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
     </nav>
   </div>
 </footer>

@@ -203,6 +203,27 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px}
   .wave i,.live-badge i{animation:none}
   .btn,.proof-card{transition:none}
 }
+
+/* fix pass: prices, stat wrap, tap targets, contrast */
+.kicker,.proof-tag{color:#FF6B63}
+.brand{min-height:48px;padding:6px 0}
+.nav-cta{min-height:48px}
+.foot-links a{min-height:44px;display:inline-flex;align-items:center;padding:10px 0}
+.faq-item summary{min-height:56px}
+.final-alt a{display:inline-flex;align-items:center;min-height:44px;padding:8px 0}
+.hero-points li{flex:1 1 180px;min-width:0}
+.hero-points b{white-space:nowrap}
+.price-note{border-left:3px solid var(--red);background:var(--panel);padding:16px 20px;color:var(--ink2);font-size:15.5px;line-height:1.7;margin:22px 0 0;max-width:860px}
+.price-note strong{color:#fff}
+.price-note a{color:#FF6B63;font-weight:700}
+@media(max-width:720px){
+  .hero-points{display:grid;grid-template-columns:1fr;gap:12px}
+  .hero-points li{flex:none}
+  .brand svg{height:24px}
+  .nav-right{gap:12px}
+  .foot-links{gap:4px 22px}
+  .cost-card{padding:26px 22px}
+}
 </style>
 <link rel="canonical" href="https://umairbuildsai.github.io/estate-agents/">
 <meta property="og:type" content="website">
@@ -246,7 +267,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px}
         <a class="btn" href="https://wa.me/923290955410" target="_blank" rel="noopener" aria-label="Contact Umair on WhatsApp to get an AI receptionist for your agency">Get this for my agency <span class="arr" aria-hidden="true">↗</span></a>
         <a class="btn btn-ghost" href="#proof" aria-label="See the live demos and proof">See the proof</a>
       </div>
-      <p class="hero-note">Message Umair on WhatsApp or email. Tell him what your agency needs first — the price is quoted after that, not before.</p>
+      <p class="hero-note">Prices: AI Receptionist $250–$600 · Website + AI Assistant $200–$800 · AI Calling Agent $350–$1,200 + per-minute running costs. Message me on WhatsApp or email with what your agency needs and I quote the exact scope in writing.</p>
       <ul class="hero-points">
         <li><b>24<i>/7</i></b> answering</li>
         <li><b>1,368</b> real listings in the demo rebuild</li>
@@ -293,7 +314,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px}
         <div class="proof-in">
           <div class="proof-tag">Room lettings · Birmingham · Built project</div>
           <h3>City Room Lettings</h3>
-          <p>A complete 27-page website we built for a Birmingham room-lettings business — <strong>real listings with filters, viewing booking, landlord services</strong> and an AI assistant that answers tenants 24/7.</p>
+          <p>A complete 27-page website I built for a Birmingham room-lettings business — <strong>real listings with filters, viewing booking, landlord services</strong> and an AI assistant that answers tenants 24/7.</p>
           <span class="proof-try">View live website <span aria-hidden="true">↗</span></span>
         </div>
       </a>
@@ -403,6 +424,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px}
       </div>
     </div>
     <p class="cost-note">It does not replace your negotiators. <strong>It makes sure no enquiry waits</strong> — your team walks in to qualified leads and booked viewings instead of a list of missed calls.</p>
+      <p class="price-note"><strong>Prices, plainly:</strong> AI Receptionist <strong>$250–$600</strong> · Website + AI Assistant <strong>$200–$800</strong> · AI Calling Agent (outbound) <strong>$350–$1,200</strong> + per-minute running costs · Full Custom Agent <strong>$1,000–$3,000</strong>. Bundle note: a website ($150–$600) and a receptionist ($250–$600) bought separately start at $400 combined; the Website + AI bundle starts at $200 because setup is shared. Final quote depends on channels and volume, agreed in writing before anything is built.</p>
   </div>
 </section>
 
@@ -443,7 +465,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px}
     <div class="faq">
       <details class="faq-item">
         <summary>Will it work with our CRM and phones?</summary>
-        <div class="faq-a"><p>Yes — agents connect with WhatsApp, Gmail, Twilio, HubSpot and Google Calendar, and leads can be logged to a sheet or your CRM. Tell Umair what you use and he will confirm the exact setup before anything is built.</p></div>
+        <div class="faq-a"><p>Yes — agents connect with WhatsApp, Gmail, Twilio, HubSpot and Google Calendar, and leads can be logged to a sheet or your CRM. Tell Umair what you use and I will confirm the exact setup before anything is built.</p></div>
       </details>
       <details class="faq-item">
         <summary>What if a caller wants a person?</summary>
@@ -451,11 +473,11 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px}
       </details>
       <details class="faq-item">
         <summary>What does it cost?</summary>
-        <div class="faq-a"><p>There is no fixed price on this page because it depends on what your agency needs — calls only, or website and WhatsApp too. Message Umair with what you need and he quotes you directly. No price is agreed until you have seen exactly what is included.</p></div>
+        <div class="faq-a"><p>AI Receptionist $250–$600, Website + AI Assistant $200–$800, AI Calling Agent $350–$1,200 plus per-minute running costs, Full Custom Agent $1,000–$3,000. The exact quote depends on what your agency needs — calls only, or website and WhatsApp too — and is agreed in writing before anything is built.</p></div>
       </details>
       <details class="faq-item">
         <summary>Who builds it, and where?</summary>
-        <div class="faq-a"><p>Umair Zaheer, founder of Umair Builds AI — an AI Engineer and Agent Builder who has built every type of AI agent himself on n8n. He works with clients all over the world, fully remote, over text, email and WhatsApp.</p></div>
+        <div class="faq-a"><p>I'm Umair Zaheer, founder of Umair Builds AI — an AI Engineer and Agent Builder. I have built every type of AI agent myself on n8n, and I work with clients all over the world, fully remote, over text, email and WhatsApp.</p></div>
       </details>
     </div>
   </div>
@@ -466,7 +488,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px}
   <div class="wrap">
     <span class="kicker">One message is enough</span>
     <h2 id="finalHeadline">Want this answering for <em>your agency?</em></h2>
-    <p>Call Sophie first. Then message Umair and tell him what your agency needs — he replies personally.</p>
+    <p>Call Sophie first. Then message Umair and tell me what your agency needs — I reply personally.</p>
     <a class="btn" href="https://wa.me/923290955410" target="_blank" rel="noopener" aria-label="Contact Umair on WhatsApp to get an AI receptionist for your agency">WhatsApp Umair <span class="arr" aria-hidden="true">↗</span></a>
     <p class="final-alt">Prefer email? <a href="mailto:umairbuildsai@gmail.com">umairbuildsai@gmail.com</a></p>
   </div>
@@ -481,6 +503,8 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px}
       <a href="https://umairbuildsai.github.io/#projects" target="_blank" rel="noopener">Projects</a>
       <a href="mailto:umairbuildsai@gmail.com">Email</a>
       <a href="https://wa.me/923290955410" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
     </nav>
   </div>
 </footer>

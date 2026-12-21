@@ -45,17 +45,16 @@ if('requestIdleCallback' in window){window.addEventListener('load',function(){re
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"How soon can we go live?","acceptedAnswer":{"@type":"Answer","text":"Most projects go live within 1 to 7 business days of starting."}},
+{"@type":"Question","name":"How soon can your project go live?","acceptedAnswer":{"@type":"Answer","text":"Most small projects go live within 1 to 7 business days of starting. Bigger systems take longer — the timeline is agreed clearly before work starts, with no surprises halfway."}},
 {"@type":"Question","name":"Will it work with my current CRM and phone system?","acceptedAnswer":{"@type":"Answer","text":"Yes — it works with WhatsApp, Gmail, Twilio, HubSpot and Google Calendar."}},
 {"@type":"Question","name":"What if a customer asks to speak to a person?","acceptedAnswer":{"@type":"Answer","text":"The agent spots high-intent buyers straight away and alerts you or your team by SMS or WhatsApp."}},
-{"@type":"Question","name":"What do you need from me?","acceptedAnswer":{"@type":"Answer","text":"Only your service list, a few photos of your past work, and 30 minutes with us over chat and email."}},
+{"@type":"Question","name":"What do you need from me?","acceptedAnswer":{"@type":"Answer","text":"Only your service list, a few photos of your past work, and 30 minutes with me over chat and email."}},
 {"@type": "Question", "name": "Do you work with clients outside your country?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — Umair works with clients all over the world, fully remote. Everything happens over text, email and WhatsApp, so time zones are handled without meetings."}},
 {"@type": "Question", "name": "Can you build a mobile app with a backend?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — the app and the system behind it. A mobile app is $500–$1,200 and backend & APIs are $300–$900, and both together can be bundled into one project price."}},
-{"@type": "Question", "name": "How fast can you deliver?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on scope. A small website or agent can be ready in days; bigger systems take longer. The timeline is agreed clearly before work starts — no surprises halfway."}},
 {"@type": "Question", "name": "Can the agent work on WhatsApp and my website both?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Agents can connect your website, WhatsApp, calendar and sheets, so every enquiry lands in one place and nothing gets missed."}},
-{"@type": "Question", "name": "What if I only have a small budget?", "acceptedAnswer": {"@type": "Answer", "text": "Tell us your budget first. You will get an honest option and a clear price range for what fits — no pressure and no hidden costs."}},
+{"@type": "Question", "name": "What if I only have a small budget?", "acceptedAnswer": {"@type": "Answer", "text": "Tell me your budget first. You will get an honest option and a clear price range for what fits — no pressure and no hidden costs."}},
 {"@type": "Question", "name": "Do you also build websites?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — premium websites are $150–$600, and a website with an AI assistant built in is $200–$800."}}
-,{"@type":"Question","name":"What is an AI receptionist?","acceptedAnswer":{"@type":"Answer","text":"An AI receptionist is a voice agent that answers your business phone calls 24/7, answers common questions, qualifies the caller and books appointments into your calendar, so no enquiry is missed when you are busy or closed."}},{"@type":"Question","name":"How much does an AI receptionist cost?","acceptedAnswer":{"@type":"Answer","text":"An AI receptionist from Umair Builds AI costs $250-$600 depending on call flow, booking setup and integrations. The exact price is agreed clearly before work starts."}},{"@type":"Question","name":"What happens to missed calls with an AI agent?","acceptedAnswer":{"@type":"Answer","text":"Missed calls are answered by the AI agent instead of going to voicemail. The caller gets an instant answer or a missed-call text-back, and you receive the enquiry details so you can follow up."}}]}
+,{"@type":"Question","name":"What is an AI receptionist?","acceptedAnswer":{"@type":"Answer","text":"An AI receptionist is a voice agent that answers your business phone calls 24/7, answers common questions, qualifies the caller and books appointments into your calendar, so no enquiry is missed when you are busy or closed."}},{"@type":"Question","name":"How much does an AI receptionist cost?","acceptedAnswer":{"@type":"Answer","text":"An AI receptionist from Umair Builds AI costs $250–$600 depending on call flow, booking setup and integrations. The exact price is agreed clearly before work starts."}},{"@type":"Question","name":"What happens to missed calls with an AI agent?","acceptedAnswer":{"@type":"Answer","text":"Missed calls are answered by the AI agent instead of going to voicemail. The caller gets an instant answer or a missed-call text-back, and you receive the enquiry details so you can follow up."}}]}
 </script>
 <style>
 /* ============ V3: dark, cinematic, heroic — type-only hero ============ */
@@ -91,16 +90,6 @@ p{color:var(--ink2)}
 .sec-head h2 em{font-style:normal;color:var(--red)}
 .lede{font-size:18px;line-height:1.7;max-width:660px;margin:0}
 .rule{border:0;border-top:1px solid var(--line)}
-/* ---------- preloader ---------- */
-#preloader{position:fixed;inset:0;z-index:1000;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .6s var(--ease),visibility .6s}
-#preloader.done{opacity:0;visibility:hidden}
-.spin{width:64px;height:64px;border-radius:50%;border:2px dotted var(--red);border-top-color:transparent;animation:spin 1.1s linear infinite;position:relative}
-.spin::after{content:"";position:absolute;inset:20px;border-radius:50%;background:var(--red)}
-@keyframes spin{to{transform:rotate(360deg)}}
-#preloader .mark{font-family:var(--font-display);font-size:22px;letter-spacing:.14em;text-transform:uppercase}
-#preloader .mark em{font-style:normal;color:var(--red)}
-#preloader .pre-mark{height:34px;width:auto;display:block;margin:0 auto 10px}
-#preloader small{color:var(--muted);font-size:11px;letter-spacing:.28em;text-transform:uppercase}
 /* ---------- header ---------- */
 .site-header{position:sticky;top:0;z-index:100;background:rgba(10,10,11,.82);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
 .site-header.scrolled{background:rgba(10,10,11,.96);border-bottom-color:var(--line)}
@@ -539,10 +528,8 @@ html[data-theme="light"] .site-header.scrolled{background:rgba(255,255,255,.97)}
 html[data-theme="light"] .nav-links a:hover{color:var(--ink)}
 html[data-theme="light"] .nav-links a.btn{color:#fff}
 html[data-theme="light"] .btn-ghost:hover{border-color:var(--ink);background:rgba(0,0,0,.05)}
-html[data-theme="light"] #preloader{background:var(--bg)}
 html[data-theme="light"] .brand .logo-svg path{stroke:#141310}
 html[data-theme="light"] .brand .logo-svg text{fill:#141310}
-html[data-theme="light"] #preloader .pre-mark path{stroke:#141310}
 html[data-theme="light"] .stat .num{color:var(--ink)}
 html[data-theme="light"] .intro-top b{color:var(--ink)}
 html[data-theme="light"] .intro-links a:hover,html[data-theme="light"] .intro-links button:hover{color:var(--ink)}
@@ -596,19 +583,82 @@ html[data-theme="light"] .stmt-sec.lit .w.red{color:var(--red)}
 /* anchor offset for sticky header; content-visibility removed — its estimated
    section heights made anchor jumps (e.g. nav Projects) land far above target */
 section[id]{scroll-margin-top:84px}
+
+/* ---------- audit fixes: contrast, equal cards, tap targets, chat pill ---------- */
+:root{--ink2:#D8D2C6;--muted:#B0A99C;--red-soft:#FF6B61;--line2:#45454D}
+html[data-theme="light"]{--ink2:#33302A;--muted:#57534A;--red-soft:#B00400;--line2:#B9B0A0}
+:focus-visible{outline:3px solid var(--red-soft);outline-offset:3px}
+::placeholder{color:#C4BDB0;opacity:1}
+html[data-theme="light"] ::placeholder{color:#5C574D;opacity:1}
+.field select{display:block;width:100%;min-height:48px;padding:13px 14px;background:var(--bg2);border:1px solid var(--line2);color:var(--ink);font-size:15px;outline:none}
+.field select:focus{border-color:var(--red)}
+.field input,.field textarea{min-height:48px;font-size:15px}
+.form-note a{color:var(--red-soft);font-weight:700}
+/* equal-height cards */
+.show-grid,.feat-grid,.proof-grid,.quote-grid,.niche-grid,.steps,.what-grid{grid-auto-rows:1fr}
+.show-card,.feat-card,.proof-card,.quote,.niche,.step,.what-cell{height:100%}
+.show-card.big img{height:220px}
+.show-in{flex:1}
+.show-try{margin-top:auto;padding-top:16px}
+.card-initials{display:grid;place-items:center;width:76px;height:76px;border:2px solid rgba(255,255,255,.75);border-radius:50%;font-family:var(--font-display);font-size:30px;letter-spacing:.06em;color:#fff;background:rgba(0,0,0,.28)}
+.feat-ico svg{width:26px;height:26px}
+/* service icons */
+.svc-row{grid-template-columns:56px 54px 1fr 40px}
+.svc-ico{width:52px;height:52px;border:1px solid var(--red);background:rgba(225,6,0,.12);color:var(--red-soft);display:grid;place-items:center}
+.svc-ico svg{width:26px;height:26px}
+.svc-row:hover .svc-ico{border-color:#fff;color:#fff;background:rgba(255,255,255,.14)}
+/* tap targets >=44px */
+.nav-links a{display:inline-flex;align-items:center;min-height:44px}
+.hero-services a,.try-chips button,.demo-filter button{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+.intro-links a,.intro-links button{display:inline-flex;align-items:center;min-height:44px}
+.foot-links a{display:inline-flex;align-items:center;min-height:44px}
+.contact-direct a{display:flex;align-items:center;min-height:44px}
+#asstChips button{min-height:44px;padding:10px 14px}
+.asst-head .x{width:44px;height:44px}
+.asst-form button{min-height:48px}
+.asst-form input{min-height:48px;font-size:15px}
+a.chip{display:inline-flex;align-items:center;min-height:44px}
+.chip:hover,.chip:focus-visible,.marquee:hover,.marquee:active,.marquee:focus-within{animation-play-state:paused}
+.marquee:hover *,.marquee:active *,.marquee:focus-within *{animation-play-state:paused!important}
+/* smaller chat pill; keep footer/contact clear of it */
+#asstFab{right:16px;bottom:calc(16px + env(safe-area-inset-bottom))}
+#asstFab .fab-btn{width:52px;height:52px}
+#asstFab .fab-btn svg{width:25px;height:25px}
+#asstFab .fab-label{font-size:11px;padding:8px 11px}
+#asstFab.hidden-label .fab-label{display:none}
+#asstPanel{bottom:calc(80px + env(safe-area-inset-bottom))}
+.site-footer{padding-bottom:124px}
+#contact{padding-bottom:124px}
+@media(max-width:760px){
+  .nav-links a{width:100%;padding:6px 0}
+  .svc-row{grid-template-columns:38px 46px 1fr 28px;gap:10px}
+  .svc-ico{width:44px;height:44px}
+  .svc-arrow{grid-column:4;grid-row:1}
+  #asstFab{right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}
+  #asstFab .fab-btn{width:50px;height:50px}
+  #asstPanel{right:12px;bottom:calc(74px + env(safe-area-inset-bottom));width:calc(100vw - 24px)}
+  .site-footer{padding-bottom:116px}
+}
+@media(max-width:640px){
+  a.chip{min-height:44px;font-size:10px;padding:6px 9px;letter-spacing:.08em}
+  .chip.c1{top:3%;left:0}.chip.c2{top:24%;right:0}.chip.c3{bottom:26%;left:0}
+  .chip.c4{bottom:10%;right:0}.chip.c6{left:0!important}.chip.c7{right:0!important}
+  .hero-services{gap:7px}
+  .hero-services a{font-size:10px;padding:8px 10px}
+  .try-chips button{flex:1 1 46%}
+}
 </style>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://umairbuildsai.github.io/#business", "name": "Umair Builds AI", "url": "https://umairbuildsai.github.io/", "logo": "https://umairbuildsai.github.io/favicon.png", "image": "https://umairbuildsai.github.io/og-image.jpg", "email": "umairbuildsai@gmail.com", "telephone": "+92 329 0955410", "priceRange": "$150-$3,000", "description": "AI agents, AI receptionists, calling agents, chatbots, automation, mobile apps, backend and APIs, and premium websites for businesses worldwide.", "founder": {"@id": "https://umairbuildsai.github.io/#umair"}, "areaServed": "Worldwide", "sameAs": ["https://www.facebook.com/umairbuildsai/", "https://www.instagram.com/agentsbyumair/", "https://www.linkedin.com/in/umairbuildsai/", "https://github.com/umairbuildsai", "https://contra.com/umairbuildsai"]}, {"@type": "Person", "@id": "https://umairbuildsai.github.io/#umair", "name": "Umair Zaheer", "jobTitle": "AI Engineer & Agent Builder", "url": "https://umairbuildsai.github.io/", "email": "umairbuildsai@gmail.com", "worksFor": {"@id": "https://umairbuildsai.github.io/#business"}, "knowsAbout": ["AI agents", "AI receptionists", "AI calling agents", "n8n automation", "GoHighLevel", "chatbots", "mobile apps", "backend and APIs", "Meta Ads", "websites"], "sameAs": ["https://www.instagram.com/agentsbyumair/", "https://www.linkedin.com/in/umairbuildsai/", "https://github.com/umairbuildsai"]}, {"@type": "WebSite", "@id": "https://umairbuildsai.github.io/#website", "url": "https://umairbuildsai.github.io/", "name": "Umair Builds AI", "publisher": {"@id": "https://umairbuildsai.github.io/#business"}, "inLanguage": "en"}]}
+{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://umairbuildsai.github.io/#business", "name": "Umair Builds AI", "url": "https://umairbuildsai.github.io/", "logo": "https://umairbuildsai.github.io/favicon.png", "image": "https://umairbuildsai.github.io/og-image.jpg", "email": "umairbuildsai@gmail.com", "telephone": "+92 329 0955410", "priceRange": "$150–$3,000", "description": "AI agents, AI receptionists, calling agents, chatbots, automation, mobile apps, backend and APIs, and premium websites for businesses worldwide.", "founder": {"@id": "https://umairbuildsai.github.io/#umair"}, "areaServed": "Worldwide", "sameAs": ["https://www.facebook.com/umairbuildsai/", "https://www.instagram.com/agentsbyumair/", "https://www.linkedin.com/in/umairbuildsai/", "https://github.com/umairbuildsai", "https://contra.com/umairbuildsai"]}, {"@type": "Person", "@id": "https://umairbuildsai.github.io/#umair", "name": "Umair Zaheer", "jobTitle": "AI Engineer & Agent Builder", "url": "https://umairbuildsai.github.io/", "email": "umairbuildsai@gmail.com", "worksFor": {"@id": "https://umairbuildsai.github.io/#business"}, "knowsAbout": ["AI agents", "AI receptionists", "AI calling agents", "n8n automation", "GoHighLevel", "chatbots", "mobile apps", "backend and APIs", "Meta Ads", "websites"], "sameAs": ["https://www.instagram.com/agentsbyumair/", "https://www.linkedin.com/in/umairbuildsai/", "https://github.com/umairbuildsai"]}, {"@type": "WebSite", "@id": "https://umairbuildsai.github.io/#website", "url": "https://umairbuildsai.github.io/", "name": "Umair Builds AI", "publisher": {"@id": "https://umairbuildsai.github.io/#business"}, "inLanguage": "en"}]}
 </script>
 </head>
 <body>
-<div id="preloader" aria-hidden="true"><div class="spin"></div><div class="mark"><svg class="pre-mark" viewBox="0 0 112 112" aria-hidden="true"><path d="M24 10 V70 A32 32 0 0 0 88 70 V10" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="square"/><rect x="6" y="54" width="100" height="18" fill="#E10600" transform="rotate(-38 56 63)"/></svg>Umair Builds <em>AI</em></div><small>Loading the campaign</small></div>
 
 <header class="site-header" id="siteHeader">
   <div class="wrap nav-bar">
     <a class="brand" href="/" aria-label="Umair Builds AI — home"><svg class="logo-svg" viewBox="0 0 640 120" role="img" aria-label="Umair Builds AI"><path d="M24 10 V70 A32 32 0 0 0 88 70 V10" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="square"/><rect x="6" y="54" width="100" height="18" fill="#E10600" transform="rotate(-38 56 63)"/><text x="132" y="80" font-family="Anton, 'Arial Narrow', sans-serif" font-size="56" letter-spacing="2" textLength="460" lengthAdjust="spacingAndGlyphs" fill="#FFFFFF">UMAIR BUILDS<tspan fill="#E10600"> AI</tspan></text></svg></a>
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Light / dark theme"><svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
-    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
     <nav class="nav-links" id="navLinks" aria-label="Main navigation">
       <a href="#n8n-workflows">n8n Workflows</a>
       <a href="#services">Services</a>
@@ -635,7 +685,7 @@ section[id]{scroll-margin-top:84px}
         <p class="reel-copy">I have already built <strong>every type of AI agent myself on n8n</strong> — voice agents, AI receptionists, calling agents, WhatsApp and chat agents, booking agents, lead-generation agents and full automation systems — <strong>and I build mobile apps and backends too</strong> — APIs, databases and the systems behind the app. Now I build them for businesses, so every enquiry is answered in seconds, qualified, and booked — day and night.</p>
         <div class="intro-cta" style="justify-content:flex-start">
           <a class="btn" href="#contact">Let's build your project <span class="arr">↗</span></a>
-          <a class="btn btn-ghost" href="#projects">View our work</a>
+          <a class="btn btn-ghost" href="#projects">View my work</a>
         </div>
         <div class="intro-links" style="justify-content:flex-start">
           <a href="#about">Read my full intro ↓</a>
@@ -649,8 +699,8 @@ section[id]{scroll-margin-top:84px}
         <a class="chip c3" href="/services/ai-receptionist/" aria-label="AI Receptionist service">AI Receptionist ↗</a>
         <a class="chip c4" href="/services/automation/" aria-label="Automation service">Automation ↗</a>
         <a class="chip c5" href="/services/custom-ai-agent/" aria-label="WhatsApp Agents service">WhatsApp Agents ↗</a>
-        <a class="chip red" style="bottom:2%;left:6%;animation-delay:.9s" href="/services/mobile-apps/" aria-label="Mobile Apps service">Mobile Apps ↗</a>
-        <a class="chip" style="top:52%;right:2%;animation-delay:1.1s" href="/services/backend-apis/" aria-label="Backend and APIs service">Backend &amp; APIs ↗</a>
+        <a class="chip red c6" style="bottom:2%;left:6%;animation-delay:.9s" href="/services/mobile-apps/" aria-label="Mobile Apps service">Mobile Apps ↗</a>
+        <a class="chip c7" style="top:52%;right:2%;animation-delay:1.1s" href="/services/backend-apis/" aria-label="Backend and APIs service">Backend &amp; APIs ↗</a>
         <img class="reel-photo" src="/umair-zaheer.webp" alt="Umair Zaheer, AI Engineer and Agent Builder" width="800" height="1088" fetchpriority="high" decoding="async">
       </div>
     </div>
@@ -668,9 +718,9 @@ section[id]{scroll-margin-top:84px}
     <div class="stats reveal">
       <div class="stats-grid stagger">
         <div class="stat"><div class="num"><span class="count" data-target="24" data-suffix="/7">24/7</span></div><p>Agent availability</p></div>
-        <div class="stat"><div class="num"><em>&lt;</em><span class="count" data-target="5" data-suffix="s">5s</span></div><p>Average lead response</p></div>
-        <div class="stat"><div class="num"><span class="count" data-target="1368" data-comma="1">1,368</span></div><p>Real listings, M&amp;P rebuild</p></div>
-        <div class="stat"><div class="num"><span class="count" data-target="53">53</span></div><p>Live projects to explore</p></div>
+        <div class="stat"><div class="num"><em>&lt;</em><span class="count" data-target="5" data-suffix="s">5s</span></div><p>Lead response aim</p></div>
+        <div class="stat"><div class="num"><span class="count" data-target="16">16</span></div><p>Services to choose from</p></div>
+        <div class="stat"><div class="num"><span class="count" data-target="25">25</span></div><p>Live demo cards below</p></div>
       </div>
     </div>
   </div>
@@ -705,7 +755,7 @@ section[id]{scroll-margin-top:84px}
       <a class="btn btn-ghost" href="https://wa.me/923290955410" target="_blank" rel="noopener">WhatsApp Umair</a>
     </div>
     <div class="conv-proof">
-      <span><b>53</b> live projects — try them</span>
+      <span><b>25</b> live demo cards — try them</span>
       <span><b>24/7</b> answering</span>
       <span><b>&lt;5s</b> reply time</span>
       <span>Working worldwide</span>
@@ -722,10 +772,10 @@ section[id]{scroll-margin-top:84px}
       <p class="lede">The agent works on your website, WhatsApp and inbox, handling the conversations your team has no time for — instantly, at any hour.</p>
     </div>
     <div class="feat-list stagger">
-      <article class="feat-item"><span class="feat-ico">↯</span><div><h3>Instant replies, day and night</h3><p>At 9 pm, on Sundays, on bank holidays — the agent replies in seconds, so a hot lead never cools off while waiting for office hours.</p></div></article>
-      <article class="feat-item"><span class="feat-ico">⌁</span><div><h3>Sorts serious buyers from browsers</h3><p>Budget, location, timing, intent — the agent asks the right questions in a natural chat and separates serious buyers from time-wasters.</p></div></article>
-      <article class="feat-item"><span class="feat-ico">▦</span><div><h3>Books directly into your diary</h3><p>Viewings, consultations and appointments are offered from your real availability, confirmed on the spot, with an automatic reminder before — fewer no-shows, no email back-and-forth.</p></div></article>
-      <article class="feat-item"><span class="feat-ico">▤</span><div><h3>Every lead saved, neatly organised</h3><p>Each conversation is saved — name, contact details, what they want, how qualified they are — in a sheet or CRM, in your business's own voice and prices.</p></div></article>
+      <article class="feat-item"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span><div><h3>Instant replies, day and night</h3><p>At 9 pm, on Sundays, on bank holidays — the agent replies in seconds, so a hot lead never cools off while waiting for office hours.</p></div></article>
+      <article class="feat-item"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg></span><div><h3>Sorts serious buyers from browsers</h3><p>Budget, location, timing, intent — the agent asks the right questions in a natural chat and separates serious buyers from time-wasters.</p></div></article>
+      <article class="feat-item"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg></span><div><h3>Books directly into your diary</h3><p>Viewings, consultations and appointments are offered from your real availability, confirmed on the spot, with an automatic reminder before — fewer no-shows, no email back-and-forth.</p></div></article>
+      <article class="feat-item"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span><div><h3>Every lead saved, neatly organised</h3><p>Each conversation is saved — name, contact details, what they want, how qualified they are — in a sheet or CRM, in your business's own voice and prices.</p></div></article>
     </div>
   </div>
 </section>
@@ -740,22 +790,22 @@ section[id]{scroll-margin-top:84px}
       <p style="margin-top:14px"><a class="btn" href="/service-demos/">▶ Run all 16 live service demos</a></p>
     </div>
     <div class="svc-list stagger">
-      <a class="svc-row" href="/services/custom-ai-agent/"><span class="svc-no">01</span><div><h3>Agentic AI Agent — Full Custom</h3><p>A complete autonomous agent — chat, WhatsApp, calendar, sheets</p><div class="svc-tags"><span class="tag">Your whole enquiry flow, automated</span></div></div><div></div><span class="svc-arrow">↗</span></a>
-      <a class="svc-row" href="/services/ai-receptionist/"><span class="svc-no">02</span><div><h3>AI Receptionist</h3><p>Answers customer questions around the clock</p><div class="svc-tags"><span class="tag">Books appointments into your schedule</span><span class="tag">No caller ever waits on hold</span></div></div><div></div><span class="svc-arrow">↗</span></a>
-      <a class="svc-row" href="/services/ai-calling-agent/"><span class="svc-no">03</span><div><h3>AI Calling Agent</h3><p>Calls customers back and confirms their appointments</p><div class="svc-tags"><span class="tag">Answers routine questions over the phone</span></div></div><div></div><span class="svc-arrow">↗</span></a>
-      <a class="svc-row" href="/services/ai-chatbot/"><span class="svc-no">04</span><div><h3>AI Chatbot</h3><p>Instant answers on your website, leads captured day and night</p><div class="svc-tags"><span class="tag">Visitors get answers, not silence</span></div></div><div></div><span class="svc-arrow">↗</span></a>
-      <a class="svc-row" href="/services/automation/"><span class="svc-no">05</span><div><h3>Automation &amp; Reminders</h3><p>Automatic reminders, so fewer customers miss appointments</p><div class="svc-tags"><span class="tag">Follow-ups with people who never booked</span></div></div><div></div><span class="svc-arrow">↗</span></a>
-      <a class="svc-row" href="/services/mobile-apps/"><span class="svc-no">06</span><div><h3>Mobile Apps</h3><p>Your business in your customers' pocket — booking, ordering, notifications</p><div class="svc-tags"><span class="tag">$500–$1,200</span><span class="tag">Android &amp; iOS</span></div></div><div></div><span class="svc-arrow">↗</span></a>
-      <a class="svc-row" href="/services/backend-apis/"><span class="svc-no">07</span><div><h3>Backend &amp; APIs</h3><p>APIs, database, login and payments behind your app, website or agent</p><div class="svc-tags"><span class="tag">$300–$900</span><span class="tag">Cloud-connected</span></div></div><div></div><span class="svc-arrow">↗</span></a>
-      <a class="svc-row" href="/services/website-ai-assistant/"><span class="svc-no">08</span><div><h3>Website + AI Assistant</h3><p>A website plus an AI assistant that answers every enquiry</p><div class="svc-tags"><span class="tag">Answers in seconds, day and night</span><span class="tag">Books appointments for you</span></div></div><div></div><span class="svc-arrow">↗</span></a>
-      <a class="svc-row" href="/services/website/"><span class="svc-no">09</span><div><h3>Modern Website</h3><p>A fast, modern website with proper online booking</p><div class="svc-tags"><span class="tag">Services, team & reviews</span><span class="tag">Perfect on every phone</span></div></div><div></div><span class="svc-arrow">↗</span></a>
-      <a class="svc-row" href="/services/admin-panel/"><span class="svc-no">10</span><div><h3>Admin Panel / Dashboard</h3><p>Orders, members, payments and profit — all in one place</p><div class="svc-tags"><span class="tag">Your money hisaab, always clear</span></div></div><div></div><span class="svc-arrow">↗</span></a>
-      <a class="svc-row" href="/services/booking-system/"><span class="svc-no">11</span><div><h3>Booking System Setup</h3><p>Customers book in seconds, straight into your calendar</p><div class="svc-tags"><span class="tag">No double-bookings</span></div></div><div></div><span class="svc-arrow">↗</span></a>
-      <a class="svc-row" href="/services/lead-generation/"><span class="svc-no">12</span><div><h3>Lead Generation</h3><p>New qualified customers, found and followed up for you</p><div class="svc-tags"><span class="tag">A pipeline that never runs dry</span></div></div><div></div><span class="svc-arrow">↗</span></a>
-      <a class="svc-row" href="/services/marketing/"><span class="svc-no">13</span><div><h3>Marketing</h3><p>Strategy, content and campaigns that keep you visible</p><div class="svc-tags"><span class="tag">Customers remember your name first</span></div></div><div></div><span class="svc-arrow">↗</span></a>
-      <a class="svc-row" href="/services/social-media/"><span class="svc-no">14</span><div><h3>Social Media Management</h3><p>Keeps your business visible on Facebook and Instagram</p><div class="svc-tags"><span class="tag">Regular posts that keep your audience engaged</span></div></div><div></div><span class="svc-arrow">↗</span></a>
-      <a class="svc-row" href="/services/meta-ads/"><span class="svc-no">15</span><div><h3>Meta Ads</h3><p>Ads that bring in customers from your own area</p><div class="svc-tags"><span class="tag">Shown to people already looking</span><span class="tag">Ad spend paid to Meta directly</span></div></div><div></div><span class="svc-arrow">↗</span></a>
-      <a class="svc-row" href="/services/telegram-ads/"><span class="svc-no">16</span><div><h3>Telegram Ads</h3><p>Your offer in front of the right Telegram audience, daily</p><div class="svc-tags"><span class="tag">$75/month, fixed</span></div></div><div></div><span class="svc-arrow">↗</span></a>
+      <a class="svc-row" href="/services/custom-ai-agent/"><span class="svc-no">01</span><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg></span><div><h3>Agentic AI Agent — Full Custom</h3><p>A complete autonomous agent — chat, WhatsApp, calendar, sheets</p><div class="svc-tags"><span class="tag">Your whole enquiry flow, automated</span></div></div><span class="svc-arrow">↗</span></a>
+      <a class="svc-row" href="/services/ai-receptionist/"><span class="svc-no">02</span><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 0 1 18 0"/><path d="M21 16a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 16a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg></span><div><h3>AI Receptionist</h3><p>Answers customer questions around the clock</p><div class="svc-tags"><span class="tag">Books appointments into your schedule</span><span class="tag">No caller ever waits on hold</span></div></div><span class="svc-arrow">↗</span></a>
+      <a class="svc-row" href="/services/ai-calling-agent/"><span class="svc-no">03</span><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><div><h3>AI Calling Agent</h3><p>Calls customers back and confirms their appointments</p><div class="svc-tags"><span class="tag">Answers routine questions over the phone</span></div></div><span class="svc-arrow">↗</span></a>
+      <a class="svc-row" href="/services/ai-chatbot/"><span class="svc-no">04</span><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><div><h3>AI Chatbot</h3><p>Instant answers on your website, leads captured day and night</p><div class="svc-tags"><span class="tag">Visitors get answers, not silence</span></div></div><span class="svc-arrow">↗</span></a>
+      <a class="svc-row" href="/services/automation/"><span class="svc-no">05</span><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M9 6h6a3 3 0 0 1 3 3v6M15 18H9a3 3 0 0 1-3-3V9"/></svg></span><div><h3>Automation &amp; Reminders</h3><p>Automatic reminders, so fewer customers miss appointments</p><div class="svc-tags"><span class="tag">Follow-ups with people who never booked</span></div></div><span class="svc-arrow">↗</span></a>
+      <a class="svc-row" href="/services/mobile-apps/"><span class="svc-no">06</span><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span><div><h3>Mobile Apps</h3><p>Your business in your customers' pocket — booking, ordering, notifications</p><div class="svc-tags"><span class="tag">$500–$1,200</span><span class="tag">Android &amp; iOS</span></div></div><span class="svc-arrow">↗</span></a>
+      <a class="svc-row" href="/services/backend-apis/"><span class="svc-no">07</span><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span><div><h3>Backend &amp; APIs</h3><p>APIs, database, login and payments behind your app, website or agent</p><div class="svc-tags"><span class="tag">$300–$900</span><span class="tag">Cloud-connected</span></div></div><span class="svc-arrow">↗</span></a>
+      <a class="svc-row" href="/services/website-ai-assistant/"><span class="svc-no">08</span><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><div><h3>Website + AI Assistant</h3><p>A website plus an AI assistant that answers every enquiry</p><div class="svc-tags"><span class="tag">Answers in seconds, day and night</span><span class="tag">Books appointments for you</span></div></div><span class="svc-arrow">↗</span></a>
+      <a class="svc-row" href="/services/website/"><span class="svc-no">09</span><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span><div><h3>Modern Website</h3><p>A fast, modern website with proper online booking</p><div class="svc-tags"><span class="tag">Services, team & reviews</span><span class="tag">Perfect on every phone</span></div></div><span class="svc-arrow">↗</span></a>
+      <a class="svc-row" href="/services/admin-panel/"><span class="svc-no">10</span><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></span><div><h3>Admin Panel / Dashboard</h3><p>Orders, members, payments and profit — all in one place</p><div class="svc-tags"><span class="tag">Your money records, always clear</span></div></div><span class="svc-arrow">↗</span></a>
+      <a class="svc-row" href="/services/booking-system/"><span class="svc-no">11</span><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg></span><div><h3>Booking System Setup</h3><p>Customers book in seconds, straight into your calendar</p><div class="svc-tags"><span class="tag">No double-bookings</span></div></div><span class="svc-arrow">↗</span></a>
+      <a class="svc-row" href="/services/lead-generation/"><span class="svc-no">12</span><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><div><h3>Lead Generation</h3><p>New qualified customers, found and followed up for you</p><div class="svc-tags"><span class="tag">A pipeline that never runs dry</span></div></div><span class="svc-arrow">↗</span></a>
+      <a class="svc-row" href="/services/marketing/"><span class="svc-no">13</span><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span><div><h3>Marketing</h3><p>Strategy, content and campaigns that keep you visible</p><div class="svc-tags"><span class="tag">Customers remember your name first</span></div></div><span class="svc-arrow">↗</span></a>
+      <a class="svc-row" href="/services/social-media/"><span class="svc-no">14</span><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg></span><div><h3>Social Media Management</h3><p>Keeps your business visible on Facebook and Instagram</p><div class="svc-tags"><span class="tag">Regular posts that keep your audience engaged</span></div></div><span class="svc-arrow">↗</span></a>
+      <a class="svc-row" href="/services/meta-ads/"><span class="svc-no">15</span><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span><div><h3>Meta Ads</h3><p>Ads that bring in customers from your own area</p><div class="svc-tags"><span class="tag">Shown to people already looking</span><span class="tag">Ad spend paid to Meta directly</span></div></div><span class="svc-arrow">↗</span></a>
+      <a class="svc-row" href="/services/telegram-ads/"><span class="svc-no">16</span><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></span><div><h3>Telegram Ads</h3><p>Your offer in front of the right Telegram audience, daily</p><div class="svc-tags"><span class="tag">$75/month + ad spend</span></div></div><span class="svc-arrow">↗</span></a>
     </div>
   </div>
 </section>
@@ -770,7 +820,7 @@ section[id]{scroll-margin-top:84px}
       <p class="lede">Four live demos built for the businesses that lose the most enquiries after hours. Open yours and try it like a customer.</p>
     </div>
     <div class="feat-grid stagger">
-      <a class="feat-card" href="/estate-agents/"><img src="/listing-1.webp" alt="Estate agency property listing demo" loading="lazy" decoding="async" width="900" height="600"><div class="show-in"><div class="show-tag">Featured demo · Estate agents</div><h3>Buyers qualified, viewings booked 24/7</h3><p>A London estate agency rebuild with 1,368 real listings and an AI assistant that qualifies buyers day and night.</p><span class="show-try">See estate-agent demos ↗</span></div></a>
+      <a class="feat-card" href="/estate-agents/"><img src="/listing-1.webp" alt="Estate agency property listing demo" loading="lazy" decoding="async" width="900" height="600"><div class="show-in"><div class="show-tag">Featured demo · Estate agents</div><h3>Buyers qualified, viewings booked 24/7</h3><p>A London estate agency rebuild with property listings and an AI assistant that qualifies buyers day and night.</p><span class="show-try">See estate-agent demos ↗</span></div></a>
       <a class="feat-card" href="/dental-clinics/"><img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="Dental clinic demo" loading="lazy" decoding="async" width="640" height="440"><div class="show-in"><div class="show-tag">Featured demo · Dental clinics</div><h3>Patients answered and booked, day and night</h3><p>Treatment questions answered in seconds and appointments booked without tying up your front desk.</p><span class="show-try">See dental demos ↗</span></div></a>
       <a class="feat-card" href="/salons/"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="Salon demo" loading="lazy" decoding="async" width="640" height="440"><div class="show-in"><div class="show-tag">Featured demo · Salons</div><h3>Bookings filled without front-desk calls</h3><p>Prices, stylists and time slots online — clients book and get confirmed while your team works.</p><span class="show-try">See salon demos ↗</span></div></a>
       <a class="feat-card" href="/home-services/"><img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="Plumbing and home services demo" loading="lazy" decoding="async" width="640" height="440"><div class="show-in"><div class="show-tag">Featured demo · Plumbing &amp; home services</div><h3>Jobs booked without a single phone call</h3><p>Services with prices, an estimator and booking with confirmation — even when you're on a job.</p><span class="show-try">See home-services demos ↗</span></div></a>
@@ -784,25 +834,25 @@ section[id]{scroll-margin-top:84px}
     <div class="sec-head reveal">
       <span class="kicker">Live demos</span>
       <h2>Don't take my word. <em>Try the work.</em></h2>
-      <p class="lede">Live builds — open one and try it yourself.</p>
+      <p class="lede">25 live demo cards — open one and try it yourself. The n8n card links to 8 workflows.</p>
     </div>
     <div class="demo-filter" role="group" aria-label="Filter demos">
-      <button type="button" data-filter="all" aria-pressed="true">All</button>
-      <button type="button" data-filter="websites" aria-pressed="false">Websites</button>
-      <button type="button" data-filter="admin" aria-pressed="false">Admin</button>
-      <button type="button" data-filter="booking" aria-pressed="false">Booking</button>
-      <button type="button" data-filter="ai" aria-pressed="false">AI</button>
-      <button type="button" data-filter="automation" aria-pressed="false">n8n Workflows</button>
-      <span class="filter-count" id="filterCount" aria-live="polite"></span>
+      <button type="button" data-filter="all" aria-pressed="true">All (25)</button>
+      <button type="button" data-filter="websites" aria-pressed="false">Websites (14)</button>
+      <button type="button" data-filter="admin" aria-pressed="false">Admin (6)</button>
+      <button type="button" data-filter="booking" aria-pressed="false">Booking (13)</button>
+      <button type="button" data-filter="ai" aria-pressed="false">AI (16)</button>
+      <button type="button" data-filter="n8n" aria-pressed="false">n8n Workflows (1)</button>
+      <span class="filter-count" id="filterCount" aria-live="polite">25 of 25 demos</span>
     </div>
     <div class="show-grid stagger" id="demoGrid">
-      <a class="show-card big" data-category="websites ai" href="https://umairbuildsai.github.io/marsh-parsons/" target="_blank" rel="noopener"><img src="/listing-1.webp" alt="Marsh &amp; Parsons property listing" loading="lazy" decoding="async" width="900" height="600"><div class="show-in"><div class="show-tag">Estate agency · London — Marsh &amp; Parsons</div><h3>Buyers qualified, viewings booked</h3><p>1,368 real property listings with search, valuation and an AI assistant that qualifies buyers.</p><span class="show-try">Try live demo ↗</span></div></a>
-      <a class="show-card" data-category="websites ai" href="https://umairbuildsai.github.io/precision-plumbing/" target="_blank" rel="noopener"><img src="https://umairbuildsai.github.io/precision-plumbing/assets/hero-bathroom-800.svg" alt="Precision Plumbing premium bathroom website" loading="lazy" decoding="async" width="640" height="440"><div class="show-in"><div class="show-tag">Plumbing website · Bristol — Precision Plumbing</div><h3>Premium site, enquiries answered 24/7</h3><p>Complete 10-page website we built for a Thornbury plumbing company — AI assistant, quote form and local SEO. PageSpeed 100 desktop, 98 mobile.</p><span class="show-try">View live website ↗</span></div></a>
-      <a class="show-card" data-category="websites ai booking" href="https://umairbuildsai.github.io/blooming-smile/" target="_blank" rel="noopener"><img src="https://umairbuildsai.github.io/blooming-smile/assets/smile-800.svg" alt="Blooming Smile Dental Clinic website" loading="lazy" decoding="async" width="640" height="440"><div class="show-in"><div class="show-tag">Dental clinic website · Dubai — Blooming Smile</div><h3>Patients booked, questions answered 24/7</h3><p>Complete 22-page website we built for a Majan, Dubai dental clinic — 3-step booking, AI assistant and local SEO.</p><span class="show-try">View live website ↗</span></div></a>
-      <a class="show-card" data-category="websites ai booking" href="https://umairbuildsai.github.io/go-glamorous/" target="_blank" rel="noopener"><img src="https://umairbuildsai.github.io/go-glamorous/assets/hero-800.svg" alt="Go Glamorous By Gemma salon website" loading="lazy" decoding="async" width="640" height="440"><div class="show-in"><div class="show-tag">Salon website · London — Go Glamorous By Gemma</div><h3>Direct bookings, no platform fees</h3><p>Complete 24-page website we built for a Charlton, London salon — booking, AI assistant, prices and local SEO.</p><span class="show-try">View live website ↗</span></div></a>
-      <a class="show-card" data-category="websites ai booking" href="https://umairbuildsai.github.io/city-room-lettings/" target="_blank" rel="noopener"><img src="https://umairbuildsai.github.io/city-room-lettings/assets/hero-800.svg" alt="City Room Lettings Birmingham website" loading="lazy" decoding="async" width="640" height="440"><div class="show-in"><div class="show-tag">Room lettings website · Birmingham — City Room Lettings</div><h3>Rooms listed, viewings booked</h3><p>Complete 27-page website we built for a Birmingham room-lettings business — listings with filters, viewing booking, landlord pages and an AI assistant.</p><span class="show-try">View live website ↗</span></div></a>
-      <a class="show-card" data-category="websites ai booking" href="https://umairbuildsai.github.io/french-kitchen/" target="_blank" rel="noopener"><img src="https://umairbuildsai.github.io/french-kitchen/assets/storefront.svg" alt="The French Kitchen Toronto restaurant website" loading="lazy" decoding="async" width="640" height="440"><div class="show-in"><div class="show-tag">Restaurant website · Toronto — The French Kitchen</div><h3>Twenty seats, five courses</h3><p>Complete 13-page website we built for a Toronto tasting-menu restaurant — real photography, reservations, waitlist and an AI concierge.</p><span class="show-try">View live website ↗</span></div></a>
-      <a class="show-card" data-category="websites ai booking" href="https://umairbuildsai.github.io/clara-homebakes/" target="_blank" rel="noopener"><img src="https://umairbuildsai.github.io/clara-homebakes/assets/hero.svg" alt="Clara Homebakes London home bakery website" loading="lazy" decoding="async" width="640" height="440"><div class="show-in"><div class="show-tag">Home bakery website · London — Clara Homebakes</div><h3>Weekly bakes, pre-orders taken 24/7</h3><p>Complete 10-page website we built for a London home bakery — weekly menu with prices, pre-order slots, custom cake enquiries and an AI assistant.</p><span class="show-try">View live website ↗</span></div></a>
+      <a class="show-card big" data-category="websites ai" href="https://umairbuildsai.github.io/marsh-parsons/" target="_blank" rel="noopener"><img src="/listing-1.webp" alt="Marsh &amp; Parsons property listing" loading="lazy" decoding="async" width="900" height="600"><div class="show-in"><div class="show-tag">Estate agency · London — Marsh &amp; Parsons</div><h3>Buyers qualified, viewings booked</h3><p>Property listings with search, valuation and an AI assistant that qualifies buyers.</p><span class="show-try">Try live demo ↗</span></div></a>
+      <a class="show-card" data-category="websites ai" href="https://umairbuildsai.github.io/precision-plumbing/" target="_blank" rel="noopener"><img src="https://umairbuildsai.github.io/precision-plumbing/assets/hero-bathroom-800.svg" alt="Precision Plumbing premium bathroom website" loading="lazy" decoding="async" width="640" height="440"><div class="show-in"><div class="show-tag">Plumbing website · Bristol — Precision Plumbing</div><h3>Premium site, enquiries answered 24/7</h3><p>Complete 10-page website I built for a Thornbury plumbing company — AI assistant, quote form and local SEO. PageSpeed 100 desktop, 98 mobile.</p><span class="show-try">View live website ↗</span></div></a>
+      <a class="show-card" data-category="websites ai booking" href="https://umairbuildsai.github.io/blooming-smile/" target="_blank" rel="noopener"><img src="https://umairbuildsai.github.io/blooming-smile/assets/smile-800.svg" alt="Blooming Smile Dental Clinic website" loading="lazy" decoding="async" width="640" height="440"><div class="show-in"><div class="show-tag">Dental clinic website · Dubai — Blooming Smile</div><h3>Patients booked, questions answered 24/7</h3><p>Complete 22-page website I built for a Majan, Dubai dental clinic — 3-step booking, AI assistant and local SEO.</p><span class="show-try">View live website ↗</span></div></a>
+      <a class="show-card" data-category="websites ai booking" href="https://umairbuildsai.github.io/go-glamorous/" target="_blank" rel="noopener"><img src="https://umairbuildsai.github.io/go-glamorous/assets/hero-800.svg" alt="Go Glamorous By Gemma salon website" loading="lazy" decoding="async" width="640" height="440"><div class="show-in"><div class="show-tag">Salon website · London — Go Glamorous By Gemma</div><h3>Direct bookings, no platform fees</h3><p>Complete 24-page website I built for a Charlton, London salon — booking, AI assistant, prices and local SEO.</p><span class="show-try">View live website ↗</span></div></a>
+      <a class="show-card" data-category="websites ai booking" href="https://umairbuildsai.github.io/city-room-lettings/" target="_blank" rel="noopener"><img src="https://umairbuildsai.github.io/city-room-lettings/assets/hero-800.svg" alt="City Room Lettings Birmingham website" loading="lazy" decoding="async" width="640" height="440"><div class="show-in"><div class="show-tag">Room lettings website · Birmingham — City Room Lettings</div><h3>Rooms listed, viewings booked</h3><p>Complete 27-page website I built for a Birmingham room-lettings business — listings with filters, viewing booking, landlord pages and an AI assistant.</p><span class="show-try">View live website ↗</span></div></a>
+      <a class="show-card" data-category="websites ai booking" href="https://umairbuildsai.github.io/french-kitchen/" target="_blank" rel="noopener"><img src="https://umairbuildsai.github.io/french-kitchen/assets/storefront.svg" alt="The French Kitchen Toronto restaurant website" loading="lazy" decoding="async" width="640" height="440"><div class="show-in"><div class="show-tag">Restaurant website · Toronto — The French Kitchen</div><h3>Twenty seats, five courses</h3><p>Complete 13-page website I built for a Toronto tasting-menu restaurant — real photography, reservations, waitlist and an AI concierge.</p><span class="show-try">View live website ↗</span></div></a>
+      <a class="show-card" data-category="websites ai booking" href="https://umairbuildsai.github.io/clara-homebakes/" target="_blank" rel="noopener"><img src="https://umairbuildsai.github.io/clara-homebakes/assets/hero.svg" alt="Clara Homebakes London home bakery website" loading="lazy" decoding="async" width="640" height="440"><div class="show-in"><div class="show-tag">Home bakery website · London — Clara Homebakes</div><h3>Weekly bakes, pre-orders taken 24/7</h3><p>Complete 10-page website I built for a London home bakery — weekly menu with prices, pre-order slots, custom cake enquiries and an AI assistant.</p><span class="show-try">View live website ↗</span></div></a>
       <a class="show-card" data-category="websites ai booking" href="https://umairbuildsai.github.io/dental/" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="BrightSmile Dental Studio patient smile" loading="lazy" decoding="async" width="640" height="440"><div class="show-in"><div class="show-tag">Dental clinic demo · BrightSmile</div><h3>Patients answered &amp; booked 24/7</h3><p>Booking plus an AI assistant that answers patients and books appointments day and night.</p><span class="show-try">Try live demo ↗</span></div></a>
       <a class="show-card" data-category="websites ai booking" href="https://umairbuildsai.github.io/lumiere/" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="Lumière Nail Atelier manicure" loading="lazy" decoding="async" width="640" height="440"><div class="show-in"><div class="show-tag">Nail salon demo · Lumière</div><h3>Appointments booked instantly</h3><p>Premium nail salon with a working AI assistant and instant booking.</p><span class="show-try">Try live demo ↗</span></div></a>
       <a class="show-card" data-category="websites ai" href="https://umairbuildsai.github.io/brightgrades/" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="BrightGrades kids learning demo" loading="lazy" decoding="async" width="640" height="440"><div class="show-in"><div class="show-tag">Kids learning demo · BrightGrades</div><h3>Homework help, answered by AI</h3><p>Homework programme with focus timer, checklist, quiz and an AI homework helper.</p><span class="show-try">Try live demo ↗</span></div></a>
@@ -810,14 +860,14 @@ section[id]{scroll-margin-top:84px}
       <a class="show-card" data-category="websites ai booking" href="https://umairbuildsai.github.io/salon/" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="Glow Studio salon demo" loading="lazy" decoding="async" width="640" height="440"><div class="show-in"><div class="show-tag">Salon demo · Austin — Glow Studio</div><h3>Bookings filled, questions answered</h3><p>Luxury salon with prices, estimator, gallery, AI chat and booking.</p><span class="show-try">Try live demo ↗</span></div></a>
       <a class="show-card" data-category="websites ai booking" href="https://umairbuildsai.github.io/plumbing/" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="FlowRight Plumbing demo" loading="lazy" decoding="async" width="640" height="440"><div class="show-in"><div class="show-tag">Plumbing demo · Houston — FlowRight</div><h3>Jobs booked without a call</h3><p>Services with prices, estimator, AI chat and booking with confirmation.</p><span class="show-try">Try live demo ↗</span></div></a>
       <a class="show-card" data-category="websites ai booking" href="https://umairbuildsai.github.io/landscaping/" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="Evergreen Landscaping demo" loading="lazy" decoding="async" width="640" height="440"><div class="show-in"><div class="show-tag">Landscaping demo · Houston — Evergreen</div><h3>Quotes started day and night</h3><p>Real photos, interactive 3D garden, estimator, AI chat and booking.</p><span class="show-try">Try live demo ↗</span></div></a>
-      <a class="show-card" data-category="ai" href="#contact"><div class="wave" aria-hidden="true"><i style="height:34px;animation-delay:0.00s"></i><i style="height:58px;animation-delay:0.09s"></i><i style="height:86px;animation-delay:0.18s"></i><i style="height:120px;animation-delay:0.27s"></i><i style="height:70px;animation-delay:0.36s"></i><i style="height:140px;animation-delay:0.45s"></i><i style="height:96px;animation-delay:0.54s"></i><i style="height:52px;animation-delay:0.63s"></i><i style="height:110px;animation-delay:0.72s"></i><i style="height:76px;animation-delay:0.81s"></i><i style="height:44px;animation-delay:0.90s"></i><i style="height:92px;animation-delay:0.99s"></i><i style="height:64px;animation-delay:1.08s"></i><i style="height:38px;animation-delay:1.17s"></i></div><div class="show-in"><div class="show-tag">Voice agent demo · Sophie</div><h3>Calls answered, viewings booked</h3><p>Answers calls, qualifies buyers and books viewings with a natural voice.</p><span class="show-try">Ask for the voice demo ↗</span></div></a>
-      <a class="show-card" data-category="ai automation" href="https://umairbuildsai.github.io/n8n-workflows/" target="_blank" rel="noopener"><div style="height:220px;background:linear-gradient(135deg,#160b0b,#3d0a08);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px"><span style="font-family:Anton,sans-serif;font-size:34px;color:#fff;letter-spacing:.03em">n8n <span style="color:#E10600">WORKFLOWS</span></span><span style="display:flex;gap:6px;align-items:center;color:#E10600;font-weight:700"><i style="display:block;width:34px;height:34px;border:2px solid rgba(255,255,255,.8);border-radius:9px"></i>→<i style="display:block;width:34px;height:34px;border:2px solid rgba(255,255,255,.8);border-radius:9px"></i>→<i style="display:block;width:34px;height:34px;border:2px solid #E10600;border-radius:9px"></i>→<i style="display:block;width:34px;height:34px;border:2px solid rgba(255,255,255,.8);border-radius:9px"></i></span></div><div class="show-in"><div class="show-tag">n8n automation · 8 workflows</div><h3>Automation that runs while you sleep</h3><p>Eight workflows — six interactive canvases with live run demos, plus two real workflows from my own n8n: product image pipeline with Vision AI QA, sequential image editing, lead generation, social media automation, AI receptionist, enquiry agent and review follow-ups.</p><span class="show-try">Run the workflow demos ↗</span></div></a>
-      <a class="show-card" data-category="admin automation" href="https://umairbuildsai.github.io/crm-pipeline/" target="_blank" rel="noopener"><div style="height:220px;background:linear-gradient(135deg,#171233,#4C1D95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px"><span style="font-family:Anton,sans-serif;font-size:34px;color:#fff;letter-spacing:.03em">CRM <span style="color:#C4B5FD">PIPELINE</span></span><span style="display:flex;gap:6px"><i style="display:block;width:44px;height:52px;border-radius:8px;background:rgba(255,255,255,.9)"></i><i style="display:block;width:44px;height:52px;border-radius:8px;background:rgba(255,255,255,.45)"></i><i style="display:block;width:44px;height:52px;border-radius:8px;background:rgba(255,255,255,.45)"></i><i style="display:block;width:44px;height:52px;border-radius:8px;background:rgba(255,255,255,.45)"></i></span></div><div class="show-in"><div class="show-tag">CRM project · Sales pipeline</div><h3>Deals that never go cold</h3><p>Drag deals through five stages, open any contact, add notes and tasks — pipeline value, search, filters and CSV export all live.</p><span class="show-try">Open the CRM ↗</span></div></a>
-      <a class="show-card" data-category="admin automation" href="https://umairbuildsai.github.io/smart-sheet/" target="_blank" rel="noopener"><div style="height:220px;background:linear-gradient(135deg,#052E22,#047857);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px"><span style="font-family:Anton,sans-serif;font-size:34px;color:#fff;letter-spacing:.03em">SMART <span style="color:#6EE7B7">SHEET</span></span><span style="display:grid;grid-template-columns:repeat(4,44px);gap:5px"><i style="display:block;height:22px;border-radius:4px;background:rgba(255,255,255,.9)"></i><i style="display:block;height:22px;border-radius:4px;background:rgba(255,255,255,.45)"></i><i style="display:block;height:22px;border-radius:4px;background:rgba(255,255,255,.45)"></i><i style="display:block;height:22px;border-radius:4px;background:rgba(255,255,255,.45)"></i><i style="display:block;height:22px;border-radius:4px;background:rgba(255,255,255,.45)"></i><i style="display:block;height:22px;border-radius:4px;background:rgba(255,255,255,.9)"></i><i style="display:block;height:22px;border-radius:4px;background:rgba(255,255,255,.45)"></i><i style="display:block;height:22px;border-radius:4px;background:rgba(255,255,255,.45)"></i></span></div><div class="show-in"><div class="show-tag">Spreadsheet project · Orders &amp; formulas</div><h3>A sheet that does the maths</h3><p>Edit quantities and prices — totals, revenue and charts recalculate instantly. Filter, sort, bulk-mark paid, export CSV.</p><span class="show-try">Open the sheet ↗</span></div></a>
-      <a class="show-card" data-category="admin automation ai" href="https://umairbuildsai.github.io/lead-tracker/" target="_blank" rel="noopener"><div style="height:220px;background:linear-gradient(135deg,#3B1D08,#B45309);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px"><span style="font-family:Anton,sans-serif;font-size:34px;color:#fff;letter-spacing:.03em">LEAD <span style="color:#FCD34D">TRACKER</span></span><span style="display:flex;flex-direction:column;gap:6px;width:190px"><i style="display:block;height:20px;border-radius:6px;background:rgba(255,255,255,.9)"></i><i style="display:block;height:20px;border-radius:6px;background:rgba(255,255,255,.45);width:82%"></i><i style="display:block;height:20px;border-radius:6px;background:rgba(255,255,255,.45);width:64%"></i></span></div><div class="show-in"><div class="show-tag">Lead system · Enquiry inbox + sheet</div><h3>No enquiry left waiting</h3><p>Website, WhatsApp, Instagram and Google enquiries in one inbox — AI-suggested replies, lead scores and follow-up reminders.</p><span class="show-try">Open the tracker ↗</span></div></a>
-      <a class="show-card" data-category="admin" href="https://umairbuildsai.github.io/admin-salon/" target="_blank" rel="noopener"><div style="height:220px;background:linear-gradient(135deg,#331c28,#9d3a63);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px"><span style="font-family:Georgia,serif;font-size:44px;color:#fff;font-weight:700">V</span><span style="display:flex;gap:7px;align-items:flex-end"><i style="display:block;width:26px;height:34px;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.85)"></i><i style="display:block;width:26px;height:52px;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.85)"></i><i style="display:block;width:26px;height:42px;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.85)"></i><i style="display:block;width:26px;height:68px;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.85)"></i><i style="display:block;width:26px;height:58px;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.85)"></i><i style="display:block;width:26px;height:80px;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.85)"></i></span></div><div class="show-in"><div class="show-tag">Admin panel demo · Salon — Velvet Rose</div><h3>Appointments and revenue, one view</h3><p>Appointments, staff, services and daily revenue — search, add, edit and manage bookings live.</p><span class="show-try">Try live demo ↗</span></div></a>
-      <a class="show-card" data-category="admin" href="https://umairbuildsai.github.io/admin-gym/" target="_blank" rel="noopener"><div style="height:220px;background:linear-gradient(135deg,#171c12,#4d7c0f);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px"><span style="font-family:Georgia,serif;font-size:44px;color:#fff;font-weight:700">F</span><span style="display:flex;gap:7px;align-items:flex-end"><i style="display:block;width:26px;height:34px;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.85)"></i><i style="display:block;width:26px;height:52px;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.85)"></i><i style="display:block;width:26px;height:42px;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.85)"></i><i style="display:block;width:26px;height:68px;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.85)"></i><i style="display:block;width:26px;height:58px;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.85)"></i><i style="display:block;width:26px;height:80px;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.85)"></i></span></div><div class="show-in"><div class="show-tag">Admin panel demo · Gym — Forge Fitness</div><h3>Members, fees and attendance, clear</h3><p>Members, fees due and paid, trainers and attendance — the full hisaab in one dashboard.</p><span class="show-try">Try live demo ↗</span></div></a>
-      <a class="show-card" data-category="admin" href="https://umairbuildsai.github.io/admin-dental/" target="_blank" rel="noopener"><div style="height:220px;background:linear-gradient(135deg,#0d2b36,#0e7490);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px"><span style="font-family:Georgia,serif;font-size:44px;color:#fff;font-weight:700">N</span><span style="display:flex;gap:7px;align-items:flex-end"><i style="display:block;width:26px;height:34px;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.85)"></i><i style="display:block;width:26px;height:52px;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.85)"></i><i style="display:block;width:26px;height:42px;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.85)"></i><i style="display:block;width:26px;height:68px;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.85)"></i><i style="display:block;width:26px;height:58px;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.85)"></i><i style="display:block;width:26px;height:80px;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.85)"></i></span></div><div class="show-in"><div class="show-tag">Admin panel demo · Dental — Northgate</div><h3>Patients and payments, organised</h3><p>Patients, appointments, treatments and payments, organised for a busy clinic front desk.</p><span class="show-try">Try live demo ↗</span></div></a>
+      <a class="show-card" data-category="ai" href="tel:+17754900541" aria-label="Call Sophie, the AI voice receptionist demo, on +1 775 490 0541"><div class="wave" aria-hidden="true"><i style="height:34px;animation-delay:0.00s"></i><i style="height:58px;animation-delay:0.09s"></i><i style="height:86px;animation-delay:0.18s"></i><i style="height:120px;animation-delay:0.27s"></i><i style="height:70px;animation-delay:0.36s"></i><i style="height:140px;animation-delay:0.45s"></i><i style="height:96px;animation-delay:0.54s"></i><i style="height:52px;animation-delay:0.63s"></i><i style="height:110px;animation-delay:0.72s"></i><i style="height:76px;animation-delay:0.81s"></i><i style="height:44px;animation-delay:0.90s"></i><i style="height:92px;animation-delay:0.99s"></i><i style="height:64px;animation-delay:1.08s"></i><i style="height:38px;animation-delay:1.17s"></i></div><div class="show-in"><div class="show-tag">Voice agent demo · Sophie</div><h3>Calls answered, viewings booked</h3><p>Answers calls, qualifies buyers and books viewings with a natural voice. Demo line: call Sophie to hear her answer.</p><span class="show-try">Call Sophie: +1 775 490 0541 ↗</span></div></a>
+      <a class="show-card" data-category="ai n8n" href="https://umairbuildsai.github.io/n8n-workflows/" target="_blank" rel="noopener"><div style="height:220px;background:linear-gradient(135deg,#160b0b,#3d0a08);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px"><span style="font-family:Anton,sans-serif;font-size:34px;color:#fff;letter-spacing:.03em">n8n <span style="color:#E10600">WORKFLOWS</span></span><span style="display:flex;gap:6px;align-items:center;color:#E10600;font-weight:700"><i style="display:block;width:34px;height:34px;border:2px solid rgba(255,255,255,.8);border-radius:9px"></i>→<i style="display:block;width:34px;height:34px;border:2px solid rgba(255,255,255,.8);border-radius:9px"></i>→<i style="display:block;width:34px;height:34px;border:2px solid #E10600;border-radius:9px"></i>→<i style="display:block;width:34px;height:34px;border:2px solid rgba(255,255,255,.8);border-radius:9px"></i></span></div><div class="show-in"><div class="show-tag">n8n automation · 8 workflows</div><h3>Automation that runs while you sleep</h3><p>Eight workflows — six interactive canvases with live run demos, plus two real workflows from my own n8n: product image pipeline with Vision AI QA, sequential image editing, lead generation, social media automation, AI receptionist, enquiry agent and review follow-ups.</p><span class="show-try">Run the workflow demos ↗</span></div></a>
+      <a class="show-card" data-category="admin" href="https://umairbuildsai.github.io/crm-pipeline/" target="_blank" rel="noopener"><div style="height:220px;background:linear-gradient(135deg,#171233,#4C1D95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px"><span style="font-family:Anton,sans-serif;font-size:34px;color:#fff;letter-spacing:.03em">CRM <span style="color:#C4B5FD">PIPELINE</span></span><span style="display:flex;gap:6px"><i style="display:block;width:44px;height:52px;border-radius:8px;background:rgba(255,255,255,.9)"></i><i style="display:block;width:44px;height:52px;border-radius:8px;background:rgba(255,255,255,.45)"></i><i style="display:block;width:44px;height:52px;border-radius:8px;background:rgba(255,255,255,.45)"></i><i style="display:block;width:44px;height:52px;border-radius:8px;background:rgba(255,255,255,.45)"></i></span></div><div class="show-in"><div class="show-tag">CRM project · Sales pipeline</div><h3>Deals that never go cold</h3><p>Drag deals through five stages, open any contact, add notes and tasks — pipeline value, search, filters and CSV export all live.</p><span class="show-try">Open the CRM ↗</span></div></a>
+      <a class="show-card" data-category="admin" href="https://umairbuildsai.github.io/smart-sheet/" target="_blank" rel="noopener"><div style="height:220px;background:linear-gradient(135deg,#052E22,#047857);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px"><span style="font-family:Anton,sans-serif;font-size:34px;color:#fff;letter-spacing:.03em">SMART <span style="color:#6EE7B7">SHEET</span></span><span style="display:grid;grid-template-columns:repeat(4,44px);gap:5px"><i style="display:block;height:22px;border-radius:4px;background:rgba(255,255,255,.9)"></i><i style="display:block;height:22px;border-radius:4px;background:rgba(255,255,255,.45)"></i><i style="display:block;height:22px;border-radius:4px;background:rgba(255,255,255,.45)"></i><i style="display:block;height:22px;border-radius:4px;background:rgba(255,255,255,.45)"></i><i style="display:block;height:22px;border-radius:4px;background:rgba(255,255,255,.45)"></i><i style="display:block;height:22px;border-radius:4px;background:rgba(255,255,255,.9)"></i><i style="display:block;height:22px;border-radius:4px;background:rgba(255,255,255,.45)"></i><i style="display:block;height:22px;border-radius:4px;background:rgba(255,255,255,.45)"></i></span></div><div class="show-in"><div class="show-tag">Spreadsheet project · Orders &amp; formulas</div><h3>A sheet that does the maths</h3><p>Edit quantities and prices — totals, revenue and charts recalculate instantly. Filter, sort, bulk-mark paid, export CSV.</p><span class="show-try">Open the sheet ↗</span></div></a>
+      <a class="show-card" data-category="admin ai" href="https://umairbuildsai.github.io/lead-tracker/" target="_blank" rel="noopener"><div style="height:220px;background:linear-gradient(135deg,#3B1D08,#B45309);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px"><span style="font-family:Anton,sans-serif;font-size:34px;color:#fff;letter-spacing:.03em">LEAD <span style="color:#FCD34D">TRACKER</span></span><span style="display:flex;flex-direction:column;gap:6px;width:190px"><i style="display:block;height:20px;border-radius:6px;background:rgba(255,255,255,.9)"></i><i style="display:block;height:20px;border-radius:6px;background:rgba(255,255,255,.45);width:82%"></i><i style="display:block;height:20px;border-radius:6px;background:rgba(255,255,255,.45);width:64%"></i></span></div><div class="show-in"><div class="show-tag">Lead system · Enquiry inbox + sheet</div><h3>No enquiry left waiting</h3><p>Website, WhatsApp, Instagram and Google enquiries in one inbox — AI-suggested replies, lead scores and follow-up reminders.</p><span class="show-try">Open the tracker ↗</span></div></a>
+      <a class="show-card" data-category="admin" href="https://umairbuildsai.github.io/admin-salon/" target="_blank" rel="noopener"><div style="height:220px;background:linear-gradient(135deg,#331c28,#9d3a63);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px"><span class="card-initials" aria-hidden="true">VR</span><span style="display:flex;gap:7px;align-items:flex-end"><i style="display:block;width:26px;height:34px;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.85)"></i><i style="display:block;width:26px;height:52px;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.85)"></i><i style="display:block;width:26px;height:42px;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.85)"></i><i style="display:block;width:26px;height:68px;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.85)"></i><i style="display:block;width:26px;height:58px;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.85)"></i><i style="display:block;width:26px;height:80px;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.85)"></i></span></div><div class="show-in"><div class="show-tag">Admin panel demo · Salon — Velvet Rose</div><h3>Appointments and revenue, one view</h3><p>Appointments, staff, services and daily revenue — search, add, edit and manage bookings live.</p><span class="show-try">Try live demo ↗</span></div></a>
+      <a class="show-card" data-category="admin" href="https://umairbuildsai.github.io/admin-gym/" target="_blank" rel="noopener"><div style="height:220px;background:linear-gradient(135deg,#171c12,#4d7c0f);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px"><span class="card-initials" aria-hidden="true">FF</span><span style="display:flex;gap:7px;align-items:flex-end"><i style="display:block;width:26px;height:34px;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.85)"></i><i style="display:block;width:26px;height:52px;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.85)"></i><i style="display:block;width:26px;height:42px;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.85)"></i><i style="display:block;width:26px;height:68px;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.85)"></i><i style="display:block;width:26px;height:58px;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.85)"></i><i style="display:block;width:26px;height:80px;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.85)"></i></span></div><div class="show-in"><div class="show-tag">Admin panel demo · Gym — Forge Fitness</div><h3>Members, fees and attendance, clear</h3><p>Members, fees due and paid, trainers and attendance — the full record in one dashboard.</p><span class="show-try">Try live demo ↗</span></div></a>
+      <a class="show-card" data-category="admin" href="https://umairbuildsai.github.io/admin-dental/" target="_blank" rel="noopener"><div style="height:220px;background:linear-gradient(135deg,#0d2b36,#0e7490);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px"><span class="card-initials" aria-hidden="true">ND</span><span style="display:flex;gap:7px;align-items:flex-end"><i style="display:block;width:26px;height:34px;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.85)"></i><i style="display:block;width:26px;height:52px;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.85)"></i><i style="display:block;width:26px;height:42px;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.85)"></i><i style="display:block;width:26px;height:68px;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.85)"></i><i style="display:block;width:26px;height:58px;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.85)"></i><i style="display:block;width:26px;height:80px;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.85)"></i></span></div><div class="show-in"><div class="show-tag">Admin panel demo · Dental — Northgate</div><h3>Patients and payments, organised</h3><p>Patients, appointments, treatments and payments, organised for a busy clinic front desk.</p><span class="show-try">Try live demo ↗</span></div></a>
       <a class="show-card" data-category="booking" href="https://umairbuildsai.github.io/booking-salon/" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="Velvet Rose Salon online booking demo" loading="lazy" decoding="async" width="640" height="440"><div class="show-in"><div class="show-tag">Booking system demo · Salon — Velvet Rose</div><h3>Booked in under a minute</h3><p>Treatment, stylist, date and time slot — booked and confirmed in under a minute.</p><span class="show-try">Try live demo ↗</span></div></a>
       <a class="show-card" data-category="booking" href="https://umairbuildsai.github.io/booking-dental/" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="Northgate Dental online booking demo" loading="lazy" decoding="async" width="640" height="440"><div class="show-in"><div class="show-tag">Booking system demo · Dental — Northgate</div><h3>Real-time slots, instant confirmation</h3><p>Treatment, doctor and real-time slots with instant confirmation for patients.</p><span class="show-try">Try live demo ↗</span></div></a>
       <a class="show-card" data-category="booking" href="https://umairbuildsai.github.io/booking-plumbing/" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="RapidFlow Plumbing online booking demo" loading="lazy" decoding="async" width="640" height="440"><div class="show-in"><div class="show-tag">Booking system demo · Plumbing — RapidFlow</div><h3>A plumber booked, no phone call</h3><p>Job, engineer, time window and address — a plumber booked without a single phone call.</p><span class="show-try">Try live demo ↗</span></div></a>
@@ -829,18 +879,18 @@ section[id]{scroll-margin-top:84px}
 <section class="section results-sec" id="results">
   <div class="wrap">
     <div class="reveal">
-      <span class="kicker">Client results</span>
-      <h2 style="margin:16px 0 0">Client results <em>&amp; feedback.</em></h2>
+      <span class="kicker">Illustrative examples</span>
+      <h2 style="margin:16px 0 0">What faster replies <em>can look like.</em></h2><p style="margin:14px 0 0;max-width:760px">Sample scenarios based on common enquiry problems — illustrative examples, not client testimonials or guaranteed results.</p>
       <div class="trust-row">
-        <span class="trust-chip">Average lead response under 5 seconds</span>
-        <span class="trust-chip">Covered 24/7, on every channel</span>
-        <span class="trust-chip">Consultations booked with pre-qualified leads</span>
+        <span class="trust-chip">Lead response aim: under 5 seconds</span>
+        <span class="trust-chip">Covered day and night on connected channels</span>
+        <span class="trust-chip">Leads qualified before they reach you</span>
       </div>
     </div>
     <div class="quote-grid stagger">
-      <article class="quote"><div class="stars">★★★★★</div><blockquote>“Weekend enquiries used to sit until Monday — by then the buyer had already booked a viewing somewhere else. Now the agent answers in seconds and puts the viewing straight on our calendar. Three viewings booked in the first week.”</blockquote><cite>Daniel Roberts<span>Custom Home Builder, Louisiana, USA — November 2026</span></cite></article>
-      <article class="quote"><div class="stars">★★★★★</div><blockquote>“Our response time used to be four hours on a good day. Now it's under five seconds, day or night — and the leads that reach my team are already qualified, so we've stopped chasing time-wasters.”</blockquote><cite>Marcus Turner<span>Luxury Property Group, London, UK — October 2026</span></cite></article>
-      <article class="quote"><div class="stars">★★★★★</div><blockquote>“Setup took eleven days from our first call to going live. My receptionist used to spend every morning on enquiry calls — now she only speaks to pre-screened clients who've already chosen a treatment.”</blockquote><cite>Dr. Sarah Khan<span>Premier Aesthetics, Manchester, UK — November 2026</span></cite></article>
+      <article class="quote"><blockquote>“Weekend enquiries used to sit until Monday — by then the buyer may already have booked a viewing somewhere else. With an agent, the enquiry is answered in seconds and the viewing can go straight on the calendar.”</blockquote><cite>Sample scenario<span>Home builder</span></cite></article>
+      <article class="quote"><blockquote>“When replies take hours, good leads go cold. An agent replies day or night and asks budget and timing first, so the team speaks to qualified leads instead of chasing time-wasters.”</blockquote><cite>Sample scenario<span>Property business</span></cite></article>
+      <article class="quote"><blockquote>“A front desk can spend every morning on routine enquiry calls. An agent handles the routine questions and booking first, so staff speak to clients who have already chosen a treatment.”</blockquote><cite>Sample scenario<span>Aesthetics clinic</span></cite></article>
     </div>
   </div>
 </section>
@@ -853,8 +903,8 @@ section[id]{scroll-margin-top:84px}
       <h2>Live in about a week — <em>from first chat to working agent.</em></h2>
     </div>
     <div class="steps stagger">
-      <article class="step"><span class="n">1</span><h3>You tell us what you need</h3><p>A short chat about your business, your customers and the conversations you want handled. We plan exactly what your agent should say and do.</p></article>
-      <article class="step"><span class="n">2</span><h3>We build it and connect it</h3><p>Your agent is built around your business and linked to your website, WhatsApp and calendar. You review it and approve the tone before it goes live.</p></article>
+      <article class="step"><span class="n">1</span><h3>You tell me what you need</h3><p>A short chat about your business, your customers and the conversations you want handled. I plan exactly what your agent should say and do.</p></article>
+      <article class="step"><span class="n">2</span><h3>I build it and connect it</h3><p>I build your agent around your business and link it to your website, WhatsApp and calendar. You review it and approve the tone before it goes live.</p></article>
       <article class="step"><span class="n">3</span><h3>It starts replying that same week</h3><p>Your agent goes live, starts answering customers, qualifying leads and booking appointments — and every lead lands in your sheet or CRM.</p></article>
     </div>
   </div>
@@ -892,7 +942,7 @@ section[id]{scroll-margin-top:84px}
       <div class="about-copy reveal">
         <p><strong>I'm the founder of Umair Builds AI.</strong> I build AI agents of every type — voice, receptionist, calling, WhatsApp, booking, lead-generation and full automation — plus mobile apps, backends and premium websites for estate agents, clinics, builders, gyms and service businesses, all over the world.</p>
         <p>The problem I kept seeing: a business pays to get visitors, then loses them because nobody replied fast enough. The customer messages the next business on Google — the one that answered first. <strong>Speed is not a nice extra. Speed is the sale.</strong> So my agents answer in seconds, ask budget and timing first, capture contact details, book appointments and follow up on their own — while your team is busy, asleep, or closed.</p>
-        <p>You work directly with me, the person building your project — no account managers, no hand-offs. Everything is discussed in writing first, and you check the work live on desktop and mobile before it launches. The 53 live projects on this site, including a London estate agency rebuild with 1,368 real listings, are the standard your project gets.</p>
+        <p>You work directly with me, the person building your project — no account managers, no hand-offs. Everything is discussed in writing first, and you check the work live on desktop and mobile before it launches. The 25 live demo cards on this page — including a London estate agency rebuild — are the standard your project gets.</p>
         <div class="about-sign">Umair Zaheer<span>Founder · Umair Builds AI</span></div>
       </div>
       <aside class="about-card reveal">
@@ -904,8 +954,8 @@ section[id]{scroll-margin-top:84px}
           <li><b>For</b> — Estate agents, clinics, builders, gyms and service businesses</li>
           <li><b>Working with clients</b> — All over the world, fully remote</li>
           <li><b>Typical launch</b> — 1 to 7 business days from starting</li>
-          <li><b>Proof you can check</b> — 53 live projects on this site — websites, 8 n8n workflows, 16 service demos, CRM, sheets, admin panels, booking systems and proof dashboards you can open and try</li>
-          <li><b>Contact</b> — umairbuildsai@gmail.com · WhatsApp +92 329 0955410</li>
+          <li><b>Proof you can check</b> — 25 live demo cards on this page — websites, admin panels, booking systems and an n8n card linking to 8 workflows you can open and try</li>
+          <li><b>Contact</b> — <a href="mailto:umairbuildsai@gmail.com">umairbuildsai@gmail.com</a> · <a href="https://wa.me/923290955410" target="_blank" rel="noopener">WhatsApp +92 329 0955410</a></li>
         </ul>
       </aside>
     </div>
@@ -914,7 +964,7 @@ section[id]{scroll-margin-top:84px}
       <div class="what-cell"><span class="no">02</span><h3>AI receptionists &amp; calling agents</h3><p>Chat and voice agents that answer customers, handle routine questions and book appointments — no caller ever waits on hold.</p></div>
       <div class="what-cell"><span class="no">03</span><h3>AI assistants &amp; chatbots</h3><p>An assistant on your website that answers in seconds, qualifies budget and timing, and captures every lead — 24/7.</p></div>
       <div class="what-cell"><span class="no">04</span><h3>Automation</h3><p>Reminders, follow-ups and enquiry routing that run themselves, so fewer customers slip through the cracks.</p></div>
-      <div class="what-cell"><span class="no">05</span><h3>Premium websites</h3><p>Fast, modern, mobile-perfect websites designed to make a small business look like the obvious choice in its area.</p></div>
+      <div class="what-cell"><span class="no">05</span><h3>Premium websites</h3><p>Fast, modern, mobile-perfect websites designed to make a business look like the obvious choice in its area.</p></div>
       <div class="what-cell"><span class="no">06</span><h3>Mobile apps &amp; backend</h3><p>Mobile apps for your customers with the full backend behind them — APIs, databases, dashboards for orders, members and payments.</p></div>
     </div>
   </div>
@@ -929,18 +979,17 @@ section[id]{scroll-margin-top:84px}
       <h2>Questions, <em>answered.</em></h2>
     </div>
     <div class="faq-list reveal">
-      <details class="faq-item"><summary>How soon can we go live?</summary><div class="faq-a"><div><p>Most projects go live within 1 to 7 business days of starting.</p></div></div></details>
+      <details class="faq-item"><summary>How soon can your project go live?</summary><div class="faq-a"><div><p>Most small projects go live within 1 to 7 business days of starting. Bigger systems take longer — the timeline is agreed clearly before work starts, with no surprises halfway.</p></div></div></details>
       <details class="faq-item"><summary>Will it work with my current CRM and phone system?</summary><div class="faq-a"><div><p>Yes — it works with WhatsApp, Gmail, Twilio, HubSpot and Google Calendar.</p></div></div></details>
       <details class="faq-item"><summary>What if a customer asks to speak to a person?</summary><div class="faq-a"><div><p>The agent spots high-intent buyers straight away and alerts you or your team by SMS or WhatsApp.</p></div></div></details>
-      <details class="faq-item"><summary>What do you need from me?</summary><div class="faq-a"><div><p>Only your service list, a few photos of your past work, and 30 minutes with us over chat and email.</p></div></div></details>
+      <details class="faq-item"><summary>What do you need from me?</summary><div class="faq-a"><div><p>Only your service list, a few photos of your past work, and 30 minutes with me over chat and email.</p></div></div></details>
       <details class="faq-item"><summary>Do you work with clients outside your country?</summary><div class="faq-a"><div><p>Yes — Umair works with clients all over the world, fully remote. Everything happens over text, email and WhatsApp, so time zones are handled without meetings.</p></div></div></details>
       <details class="faq-item"><summary>Can you build a mobile app with a backend?</summary><div class="faq-a"><div><p>Yes — the app and the system behind it. A mobile app is $500–$1,200 and backend & APIs are $300–$900, and both together can be bundled into one project price.</p></div></div></details>
-      <details class="faq-item"><summary>How fast can you deliver?</summary><div class="faq-a"><div><p>It depends on scope. A small website or agent can be ready in days; bigger systems take longer. The timeline is agreed clearly before work starts — no surprises halfway.</p></div></div></details>
       <details class="faq-item"><summary>Can the agent work on WhatsApp and my website both?</summary><div class="faq-a"><div><p>Yes. Agents can connect your website, WhatsApp, calendar and sheets, so every enquiry lands in one place and nothing gets missed.</p></div></div></details>
-      <details class="faq-item"><summary>What if I only have a small budget?</summary><div class="faq-a"><div><p>Tell us your budget first. You will get an honest option and a clear price range for what fits — no pressure and no hidden costs.</p></div></div></details>
+      <details class="faq-item"><summary>What if I only have a small budget?</summary><div class="faq-a"><div><p>Tell me your budget first. You will get an honest option and a clear price range for what fits — no pressure and no hidden costs.</p></div></div></details>
       <details class="faq-item"><summary>Do you also build websites?</summary><div class="faq-a"><div><p>Yes — premium websites are $150–$600, and a website with an AI assistant built in is $200–$800.</p></div></div></details>
       <details class="faq-item"><summary>What is an AI receptionist?</summary><div class="faq-a"><div><p>An AI receptionist is a voice agent that answers your business phone calls 24/7, answers common questions, qualifies the caller and books appointments into your calendar, so no enquiry is missed when you are busy or closed.</p></div></div></details>
-      <details class="faq-item"><summary>How much does an AI receptionist cost?</summary><div class="faq-a"><div><p>An AI receptionist from Umair Builds AI costs $250-$600 depending on call flow, booking setup and integrations. The exact price is agreed clearly before work starts.</p></div></div></details>
+      <details class="faq-item"><summary>How much does an AI receptionist cost?</summary><div class="faq-a"><div><p>An AI receptionist from Umair Builds AI costs $250–$600 depending on call flow, booking setup and integrations. The exact price is agreed clearly before work starts.</p></div></div></details>
       <details class="faq-item"><summary>What happens to missed calls with an AI agent?</summary><div class="faq-a"><div><p>Missed calls are answered by the AI agent instead of going to voicemail. The caller gets an instant answer or a missed-call text-back, and you receive the enquiry details so you can follow up.</p></div></div></details>
     </div>
   </div>
@@ -971,11 +1020,11 @@ section[id]{scroll-margin-top:84px}
     <div class="contact-copy reveal">
       <span class="kicker">Book your free demo</span>
       <h2 style="margin:16px 0 14px">Let's build your <em>always-on</em> growth engine.</h2>
-      <p class="lede">Tell us a little about your business and we'll show you, in a live demo made for your business, what your own agent would say to your customers.</p>
+      <p class="lede">Tell me a little about your business and I'll show you, in a live demo made for your business, what your own agent would say to your customers.</p>
       <div class="contact-direct">
-        <p>Prefer to contact us directly?</p>
+        <p>Prefer to contact me directly?</p>
         <a href="mailto:umairbuildsai@gmail.com">↗ umairbuildsai@gmail.com</a>
-        <a href="https://wa.me/923290955410" target="_blank" rel="noopener">↗ +92 329 0955410</a>
+        <a href="https://wa.me/923290955410" target="_blank" rel="noopener">↗ WhatsApp +92 329 0955410</a>
       </div>
     </div>
     <div class="form-card reveal">
@@ -984,13 +1033,46 @@ section[id]{scroll-margin-top:84px}
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_next" value="https://umairbuildsai.github.io/?sent=1#contact">
-        <div class="field"><label for="fName">Your name</label><input type="text" id="fName" name="name" required autocomplete="name" placeholder="e.g. Sarah Thompson"></div>
-        <div class="field"><label for="fBusiness">Business name and type</label><input type="text" id="fBusiness" name="business" required autocomplete="organization" placeholder="e.g. Thompson Estates — real estate agency"></div>
-        <div class="field"><label for="fEmail">Email address</label><input type="email" id="fEmail" name="email" required autocomplete="email" placeholder="you@yourbusiness.com"></div>
-        <div class="field"><label for="fMessage">What should your agent handle for you?</label><textarea id="fMessage" name="message" required placeholder="e.g. We get rental enquiries on our website in the evenings and nobody replies until the next morning…"></textarea></div>
+        <p class="form-note" style="margin:0 0 16px">Fields marked <span aria-hidden="true">*</span> are required.</p>
+        <div class="field"><label for="fName">Your name *</label><input type="text" id="fName" name="name" required autocomplete="name" placeholder="e.g. Sarah Thompson"></div>
+        <div class="field"><label for="fBusiness">Business name and type *</label><input type="text" id="fBusiness" name="business" required autocomplete="organization" placeholder="e.g. Thompson Estates — real estate agency"></div>
+        <div class="field"><label for="fEmail">Email address *</label><input type="email" id="fEmail" name="email" required autocomplete="email" placeholder="you@yourbusiness.com"></div>
+        <div class="field"><label for="fPhone">Phone / WhatsApp (optional)</label><input type="tel" id="fPhone" name="phone_whatsapp" autocomplete="tel" placeholder="e.g. +1 555 010 2030"></div>
+        <div class="field"><label for="fService">Service you need *</label><select id="fService" name="service" required>
+          <option value="" selected disabled>Choose a service</option>
+          <option>Custom AI Agent — $1,000–$3,000</option>
+          <option>AI Receptionist — $250–$600</option>
+          <option>AI Calling Agent — $350–$1,200</option>
+          <option>AI Chatbot — $150–$400</option>
+          <option>Automation — $150–$400</option>
+          <option>Website — $150–$600</option>
+          <option>Website + AI Assistant — $200–$800</option>
+          <option>Admin Panel — $200–$500</option>
+          <option>Booking System — $100–$250</option>
+          <option>Mobile App — $500–$1,200</option>
+          <option>Backend &amp; APIs — $300–$900</option>
+          <option>Social Media — $300–$1,000/month</option>
+          <option>Meta Ads — $100–$250/month + ad spend</option>
+          <option>Telegram Ads — $75/month + ad spend</option>
+          <option>Lead Generation / Marketing</option>
+          <option>Not sure yet</option>
+        </select></div>
+        <div class="field"><label for="fBudget">Budget *</label><select id="fBudget" name="budget" required>
+          <option value="" selected disabled>Choose a budget range</option>
+          <option>Under $150</option>
+          <option>$150–$300</option>
+          <option>$300–$600</option>
+          <option>$600–$1,200</option>
+          <option>$1,200–$3,000</option>
+          <option>$3,000+</option>
+          <option>Monthly service</option>
+          <option>Not sure yet</option>
+        </select></div>
+        <div class="field"><label for="fMessage">What should I build for you? *</label><textarea id="fMessage" name="message" required placeholder="e.g. I get rental enquiries on my website in the evenings and nobody replies until the next morning…"></textarea></div>
         <button class="btn" type="submit">Send your enquiry <span class="arr">↗</span></button>
-        <p class="form-note">Goes straight to Umair — no email app needed. He replies personally, usually within a day.</p>
-        <div class="form-sent" id="formSent" role="status">Thank you — your enquiry is on its way. Umair replies personally, usually within a day. Or email us directly at umairbuildsai@gmail.com.</div>
+        <p class="form-note">Goes straight to me — no email app needed. I reply personally, usually within a day.</p>
+        <p class="form-note">Privacy: I use the details you send only to reply to your enquiry. This form is processed by FormSubmit. See the <a href="/privacy/">Privacy Policy</a>.</p>
+        <div class="form-sent" id="formSent" role="status">Thank you — your enquiry is on its way. I reply personally, usually within a day. Or email me directly at <a href="mailto:umairbuildsai@gmail.com">umairbuildsai@gmail.com</a>.</div>
       </form>
     </div>
   </div>
@@ -1006,9 +1088,13 @@ section[id]{scroll-margin-top:84px}
       </div>
       <nav class="foot-links" aria-label="Footer">
         <a href="#services">Services</a>
-        <a href="/blog/ai-assistant-filters-enquiries/">Guides</a>
+        <a href="/blog/ai-assistant-filters-enquiries/">Guide</a>
         <a href="mailto:umairbuildsai@gmail.com">Email</a>
         <a href="https://wa.me/923290955410" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://www.linkedin.com/in/umairbuildsai" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/umairbuildsai" target="_blank" rel="noopener">GitHub</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
       </nav>
     </div>
     <div class="foot-bottom">
@@ -1019,8 +1105,7 @@ section[id]{scroll-margin-top:84px}
 </footer>
 
 <!-- ============ FLOATING AI ASSISTANT WIDGET ============ -->
-<div id="asstTeaser" role="status">Hi! Need an agentic AI agent, an AI receptionist, or a premium website for your business? Ask me — I reply in seconds.<button class="t-close" id="teaserClose" type="button" aria-label="Dismiss">✕</button></div>
-<button id="asstFab" type="button" aria-label="Open the AI assistant">
+<button id="asstFab" type="button" aria-label="Open the AI assistant" aria-haspopup="dialog" aria-expanded="false" aria-controls="asstPanel">
   <span class="fab-label">AI Assistant — ask me anything</span>
   <span class="fab-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span class="fab-dot"></span></span>
 </button>
@@ -1047,11 +1132,6 @@ section[id]{scroll-margin-top:84px}
   document.documentElement.classList.add("js-ready");
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-  /* Preloader */
-  const pre = $("#preloader");
-  const hidePre = () => pre && pre.classList.add("done");
-  requestAnimationFrame(() => setTimeout(hidePre, 120));
-  setTimeout(hidePre, 800);
 
   /* Header */
   const header = $("#siteHeader");
@@ -1061,13 +1141,16 @@ section[id]{scroll-margin-top:84px}
 
   /* Mobile menu */
   const toggle = $("#menuToggle"), nav = $("#navLinks");
-  toggle.addEventListener("click", () => {
-    const open = nav.classList.toggle("open");
+  const setMenu = open => {
+    nav.classList.toggle("open", open);
     toggle.setAttribute("aria-expanded", String(open));
-  });
+    toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+  };
+  toggle.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+  window.addEventListener("resize", () => { if (window.innerWidth > 760) setMenu(false); }, {passive:true});
   $$("#navLinks a").forEach(a => a.addEventListener("click", () => {
-    nav.classList.remove("open");
-    toggle.setAttribute("aria-expanded", "false");
+    setMenu(false);
   }));
 
   /* Scroll reveal */
@@ -1079,27 +1162,11 @@ section[id]{scroll-margin-top:84px}
     items.forEach(el => io.observe(el));
   } else items.forEach(el => el.classList.add("visible"));
 
-  /* Counters */
-  const counters = $$(".count");
-  const runCounter = el => {
+  /* Counters: show the final value immediately (no count-up, no wrong flash) */
+  $$(".count").forEach(el => {
     const target = +el.dataset.target, suf = el.dataset.suffix || "";
-    const comma = el.dataset.comma === "1";
-    const t0 = performance.now(), dur = 1300;
-    const fmt = n => (comma ? Math.round(n).toLocaleString("en-US") : Math.round(n)) + suf;
-    const step = now => {
-      const p = Math.min((now - t0) / dur, 1);
-      const eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = fmt(target * eased);
-      if (p < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
-  if ("IntersectionObserver" in window) {
-    const cio = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { runCounter(e.target); cio.unobserve(e.target); }
-    }), {threshold:.5});
-    counters.forEach(el => cio.observe(el));
-  }
+    el.textContent = (el.dataset.comma === "1" ? target.toLocaleString("en-US") : String(target)) + suf;
+  });
 
   /* Form return message + year */
   if (new URLSearchParams(location.search).get("sent") === "1") {
@@ -1107,50 +1174,8 @@ section[id]{scroll-margin-top:84px}
     if (m) { m.classList.add("show"); m.scrollIntoView({behavior:"smooth", block:"center"}); }
   }
 
-  /* Contact form: fast AJAX submit + instant Google Sheet backup (no more slow redirect / double-clicks) */
-  (function () {
-    var form = document.getElementById("contactForm");
-    if (!form) return;
-    var btn = form.querySelector("button[type=submit]");
-    var sentBox = document.getElementById("formSent");
-    var btnHtml = btn ? btn.innerHTML : "";
-    form.addEventListener("submit", function (ev) {
-      ev.preventDefault();
-      if (form.dataset.sending === "1") return;
-      form.dataset.sending = "1";
-      if (btn) { btn.disabled = true; btn.textContent = "Sending..."; }
-      var data = new FormData(form);
-      /* Instant backup: Google Form "Website Enquiries" — lands in seconds, no email wait.
-         sendBeacon survives a page navigation, so the backup still goes out even if the
-         main request fails and we fall back to the native submit below. */
-      try {
-        var g = new FormData();
-        g.append("entry.1388716641", data.get("name") || "");
-        g.append("entry.840622098", data.get("business") || "");
-        g.append("entry.1965116402", data.get("email") || "");
-        g.append("entry.123829745", data.get("message") || "");
-        g.append("fvv", "1");
-        g.append("pageHistory", "0");
-        var gUrl = "https://docs.google.com/forms/d/1YMhtQdSgnQR0v6VvQPis2AqkUmtPKdNcQgvBUsVFb1w/formResponse";
-        var gSent = false;
-        try { if (navigator.sendBeacon) { gSent = navigator.sendBeacon(gUrl, g); } } catch (e) {}
-        if (!gSent) { fetch(gUrl, { method: "POST", mode: "no-cors", body: g }).catch(function () {}); }
-      } catch (e) {}
-      /* Main email via FormSubmit AJAX — fire and forget. Its reply takes 1-2 minutes,
-         so the thank-you is shown right now instead of waiting for it. */
-      fetch("https://formsubmit.co/ajax/umairbuildsai@gmail.com", { method: "POST", body: data })
-        .catch(function () { form.submit(); });
-      /* Instant confirmation: the enquiry is already saved in the Sheet backup above,
-         so the visitor sees the thank-you immediately. */
-      if (sentBox) { sentBox.classList.add("show"); sentBox.scrollIntoView({ behavior: "smooth", block: "center" }); }
-      form.reset();
-      if (btn) { btn.textContent = "Sent ✓"; }
-      setTimeout(function () {
-        form.dataset.sending = "";
-        if (btn) { btn.disabled = false; btn.innerHTML = btnHtml; }
-      }, 4000);
-    });
-  })();
+  /* Contact form submits natively via POST to FormSubmit (see form action);
+     _next returns here with ?sent=1 and the thank-you box above is shown. */
   $("#year").textContent = new Date().getFullYear();
 
   /* FAQ: one open at a time */
@@ -1160,46 +1185,51 @@ section[id]{scroll-margin-top:84px}
 
     /* ================= AI ASSISTANT (scripted widget) =================
      Trained on the agency knowledge base v4 — Umair's confirmed prices.
-     Budget-first: NEVER quotes before the visitor shares a budget.
-     Quotes the RANGE, then says "contact Umair" (email + WhatsApp).
-     Never mentions maintenance first. Never quotes a $1,000-$5,000 range. */
+     Price-first: answers the exact price range for the service asked,
+     straight away — no budget or scope questions before the price.
+     Link text is human-readable, never a raw URL. */
   const SERVICES = [
-    {id:"website", name:"Modern Website", keys:["website","web design","landing page","site"], avg:375, min:150, max:600, monthly:false, page:"/services/website/", blurb:"a fast, modern website with real online booking, services and reviews — mobile-friendly.", detail:"A fast, premium website for your business — services, team and reviews, real online booking and a contact form, all mobile-friendly. What you get: a site that looks professional, brings enquiries 24/7, and lets customers book without calling — so you wake up to bookings, not missed calls.", scopeQ:"How many pages do you need, and what kind of business is it for?"},
-    {id:"bundle", name:"Website + AI Assistant", keys:["bundle","website + ai","website and ai","website ai assistant","website with ai","package","both"], avg:500, min:200, max:800, monthly:false, page:"/services/website-ai-assistant/", blurb:"a modern website plus an AI assistant that answers enquiries in seconds, qualifies leads and books appointments.", detail:"A modern website PLUS an AI assistant on it that answers enquiries in seconds, qualifies leads and books appointments — even at 9 pm and on Sundays. What you get: no enquiry ever waits, no more missed calls, and only serious buyers reach your team.", scopeQ:"What kind of business is it for — and what should the assistant do for your customers?"},
-    {id:"receptionist", name:"AI Receptionist", keys:["receptionist","ai receptionist","answering","enquiries","inquiries"], avg:425, min:250, max:600, monthly:false, page:"/services/ai-receptionist/", blurb:"an AI that answers customer questions on your website, WhatsApp and inbox — day and night, in seconds.", detail:"An AI that answers your customers' questions on your website, WhatsApp and inbox — day and night, in seconds. It asks smart qualifying questions (budget, area, timeline), books appointments and sends confirmations. What you get: every enquiry answered instantly, hot leads never go cold, and your front desk is free for real work.", scopeQ:"Where should it answer — your website, WhatsApp, or both? And what kind of business is it?"},
-    {id:"calling", name:"AI Calling Agent", keys:["calling agent","call agent","phone agent","voice agent","voice call"], avg:775, min:350, max:1200, monthly:false, page:"/services/ai-calling-agent/", blurb:"an AI voice agent that calls customers back, confirms appointments and handles routine questions by phone.", detail:"An AI voice agent that calls your customers back, confirms appointments and handles routine questions by phone with a natural voice. What you get: no missed calls, appointments confirmed automatically, and no staff time spent on routine phone questions.", scopeQ:"Roughly how many calls a day, and what kind of business is it for?"},
-    {id:"custom", name:"Full Custom AI Agent", keys:["custom agent","full agent","n8n","autonomous agent","full custom"], avg:2000, min:1000, max:3000, monthly:false, page:"/services/custom-ai-agent/", blurb:"a complete autonomous agent — website chat, WhatsApp, inbox, Google Calendar, Sheets and Gmail, all connected.", detail:"A complete autonomous agent built with n8n — website chat, WhatsApp, inbox, Google Calendar, Google Sheets and Gmail, all connected in one workflow built around your exact business. What you get: the whole enquiry-to-booking flow runs itself, 24/7.", scopeQ:"What should the agent connect to — website, WhatsApp, calendar, sheets? Tell me the full picture."},
-    {id:"chatbot", name:"AI Chatbot", keys:["chatbot","chat bot","chat assistant"], avg:275, min:150, max:400, monthly:false, page:"/services/ai-chatbot/", blurb:"a chat assistant on your website that answers visitor questions and captures leads.", detail:"A chat assistant on your website that answers visitor questions and captures leads — simpler than a full receptionist, no calendar or WhatsApp connections needed. What you get: visitors get answers immediately instead of leaving, and leads are captured even after hours.", scopeQ:"What should it answer about — your services, prices, bookings?"},
-    {id:"automation", name:"Automation & Reminders", keys:["automation","reminder","reminders","follow-up","follow up","workflow"], avg:275, min:150, max:400, monthly:false, page:"/services/automation/", blurb:"automatic reminders, follow-ups and daily reports — fewer no-shows, no manual chasing.", detail:"Automatic workflows — appointment reminders, follow-ups for people who never booked, lead follow-up messages and daily reports. What you get: fewer no-shows, no manual chasing, and every lead followed up.", scopeQ:"What should be automated — appointment reminders, follow-ups, daily reports?"},
-    {id:"mobile", name:"Mobile App", keys:["mobile app","mobile application","android","ios"," app ","app development","phone app"], avg:850, min:500, max:1200, monthly:false, page:"/services/mobile-apps/", blurb:"a mobile app for your customers — booking, ordering, login and notifications, connected to your business.", detail:"A mobile app for your customers — booking or ordering, secure login, push notifications and your branding throughout, connected to your admin panel and AI agent. What you get: your business in your customers' pocket, repeat bookings without phone calls, and notifications that bring them back.", scopeQ:"What should the app do — bookings, orders, or something else? And Android, iOS, or both?"},
-    {id:"backend", name:"Backend & APIs", keys:["backend","back-end"," apis"," api","database","server side","server-side"], avg:600, min:300, max:900, monthly:false, page:"/services/backend-apis/", blurb:"the backend behind your app, website or AI agent — APIs, database, login and payments, connected properly.", detail:"The backend behind your app, website or AI agent — APIs, a secure database, user login and payments integration, on cloud infrastructure, connecting everything together. What you get: your app, website and agent share one reliable system, your data stays safe and organised, and new features can be added without rebuilding.", scopeQ:"What should the backend power — a mobile app, a website, an AI agent, or all of them?"},
-    {id:"admin", name:"Admin Panel / Dashboard", keys:["admin panel","admin","dashboard","tracker"], avg:350, min:200, max:500, monthly:false, page:"/services/admin-panel/", blurb:"a simple admin panel — orders, members, payments, expenses and profit, all in one place.", detail:"A simple admin panel for your business — orders, members, customers, payments and dues, expenses and profit, all in one place, synced in the cloud. What you get: everything recorded in one place, nothing forgotten, and your money hisaab always clear. Try the live sample dashboards: salon https://umairbuildsai.github.io/admin-salon/ , gym https://umairbuildsai.github.io/admin-gym/ , dental https://umairbuildsai.github.io/admin-dental/ .", scopeQ:"What should it track — orders, members, payments, expenses?"},
-    {id:"booking", name:"Booking System Setup", keys:["booking system","booking","appointment system","appointments"], avg:175, min:100, max:250, monthly:false, page:"/services/booking-system/", blurb:"real online booking on your website — customers pick a service, date and time in seconds.", detail:"Real online booking on your website — customers pick a service, date and time and book in seconds, connected to your calendar. What you get: bookings happen without phone calls, no double-bookings, and fewer no-shows with reminders. Try the live sample booking systems: salon https://umairbuildsai.github.io/booking-salon/ , dental https://umairbuildsai.github.io/booking-dental/ , plumbing https://umairbuildsai.github.io/booking-plumbing/ .", scopeQ:"What kind of appointments — and roughly how many a day?"},
-    {id:"leadgen", name:"Lead Generation", keys:["lead generation","lead gen","leads","lead research","b2b lead","b2b leads","cold email","prospect"], avg:0, min:0, max:0, monthly:false, contact:true, page:"/services/lead-generation/", blurb:"finding and qualifying new customers for your business — research, outreach and follow-ups.", detail:"We find and qualify new customers for your business — B2B lead generation, lead research, prospect research, lead qualification, scoring and enrichment, plus cold email campaigns and automated follow-ups. What you get: a pipeline that never runs dry, and only qualified leads reach you — no more guessing who to contact.", scopeQ:"Who is your ideal customer — and roughly how many leads a month do you need?"},
-    {id:"marketing", name:"Marketing", keys:["marketing","digital marketing","marketing strategy","content creation"], avg:0, min:0, max:0, monthly:false, contact:true, page:"/services/marketing/", blurb:"full marketing for your business — strategy, content, posting, campaigns and analytics.", detail:"Full marketing for your business — strategy, content creation, AI image and video creation, graphic design, content calendars, scheduling, automated posting, campaign automation, competitor analysis and analytics. What you get: your business stays visible every day, so customers remember your name before they need you.", scopeQ:"What should the marketing do for you — more visibility, more leads, or both?"},
-    {id:"social", name:"Social Media Management", keys:["social media","social management","instagram management","facebook management"], avg:650, min:300, max:1000, monthly:true, page:"/services/social-media/", blurb:"your business stays visible on Facebook and Instagram with regular posts.", detail:"Your business stays visible on Facebook and Instagram with regular posts that keep your audience engaged. What you get: customers see your name every day, so when they need your service, they think of you first.", scopeQ:"Which platforms — Facebook, Instagram, or both?"},
-    {id:"meta", name:"Meta Ads", keys:["meta ads","facebook ads","ads","advertising"], avg:175, min:100, max:250, monthly:true, ads:true, page:"/services/meta-ads/", blurb:"ads that bring customers from your own area, shown to people already looking.", detail:"Ads that bring customers from your own area, shown to people already looking for what you do. Ad spend is separate — you pay that to Meta directly. What you get: new customers from your own town, not random clicks.", scopeQ:"What area should the ads target, and what kind of customers?"},
-    {id:"telegram", name:"Telegram Ads", keys:["telegram"], avg:75, min:75, max:75, monthly:true, page:"/services/telegram-ads/", blurb:"a full Telegram ads service — finds target channels and runs ads, active daily.", detail:"A full Telegram ads service — we find the right channels and run your ads, active daily. What you get: your offer in front of the right audience every day.", scopeQ:"What kind of product or service should the ads promote?"},
-    {id:"data", name:"Data Entry", keys:["data entry","excel","spreadsheet"], avg:30, min:10, max:50, monthly:false, fiverr:"https://www.fiverr.com/umairbuildsai/do-fast-and-accurate-data-entry-in-excel-or-google-sheets", blurb:"fast, accurate data entry in Excel or Google Sheets.", detail:"Fast, accurate data entry in Excel or Google Sheets — order it on Fiverr and it is done for you.", scopeQ:"How much data is it, and in Excel or Google Sheets?"},
-    {id:"va", name:"Virtual Assistant", keys:["virtual assistant","va"], avg:43, min:10, max:75, monthly:false, fiverr:"https://www.fiverr.com/umairbuildsai/be-your-virtual-assistant-for-admin-and-daily-business-tasks", blurb:"admin and daily business tasks handled remotely.", detail:"Admin and daily business tasks handled remotely — order it on Fiverr and it is done for you.", scopeQ:"What tasks should I handle for you?"}
+    {id:"bundle", name:"Website + AI Assistant", keys:["website + ai","website and ai","website with an ai assistant","website with an ai","website with ai","website and an ai","website ai assistant","ai website","website bundle","bundle"], min:200, max:800, monthly:false, page:"/services/website-ai-assistant/", detail:"A modern website plus an AI assistant that answers enquiries in seconds, qualifies leads and books appointments, day and night.", scopeQ:"What kind of business is it for, and what should the assistant do for your customers?"},
+    {id:"receptionist", name:"AI Receptionist", keys:["ai receptionist","voice receptionist","receptionist","answering service","sophie"], min:250, max:600, monthly:false, page:"/services/ai-receptionist/", detail:"A voice agent that answers your business calls, answers common questions, qualifies the caller and books appointments into your calendar. You can hear the Sophie demo on +1 775 490 0541.", scopeQ:"Should it answer phone calls, website chat, WhatsApp, or a mix? And what kind of business is it?"},
+    {id:"calling", name:"AI Calling Agent", keys:["calling agent","ai calling","call agent","phone agent","voice agent","outbound calls","call customers"], min:350, max:1200, monthly:false, page:"/services/ai-calling-agent/", detail:"A voice agent that calls customers back, confirms appointments and handles routine questions by phone with a natural voice.", scopeQ:"Roughly how many calls a day, and what kind of business is it for?"},
+    {id:"custom", name:"Custom AI Agent", keys:["custom ai agent","custom agent","agentic ai agent","agentic agent","agentic","autonomous agent","whatsapp agent","full agent","n8n agent"], min:1000, max:3000, monthly:false, page:"/services/custom-ai-agent/", detail:"A complete custom agent built around your business — website chat, WhatsApp, inbox, calendar and sheets connected in one flow.", scopeQ:"What should the agent connect to — website, WhatsApp, calendar, sheets? Tell me the full picture."},
+    {id:"chatbot", name:"AI Chatbot", keys:["chatbot","chat bot","chat assistant","website chat","chat agent"], min:150, max:400, monthly:false, page:"/services/ai-chatbot/", detail:"A chat assistant on your website that answers visitor questions and captures leads, day and night.", scopeQ:"What should it answer about — your services, prices, bookings?"},
+    {id:"automation", name:"Automation", keys:["automation","workflow automation","n8n workflow","workflows","reminders","reminder","follow-up automation"], min:150, max:400, monthly:false, page:"/services/automation/", detail:"Automatic reminders, follow-ups and daily reports, so fewer customers miss appointments and no lead is left waiting.", scopeQ:"What should be automated — appointment reminders, follow-ups, daily reports?"},
+    {id:"booking", name:"Booking System", keys:["booking system","online booking","appointment system","booking"], min:100, max:250, monthly:false, page:"/services/booking-system/", detail:"Real online booking on your website — customers pick a service, date and time in seconds. Try the samples: [salon booking](/booking-salon/), [dental booking](/booking-dental/) and [plumbing booking](/booking-plumbing/).", scopeQ:"What kind of appointments, and roughly how many a day?"},
+    {id:"admin", name:"Admin Panel", keys:["admin panel","admin","dashboard","crm","tracker"], min:200, max:500, monthly:false, page:"/services/admin-panel/", detail:"A simple admin panel for orders, members, customers, payments, expenses and profit, all in one place. Try the samples: [salon dashboard](/admin-salon/), [gym dashboard](/admin-gym/) and [dental dashboard](/admin-dental/).", scopeQ:"What should it track — orders, members, payments, expenses?"},
+    {id:"backend", name:"Backend & APIs", keys:["backend","back-end","apis","api","database","server"], min:300, max:900, monthly:false, page:"/services/backend-apis/", detail:"The backend behind your app, website or agent — APIs, a secure database, user login and payments, connected properly.", scopeQ:"What should the backend power — a mobile app, a website, an AI agent, or all of them?"},
+    {id:"mobile", name:"Mobile App", keys:["mobile app","android app","ios app","app development","phone app","app"], min:500, max:1200, monthly:false, page:"/services/mobile-apps/", detail:"A mobile app for your customers — booking or ordering, secure login, push notifications and your branding throughout.", scopeQ:"What should the app do — bookings, orders, or something else? And Android, iOS, or both?"},
+    {id:"social", name:"Social Media Management", keys:["social media","social management","instagram management","facebook management"], min:300, max:1000, monthly:true, page:"/services/social-media/", detail:"Regular Facebook and Instagram posts that keep your business visible and your audience engaged.", scopeQ:"Which platforms — Facebook, Instagram, or both?"},
+    {id:"meta", name:"Meta Ads", keys:["meta ads","facebook ads","instagram ads","meta advertising"], min:100, max:250, monthly:true, spend:true, page:"/services/meta-ads/", detail:"Ads shown to people in your area who are already looking for what you do. The ad spend is separate and paid to Meta directly.", scopeQ:"What area should the ads target, and what kind of customers?"},
+    {id:"telegram", name:"Telegram Ads", keys:["telegram ads","telegram"], min:75, max:75, monthly:true, spend:true, page:"/services/telegram-ads/", detail:"A Telegram ads service that finds the right channels and runs your ads daily. The ad spend is separate.", scopeQ:"What kind of product or service should the ads promote?"},
+    {id:"leadgen", name:"Lead Generation", keys:["lead generation","lead gen","b2b leads","cold email","prospect research"], contact:true, page:"/services/lead-generation/", detail:"Finding and qualifying new customers for your business — research, outreach and follow-ups.", scopeQ:"Who is your ideal customer, and roughly how many leads a month do you need?"},
+    {id:"marketing", name:"Marketing", keys:["digital marketing","marketing","content creation"], contact:true, page:"/services/marketing/", detail:"Strategy, content and campaigns that keep your business visible every day.", scopeQ:"What should the marketing do for you — more visibility, more leads, or both?"},
+    {id:"website", name:"Website", keys:["website","web design","landing page","web site","site"], min:150, max:600, monthly:false, page:"/services/website/", detail:"A fast, modern website with services, team, reviews, real online booking and a contact form — mobile-friendly on every phone.", scopeQ:"How many pages do you need, and what kind of business is it for?"},
+    {id:"data", name:"Data Entry", keys:["data entry","spreadsheet","excel"], min:10, max:50, monthly:false, fiverr:"https://www.fiverr.com/umairbuildsai/do-fast-and-accurate-data-entry-in-excel-or-google-sheets", detail:"Fast, accurate data entry in Excel or Google Sheets.", scopeQ:"How much data is it, and in Excel or Google Sheets?"},
+    {id:"va", name:"Virtual Assistant", keys:["virtual assistant"], min:10, max:75, monthly:false, fiverr:"https://www.fiverr.com/umairbuildsai/be-your-virtual-assistant-for-admin-and-daily-business-tasks", detail:"Admin and daily business tasks handled remotely.", scopeQ:"What tasks should Umair handle for you?"}
   ];
-  const PROJECTS_URL = "https://umairbuildsai.github.io/#projects";
-  const SERVICES_URL = "https://umairbuildsai.github.io/services/";
+  const PRICE_LIST = "Here are Umair's exact price ranges:\n• Website: $150–$600\n• Website + AI Assistant: $200–$800\n• AI Receptionist: $250–$600\n• AI Calling Agent: $350–$1,200\n• Custom AI Agent: $1,000–$3,000\n• AI Chatbot: $150–$400\n• Automation: $150–$400\n• Admin Panel: $200–$500\n• Booking System: $100–$250\n• Mobile App: $500–$1,200\n• Backend & APIs: $300–$900\n• Social Media: $300–$1,000/month\n• Meta Ads: $100–$250/month + ad spend\n• Telegram Ads: $75/month + ad spend\n• Maintenance: 10% of the project price per month\nThe exact price inside a range depends on scope and is agreed before work starts. [See all services](/services/)";
   const EMAIL = "umairbuildsai@gmail.com";
   const PHONE = "+92 329 0955410";
   const WA_URL = "https://wa.me/923290955410";
 
-  const fab = $("#asstFab"), panel = $("#asstPanel"), teaser = $("#asstTeaser");
+  const fab = $("#asstFab"), panel = $("#asstPanel");
   const msgs = $("#asstMsgs"), typing = $("#asstTyping"), chipsBox = $("#asstChips");
   const form = $("#asstForm"), input = $("#asstInput");
-  let greeted = false, busy = false, teaserShown = false, teaserClosed = false;
-  const TEASER_KEY = "ubai_teaser_seen_v1";
-  try { if (localStorage.getItem(TEASER_KEY)) teaserClosed = true; } catch(e) {}
-  const markTeaserSeen = () => { teaserClosed = true; try { localStorage.setItem(TEASER_KEY, "1"); } catch(e) {} };
+  let greeted = false, busy = false;
+  const msgQueue = []; let processing = false;
   let state = { stage:"need", service:null, scope:"", budget:null, name:"", email:"" };
 
-  const linkify = t => esc(t).replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')
-    .replace(/([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g, '<a href="mailto:$1">$1</a>');
+  const linkify = t => {
+    const links = [];
+    let out = esc(t).replace(/\[([^\]]+)\]\((\/[^)\s]*|https?:\/\/[^)\s]+|mailto:[^)\s]+)\)/g, (m, label, url) => {
+      const ext = url.startsWith("http") ? ' target="_blank" rel="noopener"' : "";
+      links.push('<a href="' + url + '"' + ext + '>' + label + '</a>');
+      return "\u0001" + (links.length - 1) + "\u0002";
+    });
+    out = out.replace(/([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g, '<a href="mailto:$1">$1</a>');
+    return out.replace(/\u0001(\d+)\u0002/g, (m, i) => links[+i]);
+  };
   function addMsg(text, who){
     const d = document.createElement("div");
     d.className = "a-msg " + who;
@@ -1222,8 +1252,7 @@ section[id]{scroll-margin-top:84px}
     });
   }
   function openPanel(){
-    panel.classList.add("open");
-    teaser.classList.remove("show"); markTeaserSeen();
+    panel.classList.add("open"); fab.setAttribute("aria-expanded", "true");
     if (!greeted) {
       greeted = true;
       addMsg("Hi! I'm Umair's AI assistant. I help with AI agents of every type, mobile apps, backend & APIs, websites, lead generation, marketing and more. What do you need?", "agent");
@@ -1231,35 +1260,25 @@ section[id]{scroll-margin-top:84px}
         {label:"Agentic AI Agent price", value:"I need an agentic AI agent. What does it cost?"},
         {label:"AI Receptionist", value:"I need an AI receptionist. What does it cost?"},
         {label:"Website + AI Assistant", value:"I want a website with an AI assistant. What does it cost?"},
-        {label:"See all services", value:"What services do you offer?"}
+        {label:"See all prices", value:"What are your prices?"}
       ]);
     }
     setTimeout(() => input.focus(), 350);
   }
-  function closePanel(){ panel.classList.remove("open"); }
+  function closePanel(){ panel.classList.remove("open"); fab.setAttribute("aria-expanded", "false"); }
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && panel.classList.contains("open")) closePanel(); });
   fab.addEventListener("click", () => panel.classList.contains("open") ? closePanel() : openPanel());
   $("#asstClose").addEventListener("click", closePanel);
-  $("#teaserClose").addEventListener("click", e => { e.stopPropagation(); teaser.classList.remove("show"); markTeaserSeen(); });
-  teaser.addEventListener("click", openPanel);
-  const _hab = $("#heroAsstBtn"); if (_hab) _hab.addEventListener("click", openPanel);
-  $$(".try-chip").forEach(c => c.addEventListener("click", () => { openPanel(); handleUser(c.dataset.tryPrompt); }));
-  setTimeout(() => {
-    if (teaserClosed || panel.classList.contains("open")) return;
-    const contact = document.getElementById("contact");
-    if (contact) { const r = contact.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) return; }
-    if (location.hash === "#contact") return;
-    teaser.classList.add("show"); teaserShown = true;
-    setTimeout(() => teaser.classList.remove("show"), 7000);
-  }, 2600);
   addEventListener("scroll", () => {
-    if (!teaser.classList.contains("show")) return;
-    const contact = document.getElementById("contact");
-    if (contact) { const r = contact.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) teaser.classList.remove("show"); }
+    fab.classList.toggle("hidden-label", window.scrollY > 600);
   }, { passive: true });
 
   const findService = text => {
-    const low = text.toLowerCase();
-    return SERVICES.find(s => s.keys.some(k => low.includes(k))) || null;
+    const low = " " + text.toLowerCase() + " ";
+    return SERVICES.find(sv => sv.keys.some(k => {
+      const key = k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return new RegExp("(^|[^a-z0-9])" + key + "([^a-z0-9]|$)").test(low);
+    })) || null;
   };
   const parseBudget = text => {
     const m = text.match(/[\$£]?\s?([\d,]+(?:\.\d+)?)\s?(k|thousand)?/i);
@@ -1270,149 +1289,144 @@ section[id]{scroll-margin-top:84px}
     return Math.round(n);
   };
   const money = (n, monthly) => "$" + n.toLocaleString("en-US") + (monthly ? "/month" : "");
-  const rangeText = s => s.min === s.max ? money(s.avg, s.monthly) + " (fixed)" : money(s.min, false) + "–" + money(s.max, s.monthly);
-  const contactLine = " Contact Umair to get started — " + EMAIL + " or WhatsApp " + PHONE + " (" + WA_URL + ").";
+  const rangeText = sv => {
+    const base = sv.min === sv.max ? money(sv.min, sv.monthly)
+      : money(sv.min, false) + "–" + money(sv.max, sv.monthly);
+    return base + (sv.spend ? " + ad spend" : "");
+  };
+  const contactLine = " Contact Umair to get started — email " + EMAIL + " or [WhatsApp " + PHONE + "](" + WA_URL + ").";
+  const workChips = () => renderChips([
+    {label:"See the work", value:"Show me your work"},
+    {label:"Email Umair", value:"How do I contact Umair?"},
+    {label:"See all prices", value:"What are your prices?"}
+  ]);
 
-  async function quote(){
-    const s = state.service, b = state.budget;
-    const adsNote = s.ads ? " Ad spend is separate — you pay that to Meta directly." : "";
-    const detailLink = s.page ? " Full detail: https://umairbuildsai.github.io" + s.page : "";
+  async function quoteService(sv){
+    state.service = sv; state.stage = "scope";
+    const detailLink = sv.page ? " [See the " + sv.name + " service](" + sv.page + ")" : "";
     let line;
-    if (s.contact) {
-      line = "For the " + s.name + ", there is no fixed price — it depends on your business. Contact Umair for a quote — " + EMAIL + " or WhatsApp " + PHONE + " (" + WA_URL + ")." + detailLink;
-    } else if (s.fiverr) {
-      line = "The " + s.name + " is " + rangeText(s) + ". You can order it here: " + s.fiverr + contactLine;
-    } else if (b !== null && b < s.min) {
-      line = "The minimum for a full " + s.name + " is " + money(s.min, s.monthly) + ". At " + money(b, s.monthly) + ", Umair can do a smaller starter version — tell me a little about your business and I'll confirm exactly what's included." + adsNote + contactLine + detailLink;
+    if (sv.contact) {
+      line = sv.name + ": the price depends on your business and goals, so Umair quotes it after a short chat. " + sv.detail + contactLine + detailLink;
+    } else if (sv.fiverr) {
+      line = sv.name + ": " + rangeText(sv) + ". " + sv.detail + " [Order on Fiverr](" + sv.fiverr + ")." + contactLine;
     } else {
-      line = "The " + s.name + " is " + rangeText(s) + "." + adsNote + contactLine + detailLink;
+      line = sv.name + ": " + rangeText(sv) + ". " + sv.detail +
+        " Optional maintenance after launch is 10% of the project price per month." + contactLine + detailLink;
     }
-    state.stage = "details";
     await say(line);
-    await say("Shall I get this started for you? Share your name and email here, or write to " + EMAIL + " — and you can see our recent work in the Projects section: " + PROJECTS_URL, 500);
-    renderChips([{label:"See our work", value:"Show me your work"}, {label:"Email Umair", value:"How do I contact Umair?"}]);
+    await say(sv.scopeQ, 450);
+    workChips();
   }
 
   async function handleUser(raw){
     const text = String(raw || "").trim();
-    if (!text || busy) return;
-    busy = true;
+    if (!text) return;
     addMsg(text, "user"); input.value = ""; renderChips([]);
+    msgQueue.push(text);
+    if (processing) return;
+    processing = true;
+    while (msgQueue.length) { await processUser(msgQueue.shift()); }
+    processing = false;
+  }
+
+  async function processUser(text){
+    busy = true;
     const low = text.toLowerCase();
-    // During scope/budget answers the message is an answer to the assistant's
-    // question — do not let direct-intent keywords (e.g. "WhatsApp" in a scope
-    // answer) hijack the quote flow. Only the two explicit chips may interrupt.
-    const inFlow = (state.stage === "scope" || state.stage === "budget");
-    const chipInterrupt = low === "show me your work" || low === "how do i contact umair?";
+    const inFlow = (state.stage === "scope");
+    const chipInterrupt = ["show me your work","how do i contact umair?","what are your prices?"].includes(low);
+    const priceIntent = /\b(price|prices|cost|how much|quote|charges|rate|rates)\b/.test(low);
 
-    // --- direct intents (checked before the quote flow) ---
     if (!inFlow || chipInterrupt) {
-    if (/\b(show me|see|view).{0,20}(work|project|portfolio)\b/.test(low) || low === "show me your work") {
-      await say("Here are a few live builds you can open and try: Marsh & Parsons (London estate agency), BrightSmile Dental, Glow Studio salon, FlowRight Plumbing, Evergreen Landscaping, Precision Plumbing (premium plumbing website, Bristol), Blooming Smile Dental Clinic (22-page clinic website, Dubai), Go Glamorous By Gemma (24-page salon website, London), City Room Lettings (27-page room-lettings website, Birmingham), The French Kitchen (13-page restaurant website, Toronto), Clara Homebakes (10-page home bakery website, London), plus admin panel demos (salon, gym, dental), booking demos (salon, dental, plumbing) and eight n8n workflows (six interactive canvases plus two real workflows from my own n8n: product image pipeline, sequential image editing, lead generation, social automation, AI receptionist, enquiry agent, review follow-ups), plus a CRM pipeline, smart spreadsheet and lead follow-up tracker — 53 live projects in total across the site (14 websites, 8 n8n workflows, 16 service demos, 3 CRM/sheet projects, 3 admin panels, 3 booking systems and 6 proof dashboards): " + PROJECTS_URL);
-      renderChips([{label:"Agentic AI Agent price", value:"I need an agentic AI agent. What does it cost?"}, {label:"AI Receptionist", value:"I need an AI receptionist. What does it cost?"}]);
-      busy = false; return;
+      if (/\b(show me|see|view).{0,20}(work|project|portfolio|demo|demos)\b/.test(low) || low === "show me your work") {
+        await say("There are 25 live demo cards on this page — websites, admin panels and booking systems, plus an n8n card linking to 8 workflows. [See the live demos](/#projects)");
+        workChips(); busy = false; return;
+      }
+      if (/\bmaintenance\b/.test(low) && !findService(text.replace(/maintenance/gi, ""))) {
+        await say("Maintenance: 10% of the project price per month, after launch. It covers updates, fixes and small changes. Which service do you need maintained — or shall I show you all prices?");
+        workChips(); busy = false; return;
+      }
+      if (priceIntent && /\b(all|list|every|services)\b/.test(low) && !findService(text)) {
+        await say(PRICE_LIST); workChips(); busy = false; return;
+      }
+      if (/\b(services|what (do you|can you) (do|offer)|full list|all services|prices)\b/.test(low) && !findService(text)) {
+        await say("Umair builds 16 services: custom AI agents, AI receptionists, AI calling agents, AI chatbots, automation, mobile apps, backend & APIs, website + AI assistant bundles, websites, admin panels, booking systems, lead generation, marketing, social media management, Meta Ads and Telegram Ads.\n" + PRICE_LIST);
+        workChips(); busy = false; return;
+      }
+      if (/\b(who are you|are you (a )?human|are you real|your name|who made you)\b/.test(low)) {
+        await say("I'm an AI assistant built by Umair. I answer questions about his services and prices — and Umair can build an agent like me for your business. What do you need?");
+        workChips(); busy = false; return;
+      }
+      if (/\b(call me|live call|talk to (a )?person|human please|agent please)\b/.test(low)) {
+        await say("I don't do live calls — email " + EMAIL + " and Umair will reply personally, usually within a day. To hear a voice agent, call Sophie, the demo receptionist, on +1 775 490 0541. What do you need?");
+        workChips(); busy = false; return;
+      }
+      if (/\bseo\b/.test(low) && !findService(text)) {
+        await say("For SEO, email " + EMAIL + " and Umair will advise what is included for your business. What else do you need — an AI agent, a mobile app, a website?");
+        workChips(); busy = false; return;
+      }
+      if (/\b(contact|email|reach|talk to umair|whatsapp|phone)\b/.test(low) && !priceIntent && !findService(text) && !/\b(need|want|build|agent|website|app)\b/.test(low)) {
+        await say("You can reach Umair directly at " + EMAIL + " — he replies personally, usually within a day. Or [WhatsApp " + PHONE + "](" + WA_URL + "), or use the [contact form](/#contact) at the bottom of this page.");
+        workChips(); busy = false; return;
+      }
+      if (/^(hi|hello|hey|salam|assalam|aoa)\b/.test(low) && state.stage === "need" && !state.service && !findService(text)) {
+        await say("Hi! What do you need — an AI agent, a mobile app, a backend, a website, or something else? Ask me the price of any service and I'll answer straight away.");
+        renderChips([
+          {label:"AI Receptionist price", value:"I need an AI receptionist. What does it cost?"},
+          {label:"Website + AI price", value:"I want a website with an AI assistant. What does it cost?"},
+          {label:"See all prices", value:"What are your prices?"}
+        ]);
+        busy = false; return;
+      }
     }
-    if (/\b(contact|email|reach|talk to uma|whatsapp|phone)\b/.test(low) && !/\b(price|cost|quote)\b/.test(low)) {
-      await say("You can reach Umair directly at " + EMAIL + " — he replies personally, usually within a day. WhatsApp: " + PHONE + " (" + WA_URL + "). Or use the contact form at the bottom of this page.");
-      renderChips([{label:"Agentic AI Agent price", value:"I need an agentic AI agent. What does it cost?"}, {label:"See our work", value:"Show me your work"}]);
-      busy = false; return;
-    }
-    if (/\b(who are you|are you (a )?human|are you real|your name|who made you)\b/.test(low)) {
-      await say("I'm an AI assistant built by Umair. I handle enquiries and quotes — and Umair will build an agent like me for your business. What do you need?");
-      renderChips([{label:"Agentic AI Agent price", value:"I need an agentic AI agent. What does it cost?"}, {label:"AI Receptionist", value:"I need an AI receptionist. What does it cost?"}]);
-      busy = false; return;
-    }
-    if (/\b(call me|live call|phone call|talk to (a )?person|human|agent please)\b/.test(low)) {
-      await say("I don't do live calls — but email " + EMAIL + " and Umair will reply personally, usually within a day. What do you need?");
-      busy = false; return;
-    }
-    if (/\bmaintenance\b/.test(low)) {
-      await say("Maintenance is discussed after the main price is agreed — let's start with what you need first. Which service — an agentic AI agent, an AI receptionist, a mobile app, a backend, a website, ads, or something else?");
-      busy = false; return;
-    }
-    if (/\bseo\b/.test(low)) {
-      await say("For SEO, email " + EMAIL + " and Umair will advise what's included for your business. What else do you need — an AI agent, a mobile app, a website?");
-      busy = false; return;
-    }
-    if (/\b(services|what (do you|can you) (do|offer)|full list|all services)\b/.test(low)) {
-      await say("We build 16 services: agentic AI agents, AI receptionists, AI calling agents, AI chatbots, automation & reminders, mobile apps, backend & APIs, website + AI assistant bundles, modern websites, admin panels, booking systems, lead generation, marketing, social media management, Meta ads and Telegram ads. Which one do you need? See them all here: " + SERVICES_URL);
-      renderChips([{label:"Agentic AI Agent price", value:"I need an agentic AI agent. What does it cost?"}, {label:"AI Receptionist", value:"I need an AI receptionist. What does it cost?"}, {label:"Website + AI Assistant", value:"I want a website with an AI assistant. What does it cost?"}]);
-      busy = false; return;
-    }
-    if (/^(hi|hello|hey|salam|assalam|aoa)\b/.test(low) && state.stage === "need" && !state.service) {
-      await say("Hi! What do you need — an AI agent, a mobile app, a backend, a website, or something else?");
-      renderChips([{label:"Agentic AI Agent price", value:"I need an agentic AI agent. What does it cost?"}, {label:"AI Receptionist", value:"I need an AI receptionist. What does it cost?"}, {label:"See all services", value:"What services do you offer?"}]);
-      busy = false; return;
-    }
-    } // end direct-intent block
 
-    // --- quote flow ---
-    if (state.stage === "need" || state.stage === "details" || state.stage === "done") {
-      const s = findService(text);
-      if (s) {
-        state.service = s; state.stage = "scope";
-        await say("Great — the " + s.name + " is " + s.detail);
-        await say(s.scopeQ, 500);
-        busy = false; return;
+    if (state.stage === "scope" && !chipInterrupt) {
+      const sv = findService(text);
+      if (sv && sv !== state.service && priceIntent) { await quoteService(sv); busy = false; return; }
+      state.scope = text; state.stage = "details";
+      const b = /\$|budget/.test(low) ? parseBudget(text) : null;
+      let note = "";
+      if (b !== null && state.service && !state.service.contact) {
+        note = b < state.service.min
+          ? " That budget is below the " + rangeText(state.service) + " range, so Umair would confirm a smaller starter scope with you first."
+          : " That budget sits inside the " + rangeText(state.service) + " range.";
       }
-      if (/\b(price|cost|how much|quote|charges)\b/.test(low)) {
-        await say("Which service — an agentic AI agent, an AI receptionist, a mobile app, a backend, a website, or something else? Tell me what you need and I'll ask your budget, then quote you the price range.");
-        renderChips([{label:"Agentic AI Agent price", value:"I need an agentic AI agent. What does it cost?"}, {label:"AI Receptionist", value:"I need an AI receptionist. What does it cost?"}, {label:"Website + AI Assistant", value:"I want a website with an AI assistant. What does it cost?"}]);
-        busy = false; return;
-      }
-      await say("I can help with AI agents of every type, mobile apps, backend & APIs, websites, lead generation, marketing and more. Which one do you need? Or type 'services' to see the full list.");
-      renderChips([{label:"Agentic AI Agent price", value:"I need an agentic AI agent. What does it cost?"}, {label:"AI Receptionist", value:"I need an AI receptionist. What does it cost?"}, {label:"See all services", value:"What services do you offer?"}]);
-      busy = false; return;
+      await say("Thanks — noted." + note + " Share your name and email here and Umair will reply personally, usually within a day. Or email " + EMAIL + ", [WhatsApp " + PHONE + "](" + WA_URL + "), or use the [contact form](/#contact).");
+      workChips(); busy = false; return;
     }
-    if (state.stage === "scope") {
-      state.scope = text; state.stage = "budget";
-      await say("Thanks. And roughly what budget did you have in mind? That way I can quote you correctly.");
+
+    const sv = findService(text);
+    if (sv) { await quoteService(sv); busy = false; return; }
+    if (/\bai agent\b/.test(low)) {
+      await say("Agent prices depend on the type:\n• AI Receptionist: $250–$600\n• AI Calling Agent: $350–$1,200\n• AI Chatbot: $150–$400\n• Automation: $150–$400\n• Custom AI Agent: $1,000–$3,000\n• Maintenance: 10% of the project price per month\nWhich type do you need?");
       renderChips([
-        {label:"$200", value:"My budget is $200"},
-        {label:"$500", value:"My budget is $500"},
-        {label:"$1,000", value:"My budget is $1000"},
-        {label:"Not sure yet", value:"I'm not sure about my budget yet"}
+        {label:"AI Receptionist", value:"I need an AI receptionist. What does it cost?"},
+        {label:"Custom AI Agent", value:"I need a custom AI agent. What does it cost?"},
+        {label:"See all prices", value:"What are your prices?"}
       ]);
       busy = false; return;
     }
-    if (state.stage === "budget") {
-      if (/not sure|don't know|no idea|later/.test(low)) {
-        await say("No problem — whenever you have a rough number, tell me and I'll quote you right away. Or email Umair at " + EMAIL + " or WhatsApp him at " + PHONE + " and he'll advise. You can also see our recent work: " + PROJECTS_URL);
-        renderChips([{label:"See our work", value:"Show me your work"}, {label:"Email Umair", value:"How do I contact Umair?"}]);
-        state.stage = "need"; state.service = null;
-        busy = false; return;
-      }
-      const b = parseBudget(text);
-      if (b === null) {
-        await say("Could you share a rough number — for example $200, $500 or $1,000? It helps me quote you correctly.");
-        busy = false; return;
-      }
-      state.budget = b;
-      await quote();
-      busy = false; return;
-    }
+    if (priceIntent) { await say(PRICE_LIST); workChips(); busy = false; return; }
+
     if (state.stage === "details") {
       const em = text.match(/[\w.+-]+@[\w-]+\.[\w.-]+/);
       const nm = text.match(/(?:my name is|i am|i'm|this is)\s+([A-Z][a-z]+)/i);
       if (em) {
-        state.email = em[0];
-        if (nm) state.name = nm[1];
-        await say("Thanks" + (state.name ? " " + state.name : "") + "! I've noted your email — Umair will reply personally, usually within a day. You can also reach him directly at " + EMAIL + " or WhatsApp " + PHONE + ".");
-        state.stage = "done";
-        renderChips([{label:"See our work", value:"Show me your work"}]);
-        busy = false; return;
+        state.email = em[0]; if (nm) state.name = nm[1];
+        await say("Thanks" + (state.name ? " " + state.name : "") + "! I've noted your email — Umair will reply personally, usually within a day. You can also reach him at " + EMAIL + " or [WhatsApp " + PHONE + "](" + WA_URL + ").");
+        state.stage = "done"; workChips(); busy = false; return;
       }
       if (nm) {
         state.name = nm[1];
         await say("Thanks " + state.name + "! What's your email address, so Umair can reply to you?");
         busy = false; return;
       }
-      const s2 = findService(text);
-      if (s2) { state.service = s2; state.stage = "scope"; await say("Sure — the " + s2.name + " is " + s2.detail); await say(s2.scopeQ, 500); busy = false; return; }
-      await say("You can share your name and email here, or write to " + EMAIL + " — and see our recent work: " + PROJECTS_URL);
-      renderChips([{label:"See our work", value:"Show me your work"}, {label:"Email Umair", value:"How do I contact Umair?"}]);
-      busy = false; return;
     }
+    await say("I can help with AI agents, mobile apps, backend & APIs, websites, admin panels, booking systems, ads and more. Tell me what you need — or ask for all prices.");
+    renderChips([
+      {label:"AI Receptionist price", value:"I need an AI receptionist. What does it cost?"},
+      {label:"Website + AI price", value:"I want a website with an AI assistant. What does it cost?"},
+      {label:"See all prices", value:"What are your prices?"}
+    ]);
     busy = false;
   }
   form.addEventListener("submit", e => { e.preventDefault(); handleUser(input.value); });

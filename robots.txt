@@ -1,25 +1,19 @@
 User-agent: *
 Allow: /
-Disallow: /command-center/
 
 User-agent: GPTBot
 Allow: /
-Disallow: /command-center/
 
 User-agent: ChatGPT-User
 Allow: /
-Disallow: /command-center/
 
 User-agent: ClaudeBot
 Allow: /
-Disallow: /command-center/
 
 User-agent: PerplexityBot
 Allow: /
-Disallow: /command-center/
 
 User-agent: Google-Extended
 Allow: /
-Disallow: /command-center/
 
 Sitemap: https://umairbuildsai.github.io/sitemap.xml

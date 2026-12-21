@@ -27,6 +27,7 @@
     <meta property="og:image" content="https://umairbuildsai.github.io/og-image.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="How a Website AI Assistant Filters Time-Wasting Enquiries" />
+    <meta name="author" content="Umair Zaheer" />
     <meta name="twitter:description" content="Your website gets you enquiries, but many of them waste your time. An AI assistant talks to visitors first and only sends you the serious ones." />
     <meta name="twitter:image" content="https://umairbuildsai.github.io/og-image.jpg" />
     <script type="application/ld+json">
@@ -35,10 +36,10 @@
       "@type": "Article",
       "headline": "How a Website AI Assistant Filters Time-Wasting Enquiries",
       "description": "Your website gets you enquiries, but many of them waste your time. An AI assistant talks to visitors first and only sends you the serious ones — here is how it works.",
-      "author": { "@type": "Organization", "name": "Umair Builds AI", "url": "https://umairbuildsai.github.io/" },
+      "author": { "@type": "Person", "name": "Umair Zaheer", "url": "https://umairbuildsai.github.io/" },
       "publisher": { "@type": "Organization", "name": "Umair Builds AI", "url": "https://umairbuildsai.github.io/" },
       "datePublished": "2026-12-09",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-21",
       "mainEntityOfPage": "https://umairbuildsai.github.io/blog/ai-assistant-filters-enquiries/"
     }
     </script>
@@ -50,7 +51,7 @@
 /* ============ V3 — "NAPOLEON": dark, cinematic, heroic ============ */
 :root{
   --bg:#0A0A0B; --bg2:#101012; --panel:#141416; --panel2:#1A1A1D;
-  --ink:#F5F2EC; --ink2:#C9C4B8; --muted:#8F8A80;
+  --ink:#F5F2EC; --ink2:#E2DDD1; --muted:#C0B9AA;
   --red:#E10600; --red-dark:#A80500; --red-soft:#FF3B30;
   --line:#26262A; --line2:#333338;
   --font-display:"Anton",Impact,sans-serif;
@@ -380,7 +381,7 @@ p{color:var(--ink2)}
 .post{max-width:780px;margin:0 auto;padding:64px 20px 24px}
 .post h2{font-size:clamp(1.7rem,3.4vw,2.3rem);margin:1.9em 0 .6em}
 .post h2::before{content:"";display:block;width:36px;height:3px;background:var(--red);margin-bottom:16px}
-.post p{font-size:17px;line-height:1.75;margin:0 0 1em}
+.post p{font-size:17px;line-height:1.75;margin:0 0 1em;color:var(--ink2)}
 .post a{color:var(--red-soft);text-decoration:underline;text-underline-offset:3px}
 .post a:hover{color:#fff}
 .post a.btn{color:#fff;text-decoration:none}
@@ -397,7 +398,7 @@ p{color:var(--ink2)}
 .cta{background:var(--panel);border:1px solid var(--line2);border-radius:18px;padding:28px;margin:2em 0;text-align:center}
 .cta h2{font-size:clamp(1.6rem,3vw,2.1rem);margin-bottom:10px}
 .cta h2::before{display:none}
-.cta p{font-size:15px}
+.cta p{font-size:16px;color:var(--ink2)}
 .cta .btn{margin-top:12px}
 .cta .cta-links{margin-top:14px;font-size:.95rem}
     
@@ -410,7 +411,7 @@ html[data-theme="light"] .theme-toggle .ico-sun{display:none}
 html[data-theme="light"] .theme-toggle .ico-moon{display:block}
 html[data-theme="light"]{
   --bg:#FFFFFF; --bg2:#F4F1EA; --panel:#FAF8F3; --panel2:#FFFFFF;
-  --ink:#141310; --ink2:#3D3A33; --muted:#6E6A5F;
+  --ink:#141310; --ink2:#33302A; --muted:#4F4B42;
   --red:#E10600; --red-dark:#A80500; --red-soft:#C40500;
   --line:#E4DFD3; --line2:#CFC8B8;
 }
@@ -472,7 +473,7 @@ html[data-theme="light"] .stmt-sec.lit .w.red{color:var(--red)}
 
 <section class="post-hero">
   <div class="wrap">
-    <span class="kicker reveal">Guides · 9 December 2026</span>
+    <span class="kicker reveal">Guides · By Umair Zaheer · Published 9 December 2026 · Updated 21 December 2026</span>
     <h1 class="reveal">How a Website AI Assistant Filters Time-Wasting Enquiries</h1>
     <p class="lede reveal">Your website gets you enquiries, but many of them waste your time. The AI assistant talks to visitors first and only sends you the serious ones. Here is exactly how it works.</p>
   </div>
@@ -488,14 +489,14 @@ html[data-theme="light"] .stmt-sec.lit .w.red{color:var(--red)}
         <p>The assistant lives on your website and answers visitors in seconds, day and night. Before it ever sends you a message, it asks the visitor three things:</p>
         <ol>
           <li><strong>What do they need?</strong> — the service, the area, the property or the treatment they are asking about.</li>
-          <li><strong>What is their budget or price range?</strong> — so a £200 enquiry never reaches a business that starts at £2,000.</li>
+          <li><strong>What is their budget or price range?</strong> — so a $200 enquiry never reaches a business that starts at $2,000.</li>
           <li><strong>When do they need it?</strong> — so someone who needs it "sometime next year" does not jump the queue ahead of someone ready this week.</li>
         </ol>
         <p>It asks in plain, friendly language — not a form with twenty fields. Visitors answer because it feels like a conversation, not an interrogation.</p>
 
         <div class="chat-demo" aria-label="Example conversation with a website AI assistant">
-          <p class="msg"><span class="who">Assistant:</span> Hi — looking for a flat in London? What area and budget are you thinking of?</p>
-          <p class="msg"><span class="who">Visitor:</span> Two bedrooms, around Clapham, up to £550,000.</p>
+          <p class="msg"><span class="who">Assistant:</span> Hi — looking for a home? What area and budget are you thinking of?</p>
+          <p class="msg"><span class="who">Visitor:</span> Two bedrooms, up to $550,000.</p>
           <p class="msg"><span class="who">Assistant:</span> Great — and when would you like to view? I can book you in this week.</p>
           <p class="msg"><span class="who">Visitor:</span> Thursday afternoon works.</p>
           <p class="msg"><span class="who">Assistant:</span> Done — Thursday 3pm is booked. The agent will confirm the details with you shortly.</p>
@@ -528,9 +529,9 @@ html[data-theme="light"] .stmt-sec.lit .w.red{color:var(--red)}
 
         <div class="cta">
           <h2>Want a website that filters for you?</h2>
-          <p>Message us on WhatsApp and we will show you a live demo on a website like yours.</p>
-          <a class="btn" href="https://wa.me/923290955410" target="_blank" rel="noopener">Message on WhatsApp</a>
-          <p style="margin-top: 14px; font-size: 0.95rem;">Or see our work: <a href="/#projects">Projects</a> · <a href="/services/">Services</a></p>
+          <p>Message Umair on WhatsApp or email and ask to see a demo. Scope and price are confirmed in writing before any work starts, and no number of enquiries or sales is guaranteed — the assistant filters and books; your team still closes.</p>
+          <a class="btn" href="https://wa.me/923290955410" target="_blank" rel="noopener">Message on WhatsApp</a> <a class="btn btn-ghost" href="mailto:umairbuildsai@gmail.com">Email umairbuildsai@gmail.com</a>
+          <p style="margin-top: 14px; font-size: 0.95rem;">Or try one yourself: <a href="/service-demos/website-ai-assistant/">Website + AI Assistant demo</a> · <a href="/#projects">Projects</a> · <a href="/services/">Services</a></p>
         </div>
       
       </article>
@@ -548,6 +549,8 @@ html[data-theme="light"] .stmt-sec.lit .w.red{color:var(--red)}
         <a href="/blog/ai-assistant-filters-enquiries/">Guides</a>
         <a href="mailto:umairbuildsai@gmail.com">Email</a>
         <a href="https://wa.me/923290955410" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
       </nav>
     </div>
     <div class="foot-bottom">

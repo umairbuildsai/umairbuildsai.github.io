@@ -206,6 +206,27 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px}
 
 .try-actions{display:flex;flex-direction:column;gap:12px}
 .try-actions .btn{width:100%;min-height:58px;font-size:15.5px}
+
+/* fix pass: prices, stat wrap, tap targets, contrast */
+.kicker,.proof-tag{color:#FF6B63}
+.brand{min-height:48px;padding:6px 0}
+.nav-cta{min-height:48px}
+.foot-links a{min-height:44px;display:inline-flex;align-items:center;padding:10px 0}
+.faq-item summary{min-height:56px}
+.final-alt a{display:inline-flex;align-items:center;min-height:44px;padding:8px 0}
+.hero-points li{flex:1 1 180px;min-width:0}
+.hero-points b{white-space:nowrap}
+.price-note{border-left:3px solid var(--red);background:var(--panel);padding:16px 20px;color:var(--ink2);font-size:15.5px;line-height:1.7;margin:22px 0 0;max-width:860px}
+.price-note strong{color:#fff}
+.price-note a{color:#FF6B63;font-weight:700}
+@media(max-width:720px){
+  .hero-points{display:grid;grid-template-columns:1fr;gap:12px}
+  .hero-points li{flex:none}
+  .brand svg{height:24px}
+  .nav-right{gap:12px}
+  .foot-links{gap:4px 22px}
+  .cost-card{padding:26px 22px}
+}
 </style>
 <link rel="canonical" href="https://umairbuildsai.github.io/dental-clinics/">
 <meta property="og:type" content="website">
@@ -246,7 +267,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px}
         <a class="btn" href="https://wa.me/923290955410" target="_blank" rel="noopener" aria-label="Contact Umair on WhatsApp to get this for your clinic">Get this for my clinic <span class="arr" aria-hidden="true">&#8599;</span></a>
         <a class="btn btn-ghost" href="#proof" aria-label="See the live demos and proof">See the proof</a>
       </div>
-      <p class="hero-note">Message Umair on WhatsApp or email. Tell him what your clinic needs first — the price is quoted after that, not before.</p>
+      <p class="hero-note">Prices: AI Receptionist $250–$600 · Website + AI Assistant $200–$800 · Booking $100–$250. Prefer chat? Try the assistant on the BrightSmile sample below, or message me on WhatsApp/email and I quote the exact scope in writing.</p>
       <ul class="hero-points"><li><b>24<i>/7</i></b> answering</li><li><b>Live</b> sample clinic — try the assistant</li><li><b>Booking</b> + admin samples included</li></ul>
     </div>
 
@@ -283,7 +304,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px}
         <div class="proof-in">
           <div class="proof-tag">Dental clinic · Website + booking + assistant · Built project</div>
           <h3>Blooming Smile Dental Clinic, Dubai</h3>
-          <p>A complete 22-page website we built for a Majan, Dubai clinic — <strong>3-step booking</strong>, an AI assistant and local SEO for patients searching nearby.</p>
+          <p>A complete 22-page website I built for a Majan, Dubai clinic — <strong>3-step booking</strong>, an AI assistant and local SEO for patients searching nearby.</p>
           <span class="proof-try">View live website <span aria-hidden="true">&#8599;</span></span>
         </div>
       </a>
@@ -353,6 +374,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px}
       </div>
     </div>
     <p class="cost-note">It does not replace your reception team or your dentists. <strong>It makes sure no patient waits</strong> — your team walks in to booked appointments and logged enquiries instead of a list of missed calls.</p>
+      <p class="price-note"><strong>Prices, plainly:</strong> AI Receptionist <strong>$250–$600</strong> · Website + AI Assistant <strong>$200–$800</strong> · Booking System <strong>$100–$250</strong> · Admin Panel <strong>$200–$500</strong> · AI Calling Agent (outbound) <strong>$350–$1,200</strong> + per-minute running costs. Bundle note: a website ($150–$600) and a receptionist ($250–$600) bought separately start at $400 combined; the Website + AI bundle starts at $200 because setup is shared. <strong>Prefer chat?</strong> Open the BrightSmile sample and ask its assistant anything a patient would — that is the on-site chat your clinic would get. Final quote agreed in writing before anything is built.</p>
   </div>
 </section>
 
@@ -377,10 +399,10 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px}
       <h2>Before you <em>ask.</em></h2>
     </div>
     <div class="faq">
-      <details class="faq-item"><summary>Will it work with our practice software and phones?</summary><div class="faq-a"><p>Agents connect with WhatsApp, Gmail, Twilio, HubSpot and Google Calendar, and enquiries can be logged to a sheet or your CRM. Tell Umair what you use and he will confirm the exact setup before anything is built.</p></div></details>
+      <details class="faq-item"><summary>Will it work with our practice software and phones?</summary><div class="faq-a"><p>Agents connect with WhatsApp, Gmail, Twilio, HubSpot and Google Calendar, and enquiries can be logged to a sheet or your CRM. Tell Umair what you use and I will confirm the exact setup before anything is built.</p></div></details>
       <details class="faq-item"><summary>What about emergencies, or a patient who wants a person?</summary><div class="faq-a"><p>The assistant spots urgent pain and high-intent treatment enquiries straight away and alerts you or your team by SMS or WhatsApp, with the full conversation attached. It never gives clinical advice — that stays with your dentists.</p></div></details>
-      <details class="faq-item"><summary>What does it cost?</summary><div class="faq-a"><p>There is no fixed price on this page because it depends on what you need — calls and messages only, or website, booking and admin too. Message Umair with what you need and he quotes you directly. No price is agreed until you have seen exactly what is included.</p></div></details>
-      <details class="faq-item"><summary>Who builds it, and where?</summary><div class="faq-a"><p>Umair Zaheer, founder of Umair Builds AI — an AI Engineer and Agent Builder who has built every type of AI agent himself on n8n. He works with clients all over the world, fully remote, over text, email and WhatsApp.</p></div></details>
+      <details class="faq-item"><summary>What does it cost?</summary><div class="faq-a"><p>AI Receptionist $250–$600, Website + AI Assistant $200–$800, Booking System $100–$250, Admin Panel $200–$500, AI Calling Agent $350–$1,200 plus per-minute running costs. The exact quote depends on what you need — calls and messages only, or website, booking and admin too — and is agreed in writing before anything is built.</p></div></details>
+      <details class="faq-item"><summary>Who builds it, and where?</summary><div class="faq-a"><p>I'm Umair Zaheer, founder of Umair Builds AI — an AI Engineer and Agent Builder. I have built every type of AI agent myself on n8n, and I work with clients all over the world, fully remote, over text, email and WhatsApp.</p></div></details>
     </div>
   </div>
 </section>
@@ -389,7 +411,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px}
   <div class="wrap">
     <span class="kicker">One message is enough</span>
     <h2 id="finalHeadline">Want this answering for <em>your clinic?</em></h2>
-    <p>Try the BrightSmile sample first. Then message Umair and tell him what your clinic needs — he replies personally.</p>
+    <p>Try the BrightSmile sample first. Then message Umair and tell me what your clinic needs — I reply personally.</p>
     <a class="btn" href="https://wa.me/923290955410" target="_blank" rel="noopener" aria-label="Contact Umair on WhatsApp to get this for your clinic">WhatsApp Umair <span class="arr" aria-hidden="true">&#8599;</span></a>
     <p class="final-alt">Prefer email? <a href="mailto:umairbuildsai@gmail.com">umairbuildsai@gmail.com</a></p>
   </div>
@@ -404,6 +426,8 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px}
       <a href="https://umairbuildsai.github.io/#projects" target="_blank" rel="noopener">Projects</a>
       <a href="mailto:umairbuildsai@gmail.com">Email</a>
       <a href="https://wa.me/923290955410" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
     </nav>
   </div>
 </footer>
