@@ -387,6 +387,13 @@ body.cookie-open .chat-btn{bottom:calc(1.25rem + env(safe-area-inset-bottom,0px)
 .chips{max-height:104px!important;gap:.45rem!important;padding:0 0 .5rem!important}
 .chips button{padding:.5rem .65rem!important;font-size:.8rem!important;min-height:40px!important;line-height:1.25!important}
 .chat.cpd-started .cpd-suggest{display:none!important}
+/* suggestions toggle button 22 Dec */
+.cpd-suggest-toggle{display:none;width:calc(100% - 2rem);margin:.55rem 1rem .1rem;padding:.6rem 1rem;border:1px solid #cfd4cc;border-radius:999px;background:#fbfaf6;color:var(--deep,#073f46);font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;align-items:center;justify-content:center;gap:.45rem;flex:none}
+.cpd-suggest-toggle:hover{background:#eef4f2;border-color:var(--green,#0e6b6e)}
+.cpd-suggest-toggle .cpd-chev{transition:transform .2s ease;font-size:.75rem;line-height:1}
+.chat.cpd-started .cpd-suggest-toggle{display:flex}
+.chat.cpd-started.cpd-suggest-open .cpd-suggest{display:block!important}
+.chat.cpd-suggest-open .cpd-suggest-toggle .cpd-chev{transform:rotate(180deg)}
 .chat-form{padding:.7rem 1rem .6rem!important}
 .cpd-note{padding:0 1rem .65rem!important}
 @media(max-width:900px){
@@ -458,6 +465,7 @@ body.cookie-open .chat-btn{bottom:calc(1.25rem + env(safe-area-inset-bottom,0px)
 <div class="cpd-quick"><a href="tel:+447708909408">Call clinic</a><a href="about.html#book">Book visit</a><a href="mailto:info@italiandoctors.co.uk">Email us</a></div>
 <div class="chat-body" id="chatBody" aria-live="polite"></div>
 <div class="cpd-suggest"><p id="cpdSuggestTitle">Suggested questions</p><div class="chips" id="cpdChips"></div></div>
+<button type="button" class="cpd-suggest-toggle" id="cpdSuggestToggle" aria-expanded="false" aria-controls="cpdChips"><span id="cpdSuggestToggleLabel">Suggested questions</span><span class="cpd-chev" aria-hidden="true">▾</span></button>
 <form class="chat-form" id="chatForm"><input id="chatInput" autocomplete="off" placeholder="Ask about treatments, hours or booking…" aria-label="Your question"><button type="submit" aria-label="Send question">Send</button></form>
 <div class="cpd-note" id="cpdNote">General information only — the clinic confirms treatment and prices after assessment.</div>
 </div>
@@ -466,7 +474,7 @@ body.cookie-open .chat-btn{bottom:calc(1.25rem + env(safe-area-inset-bottom,0px)
 const chat=document.getElementById('chat'),body=document.getElementById('chatBody'),btn=document.getElementById('chatBtn'),input=document.getElementById('chatInput'),chips=document.getElementById('cpdChips');
 let lang='en',started=false;
 const Q={en:['How do I book an appointment?','What treatments do you offer?','Who are your dentists?','What are your opening hours?','I have tooth pain — what should I do?','Do you offer dental implants?','How much will treatment cost?','I feel nervous about dental treatment','Where is the clinic?','Parliamo italiano?'],it:['Come posso prenotare una visita?','Quali trattamenti offrite?','Chi sono i vostri dentisti?','Quali sono gli orari di apertura?','Ho mal di denti: cosa devo fare?','Fate impianti dentali?','Quanto costa il trattamento?','Sono nervoso per le cure dentistiche','Dove si trova la clinica?','Do you speak English?']};
-const T={en:{hello:'Hello, I am the Centre Point assistant. I can help with treatments, dentists, opening hours, booking and urgent tooth pain. Choose a question below or type your own.',suggest:'Suggested questions',ph:'Ask about treatments, hours or booking…',note:'General information only — the clinic confirms treatment and prices after assessment.',status:'Here to help · English / Italiano'},it:{hello:'Buongiorno, sono l’assistente di Centre Point. Posso aiutare con trattamenti, dentisti, orari, prenotazioni e mal di denti urgente. Scelga una domanda o scriva la sua.',suggest:'Domande suggerite',ph:'Chieda di trattamenti, orari o prenotazioni…',note:'Informazioni generali — la clinica conferma cure e prezzi dopo la valutazione.',status:'Qui per aiutare · Italiano / English'}};
+const T={en:{hello:'Hello, I am the Centre Point assistant. I can help with treatments, dentists, opening hours, booking and urgent tooth pain. Choose a question below or type your own.',suggest:'Suggested questions',hideSuggest:'Hide suggested questions',ph:'Ask about treatments, hours or booking…',note:'General information only — the clinic confirms treatment and prices after assessment.',status:'Here to help · English / Italiano'},it:{hello:'Buongiorno, sono l’assistente di Centre Point. Posso aiutare con trattamenti, dentisti, orari, prenotazioni e mal di denti urgente. Scelga una domanda o scriva la sua.',suggest:'Domande suggerite',hideSuggest:'Nascondi domande suggerite',ph:'Chieda di trattamenti, orari o prenotazioni…',note:'Informazioni generali — la clinica conferma cure e prezzi dopo la valutazione.',status:'Qui per aiutare · Italiano / English'}};
 function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function add(text,who,html){const d=document.createElement('div');d.className='msg '+who;if(html)d.innerHTML=text;else d.textContent=text;body.appendChild(d);body.scrollTop=body.scrollHeight;return d}
 function openNow(){try{const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/London'})),day=d.getDay(),h=d.getHours();return (day>=1&&day<=5&&h>=9&&h<19)||(day===6&&h>=9&&h<20)}catch(e){return false}}
@@ -491,8 +499,10 @@ if(/(italian|italiano|english|inglese)/.test(s))return it?`Sì, parliamo italian
 if(/(privacy|terms|cookie|condizioni)/.test(s))return it?`Può leggere <a href="privacy.html">Privacy</a>, <a href="terms.html">Termini e condizioni</a> e <a href="cookies.html">Cookie Policy</a> dai link in fondo alla pagina.`:`You can read the <a href="privacy.html">Privacy Policy</a>, <a href="terms.html">Terms & Conditions</a> and <a href="cookies.html">Cookie Policy</a> from the links at the bottom of this page.`;
 return it?`Posso aiutare con trattamenti, dentisti, orari, prenotazioni e mal di denti. Per una risposta personale chiami ${call} o scriva a ${mail}.`:`I can help with treatments, dentists, opening hours, booking and tooth pain. For a personal answer, call ${call} or email ${mail}.`}
 function renderChips(){chips.innerHTML='';Q[lang].forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=()=>ask(q);chips.appendChild(b)})}
-function syncLang(reset=true){document.querySelectorAll('.cpd-lang button').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));document.getElementById('cpdSuggestTitle').textContent=T[lang].suggest;input.placeholder=T[lang].ph;document.getElementById('cpdNote').textContent=T[lang].note;document.getElementById('cpdStatus').textContent=T[lang].status;renderChips();if(reset&&started)add(T[lang].hello,'bot')}
-function ask(q){chat.classList.add('cpd-started');add(q,'me');const t=add('<span class="cpd-typing" aria-label="Typing"><i></i><i></i><i></i></span>','bot',true);setTimeout(()=>{t.innerHTML=answer(q);body.scrollTop=body.scrollHeight},420)}
+function syncLang(reset=true){document.querySelectorAll('.cpd-lang button').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));document.getElementById('cpdSuggestTitle').textContent=T[lang].suggest;updateSuggestToggle();input.placeholder=T[lang].ph;document.getElementById('cpdNote').textContent=T[lang].note;document.getElementById('cpdStatus').textContent=T[lang].status;renderChips();if(reset&&started)add(T[lang].hello,'bot')}
+function updateSuggestToggle(){const open=chat.classList.contains('cpd-suggest-open');document.getElementById('cpdSuggestToggleLabel').textContent=open?T[lang].hideSuggest:T[lang].suggest;document.getElementById('cpdSuggestToggle').setAttribute('aria-expanded',open?'true':'false')}
+document.getElementById('cpdSuggestToggle').onclick=()=>{chat.classList.toggle('cpd-suggest-open');updateSuggestToggle();body.scrollTop=body.scrollHeight};
+function ask(q){chat.classList.add('cpd-started');chat.classList.remove('cpd-suggest-open');updateSuggestToggle();add(q,'me');const t=add('<span class="cpd-typing" aria-label="Typing"><i></i><i></i><i></i></span>','bot',true);setTimeout(()=>{t.innerHTML=answer(q);body.scrollTop=body.scrollHeight},420)}
 function openChat(){chat.classList.add('open');chat.setAttribute('aria-hidden','false');btn.setAttribute('aria-expanded','true');if(!started){started=true;add(T[lang].hello,'bot')}setTimeout(()=>input.focus(),80)}
 function closeChat(){chat.classList.remove('open');chat.setAttribute('aria-hidden','true');btn.setAttribute('aria-expanded','false');btn.focus()}
 btn.onclick=openChat;document.getElementById('chatClose').onclick=closeChat;
