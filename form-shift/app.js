@@ -1,7 +1,7 @@
 document.documentElement.style.setProperty('--heroImg','url('+IM('img/1542291026-7eec264c27ff.jpg')+')');
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const money=n=>"$"+n.toFixed(2).replace(/\.00$/,"");
-const store={get(k,d){try{return JSON.parse(localStorage.getItem("fs_"+k))??d}catch(e){return d}},set(k,v){localStorage.setItem("fs_"+k,JSON.stringify(v))}};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem("vl_"+k))??d}catch(e){return d}},set(k,v){localStorage.setItem("vl_"+k,JSON.stringify(v))}};
 let cart=store.get("cart",[]),wishlist=store.get("wishlist",[]),compare=store.get("compare",[]),recent=store.get("recent",[]),orders=store.get("orders",[]),bookings=store.get("bookings",[]);
 let promo=store.get("promo",""),giftWrap=false,shipMethod="standard";
 const byId=id=>PRODUCTS.find(p=>p.id===id);
@@ -87,10 +87,10 @@ return `<section class="hero"><div class="hero-bg"></div><div class="hero-in">
 <div><a class="btn" href="#/product/stride-pro">Shop Stride Pro — $179</a></div></div></div></section>
 <section class="wrap" style="padding-top:10px"><div class="sec-head reveal"><h2>New Arrivals</h2><p>Fresh colourways and limited drops. When they're gone, they're gone.</p></div>
 <div class="grid">${fresh.map(card).join("")}</div></section>
-<section class="wrap"><div class="sec-head reveal"><h2>Why FORM/SHIFT</h2></div><div class="benefits">
+<section class="wrap"><div class="sec-head reveal"><h2>Why VELORA</h2></div><div class="benefits">
 ${[["🚚","Free Shipping $150+","Free standard shipping on orders over $150 after discounts. Express and priority available."],["↩️","30-Day Returns","Run in them. If they're not right within 30 days, send them back for a full refund."],["📏","Free Fit Studio","Book a free 15-minute sizing session or 30-minute run consultation with our fit experts."],["✦","Fit Guide AI","Not sure on size or model? Our assistant answers from real product data, day or night."]].map(([i,t,d],x)=>`<div class="benefit reveal" style="transition-delay:${x*80}ms"><div class="ic">${i}</div><h3>${t}</h3><p>${d}</p></div>`).join("")}</div></section>
 <section class="wrap" style="padding-top:10px"><div class="sec-head reveal"><h2>What Runners Say</h2><p>Sample reviews shown for this demonstration store.</p></div><div class="reviews">
-${[["Maya R.","Marathoner · Sample review","The Pace Runner disappeared on my foot from mile one. Zero blisters through a full marathon build."],["Jordan T.","Gym + 10K · Sample review","Shift Trainers are stable for heavy squats and still comfortable for conditioning. One shoe, whole session."],["Priya S.","Daily walker · Sample review","City Walkers took me through 20,000-step days in London with no foot fatigue. Sizing was spot on."]].map(([n,s,t])=>`<div class="review reveal"><div class="stars">★★★★★</div><p>“${t}”</p><b>${n}</b><span>${s}</span></div>`).join("")}</div></section>
+${[["Maya R.","Marathoner · Sample review","The Pace Runner disappeared on my foot from mile one. Zero blisters through a full marathon build."],["Jordan T.","Gym + 10K · Sample review","Flux Trainers are stable for heavy squats and still comfortable for conditioning. One shoe, whole session."],["Priya S.","Daily walker · Sample review","City Walkers took me through 20,000-step days in London with no foot fatigue. Sizing was spot on."]].map(([n,s,t])=>`<div class="review reveal"><div class="stars">★★★★★</div><p>“${t}”</p><b>${n}</b><span>${s}</span></div>`).join("")}</div></section>
 <section class="newsletter"><h2 class="reveal">Get 10% Off Your First Order</h2><p style="margin-top:12px">Join the list for drops, restocks and members-only offers. Use code <b>WELCOME10</b> today.</p>
 <form id="newsForm"><input type="email" required placeholder="Your email address" aria-label="Email"><button class="btn dark" type="submit">Join →</button></form></section>`}
 
@@ -148,7 +148,7 @@ const complete=PRODUCTS.filter(x=>x.cat==="Accessories").slice(0,3);
 return `<section class="wrap"><p style="color:#6b6b66;font-size:13px;margin-bottom:22px"><a href="#/">Home</a> / <a href="#/shop?cat=${p.cat}">${p.cat}</a> / ${p.name}</p>
 <div class="pdp"><div class="gallery"><div class="main">${imgTag(p)}</div>
 <div class="thumbs"><button class="on" data-thumb="${p.img}"><img src="${p.img}" alt=""></button><button data-thumb="${p.img2}"><img src="${p.img2}" alt="" onerror="this.parentElement.remove()"></button></div>
-<p style="color:#6b6b66;font-size:13px;margin-top:12px">Hover to zoom · SKU FS-${p.id.toUpperCase()}</p></div>
+<p style="color:#6b6b66;font-size:13px;margin-top:12px">Hover to zoom · SKU VL-${p.id.toUpperCase()}</p></div>
 <div><div class="sub" style="color:#6b6b66">${p.cat} · ${p.line} · ${p.family} family</div>
 <h1 style="font-size:clamp(38px,5vw,58px);line-height:1;margin:8px 0">${p.name}</h1>
 <div class="stars">${stars(p.rating)} <span style="color:#6b6b66;letter-spacing:0">${p.rating} · ${p.reviews} sample reviews</span></div>
@@ -168,8 +168,8 @@ return `<section class="wrap"><p style="color:#6b6b66;font-size:13px;margin-bott
 <button class="btn ghost" id="shareBtn">↗ Share</button></div>
 <div style="margin-top:30px">
 ${[["Shipping & Returns","Free standard shipping over $150 after discounts (otherwise $8). Express $18, Priority $28. 30-day returns for a full refund, even if worn."],
-["Materials & Care","Engineered mesh upper, nitrogen-infused foam midsole, rubber outsole. Remove insoles, air dry, clean with the FORM/SHIFT Care Kit."],
-["Specifications",`Weight approx. 248g (US 9) · Drop 8mm · ${p.fit} · SKU FS-${p.id.toUpperCase()} · Designed by FORM/SHIFT.`]].map(([t,b])=>`<div class="acc"><button>${t}<span>+</span></button><div class="body">${b}</div></div>`).join("")}
+["Materials & Care","Engineered mesh upper, nitrogen-infused foam midsole, rubber outsole. Remove insoles, air dry, clean with the VELORA Care Kit."],
+["Specifications",`Weight approx. 248g (US 9) · Drop 8mm · ${p.fit} · SKU VL-${p.id.toUpperCase()} · Designed by VELORA.`]].map(([t,b])=>`<div class="acc"><button>${t}<span>+</span></button><div class="body">${b}</div></div>`).join("")}
 </div></div></div>
 <section style="margin-top:70px"><div class="sec-head"><h2>Reviews</h2><p>Sample reviews for this demonstration store.</p></div>
 <div class="reviews">${[["Alex M.","Verified sample","True to size and comfortable from the first run. Grip in the wet is excellent."],["Sam K.","Verified sample","Cushioning is soft without feeling unstable. Would buy again in another colour."],["Lee W.","Verified sample","Delivery was fast and the fit guide recommendation was spot on."]].map(([n,s,t])=>`<div class="review"><div class="stars">★★★★★</div><p>“${t}”</p><b>${n}</b><span>${s} · Size purchased: 9</span></div>`).join("")}</div>
@@ -191,7 +191,7 @@ $("#wishBtn2").onclick=()=>toggleWish(id);
 $("#compareBtn").onclick=()=>{if(compare.includes(id))compare=compare.filter(x=>x!==id);
 else if(compare.length>=3){toast("Compare holds max 3 shoes — remove one first");return}
 else compare.push(id);save();toast(compare.includes(id)?"Added to compare ⇄":"Removed from compare");render(false)};
-$("#shareBtn").onclick=async()=>{const url=location.href;try{if(navigator.share)await navigator.share({title:p.name+" — FORM/SHIFT",url});else{await navigator.clipboard.writeText(url);toast("Link copied to clipboard")}}catch(e){}};
+$("#shareBtn").onclick=async()=>{const url=location.href;try{if(navigator.share)await navigator.share({title:p.name+" — VELORA",url});else{await navigator.clipboard.writeText(url);toast("Link copied to clipboard")}}catch(e){}};
 $("#sizeGuideBtn").onclick=()=>openModal(sizeGuideHtml());
 $("#writeReview").onclick=()=>openModal(`<h2 class="disp" style="margin-bottom:16px">Write a Review</h2><div class="field"><label>Your name</label><input id="rvName"></div><div class="field"><label>Rating</label><select id="rvStars"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div><div class="field"><label>Review</label><textarea id="rvText" rows="4"></textarea></div><button class="btn" id="rvSubmit">Submit Review</button><p style="color:#6b6b66;font-size:12px;margin-top:12px">Demo store — reviews are not published to a server.</p>`);
 document.addEventListener("click",e=>{if(e.target.id==="rvSubmit"){closeModal();toast("Thanks! Review received (demo)")}});
@@ -251,7 +251,7 @@ if(!ok){toast("Please fix the highlighted fields");return}
 Object.assign(checkoutData,{addr:$("#co-addr").value,city:$("#co-city").value,zip:$("#co-zip").value,country:$("#co-country").value});shipMethod=$("#co-ship").value;checkoutStep=3;render(false)};
 const b3=$("#coBack3");if(b3)b3.onclick=()=>{checkoutStep=2;render(false)};
 const po=$("#placeOrder");if(po)po.onclick=()=>{const t=calcTotals(cart,promo,shipMethod,giftWrap);
-const order={ref:"FS-DEMO-"+new Date().getFullYear()+"-"+Math.floor(100000+Math.random()*900000),date:new Date().toISOString(),items:cart,total:t.total,ship:shipMethod,customer:checkoutData,status:1};
+const order={ref:"VL-DEMO-"+new Date().getFullYear()+"-"+Math.floor(100000+Math.random()*900000),date:new Date().toISOString(),items:cart,total:t.total,ship:shipMethod,customer:checkoutData,status:1};
 orders.unshift(order);cart=[];promo="";giftWrap=false;checkoutStep=1;save();location.hash="#/confirmation/"+order.ref}}
 function confirmationView(ref){const o=orders.find(x=>x.ref===ref)||orders[0];
 if(!o)return `<section class="wrap"><div class="empty"><h2 class="disp">No order found</h2><a class="btn" href="#/shop">Shop Shoes</a></div></section>`;
@@ -261,13 +261,13 @@ return `<section class="wrap" style="max-width:900px"><div style="text-align:cen
 Payment status: <b>Not charged (simulated)</b> · Total ${money(o.total)} · ${new Date(o.date).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}</p></div>
 <div class="panel" style="margin:30px 0"><h3 class="disp" style="margin-bottom:12px">Items</h3>
 ${o.items.map(l=>{const p=byId(l.id);return `<div class="line-item">${imgTag(p)}<div style="flex:1"><h4>${p.name}</h4><div class="meta">${l.color} · ${p.sizeLabel||"US"} ${l.size} × ${l.qty}</div></div><b>${money(p.price*l.qty)}</b></div>`}).join("")}
-<p style="margin-top:16px;color:#555;line-height:1.7">📧 Email preview: “Your FORM/SHIFT order ${o.ref} is on its way…” (demo — no email was actually sent).<br>
+<p style="margin-top:16px;color:#555;line-height:1.7">📧 Email preview: “Your VELORA order ${o.ref} is on its way…” (demo — no email was actually sent).<br>
 Estimated delivery: <b>${new Date(Date.now()+5*864e5).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})}</b> via ${o.ship} shipping.</p></div>
 <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><a class="btn" href="#/tracking?ref=${o.ref}">Track Order →</a><a class="btn dark" href="#/shop">Continue Shopping</a></div></section>`}
 function trackingView(q){const ref=q.get("ref")||"";const o=orders.find(x=>x.ref.toLowerCase()===ref.toLowerCase());
 const stages=["Placed","Processing","Packed","Shipped","Out for delivery","Delivered"];const cur=o?2:0;
 return `<section class="wrap" style="max-width:900px"><div class="sec-head"><h2>Track Order</h2></div>
-<div class="panel"><div style="display:flex;gap:0"><input id="trackInput" placeholder="Order reference e.g. FS-DEMO-2026-123456" value="${ref}" style="flex:1;padding:14px;border:1.5px solid #111;min-width:0"><button class="btn dark" id="trackBtn" style="box-shadow:none">Track</button></div>
+<div class="panel"><div style="display:flex;gap:0"><input id="trackInput" placeholder="Order reference e.g. VL-DEMO-2026-123456" value="${ref}" style="flex:1;padding:14px;border:1.5px solid #111;min-width:0"><button class="btn dark" id="trackBtn" style="box-shadow:none">Track</button></div>
 ${ref&&!o?`<p style="color:#c8102e;margin-top:16px">We couldn't find that reference. Check the number and try again${orders.length?` — your latest demo order is <b>${orders[0].ref}</b>`:""}.</p>`:""}
 ${o?`<h3 class="disp" style="margin:28px 0 4px">${o.ref}</h3><p style="color:#6b6b66">Simulated tracking · Estimated delivery ${new Date(Date.now()+5*864e5).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})}</p>
 <div class="timeline">${stages.map((s,i)=>`<div class="tl ${i<=cur?"done":""}"><i></i>${s}</div>`).join("")}</div>
@@ -300,7 +300,7 @@ ${bookings.length?bookings.map(b=>`<p style="padding:8px 0;border-bottom:1px sol
 <h3 class="disp" style="margin:28px 0 12px">Account Details</h3><p>${user.name} · ${user.email}</p></div></section>`}
 function bookingView(){const days=[...Array(7)].map((_,i)=>new Date(Date.now()+(i+1)*864e5));
 return `<section class="wrap" style="max-width:860px"><p style="color:#6b6b66;font-size:13px;margin-bottom:14px"><a href="#/">Home</a> / Fit Studio</p>
-<div class="sec-head"><h2>Fit Studio</h2><p>Free sizing and run consultations with FORM/SHIFT fit experts. Demo booking — saved in your browser.</p></div>
+<div class="sec-head"><h2>Fit Studio</h2><p>Free sizing and run consultations with VELORA fit experts. Demo booking — saved in your browser.</p></div>
 <div class="panel"><div class="field"><label>Session type</label><select id="bkType"><option>15-min Sizing Session — Free</option><option>30-min Running Consultation — Free</option><option>30-min Style Consultation — Free</option></select></div>
 <div class="field"><label>Day</label><div class="sizes" id="bkDays">${days.map((d,i)=>`<button class="size ${i===0?"on":""}" data-day="${d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}" style="min-width:86px">${d.toLocaleDateString("en-GB",{weekday:"short"})}<br>${d.getDate()} ${d.toLocaleDateString("en-GB",{month:"short"})}</button>`).join("")}</div></div>
 <div class="field"><label>Time</label><div class="sizes" id="bkTimes">${["10:00","11:30","13:00","14:30","16:00","17:30"].map((t,i)=>`<button class="size ${i===1?"on":""}" data-time="${t}">${t}</button>`).join("")}</div></div>
@@ -317,41 +317,41 @@ bookings.unshift(b);save();$("#bkDone").innerHTML=`<p style="background:#eef7d0;
 
 function proseView(title,html){return `<section class="wrap"><p style="color:#6b6b66;font-size:13px;margin-bottom:14px"><a href="#/">Home</a> / ${title}</p><h1 style="font-size:clamp(38px,6vw,64px);margin-bottom:26px">${title}</h1><div class="prose">${html}</div></section>`}
 const PAGES={
-about:()=>proseView("About FORM/SHIFT",`<p><b>Move beyond ordinary.</b> FORM/SHIFT designs premium sneakers for people who move — marathoners chasing personal bests, lifters who never skip leg day, and city walkers clocking 20,000 steps before lunch.</p>
+about:()=>proseView("About VELORA",`<p><b>Move beyond ordinary.</b> VELORA designs premium sneakers for people who move — marathoners chasing personal bests, lifters who never skip leg day, and city walkers clocking 20,000 steps before lunch.</p>
 <h2>Our Collections</h2><p>22 styles across Men, Women, Kids, Running, Lifestyle and Accessories. Every shoe is built around three promises: a fit that disappears on your foot, cushioning that lasts the full life of the shoe, and a look clean enough for anywhere.</p>
 <h2>Fit First</h2><p>Wrong size is the number one reason shoes come back — so we built the free Fit Studio and the Fit Guide AI assistant to get your size right first time, backed by 30-day returns even if worn.</p>
-<h2>About This Store</h2><p>FORM/SHIFT is a fictional brand created as a portfolio e-commerce demonstration by <b>Umair Builds AI</b>. The catalogue, cart, checkout, tracking, booking, admin and AI assistant are fully working front-end experiences; checkout is simulated and no real orders or payments are processed.</p>`),
+<h2>About This Store</h2><p>VELORA is a fictional brand created as a portfolio e-commerce demonstration by <b>Umair Builds AI</b>. The catalogue, cart, checkout, tracking, booking, admin and AI assistant are fully working front-end experiences; checkout is simulated and no real orders or payments are processed.</p>`),
 contact:()=>proseView("Contact Us",`<p>Questions about sizing, an order or a return? The Fit Guide AI (bottom right) answers instantly from real product data.</p>
-<h2>Customer Care</h2><p>Email: support@formshift.example<br>Hours: Mon–Fri, 9am–6pm<br>Response time: within one business day</p>
+<h2>Customer Care</h2><p>Email: support@velora.example<br>Hours: Mon–Fri, 9am–6pm<br>Response time: within one business day</p>
 <h2>Fit Studio</h2><p>Book a free sizing or running consultation on the <a href="#/booking" style="text-decoration:underline">Fit Studio page</a>.</p>
 <div class="panel" style="margin-top:26px"><div class="field"><label>Your email</label><input id="ctEmail" type="email"></div>
 <div class="field"><label>Message</label><textarea id="ctMsg" rows="4"></textarea></div>
 <button class="btn" onclick="toast('Message received — we reply within one business day (demo)')">Send Message</button></div>`),
-faq:()=>{const faqs=[["How do FORM/SHIFT sizes run?","Most styles run true to size. Stride running shoes run slightly small — if you're between sizes, go half a size up. Each product page shows its fit, and the size guide converts US/UK/EU/cm."],
+faq:()=>{const faqs=[["How do VELORA sizes run?","Most styles run true to size. Stride running shoes run slightly small — if you're between sizes, go half a size up. Each product page shows its fit, and the size guide converts US/UK/EU/cm."],
 ["Is shipping free?","Standard shipping is free on orders over $150 after discounts, otherwise $8 (4–7 business days). Express is $18 and Priority is $28."],
 ["What is your returns policy?","30 days, even if worn, for a full refund. Start a return from your account or contact support with your order reference."],
 ["Which promo codes can I use?","WELCOME10 (10% off), MOVE15 (15% off full-price items), FREESHIP (free standard shipping) and GEAR20 (20% off accessories). One code per order."],
-["How do I track my order?","Use the Track Order page with your order reference, e.g. FS-DEMO-2026-123456."],
+["How do I track my order?","Use the Track Order page with your order reference, e.g. VL-DEMO-2026-123456."],
 ["Can I change my size after ordering?","Contact support within 2 hours of ordering and we'll update it before dispatch. After dispatch, use the free 30-day exchange."],
 ["Are the shoes good for marathons?","Stride Max and Distance 01 are built for marathon training; Stride Pro is our carbon-plate race shoe."],
 ["Do you sell kids shoes?","Yes — the Juno range covers kids US 10C to 3Y with easy pull tabs and reinforced toes."],
 ["What is the Fit Studio?","Free 15-minute sizing or 30-minute running/style consultations with our fit experts, bookable online."],
-["Is this a real store?","FORM/SHIFT is a fictional brand built as a portfolio demonstration by Umair Builds AI. Checkout is simulated — no payment is taken."]];
+["Is this a real store?","VELORA is a fictional brand built as a portfolio demonstration by Umair Builds AI. Checkout is simulated — no payment is taken."]];
 return `<section class="wrap" style="max-width:900px"><div class="sec-head"><h2>FAQ</h2></div>
 ${faqs.map(([q,a])=>`<div class="acc"><button>${q}<span>+</span></button><div class="body">${a}</div></div>`).join("")}</section>`},
 shipping:()=>proseView("Shipping",`<h2>Options & Prices</h2><p>Standard (4–7 business days): $8, <b>free over $150 after discounts</b>.<br>Express (2–3 business days): $18.<br>Priority (1–2 business days): $28.</p>
 <h2>Dispatch</h2><p>Orders placed before 2pm dispatch the same business day. You'll get a tracking reference to follow your parcel on the <a href="#/tracking" style="text-decoration:underline">Track Order</a> page.</p>
 <h2>Taxes</h2><p>An illustrative 8% tax is calculated at checkout on the discounted subtotal plus shipping.</p>`),
 returns:()=>proseView("Returns & Exchanges",`<h2>30-Day Promise</h2><p>Run in them, train in them, live in them. If they're not right within 30 days, return them for a full refund — no questions, even if worn.</p>
-<h2>How It Works</h2><p>1. Find your order reference (FS-DEMO-…). 2. Contact support or start from your account. 3. Print the prepaid label, drop the parcel, refund lands 3–5 business days after arrival.</p>
+<h2>How It Works</h2><p>1. Find your order reference (VL-DEMO-…). 2. Contact support or start from your account. 3. Print the prepaid label, drop the parcel, refund lands 3–5 business days after arrival.</p>
 <h2>Size Exchanges</h2><p>Exchanges ship free both ways. If your size is out of stock, we'll refund instead.</p>`),
 "size-guide":()=>`<section class="wrap" style="max-width:860px"><div class="sec-head"><h2>Size Guide</h2></div><div class="panel">${sizeGuideHtml()}
 <h3 class="disp" style="margin:26px 0 12px">Kids (Juno)</h3><table><tr><th>Kids US</th><th>UK</th><th>EU</th><th>Foot (cm)</th></tr>
 ${[["10C","9.5","27.5",16.5],["12C","11.5","30",18.1],["13C","12.5","31",18.9],["1Y","13.5","32.5",19.8],["3Y","2.5","35",21.6]].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table></div></section>`,
 privacy:()=>proseView("Privacy Policy",`<p>This demonstration store stores your cart, wishlist, compare list, demo orders and bookings only in your own browser (localStorage). Nothing is sent to a server, no analytics track you, and no payment details are ever collected.</p><h2>Your Data</h2><p>Clearing your browser storage removes everything. The demo account stores only the name and email you type, locally.</p>`),
-terms:()=>proseView("Terms of Service",`<p>FORM/SHIFT is a fictional brand and this website is a portfolio demonstration by Umair Builds AI. Products, prices, reviews and orders shown are illustrative. Checkout is simulated: no contract of sale is formed and no payment is taken.</p><h2>Promo Codes</h2><p>One code per order. MOVE15 applies to full-price items, GEAR20 to accessories, FREESHIP to standard shipping. Free standard shipping applies over $150 after discounts.</p>`)};
+terms:()=>proseView("Terms of Service",`<p>VELORA is a fictional brand and this website is a portfolio demonstration by Umair Builds AI. Products, prices, reviews and orders shown are illustrative. Checkout is simulated: no contract of sale is formed and no payment is taken.</p><h2>Promo Codes</h2><p>One code per order. MOVE15 applies to full-price items, GEAR20 to accessories, FREESHIP to standard shipping. Free standard shipping applies over $150 after discounts.</p>`)};
 function adminView(tab="dashboard"){const revenue=orders.reduce((s,o)=>s+o.total,0);
-const sampleOrders=[["FS-DEMO-2026-481920","Maya R.","Stride Pro ×1","$193.32","Shipped"],["FS-DEMO-2026-481877","Jordan T.","Pace Runner + Socks","$158.76","Packed"],["FS-DEMO-2026-481802","Priya S.","City Walker ×1","$117.72","Delivered"]];
+const sampleOrders=[["VL-DEMO-2026-481920","Maya R.","Stride Pro ×1","$193.32","Shipped"],["VL-DEMO-2026-481877","Jordan T.","Pace Runner + Socks","$158.76","Packed"],["VL-DEMO-2026-481802","Priya S.","City Walker ×1","$117.72","Delivered"]];
 let body="";
 if(tab==="dashboard")body=`<div class="kpis"><div class="kpi"><b>${PRODUCTS.length}</b><span>Products Live</span></div>
 <div class="kpi"><b>${orders.length+128}</b><span>Orders (sample + yours)</span></div>
@@ -360,7 +360,7 @@ if(tab==="dashboard")body=`<div class="kpis"><div class="kpi"><b>${PRODUCTS.leng
 <div class="panel"><h3 class="disp" style="margin-bottom:16px">Sales — Last 7 Days (sample data)</h3>
 <div style="display:flex;gap:10px;align-items:end;height:170px">${[42,58,51,73,66,92,84].map((v,i)=>`<div style="flex:1;text-align:center"><div style="height:${v*1.6}px;background:${i===5?"#d5f45b":"#111"};border:1.5px solid #111;transition:height 1s"></div><small>${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"][i]}</small></div>`).join("")}</div></div>`;
 if(tab==="products")body=`<div class="panel" style="overflow:auto"><table><tr><th>Product</th><th>Category</th><th>Price</th><th>Rating</th><th>Stock</th></tr>
-${PRODUCTS.map(p=>`<tr><td><b>${p.name}</b><br><small>FS-${p.id.toUpperCase()}</small></td><td>${p.cat}</td><td>${money(p.price)}${p.was?` <s>${money(p.was)}</s>`:""}</td><td>${p.rating} (${p.reviews})</td><td>${Object.values(p.stock).includes("out")?"⚠ Some sizes out":Object.values(p.stock).includes("low")?"Low in places":"In stock"}</td></tr>`).join("")}</table></div>`;
+${PRODUCTS.map(p=>`<tr><td><b>${p.name}</b><br><small>VL-${p.id.toUpperCase()}</small></td><td>${p.cat}</td><td>${money(p.price)}${p.was?` <s>${money(p.was)}</s>`:""}</td><td>${p.rating} (${p.reviews})</td><td>${Object.values(p.stock).includes("out")?"⚠ Some sizes out":Object.values(p.stock).includes("low")?"Low in places":"In stock"}</td></tr>`).join("")}</table></div>`;
 if(tab==="orders")body=`<div class="panel" style="overflow:auto"><table><tr><th>Reference</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th></tr>
 ${orders.map(o=>`<tr><td><b>${o.ref}</b></td><td>${o.customer.first||""} ${o.customer.last||""}</td><td>${o.items.map(l=>byId(l.id).name+" ×"+l.qty).join(", ")}</td><td>${money(o.total)}</td><td>Processing</td></tr>`).join("")}
 ${sampleOrders.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table>
@@ -372,7 +372,7 @@ ${Object.entries(PROMOS).map(([k,v])=>`<tr><td><b>${k}</b></td><td>${v.label}</t
 if(tab==="customers")body=`<div class="panel" style="overflow:auto"><table><tr><th>Customer</th><th>Orders</th><th>Total Spent</th><th>Segment</th></tr>
 ${[["Maya R.",6,"$842","Marathoner"],["Jordan T.",4,"$511","Trainer"],["Priya S.",3,"$389","Walker"],["Alex M.",2,"$268","New"]].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table>
 <p style="color:#6b6b66;font-size:13px;margin-top:14px">Sample customer data for demonstration.</p></div>`;
-return `<section class="wrap"><div class="sec-head"><h2>Store Admin</h2><p>Simulated admin reading the same live catalogue. Sample data is labelled.</p></div>
+return `<section class="wrap"><div class="sec-head"><h2 class="admin-brand"><svg class="vmono" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#111"/><path d="M8 9 L20 32 L32 9 L25.5 9 L20 20.5 L14.5 9 Z" fill="#f4f2ed"/><path d="M20 32 L32 9 L28.8 9 L20 26 Z" fill="#d5f45b"/></svg> VELORA Store Admin</h2><p>Simulated admin reading the same live catalogue. Sample data is labelled.</p></div>
 <div class="tabs">${["dashboard","products","orders","bookings","customers","discounts"].map(t=>`<a class="tab ${tab===t?"on":""}" href="#/admin/${t}">${t}</a>`).join("")}</div>${body}</section>`}
 function notFound(){return `<section class="wrap"><div class="empty"><div class="big">🧭</div><h1 style="font-size:clamp(40px,7vw,72px)">Lost Your Way?</h1>
 <p style="color:#6b6b66;margin:16px 0 26px">That page doesn't exist — but your next pair does.</p><a class="btn" href="#/shop">Shop All Shoes →</a></div></section>`}
@@ -394,7 +394,7 @@ else if(seg[0]==="compare"){html=compareView();init=()=>$$("[data-uncompare]").f
 else if(seg[0]==="account"){html=accountView();init=()=>{const l=$("#accLogin");if(l)l.onclick=()=>{const name=$("#accName").value.trim(),email=$("#accEmail").value.trim();
 if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){toast("Enter your name and a valid email");return}
 store.set("user",{name,email});toast("Welcome, "+name+" 👋");render(false)};
-const o=$("#accLogout");if(o)o.onclick=()=>{localStorage.removeItem("fs_user");render(false)}}}
+const o=$("#accLogout");if(o)o.onclick=()=>{localStorage.removeItem("vl_user");render(false)}}}
 else if(seg[0]==="booking"){html=bookingView();init=initBooking}
 else if(seg[0]==="admin")html=adminView(seg[1]||"dashboard");
 else if(PAGES[seg[0]]){html=PAGES[seg[0]]();init=()=>$$(".acc button").forEach(b=>b.onclick=()=>b.parentElement.classList.toggle("open"))}
@@ -440,7 +440,7 @@ const list=PRODUCTS.filter(p=>p.line==="Running"&&p.price<=max).slice(0,3);
 return list.length?`Here are my top running picks under $${max}, from the live catalogue:${list.map(miniCard).join("")}The Pace Runner ($129) is our bestseller for daily miles.`:`I don't have running shoes under $${max} right now — our entry running shoe is the Pace Runner at $129.`}
 if(t.includes("compare")||(t.includes("stride pro")&&t.includes("max"))){const a=byId("stride-pro"),b=byId("stride-max");
 return `<b>Stride Pro ($179)</b> — carbon plate, race-day speed, runs slightly small.<br><b>Stride Max ($199)</b> — maximum cushion for long runs and marathons, true to size.<br>Race day? Pro. Long slow miles? Max.${miniCard(a)}${miniCard(b)}`}
-if(t.includes("size")||t.includes("fit"))return `Happy to help with sizing 📏 Most FORM/SHIFT shoes run <b>true to size</b>; Stride racers run slightly small, so go half a size up if you're between sizes.<br><br>Tell me your usual size and what you'll use them for (running, gym, everyday), or check the <a href="#/size-guide" style="text-decoration:underline">size guide</a> for US/UK/EU conversion. Free 30-day returns cover you either way.`;
+if(t.includes("size")||t.includes("fit"))return `Happy to help with sizing 📏 Most VELORA shoes run <b>true to size</b>; Stride racers run slightly small, so go half a size up if you're between sizes.<br><br>Tell me your usual size and what you'll use them for (running, gym, everyday), or check the <a href="#/size-guide" style="text-decoration:underline">size guide</a> for US/UK/EU conversion. Free 30-day returns cover you either way.`;
 if(t.includes("white")){const list=PRODUCTS.filter(p=>p.tags.includes("white")).slice(0,3);return `Clean white options in stock right now:${list.map(miniCard).join("")}`}
 if(t.includes("stock")||t.includes("size 10")){const list=PRODUCTS.filter(p=>p.sizes.map(String).includes("10")&&p.stock[10]!=="out").slice(0,3);
 return `Yes — size US 10 is available in ${PRODUCTS.filter(p=>p.sizes.map(String).includes("10")&&p.stock[10]!=="out").length} styles, including:${list.map(miniCard).join("")}Tap a shoe to see live size stock.`}
@@ -449,13 +449,13 @@ if(t.includes("book")||t.includes("fitting")||t.includes("studio"))return `Our F
 if(t.includes("promo")||t.includes("discount")||t.includes("code"))return `Current codes: <b>WELCOME10</b> 10% off · <b>MOVE15</b> 15% off full-price · <b>FREESHIP</b> free standard shipping · <b>GEAR20</b> 20% off accessories. One per order.`;
 if(t.includes("kid")){const list=PRODUCTS.filter(p=>p.cat==="Kids");return `Our Juno kids range (US 10C–3Y):${list.map(miniCard).join("")}`}
 if(t.includes("gym")||t.includes("train")||t.includes("lift")){const list=PRODUCTS.filter(p=>p.line==="Training").slice(0,3);return `For training, stability matters most. My picks:${list.map(miniCard).join("")}`}
-if(t.includes("hello")||t.includes("hi"))return `Hi! 👋 I'm the FORM/SHIFT Fit Guide. Ask me for running shoes under a budget, size help, or a comparison between two models.`;
+if(t.includes("hello")||t.includes("hi"))return `Hi! 👋 I'm the VELORA Fit Guide. Ask me for running shoes under a budget, size help, or a comparison between two models.`;
 const found=PRODUCTS.filter(p=>t.includes(p.name.toLowerCase())||t.includes(p.family.toLowerCase()));
 if(found.length)return `Here's what I found:${found.slice(0,3).map(miniCard).join("")}Tap through for sizes, colours and live stock.`;
 return `I can help with product picks, sizing, stock, shipping, returns, promo codes and Fit Studio bookings. Try one of the suggestions below, or tell me: <i>what will you use the shoes for, and what's your budget?</i>`}
 $("#aiBtn").onclick=()=>{const panel=$("#aiPanel");panel.classList.toggle("on");
 if(panel.classList.contains("on")&&!aiOpened){aiOpened=true;
-aiSay(`Hi, I'm the <b>FORM/SHIFT Fit Guide</b> ✦ I answer from the live catalogue — 22 styles, real prices and stock. What are you looking for today?`);
+aiSay(`Hi, I'm the <b>VELORA Fit Guide</b> ✦ I answer from the live catalogue — 22 styles, real prices and stock. What are you looking for today?`);
 $("#aiSugg").innerHTML=SUGGESTIONS.map(s=>`<button data-sugg="${s}">${s}</button>`).join("");
 $$("#aiSugg [data-sugg]").forEach(b=>b.onclick=()=>{aiSay(b.dataset.sugg,true);setTimeout(()=>aiSay(aiAnswer(b.dataset.sugg)),450)})}};
 $("#aiForm").onsubmit=e=>{e.preventDefault();const v=$("#aiInput").value.trim();if(!v)return;$("#aiInput").value="";

@@ -1,8 +1,8 @@
 const PRODUCTS=[
  {
-  "id": "form-low-01",
-  "name": "Form Low 01",
-  "family": "Form",
+  "id": "vela-low-01",
+  "name": "Vela Low 01",
+  "family": "Vela",
   "cat": "Men",
   "line": "Lifestyle",
   "price": 119,
@@ -76,9 +76,9 @@ const PRODUCTS=[
   ]
  },
  {
-  "id": "form-court",
-  "name": "Form Court",
-  "family": "Form",
+  "id": "vela-court",
+  "name": "Vela Court",
+  "family": "Vela",
   "cat": "Men",
   "line": "Lifestyle",
   "price": 109,
@@ -113,9 +113,9 @@ const PRODUCTS=[
   ]
  },
  {
-  "id": "form-high-02",
-  "name": "Form High 02",
-  "family": "Form",
+  "id": "vela-high-02",
+  "name": "Vela High 02",
+  "family": "Vela",
   "cat": "Men",
   "line": "Lifestyle",
   "price": 159,
@@ -147,9 +147,9 @@ const PRODUCTS=[
   ]
  },
  {
-  "id": "form-low-02-w",
-  "name": "Form Low 02",
-  "family": "Form",
+  "id": "vela-low-02-w",
+  "name": "Vela Low 02",
+  "family": "Vela",
   "cat": "Women",
   "line": "Lifestyle",
   "price": 119,
@@ -176,7 +176,7 @@ const PRODUCTS=[
   "fit": "True to size",
   "img": "img/1560769629-975ec94e6a86.jpg",
   "img2": "img/1595341888016-a392ef81b7de.jpg",
-  "desc": "The women's Form Low with a sculpted heel counter and cloud-soft insole for all-day wear.",
+  "desc": "The women's Vela Low with a sculpted heel counter and cloud-soft insole for all-day wear.",
   "tags": [
    "white",
    "everyday",
@@ -254,8 +254,8 @@ const PRODUCTS=[
  },
  {
   "id": "court-w",
-  "name": "Form Court W",
-  "family": "Form",
+  "name": "Vela Court W",
+  "family": "Vela",
   "cat": "Women",
   "line": "Lifestyle",
   "price": 109,
@@ -511,7 +511,7 @@ const PRODUCTS=[
  {
   "id": "court-classic-ls",
   "name": "Court Classic",
-  "family": "Form",
+  "family": "Vela",
   "cat": "Lifestyle",
   "line": "Lifestyle",
   "price": 99,
@@ -584,7 +584,7 @@ const PRODUCTS=[
  {
   "id": "city-walker-ls",
   "name": "City Walker",
-  "family": "Form",
+  "family": "Vela",
   "cat": "Lifestyle",
   "line": "Lifestyle",
   "price": 109,
