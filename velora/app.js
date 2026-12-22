@@ -74,9 +74,9 @@ return `<section class="hero"><div class="hero-word" aria-hidden="true">Velora</
 <p>Softly engineered sneakers for the run, the gym and every step between. Free standard shipping over $150 and 30-day returns on every pair.</p>
 <div class="hero-cta"><a class="btn" href="#/shop">Shop All 22 Styles →</a><a class="btn ghost" href="#/booking">Book a Free Fitting</a></div>
 <div class="hero-stats"><div><b data-count="22">0</b><span>Styles</span></div><div><b data-count="6">0</b><span>Collections</span></div><div><b>30-Day</b><span>Returns</span></div><div><b>$150+</b><span>Free Shipping</span></div></div></div>
-<div class="hero-art"><div class="hero-arch"><img src="${IM('img/1605348532760-6753d2c43329.jpg')}" alt="Velora white sneaker"></div>
-<a class="hero-float" href="#/product/stride-pro"><img src="${IM('img/1605348532760-6753d2c43329.jpg')}" alt=""><span><small>Featured</small><b>Stride Pro</b><i>$179 · Shop now →</i></span></a>
-<div class="hero-badge">Free returns<br>30 days</div></div>
+<div class="hero-art"><div class="hero-arch"><img src="${IM('img/1595950653106-6c9ebd614d3a.jpg')}" alt="Velora white sneaker worn side profile"></div>
+<a class="hero-float" href="#/product/stride-pro"><img src="${IM('img/1595950653106-6c9ebd614d3a.jpg')}" alt=""><span><small>Featured</small><b>Stride Pro</b><i>$179 · Shop now →</i></span></a>
+<div class="hero-badge">Free returns · 30 days</div></div>
 </div></section>
 <div class="marquee"><div class="marquee-track">${"<span>Move Beyond Ordinary ✦</span><span>Free Shipping Over $150 ✦</span><span>30-Day Returns ✦</span><span>New: Stride Pro ✦</span>".repeat(4)}</div></div>
 <section class="wrap"><div class="sec-head reveal"><h2>Shop by<br>Category</h2><p>Six collections, one goal: the right shoe for how you move. Every pair ships with free returns.</p></div>
