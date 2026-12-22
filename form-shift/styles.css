@@ -10,7 +10,7 @@ img{display:block;max-width:100%}
 header{position:sticky;top:0;z-index:55;background:rgba(244,242,237,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
 header.scrolled{box-shadow:0 10px 40px rgba(0,0,0,.12)}
 .nav{max-width:1400px;margin:auto;display:flex;align-items:center;gap:26px;padding:16px 24px}
-.logo{font-family:"Space Grotesk";font-weight:700;font-size:26px;letter-spacing:.04em}.logo span{color:#8aa81c}
+.logo{font-family:"Space Grotesk";font-weight:700;font-size:26px;letter-spacing:.04em}.logo .wordmark{color:inherit}
 .nav nav{display:flex;gap:20px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
 .nav nav a{position:relative;padding:4px 0}.nav nav a:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--ink);transition:width .3s}
 .nav nav a:hover:after{width:100%}
