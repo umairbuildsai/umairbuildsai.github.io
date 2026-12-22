@@ -32,12 +32,12 @@ const p=byId(id);toast(`Added ${p.name} (${size}) to cart`);
 if(flyImg){const r=flyImg.getBoundingClientRect(),c=$("#cartBtn").getBoundingClientRect();const f=flyImg.cloneNode();f.className="fly";f.style.left=r.left+"px";f.style.top=r.top+"px";document.body.appendChild(f);
 requestAnimationFrame(()=>{f.style.left=c.left+"px";f.style.top=c.top+"px";f.style.width="26px";f.style.height="20px";f.style.opacity=".3"});setTimeout(()=>f.remove(),800)}
 setTimeout(openCart,flyImg?650:150)}
-function openModal(html){$("#modalBox").innerHTML=html;$("#modal").classList.add("on");$("#overlay").classList.add("on");
-$$("#modalBox [data-close]").forEach(b=>b.onclick=closeModal)}
+function openModal(html){$("#modalBox").innerHTML=`<button class="modal-x" data-close aria-label="Close">✕</button>`+html;$("#modal").classList.add("on");$("#overlay").classList.add("on");
+$$("#modalBox [data-close]").forEach(b=>b.onclick=closeModal);$(".modal-x").focus()}
 function closeModal(){$("#modal").classList.remove("on");$("#overlay").classList.remove("on")}
 function openCart(){renderDrawer();$("#cartDrawer").classList.add("on");$("#overlay").classList.add("on")}
-function closeAll(){$("#cartDrawer").classList.remove("on");$("#searchOverlay").classList.remove("on");closeModal()}
-$("#overlay").onclick=closeAll;$$("[data-close]").forEach(b=>b.onclick=closeAll);
+function closeAll(){$("#cartDrawer").classList.remove("on");$("#searchOverlay").classList.remove("on");$("#aiPanel").classList.remove("on");closeModal()}
+$("#overlay").onclick=closeAll;$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});$$("[data-close]").forEach(b=>b.onclick=closeAll);
 function lineItem(l,i){const p=byId(l.id);return `<div class="line-item">${imgTag(p)}<div style="flex:1"><h4><a href="#/product/${p.id}" data-close-link>${p.name}</a></h4>
 <div class="meta">${l.color} · ${p.sizeLabel||"US"} ${l.size}</div><div class="price">${money(p.price*l.qty)}</div>
 <div style="display:flex;gap:12px;align-items:center;margin-top:8px"><span class="qty" style="transform:scale(.82);transform-origin:left"><button data-dec="${i}">−</button><span>${l.qty}</span><button data-inc="${i}">+</button></span>
@@ -142,7 +142,7 @@ apply()}
 function sizeGuideHtml(){return `<h2 class="disp" style="margin-bottom:16px">Size Guide</h2>
 <table><tr><th>US Men</th><th>US Women</th><th>UK</th><th>EU</th><th>Foot (cm)</th></tr>
 ${[[7,8.5,6.5,40,25],[8,9.5,7.5,41,25.7],[9,10.5,8.5,42.5,26.5],[10,11.5,9.5,44,27.1],[11,"—",10.5,45,27.8],[12,"—",11.5,46,28.3],[13,"—",12.5,47.5,29]].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table>
-<p style="margin-top:16px;line-height:1.7;color:#3f3a33">Between sizes? For running shoes we recommend going half a size up. Kids sizes run 10C–3Y. Still unsure — ask the Fit Guide AI or book a free fitting.</p>`}
+<p style="margin-top:16px;line-height:1.7;color:#3f3a33">Between sizes? For running shoes we recommend going half a size up. Kids sizes run 10C, 11C, 12C, 13C, 1Y, 2Y, 3Y. Still unsure — ask the Fit Guide AI or book a free fitting.</p>`}
 function productView(id){const p=byId(id);if(!p)return notFound();
 recent=[id,...recent.filter(x=>x!==id)].slice(0,8);save();
 const related=PRODUCTS.filter(x=>x.id!==id&&(x.cat===p.cat||x.line===p.line)).slice(0,4);
@@ -460,6 +460,7 @@ if(panel.classList.contains("on")&&!aiOpened){aiOpened=true;
 aiSay(`Hi, I'm the <b>VELORA Fit Guide</b> ✦ I answer from the live catalogue — 22 styles, real prices and stock. What are you looking for today?`);
 $("#aiSugg").innerHTML=SUGGESTIONS.map(s=>`<button data-sugg="${s}">${s}</button>`).join("");
 $$("#aiSugg [data-sugg]").forEach(b=>b.onclick=()=>{aiSay(b.dataset.sugg,true);setTimeout(()=>aiSay(aiAnswer(b.dataset.sugg)),450)})}};
+$("#aiClose").onclick=()=>$("#aiPanel").classList.remove("on");
 $("#aiForm").onsubmit=e=>{e.preventDefault();const v=$("#aiInput").value.trim();if(!v)return;$("#aiInput").value="";
 aiSay(v.replace(/</g,"&lt;"),true);setTimeout(()=>aiSay(aiAnswer(v)),500)};
 render(true);updateCounts();

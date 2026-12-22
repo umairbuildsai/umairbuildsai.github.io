@@ -302,13 +302,13 @@ const PRODUCTS=[
    "Pink / Chalk"
   ],
   "sizes": [
-   10,
-   11,
-   12,
-   13,
-   1,
-   2,
-   3
+   "10C",
+   "11C",
+   "12C",
+   "13C",
+   "1Y",
+   "2Y",
+   "3Y"
   ],
   "sizeLabel": "Kids US",
   "stock": {},
@@ -336,17 +336,17 @@ const PRODUCTS=[
    "Stone"
   ],
   "sizes": [
-   10,
-   11,
-   12,
-   13,
-   1,
-   2,
-   3
+   "10C",
+   "11C",
+   "12C",
+   "13C",
+   "1Y",
+   "2Y",
+   "3Y"
   ],
   "sizeLabel": "Kids US",
   "stock": {
-   "2": "low"
+   "2Y": "low"
   },
   "fit": "True to size",
   "img": "img/1607522370275-f14206abe5d3.jpg",
