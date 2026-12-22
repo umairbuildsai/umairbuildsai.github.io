@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
 <title>VELORA — Move Beyond Ordinary | Premium Sneakers</title>
+<meta name="robots" content="noindex, nofollow">
 <meta name="description" content="VELORA premium sneakers for running, training and everyday movement. Free standard shipping over $150, 30-day returns.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' rx='9' fill='%23111'/><path d='M8 9 L20 32 L32 9 L25.5 9 L20 20.5 L14.5 9 Z' fill='%23f4f2ed'/><path d='M20 32 L32 9 L28.8 9 L20 26 Z' fill='%23d5f45b'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' rx='9' fill='%23faf8f4'/><path d='M8 9 L20 32 L32 9 L25.5 9 L20 20.5 L14.5 9 Z' fill='%232b2620'/><path d='M20 32 L32 9 L28.8 9 L20 26 Z' fill='%23b8b2a8'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -16,11 +16,11 @@
 <header id="header">
   <div class="nav">
     <button class="iconbtn burger" id="burger" aria-label="Menu">☰</button>
-    <a class="logo" href="#/"><svg class="vmono" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#111"/><path d="M8 9 L20 32 L32 9 L25.5 9 L20 20.5 L14.5 9 Z" fill="#f4f2ed"/><path d="M20 32 L32 9 L28.8 9 L20 26 Z" fill="#d5f45b"/></svg><span class="wordmark">VELORA</span></a>
+    <a class="logo" href="#/"><svg class="vmono" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#faf8f4"/><path d="M8 9 L20 32 L32 9 L25.5 9 L20 20.5 L14.5 9 Z" fill="#2b2620"/><path d="M20 32 L32 9 L28.8 9 L20 26 Z" fill="#b8b2a8"/></svg><span class="wordmark">VELORA</span></a>
     <nav id="mainNav">
       <a href="#/shop?cat=Men">Men</a><a href="#/shop?cat=Women">Women</a><a href="#/shop?cat=Kids">Kids</a>
       <a href="#/shop?cat=Running">Running</a><a href="#/shop?cat=Lifestyle">Lifestyle</a><a href="#/shop?cat=Accessories">Accessories</a>
-      <a href="#/shop?sale=1" style="color:#c8102e">Sale</a><a href="#/booking">Fit Studio</a>
+      <a href="#/shop?sale=1" >Sale</a><a href="#/booking">Fit Studio</a>
     </nav>
     <div class="sp"></div>
     <button class="iconbtn" id="searchBtn" aria-label="Search">⌕</button>
@@ -33,7 +33,7 @@
 <footer>
   <div class="foot">
     <div>
-      <div class="logo" style="color:#fff"><svg class="vmono" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#111"/><path d="M8 9 L20 32 L32 9 L25.5 9 L20 20.5 L14.5 9 Z" fill="#f4f2ed"/><path d="M20 32 L32 9 L28.8 9 L20 26 Z" fill="#d5f45b"/></svg><span class="wordmark">VELORA</span></div>
+      <div class="logo"><svg class="vmono" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#faf8f4"/><path d="M8 9 L20 32 L32 9 L25.5 9 L20 20.5 L14.5 9 Z" fill="#2b2620"/><path d="M20 32 L32 9 L28.8 9 L20 26 Z" fill="#b8b2a8"/></svg><span class="wordmark">VELORA</span></div>
       <p style="margin:16px 0;line-height:1.7">Move beyond ordinary. Premium sneakers engineered for running, training and everyday movement.</p>
       <div><span class="pay">VISA</span><span class="pay">MASTERCARD</span><span class="pay">AMEX</span><span class="pay">PAYPAL</span><span class="pay">APPLE PAY</span></div>
       <p style="margin-top:14px;font-size:13px">Currency: USD $ · Language: English</p>
@@ -54,8 +54,9 @@
 </aside>
 
 <div class="search-overlay" id="searchOverlay">
-  <button class="iconbtn" data-close style="color:#fff;position:absolute;top:24px;right:28px;font-size:28px">✕</button>
-  <input id="searchInput" placeholder="SEARCH SHOES…" autocomplete="off">
+  <button class="iconbtn" data-close style="color:#2b2620;position:absolute;top:24px;right:28px;font-size:28px">✕</button>
+  <div class="search-box"><span class="search-ic">⌕</span><input id="searchInput" placeholder="Search shoes, collections…" autocomplete="off"><button id="searchClear" aria-label="Clear search">✕</button></div>
+  <p class="search-hint">Popular right now</p>
   <div style="max-width:900px;margin:18px auto 0;display:flex;gap:8px;flex-wrap:wrap" id="popularSearches"></div>
   <div class="search-results" id="searchResults"></div>
 </div>
@@ -67,7 +68,7 @@
 
 <button class="ai-btn" id="aiBtn">✦ VELORA Fit Guide</button>
 <section class="ai-panel" id="aiPanel" aria-label="VELORA Fit Guide assistant">
-  <div class="ai-head"><div class="ai-brand"><svg class="vmono" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#111"/><path d="M8 9 L20 32 L32 9 L25.5 9 L20 20.5 L14.5 9 Z" fill="#f4f2ed"/><path d="M20 32 L32 9 L28.8 9 L20 26 Z" fill="#d5f45b"/></svg><b>VELORA Fit Guide</b></div><div style="font-size:12px;color:#bbb;margin-top:3px">Size help · product advice · shipping &amp; returns</div></div>
+  <div class="ai-head"><div class="ai-brand"><svg class="vmono" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#faf8f4"/><path d="M8 9 L20 32 L32 9 L25.5 9 L20 20.5 L14.5 9 Z" fill="#2b2620"/><path d="M20 32 L32 9 L28.8 9 L20 26 Z" fill="#b8b2a8"/></svg><b>VELORA Fit Guide</b></div><div style="font-size:12px;color:#8a8178;margin-top:3px">Size help · product advice · shipping &amp; returns</div></div>
   <div class="ai-msgs" id="aiMsgs"></div>
   <div class="ai-sugg" id="aiSugg"></div>
   <form class="ai-form" id="aiForm"><input id="aiInput" placeholder="Ask about shoes, sizes, delivery…" autocomplete="off"><button type="submit">Send</button></form>

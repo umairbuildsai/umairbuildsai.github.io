@@ -1,4 +1,3 @@
-document.documentElement.style.setProperty('--heroImg','url('+IM('img/1542291026-7eec264c27ff.jpg')+')');
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const money=n=>"$"+n.toFixed(2).replace(/\.00$/,"");
 const store={get(k,d){try{return JSON.parse(localStorage.getItem("vl_"+k))??d}catch(e){return d}},set(k,v){localStorage.setItem("vl_"+k,JSON.stringify(v))}};
@@ -16,15 +15,15 @@ function card(p,i=0){const inWish=wishlist.includes(p.id);return `<article class
 <a href="#/product/${p.id}">${imgTag(p,"main")}<img class="alt" src="${p.img2}" alt="" loading="lazy" onerror="this.remove()"></a>
 <div class="quick"><button data-quick="${p.id}">Quick Add — Choose Size</button></div></div>
 <div class="info"><div class="sub">${p.cat} · ${p.line}</div><h3><a href="#/product/${p.id}">${p.name}</a></h3>
-<div class="stars">${stars(p.rating)} <span style="color:#6b6b66;letter-spacing:0">${p.rating} (${p.reviews})</span></div>
+<div class="stars">${stars(p.rating)} <span style="color:#8a8178;letter-spacing:0">${p.rating} (${p.reviews})</span></div>
 <div class="price" style="margin-top:6px">${p.was?`<s>${money(p.was)}</s>`:""}${money(p.price)}</div>
 <div class="sub">${p.colors.join(" · ")}</div></div></article>`}
 function bindCards(scope=document){scope.querySelectorAll("[data-wish]").forEach(b=>b.onclick=e=>{e.preventDefault();toggleWish(b.dataset.wish)});
 scope.querySelectorAll("[data-quick]").forEach(b=>b.onclick=()=>quickAdd(b.dataset.quick))}
 function toggleWish(id){if(wishlist.includes(id)){wishlist=wishlist.filter(x=>x!==id);toast("Removed from wishlist")}else{wishlist.push(id);toast("Saved to wishlist ♡")}save();render(false)}
-function quickAdd(id){const p=byId(id);openModal(`<h2 class="disp" style="margin-bottom:6px">${p.name}</h2><p style="color:#6b6b66">${money(p.price)} · ${p.fit}</p>
+function quickAdd(id){const p=byId(id);openModal(`<h2 class="disp" style="margin-bottom:6px">${p.name}</h2><p style="color:#8a8178">${money(p.price)} · ${p.fit}</p>
 <p style="margin:18px 0 6px;font-weight:800">Select ${p.sizeLabel||"US size"}</p><div class="sizes">${p.sizes.map(s=>{const st=p.stock[s];return `<button class="size ${st==="out"?"out":""}" data-qs="${s}" ${st==="out"?"disabled":""}>${s}${st==="low"?'<span class="low">LOW</span>':""}</button>`}).join("")}</div>
-<p style="color:#6b6b66;font-size:13px;margin-top:10px">Colour: ${p.colors[0]} · <a href="#/product/${p.id}" data-close style="text-decoration:underline">Full details</a></p>`); 
+<p style="color:#8a8178;font-size:13px;margin-top:10px">Colour: ${p.colors[0]} · <a href="#/product/${p.id}" data-close style="text-decoration:underline">Full details</a></p>`); 
 $$("#modalBox [data-qs]").forEach(b=>b.onclick=()=>{addToCart(id,b.dataset.qs,p.colors[0],1);closeModal()})}
 function addToCart(id,size,color,qty=1,flyImg=null){const key=l=>l.id===id&&String(l.size)===String(size)&&l.color===color;const ex=cart.find(key);
 if(ex)ex.qty=Math.min(5,ex.qty+qty);else cart.push({id,size,color,qty});
@@ -50,13 +49,13 @@ scope.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{cart.splice(+b
 scope.querySelectorAll("[data-save-later]").forEach(b=>b.onclick=()=>{const l=cart.splice(+b.dataset.saveLater,1)[0];if(!wishlist.includes(l.id))wishlist.push(l.id);save();rerender();toast("Saved to wishlist")});
 scope.querySelectorAll("[data-close-link]").forEach(a=>a.onclick=closeAll)}
 function totalsHtml(t){return `<div class="totals"><div><span>Subtotal</span><span>${money(t.subtotal)}</span></div>
-${t.discount?`<div style="color:#4c7a00"><span>Discount (${promo.toUpperCase()})</span><span>−${money(t.discount)}</span></div>`:""}
+${t.discount?`<div style="color:#7a6a4f"><span>Discount (${promo.toUpperCase()})</span><span>−${money(t.discount)}</span></div>`:""}
 <div><span>Shipping (${shipMethod})</span><span>${t.shipping===0?"FREE":money(t.shipping)}</span></div>
 ${t.gift?`<div><span>Gift wrap</span><span>${money(t.gift)}</span></div>`:""}
 <div><span>Estimated tax (8%)</span><span>${money(t.tax)}</span></div>
 <div class="grand"><span>Total</span><span>${money(t.total)}</span></div></div>`}
 function renderDrawer(){const t=calcTotals(cart,promo,shipMethod,giftWrap);$("#drawerCount").textContent=cart.length?`(${cart.reduce((s,l)=>s+l.qty,0)})`:"";
-if(!cart.length){$("#drawerBody").innerHTML=`<div class="empty"><div class="big">🛍</div><h2 class="disp">Your cart is empty</h2><p style="color:#6b6b66;margin-bottom:22px">Your next favourite pair is waiting.</p><a class="btn dark" href="#/shop" data-close-link>Shop All Shoes</a></div>`;$("#drawerFoot").innerHTML="";bindLines($("#drawerBody"),renderDrawer);return}
+if(!cart.length){$("#drawerBody").innerHTML=`<div class="empty"><div class="big">🛍</div><h2 class="disp">Your cart is empty</h2><p style="color:#8a8178;margin-bottom:22px">Your next favourite pair is waiting.</p><a class="btn dark" href="#/shop" data-close-link>Shop All Shoes</a></div>`;$("#drawerFoot").innerHTML="";bindLines($("#drawerBody"),renderDrawer);return}
 const away=Math.max(0,150-t.discounted);
 $("#drawerBody").innerHTML=`<p style="font-weight:700;margin-bottom:8px">${away>0?`You're ${money(away)} away from FREE standard shipping`:"🎉 You've unlocked FREE standard shipping"}</p>
 <div class="progress"><i style="width:${Math.min(100,t.discounted/150*100)}%"></i></div>
@@ -64,17 +63,20 @@ ${cart.map(lineItem).join("")}
 <h4 class="disp" style="margin:22px 0 10px">Complete your kit</h4>${PRODUCTS.filter(p=>p.cat==="Accessories"&&!cart.some(l=>l.id===p.id)).slice(0,2).map(p=>`<div class="line-item">${imgTag(p)}<div style="flex:1"><h4>${p.name}</h4><div class="price">${money(p.price)}</div></div><button class="btn" style="padding:10px 14px" data-quick="${p.id}">Add</button></div>`).join("")}`;
 $("#drawerFoot").innerHTML=`${totalsHtml(t)}<a class="btn" href="#/checkout" data-close-link style="width:100%;justify-content:center;margin-top:14px">Checkout →</a>
 <a href="#/cart" data-close-link style="display:block;text-align:center;margin-top:12px;text-decoration:underline;font-weight:700">View full cart</a>
-<p style="text-align:center;color:#6b6b66;font-size:12px;margin-top:10px">Simulated checkout · No real payment is taken</p>`;
+<p style="text-align:center;color:#8a8178;font-size:12px;margin-top:10px">Simulated checkout · No real payment is taken</p>`;
 bindLines($("#drawerBody"),renderDrawer);bindCards($("#drawerBody"));bindLines($("#drawerFoot"),renderDrawer)}
 /* ---------- VIEWS ---------- */
 function homeView(){const best=PRODUCTS.filter(p=>p.badge==="Bestseller").concat(PRODUCTS.filter(p=>p.rating>=4.9)).filter((v,i,a)=>a.indexOf(v)===i).slice(0,4);
 const fresh=PRODUCTS.filter(p=>p.badge==="New"||p.badge==="Limited").slice(0,4);
-return `<section class="hero"><div class="hero-bg"></div><div class="hero-in">
-<div class="kicker">New Season · Stride Collection</div>
-<h1><span class="line"><span>Find Your</span></span><span class="line"><span>Next</span></span><span class="line"><span>Favourite</span></span></h1>
-<p>Premium sneakers engineered for the run, the gym and every step between. Free standard shipping over $150 and 30-day returns on every pair.</p>
-<div class="hero-cta"><a class="btn" href="#/shop">Shop All 22 Styles →</a><a class="btn ghost" href="#/booking" style="color:#fff">Book a Free Fitting</a></div>
-<div class="hero-stats"><div><b data-count="22">0</b><span>Styles</span></div><div><b data-count="6">0</b><span>Collections</span></div><div><b>30-Day</b><span>Returns</span></div><div><b>$150+</b><span>Free Shipping</span></div></div>
+return `<section class="hero"><div class="hero-word" aria-hidden="true">Velora</div><div class="hero-in">
+<div class="hero-copy"><div class="kicker">New Season · Stride Collection</div>
+<h1><span class="line"><span>Find your</span></span><span class="line"><span><em>next</em> favourite</span></span></h1>
+<p>Softly engineered sneakers for the run, the gym and every step between. Free standard shipping over $150 and 30-day returns on every pair.</p>
+<div class="hero-cta"><a class="btn" href="#/shop">Shop All 22 Styles →</a><a class="btn ghost" href="#/booking">Book a Free Fitting</a></div>
+<div class="hero-stats"><div><b data-count="22">0</b><span>Styles</span></div><div><b data-count="6">0</b><span>Collections</span></div><div><b>30-Day</b><span>Returns</span></div><div><b>$150+</b><span>Free Shipping</span></div></div></div>
+<div class="hero-art"><div class="hero-arch"><img src="${IM('img/1605348532760-6753d2c43329.jpg')}" alt="Velora white sneaker"></div>
+<a class="hero-float" href="#/product/stride-pro"><img src="${IM('img/1605348532760-6753d2c43329.jpg')}" alt=""><span><small>Featured</small><b>Stride Pro</b><i>$179 · Shop now →</i></span></a>
+<div class="hero-badge">Free returns<br>30 days</div></div>
 </div></section>
 <div class="marquee"><div class="marquee-track">${"<span>Move Beyond Ordinary ✦</span><span>Free Shipping Over $150 ✦</span><span>30-Day Returns ✦</span><span>New: Stride Pro ✦</span>".repeat(4)}</div></div>
 <section class="wrap"><div class="sec-head reveal"><h2>Shop by<br>Category</h2><p>Six collections, one goal: the right shoe for how you move. Every pair ships with free returns.</p></div>
@@ -95,7 +97,7 @@ ${[["Maya R.","Marathoner · Sample review","The Pace Runner disappeared on my f
 <form id="newsForm"><input type="email" required placeholder="Your email address" aria-label="Email"><button class="btn dark" type="submit">Join →</button></form></section>`}
 
 function shopView(q){const cat=q.get("cat")||"",sale=q.get("sale")==="1",search=(q.get("q")||"").toLowerCase();
-return `<section class="wrap"><p style="color:#6b6b66;font-size:13px;margin-bottom:14px"><a href="#/">Home</a> / Shop ${cat?"/ "+cat:""} ${sale?"/ Sale":""}</p>
+return `<section class="wrap"><p style="color:#8a8178;font-size:13px;margin-bottom:14px"><a href="#/">Home</a> / Shop ${cat?"/ "+cat:""} ${sale?"/ Sale":""}</p>
 <div class="sec-head"><h2>${sale?"Sale":cat||"All Shoes"}</h2><p id="resultCount"></p></div>
 <div class="shop-layout"><aside class="filters"><h3 class="disp">Filters</h3>
 <strong>Category</strong>${["Men","Women","Kids","Running","Lifestyle","Accessories"].map(c=>`<label><input type="checkbox" class="f-cat" value="${c}" ${cat===c?"checked":""}> ${c} (${PRODUCTS.filter(p=>p.cat===c).length})</label>`).join("")}
@@ -125,7 +127,7 @@ if(s==="new")list.sort((a,b)=>(b.badge==="New")-(a.badge==="New"));
 $("#resultCount").textContent=list.length+" of "+PRODUCTS.length+" styles";
 $("#shopGrid").style.gridTemplateColumns=listMode?"1fr":"";
 $("#shopGrid").innerHTML=list.map(card).join("");bindCards($("#shopGrid"));observeReveals();
-$("#shopEmpty").innerHTML=list.length?"":`<div class="empty"><div class="big">👟</div><h2 class="disp">No shoes match</h2><p style="color:#6b6b66">Try removing a filter or two.</p></div>`;
+$("#shopEmpty").innerHTML=list.length?"":`<div class="empty"><div class="big">👟</div><h2 class="disp">No shoes match</h2><p style="color:#8a8178">Try removing a filter or two.</p></div>`;
 const chips=[...cats,...(sizeSel?["Size "+sizeSel]:[]),...($("#f-sale").checked?["Sale"]:[])];
 $("#activeChips").innerHTML=chips.map(c=>`<button class="chip" data-chip="${c}">${c} ✕</button>`).join("");
 $$("#activeChips .chip").forEach(ch=>ch.onclick=()=>{const v=ch.dataset.chip;
@@ -145,27 +147,26 @@ function productView(id){const p=byId(id);if(!p)return notFound();
 recent=[id,...recent.filter(x=>x!==id)].slice(0,8);save();
 const related=PRODUCTS.filter(x=>x.id!==id&&(x.cat===p.cat||x.line===p.line)).slice(0,4);
 const complete=PRODUCTS.filter(x=>x.cat==="Accessories").slice(0,3);
-return `<section class="wrap"><p style="color:#6b6b66;font-size:13px;margin-bottom:22px"><a href="#/">Home</a> / <a href="#/shop?cat=${p.cat}">${p.cat}</a> / ${p.name}</p>
+return `<section class="wrap"><p style="color:#8a8178;font-size:13px;margin-bottom:22px"><a href="#/">Home</a> / <a href="#/shop?cat=${p.cat}">${p.cat}</a> / ${p.name}</p>
 <div class="pdp"><div class="gallery"><div class="main">${imgTag(p)}</div>
 <div class="thumbs"><button class="on" data-thumb="${p.img}"><img src="${p.img}" alt=""></button><button data-thumb="${p.img2}"><img src="${p.img2}" alt="" onerror="this.parentElement.remove()"></button></div>
-<p style="color:#6b6b66;font-size:13px;margin-top:12px">Hover to zoom · SKU VL-${p.id.toUpperCase()}</p></div>
-<div><div class="sub" style="color:#6b6b66">${p.cat} · ${p.line} · ${p.family} family</div>
+<p style="color:#8a8178;font-size:13px;margin-top:12px">Hover to zoom · SKU VL-${p.id.toUpperCase()}</p></div>
+<div><div class="sub" style="color:#8a8178">${p.cat} · ${p.line} · ${p.family} family</div>
 <h1 style="font-size:clamp(38px,5vw,58px);line-height:1;margin:8px 0">${p.name}</h1>
-<div class="stars">${stars(p.rating)} <span style="color:#6b6b66;letter-spacing:0">${p.rating} · ${p.reviews} sample reviews</span></div>
-<div class="price" style="font-size:28px;margin:16px 0">${p.was?`<s>${money(p.was)}</s>`:""}${money(p.price)} ${p.was?`<span style="color:#c8102e;font-size:15px">Save ${money(p.was-p.price)}</span>`:""}</div>
-<p style="line-height:1.75;color:#444">${p.desc}</p>
+<div class="stars">${stars(p.rating)} <span style="color:#8a8178;letter-spacing:0">${p.rating} · ${p.reviews} sample reviews</span></div>
+<p style="line-height:1.75;color:#555">${p.desc}</p>
+<div class="price" style="font-size:30px;margin:18px 0 4px;font-family:Fraunces,serif;font-weight:500">${p.was?`<s>${money(p.was)}</s>`:""}${money(p.price)} ${p.was?`<span style="color:#8a8178;font-size:15px;font-family:Jost">Save ${money(p.was-p.price)}</span>`:""}</div>
 <p style="margin:20px 0 4px;font-weight:800">Colour: <span id="colorName">${p.colors[0]}</span></p>
 <div class="swatches">${p.colors.map((c,i)=>`<button class="swatch ${i===0?"on":""}" data-color="${c}">${c}</button>`).join("")}</div>
 <p style="margin:14px 0 4px;font-weight:800">Select ${p.sizeLabel||"US size"} <button id="sizeGuideBtn" style="background:none;border:0;text-decoration:underline;font-weight:600;float:right">📏 Size guide</button></p>
 <div class="sizes" id="pdpSizes">${p.sizes.map(s=>{const st=p.stock[s];return `<button class="size ${st==="out"?"out":""}" data-size="${s}" ${st==="out"?"disabled":""}>${s}${st==="low"?'<span class="low">LOW</span>':""}</button>`}).join("")}</div>
-<p id="stockMsg" style="font-size:14px;color:#6b6b66">Fit: <b>${p.fit}</b> · Select a size to check stock</p>
+<p id="stockMsg" style="font-size:14px;color:#8a8178">Fit: <b>${p.fit}</b> · Select a size to check stock</p>
 <p style="font-size:14px;margin:10px 0">🚚 Order in the next <b>6 hrs</b> for dispatch today · Delivery estimate <b>${new Date(Date.now()+5*864e5).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}</b> (standard)</p>
-<div style="display:flex;gap:14px;align-items:center;margin:22px 0;flex-wrap:wrap"><span class="qty"><button id="qDec">−</button><span id="qVal">1</span><button id="qInc">+</button></span>
-<button class="btn" id="addBtn" style="flex:1;justify-content:center;min-width:200px">Add to Cart — ${money(p.price)}</button></div>
-<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn dark" id="buyBtn" style="flex:1;justify-content:center">Buy Now</button>
-<button class="btn ghost" id="wishBtn2">${wishlist.includes(p.id)?"♥ Saved":"♡ Wishlist"}</button>
-<button class="btn ghost" id="compareBtn">${compare.includes(p.id)?"✓ Comparing":"⇄ Compare"}</button>
-<button class="btn ghost" id="shareBtn">↗ Share</button></div>
+<div class="pdp-actions">
+<div class="qty qty-long"><button id="qDec" aria-label="Decrease quantity">−</button><span id="qVal">1</span><button id="qInc" aria-label="Increase quantity">+</button></div>
+<div class="pdp-buy"><button class="btn" id="buyBtn">Buy Now</button><button class="btn" id="addBtn">Add to Cart</button></div>
+<div class="pdp-icons"><button class="icon-only ${wishlist.includes(p.id)?"on":""}" id="wishBtn2" aria-label="Wishlist" title="Wishlist">${wishlist.includes(p.id)?"♥":"♡"}</button><button class="icon-only ${compare.includes(p.id)?"on":""}" id="compareBtn" aria-label="Compare" title="Compare">⇄</button><button class="icon-only" id="shareBtn" aria-label="Share" title="Share">↗</button></div>
+</div>
 <div style="margin-top:30px">
 ${[["Shipping & Returns","Free standard shipping over $150 after discounts (otherwise $8). Express $18, Priority $28. 30-day returns for a full refund, even if worn."],
 ["Materials & Care","Engineered mesh upper, nitrogen-infused foam midsole, rubber outsole. Remove insoles, air dry, clean with the VELORA Care Kit."],
@@ -181,7 +182,7 @@ function initProduct(id){const p=byId(id);if(!p)return;let size=null,color=p.col
 $$("[data-thumb]").forEach(b=>b.onclick=()=>{$$("[data-thumb]").forEach(x=>x.classList.remove("on"));b.classList.add("on");$(".gallery .main img").src=b.dataset.thumb});
 $$("[data-color]").forEach(b=>b.onclick=()=>{color=b.dataset.color;$("#colorName").textContent=color;$$("[data-color]").forEach(x=>x.classList.toggle("on",x===b))});
 $$("#pdpSizes .size").forEach(b=>b.onclick=()=>{size=b.dataset.size;$$("#pdpSizes .size").forEach(x=>x.classList.toggle("on",x===b));
-$("#stockMsg").innerHTML=p.stock[size]==="low"?`<b style="color:#c8102e">Low stock</b> — only a few pairs left in ${p.sizeLabel||"US"} ${size}`:`<b style="color:#4c7a00">In stock</b> — ready to dispatch in ${p.sizeLabel||"US"} ${size}`});
+$("#stockMsg").innerHTML=p.stock[size]==="low"?`<b style="color:#8a8178">Low stock</b> — only a few pairs left in ${p.sizeLabel||"US"} ${size}`:`<b style="color:#7a6a4f">In stock</b> — ready to dispatch in ${p.sizeLabel||"US"} ${size}`});
 $("#qInc").onclick=()=>{qty=Math.min(5,qty+1);$("#qVal").textContent=qty};
 $("#qDec").onclick=()=>{qty=Math.max(1,qty-1);$("#qVal").textContent=qty};
 const need=()=>{if(!size){toast("Please select a size first");$("#pdpSizes").scrollIntoView({behavior:"smooth",block:"center"});return false}return true};
@@ -193,19 +194,19 @@ else if(compare.length>=3){toast("Compare holds max 3 shoes — remove one first
 else compare.push(id);save();toast(compare.includes(id)?"Added to compare ⇄":"Removed from compare");render(false)};
 $("#shareBtn").onclick=async()=>{const url=location.href;try{if(navigator.share)await navigator.share({title:p.name+" — VELORA",url});else{await navigator.clipboard.writeText(url);toast("Link copied to clipboard")}}catch(e){}};
 $("#sizeGuideBtn").onclick=()=>openModal(sizeGuideHtml());
-$("#writeReview").onclick=()=>openModal(`<h2 class="disp" style="margin-bottom:16px">Write a Review</h2><div class="field"><label>Your name</label><input id="rvName"></div><div class="field"><label>Rating</label><select id="rvStars"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div><div class="field"><label>Review</label><textarea id="rvText" rows="4"></textarea></div><button class="btn" id="rvSubmit">Submit Review</button><p style="color:#6b6b66;font-size:12px;margin-top:12px">Demo store — reviews are not published to a server.</p>`);
+$("#writeReview").onclick=()=>openModal(`<h2 class="disp" style="margin-bottom:16px">Write a Review</h2><div class="field"><label>Your name</label><input id="rvName"></div><div class="field"><label>Rating</label><select id="rvStars"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div><div class="field"><label>Review</label><textarea id="rvText" rows="4"></textarea></div><button class="btn" id="rvSubmit">Submit Review</button><p style="color:#8a8178;font-size:12px;margin-top:12px">Demo store — reviews are not published to a server.</p>`);
 document.addEventListener("click",e=>{if(e.target.id==="rvSubmit"){closeModal();toast("Thanks! Review received (demo)")}});
 $$(".acc button").forEach(b=>b.onclick=()=>b.parentElement.classList.toggle("open"))}
 function cartView(){const t=calcTotals(cart,promo,shipMethod,giftWrap);
-if(!cart.length)return `<section class="wrap"><div class="empty"><div class="big">🛍</div><h2 class="disp">Your cart is empty</h2><p style="color:#6b6b66;margin-bottom:22px">Add a pair and it will show up here.</p><a class="btn" href="#/shop">Shop All Shoes →</a></div></section>`;
-return `<section class="wrap"><p style="color:#6b6b66;font-size:13px;margin-bottom:14px"><a href="#/">Home</a> / Cart</p>
+if(!cart.length)return `<section class="wrap"><div class="empty"><div class="big">🛍</div><h2 class="disp">Your cart is empty</h2><p style="color:#8a8178;margin-bottom:22px">Add a pair and it will show up here.</p><a class="btn" href="#/shop">Shop All Shoes →</a></div></section>`;
+return `<section class="wrap"><p style="color:#8a8178;font-size:13px;margin-bottom:14px"><a href="#/">Home</a> / Cart</p>
 <div class="sec-head"><h2>Your Cart</h2><p>${cart.reduce((s,l)=>s+l.qty,0)} item(s) · Free standard shipping over $150 after discounts</p></div>
 <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:34px;align-items:start" class="cart-cols">
 <div class="panel">${cart.map(lineItem).join("")}
 <label style="display:flex;gap:10px;margin-top:18px;cursor:pointer"><input type="checkbox" id="giftWrap" ${giftWrap?"checked":""}> 🎁 Add gift wrap (+$5)</label></div>
 <div class="panel"><h3 class="disp" style="margin-bottom:16px">Order Summary</h3>
-<div style="display:flex;gap:0;margin-bottom:8px"><input id="promoInput" placeholder="Promo code (try WELCOME10)" value="${promo}" style="flex:1;padding:12px;border:1.5px solid #111;min-width:0"><button class="btn dark" id="promoApply" style="box-shadow:none">Apply</button></div>
-<p id="promoMsg" style="font-size:13px;margin-bottom:14px">${promo&&PROMOS[promo.toUpperCase()]?`<span style="color:#4c7a00">✓ ${promo.toUpperCase()} — ${PROMOS[promo.toUpperCase()].label}</span>`:"Codes: WELCOME10 · MOVE15 · FREESHIP · GEAR20"}</p>
+<div style="display:flex;gap:0;margin-bottom:8px"><input id="promoInput" placeholder="Promo code (try WELCOME10)" value="${promo}" style="flex:1;padding:12px;border:1.5px solid #2b2620;min-width:0"><button class="btn dark" id="promoApply" style="box-shadow:none">Apply</button></div>
+<p id="promoMsg" style="font-size:13px;margin-bottom:14px">${promo&&PROMOS[promo.toUpperCase()]?`<span style="color:#7a6a4f">✓ ${promo.toUpperCase()} — ${PROMOS[promo.toUpperCase()].label}</span>`:"Codes: WELCOME10 · MOVE15 · FREESHIP · GEAR20"}</p>
 <div class="field"><label>Shipping method</label><select id="shipSel">${Object.entries(SHIPPING).map(([k,v])=>`<option value="${k}" ${shipMethod===k?"selected":""}>${v.label} — ${money(v.price)}</option>`).join("")}</select></div>
 ${totalsHtml(t)}
 <a class="btn" href="#/checkout" style="width:100%;justify-content:center;margin-top:16px">Proceed to Checkout →</a>
@@ -233,7 +234,7 @@ if(checkoutStep===2)body=`<div class="field"><label>Address *</label><input id="
 <div style="display:flex;gap:12px"><button class="btn ghost" id="coBack2">← Back</button><button class="btn" id="coNext2" style="flex:1;justify-content:center">Review Order →</button></div>`;
 if(checkoutStep===3)body=`<div class="panel" style="margin-bottom:18px"><b>${checkoutData.first} ${checkoutData.last}</b><br>${checkoutData.addr}, ${checkoutData.city} ${checkoutData.zip}, ${checkoutData.country}<br>${checkoutData.email}</div>
 ${cart.map(lineItem).join("")}
-<p style="background:#fff8d6;border:1.5px solid #111;padding:14px;margin:18px 0;line-height:1.6">🔒 <b>Simulated checkout.</b> This is a portfolio demonstration store — no card details are collected and no payment is taken. Clicking below creates a demo order only.</p>
+<p style="background:#faf8f4;border:1.5px solid #2b2620;padding:14px;margin:18px 0;line-height:1.6">🔒 <b>Simulated checkout.</b> This is a portfolio demonstration store — no card details are collected and no payment is taken. Clicking below creates a demo order only.</p>
 <div style="display:flex;gap:12px"><button class="btn ghost" id="coBack3">← Back</button><button class="btn" id="placeOrder" style="flex:1;justify-content:center">Place Demo Order — ${money(t.total)}</button></div>`;
 return `<section class="wrap"><div class="sec-head"><h2>Checkout</h2><p>Simulated checkout · No real payment</p></div>
 <div class="steps">${steps.map((s,i)=>`<span class="step ${checkoutStep===i+1?"on":""}">${i+1}. ${s}</span>`).join("")}</div>
@@ -241,7 +242,7 @@ return `<section class="wrap"><div class="sec-head"><h2>Checkout</h2><p>Simulate
 <div class="panel">${body}</div>
 <div class="panel"><h3 class="disp" style="margin-bottom:14px">Summary</h3>${cart.map(l=>{const p=byId(l.id);return `<div class="line-item">${imgTag(p)}<div style="flex:1"><h4>${p.name}</h4><div class="meta">${l.color} · ${p.sizeLabel||"US"} ${l.size} × ${l.qty}</div></div><b>${money(p.price*l.qty)}</b></div>`}).join("")}${totalsHtml(t)}</div>
 </div></section>`}
-function validField(id,test){const el=$(id);if(!el)return true;const ok=test(el.value.trim());const err=el.parentElement.querySelector(".err");if(err)err.style.display=ok?"none":"block";el.style.borderColor=ok?"#111":"#c8102e";return ok}
+function validField(id,test){const el=$(id);if(!el)return true;const ok=test(el.value.trim());const err=el.parentElement.querySelector(".err");if(err)err.style.display=ok?"none":"block";el.style.borderColor=ok?"#2b2620":"#8a8178";return ok}
 function initCheckout(){const n1=$("#coNext1");if(n1)n1.onclick=()=>{const ok=[validField("#co-first",v=>v.length>0),validField("#co-last",v=>v.length>0),validField("#co-email",v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))].every(Boolean);
 if(!ok){toast("Please fix the highlighted fields");return}
 Object.assign(checkoutData,{first:$("#co-first").value,last:$("#co-last").value,email:$("#co-email").value,phone:$("#co-phone").value});checkoutStep=2;render(false)};
@@ -267,15 +268,15 @@ Estimated delivery: <b>${new Date(Date.now()+5*864e5).toLocaleDateString("en-GB"
 function trackingView(q){const ref=q.get("ref")||"";const o=orders.find(x=>x.ref.toLowerCase()===ref.toLowerCase());
 const stages=["Placed","Processing","Packed","Shipped","Out for delivery","Delivered"];const cur=o?2:0;
 return `<section class="wrap" style="max-width:900px"><div class="sec-head"><h2>Track Order</h2></div>
-<div class="panel"><div style="display:flex;gap:0"><input id="trackInput" placeholder="Order reference e.g. VL-DEMO-2026-123456" value="${ref}" style="flex:1;padding:14px;border:1.5px solid #111;min-width:0"><button class="btn dark" id="trackBtn" style="box-shadow:none">Track</button></div>
-${ref&&!o?`<p style="color:#c8102e;margin-top:16px">We couldn't find that reference. Check the number and try again${orders.length?` — your latest demo order is <b>${orders[0].ref}</b>`:""}.</p>`:""}
-${o?`<h3 class="disp" style="margin:28px 0 4px">${o.ref}</h3><p style="color:#6b6b66">Simulated tracking · Estimated delivery ${new Date(Date.now()+5*864e5).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})}</p>
+<div class="panel"><div style="display:flex;gap:0"><input id="trackInput" placeholder="Order reference e.g. VL-DEMO-2026-123456" value="${ref}" style="flex:1;padding:14px;border:1.5px solid #2b2620;min-width:0"><button class="btn dark" id="trackBtn" style="box-shadow:none">Track</button></div>
+${ref&&!o?`<p style="color:#8a8178;margin-top:16px">We couldn't find that reference. Check the number and try again${orders.length?` — your latest demo order is <b>${orders[0].ref}</b>`:""}.</p>`:""}
+${o?`<h3 class="disp" style="margin:28px 0 4px">${o.ref}</h3><p style="color:#8a8178">Simulated tracking · Estimated delivery ${new Date(Date.now()+5*864e5).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})}</p>
 <div class="timeline">${stages.map((s,i)=>`<div class="tl ${i<=cur?"done":""}"><i></i>${s}</div>`).join("")}</div>
 ${o.items.map(l=>{const p=byId(l.id);return `<div class="line-item">${imgTag(p)}<div style="flex:1"><h4>${p.name}</h4><div class="meta">${l.color} · ${p.sizeLabel||"US"} ${l.size} × ${l.qty}</div></div></div>`}).join("")}`:""}
 </div></section>`}
 function wishlistView(){return `<section class="wrap"><div class="sec-head"><h2>Wishlist</h2><p>${wishlist.length} saved item(s)</p></div>
-${wishlist.length?`<div class="grid">${wishlist.map(id=>card(byId(id))).join("")}</div>`:`<div class="empty"><div class="big">♡</div><h2 class="disp">Nothing saved yet</h2><p style="color:#6b6b66;margin-bottom:22px">Tap the heart on any shoe to save it here.</p><a class="btn" href="#/shop">Browse Shoes →</a></div>`}</section>`}
-function compareView(){if(!compare.length)return `<section class="wrap"><div class="empty"><div class="big">⇄</div><h2 class="disp">Compare is empty</h2><p style="color:#6b6b66;margin-bottom:22px">Add up to 3 shoes from their product pages.</p><a class="btn" href="#/shop">Browse Shoes →</a></div></section>`;
+${wishlist.length?`<div class="grid">${wishlist.map(id=>card(byId(id))).join("")}</div>`:`<div class="empty"><div class="big">♡</div><h2 class="disp">Nothing saved yet</h2><p style="color:#8a8178;margin-bottom:22px">Tap the heart on any shoe to save it here.</p><a class="btn" href="#/shop">Browse Shoes →</a></div>`}</section>`}
+function compareView(){if(!compare.length)return `<section class="wrap"><div class="empty"><div class="big">⇄</div><h2 class="disp">Compare is empty</h2><p style="color:#8a8178;margin-bottom:22px">Add up to 3 shoes from their product pages.</p><a class="btn" href="#/shop">Browse Shoes →</a></div></section>`;
 return `<section class="wrap"><div class="sec-head"><h2>Compare</h2><p>${compare.length} of 3</p></div><div class="compare-grid">
 ${compare.map(id=>{const p=byId(id);return `<div class="panel">${imgTag(p)}<h3 class="disp" style="margin:16px 0 6px">${p.name}</h3>
 <table><tr><td>Price</td><td><b>${money(p.price)}</b>${p.was?` <s>${money(p.was)}</s>`:""}</td></tr>
@@ -294,12 +295,12 @@ return `<section class="wrap"><div class="sec-head"><h2>Hi, ${user.name}</h2><bu
 <div class="kpis"><div class="kpi"><b>${orders.length}</b><span>Demo Orders</span></div><div class="kpi"><b>${wishlist.length}</b><span>Wishlist</span></div>
 <div class="kpi"><b>${bookings.length}</b><span>Fit Bookings</span></div><div class="kpi"><b>${recent.length}</b><span>Recently Viewed</span></div></div>
 <div class="panel"><h3 class="disp" style="margin-bottom:14px">Order History</h3>
-${orders.length?`<table><tr><th>Reference</th><th>Date</th><th>Items</th><th>Total</th><th></th></tr>${orders.map(o=>`<tr><td><b>${o.ref}</b></td><td>${new Date(o.date).toLocaleDateString("en-GB")}</td><td>${o.items.reduce((s,l)=>s+l.qty,0)}</td><td>${money(o.total)}</td><td><a href="#/tracking?ref=${o.ref}" style="text-decoration:underline;font-weight:700">Track</a></td></tr>`).join("")}</table>`:"<p style='color:#6b6b66'>No orders yet.</p>"}
+${orders.length?`<table><tr><th>Reference</th><th>Date</th><th>Items</th><th>Total</th><th></th></tr>${orders.map(o=>`<tr><td><b>${o.ref}</b></td><td>${new Date(o.date).toLocaleDateString("en-GB")}</td><td>${o.items.reduce((s,l)=>s+l.qty,0)}</td><td>${money(o.total)}</td><td><a href="#/tracking?ref=${o.ref}" style="text-decoration:underline;font-weight:700">Track</a></td></tr>`).join("")}</table>`:"<p style='color:#8a8178'>No orders yet.</p>"}
 <h3 class="disp" style="margin:28px 0 12px">Fit Studio Bookings</h3>
-${bookings.length?bookings.map(b=>`<p style="padding:8px 0;border-bottom:1px solid #e3e0d8">📅 <b>${b.type}</b> — ${b.date} at ${b.time} (${b.ref})</p>`).join(""):"<p style='color:#6b6b66'>No bookings yet. <a href='#/booking' style='text-decoration:underline'>Book a free fitting</a></p>"}
+${bookings.length?bookings.map(b=>`<p style="padding:8px 0;border-bottom:1px solid #e3e0d8">📅 <b>${b.type}</b> — ${b.date} at ${b.time} (${b.ref})</p>`).join(""):"<p style='color:#8a8178'>No bookings yet. <a href='#/booking' style='text-decoration:underline'>Book a free fitting</a></p>"}
 <h3 class="disp" style="margin:28px 0 12px">Account Details</h3><p>${user.name} · ${user.email}</p></div></section>`}
 function bookingView(){const days=[...Array(7)].map((_,i)=>new Date(Date.now()+(i+1)*864e5));
-return `<section class="wrap" style="max-width:860px"><p style="color:#6b6b66;font-size:13px;margin-bottom:14px"><a href="#/">Home</a> / Fit Studio</p>
+return `<section class="wrap" style="max-width:860px"><p style="color:#8a8178;font-size:13px;margin-bottom:14px"><a href="#/">Home</a> / Fit Studio</p>
 <div class="sec-head"><h2>Fit Studio</h2><p>Free sizing and run consultations with VELORA fit experts. Demo booking — saved in your browser.</p></div>
 <div class="panel"><div class="field"><label>Session type</label><select id="bkType"><option>15-min Sizing Session — Free</option><option>30-min Running Consultation — Free</option><option>30-min Style Consultation — Free</option></select></div>
 <div class="field"><label>Day</label><div class="sizes" id="bkDays">${days.map((d,i)=>`<button class="size ${i===0?"on":""}" data-day="${d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}" style="min-width:86px">${d.toLocaleDateString("en-GB",{weekday:"short"})}<br>${d.getDate()} ${d.toLocaleDateString("en-GB",{month:"short"})}</button>`).join("")}</div></div>
@@ -313,9 +314,9 @@ $$("#bkDays .size").forEach(b=>b.onclick=()=>{day=b.dataset.day;$$("#bkDays .siz
 $$("#bkTimes .size").forEach(b=>b.onclick=()=>{time=b.dataset.time;$$("#bkTimes .size").forEach(x=>x.classList.toggle("on",x===b))});
 $("#bkSubmit").onclick=()=>{const ok=[validField("#bkName",v=>v.length>0),validField("#bkEmail",v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))].every(Boolean);if(!ok)return;
 const b={ref:"FIT-"+Math.floor(10000+Math.random()*90000),type:$("#bkType").value,date:day,time,name:$("#bkName").value};
-bookings.unshift(b);save();$("#bkDone").innerHTML=`<p style="background:#eef7d0;border:1.5px solid #111;padding:16px;margin-top:18px;line-height:1.7">🎉 <b>Booked!</b> ${b.type} on <b>${b.date} at ${b.time}</b>. Reference <b>${b.ref}</b>. (Demo booking — no email sent.)</p>`;toast("Fit Studio booking confirmed")}}
+bookings.unshift(b);save();$("#bkDone").innerHTML=`<p style="background:#f3eee4;border:1.5px solid #2b2620;padding:16px;margin-top:18px;line-height:1.7">🎉 <b>Booked!</b> ${b.type} on <b>${b.date} at ${b.time}</b>. Reference <b>${b.ref}</b>. (Demo booking — no email sent.)</p>`;toast("Fit Studio booking confirmed")}}
 
-function proseView(title,html){return `<section class="wrap"><p style="color:#6b6b66;font-size:13px;margin-bottom:14px"><a href="#/">Home</a> / ${title}</p><h1 style="font-size:clamp(38px,6vw,64px);margin-bottom:26px">${title}</h1><div class="prose">${html}</div></section>`}
+function proseView(title,html){return `<section class="wrap"><p style="color:#8a8178;font-size:13px;margin-bottom:14px"><a href="#/">Home</a> / ${title}</p><h1 style="font-size:clamp(38px,6vw,64px);margin-bottom:26px">${title}</h1><div class="prose">${html}</div></section>`}
 const PAGES={
 about:()=>proseView("About VELORA",`<p><b>Move beyond ordinary.</b> VELORA designs premium sneakers for people who move — marathoners chasing personal bests, lifters who never skip leg day, and city walkers clocking 20,000 steps before lunch.</p>
 <h2>Our Collections</h2><p>22 styles across Men, Women, Kids, Running, Lifestyle and Accessories. Every shoe is built around three promises: a fit that disappears on your foot, cushioning that lasts the full life of the shoe, and a look clean enough for anywhere.</p>
@@ -358,24 +359,24 @@ if(tab==="dashboard")body=`<div class="kpis"><div class="kpi"><b>${PRODUCTS.leng
 <div class="kpi"><b>${money(revenue+18420)}</b><span>Revenue (sample)</span></div>
 <div class="kpi"><b>${bookings.length+14}</b><span>Fit Bookings</span></div></div>
 <div class="panel"><h3 class="disp" style="margin-bottom:16px">Sales — Last 7 Days (sample data)</h3>
-<div style="display:flex;gap:10px;align-items:end;height:170px">${[42,58,51,73,66,92,84].map((v,i)=>`<div style="flex:1;text-align:center"><div style="height:${v*1.6}px;background:${i===5?"#d5f45b":"#111"};border:1.5px solid #111;transition:height 1s"></div><small>${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"][i]}</small></div>`).join("")}</div></div>`;
+<div style="display:flex;gap:10px;align-items:end;height:170px">${[42,58,51,73,66,92,84].map((v,i)=>`<div style="flex:1;text-align:center"><div style="height:${v*1.6}px;background:${i===5?"#efe9dd":"#2b2620"};border:1.5px solid #2b2620;transition:height 1s"></div><small>${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"][i]}</small></div>`).join("")}</div></div>`;
 if(tab==="products")body=`<div class="panel" style="overflow:auto"><table><tr><th>Product</th><th>Category</th><th>Price</th><th>Rating</th><th>Stock</th></tr>
 ${PRODUCTS.map(p=>`<tr><td><b>${p.name}</b><br><small>VL-${p.id.toUpperCase()}</small></td><td>${p.cat}</td><td>${money(p.price)}${p.was?` <s>${money(p.was)}</s>`:""}</td><td>${p.rating} (${p.reviews})</td><td>${Object.values(p.stock).includes("out")?"⚠ Some sizes out":Object.values(p.stock).includes("low")?"Low in places":"In stock"}</td></tr>`).join("")}</table></div>`;
 if(tab==="orders")body=`<div class="panel" style="overflow:auto"><table><tr><th>Reference</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th></tr>
 ${orders.map(o=>`<tr><td><b>${o.ref}</b></td><td>${o.customer.first||""} ${o.customer.last||""}</td><td>${o.items.map(l=>byId(l.id).name+" ×"+l.qty).join(", ")}</td><td>${money(o.total)}</td><td>Processing</td></tr>`).join("")}
 ${sampleOrders.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table>
-<p style="color:#6b6b66;font-size:13px;margin-top:14px">Your demo orders appear at the top. Rows below are sample data.</p></div>`;
-if(tab==="bookings")body=`<div class="panel">${bookings.length?bookings.map(b=>`<p style="padding:10px 0;border-bottom:1px solid #e3e0d8">📅 <b>${b.type}</b> — ${b.name}, ${b.date} ${b.time} (${b.ref})</p>`).join(""):"<p style='color:#6b6b66'>No bookings from this browser yet.</p>"}
-<p style="color:#6b6b66;font-size:13px;margin-top:14px">Sample: 14 upcoming Fit Studio sessions this week.</p></div>`;
+<p style="color:#8a8178;font-size:13px;margin-top:14px">Your demo orders appear at the top. Rows below are sample data.</p></div>`;
+if(tab==="bookings")body=`<div class="panel">${bookings.length?bookings.map(b=>`<p style="padding:10px 0;border-bottom:1px solid #e3e0d8">📅 <b>${b.type}</b> — ${b.name}, ${b.date} ${b.time} (${b.ref})</p>`).join(""):"<p style='color:#8a8178'>No bookings from this browser yet.</p>"}
+<p style="color:#8a8178;font-size:13px;margin-top:14px">Sample: 14 upcoming Fit Studio sessions this week.</p></div>`;
 if(tab==="discounts")body=`<div class="panel"><table><tr><th>Code</th><th>Offer</th><th>Status</th></tr>
 ${Object.entries(PROMOS).map(([k,v])=>`<tr><td><b>${k}</b></td><td>${v.label}</td><td>✅ Active</td></tr>`).join("")}</table></div>`;
 if(tab==="customers")body=`<div class="panel" style="overflow:auto"><table><tr><th>Customer</th><th>Orders</th><th>Total Spent</th><th>Segment</th></tr>
 ${[["Maya R.",6,"$842","Marathoner"],["Jordan T.",4,"$511","Trainer"],["Priya S.",3,"$389","Walker"],["Alex M.",2,"$268","New"]].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table>
-<p style="color:#6b6b66;font-size:13px;margin-top:14px">Sample customer data for demonstration.</p></div>`;
-return `<section class="wrap"><div class="sec-head"><h2 class="admin-brand"><svg class="vmono" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#111"/><path d="M8 9 L20 32 L32 9 L25.5 9 L20 20.5 L14.5 9 Z" fill="#f4f2ed"/><path d="M20 32 L32 9 L28.8 9 L20 26 Z" fill="#d5f45b"/></svg> VELORA Store Admin</h2><p>Simulated admin reading the same live catalogue. Sample data is labelled.</p></div>
+<p style="color:#8a8178;font-size:13px;margin-top:14px">Sample customer data for demonstration.</p></div>`;
+return `<section class="wrap"><div class="sec-head"><h2 class="admin-brand"><svg class="vmono" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#2b2620"/><path d="M8 9 L20 32 L32 9 L25.5 9 L20 20.5 L14.5 9 Z" fill="#f4f2ed"/><path d="M20 32 L32 9 L28.8 9 L20 26 Z" fill="#efe9dd"/></svg> VELORA Store Admin</h2><p>Simulated admin reading the same live catalogue. Sample data is labelled.</p></div>
 <div class="tabs">${["dashboard","products","orders","bookings","customers","discounts"].map(t=>`<a class="tab ${tab===t?"on":""}" href="#/admin/${t}">${t}</a>`).join("")}</div>${body}</section>`}
 function notFound(){return `<section class="wrap"><div class="empty"><div class="big">🧭</div><h1 style="font-size:clamp(40px,7vw,72px)">Lost Your Way?</h1>
-<p style="color:#6b6b66;margin:16px 0 26px">That page doesn't exist — but your next pair does.</p><a class="btn" href="#/shop">Shop All Shoes →</a></div></section>`}
+<p style="color:#8a8178;margin:16px 0 26px">That page doesn't exist — but your next pair does.</p><a class="btn" href="#/shop">Shop All Shoes →</a></div></section>`}
 /* ---------- ROUTER ---------- */
 function observeReveals(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08});
 $$(".reveal:not(.in)").forEach(el=>io.observe(el))}
@@ -418,15 +419,16 @@ $("#cookieOk").onclick=()=>{store.set("cookieOk",true);$("#cookie").classList.re
 /* search */
 $("#searchBtn").onclick=()=>{$("#searchOverlay").classList.add("on");setTimeout(()=>$("#searchInput").focus(),60);renderSearch("")};
 function renderSearch(term){const pop=["running under $150","white sneakers","stride pro","kids","socks"];
-$("#popularSearches").innerHTML=pop.map(p=>`<button class="chip" data-pop="${p}" style="background:#d5f45b;color:#111">${p}</button>`).join("");
+$("#popularSearches").innerHTML=pop.map(p=>`<button class="pop-chip" data-pop="${p}">${p}</button>`).join("");
 $$("#popularSearches [data-pop]").forEach(b=>b.onclick=()=>{$("#searchInput").value=b.dataset.pop;renderSearch(b.dataset.pop)});
 let list=PRODUCTS;const t=term.toLowerCase();
 if(t.includes("under")){const max=+t.replace(/\D/g,"")||150;list=list.filter(p=>p.price<=max&&p.line==="Running")}
 else if(t)list=list.filter(p=>(p.name+" "+p.cat+" "+p.line+" "+p.tags.join(" ")+" "+p.colors.join(" ")).toLowerCase().includes(t));
-$("#searchResults").innerHTML=list.slice(0,8).map(p=>`<a href="#/product/${p.id}" data-close-link>${imgTag(p)}<div style="flex:1"><b>${p.name}</b><div style="color:#aaa;font-size:13px">${p.cat} · ${p.line} · ${stars(p.rating)} ${p.rating}</div></div><b>${money(p.price)}</b></a>`).join("")
+$("#searchResults").innerHTML=list.slice(0,8).map(p=>`<a href="#/product/${p.id}" data-close-link>${imgTag(p)}<div style="flex:1"><b>${p.name}</b><div style="color:#8a8178;font-size:13px">${p.cat} · ${p.line} · ${stars(p.rating)} ${p.rating}</div></div><b>${money(p.price)}</b></a>`).join("")
 ||`<p style="color:#aaa">No matches for “${term}”. Try “running” or “white”.</p>`;
 $$("#searchResults [data-close-link]").forEach(a=>a.onclick=closeAll)}
 $("#searchInput").addEventListener("input",e=>renderSearch(e.target.value.trim()));
+$("#searchClear").onclick=()=>{$("#searchInput").value="";renderSearch("");$("#searchInput").focus()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
 /* ---------- AI FIT GUIDE ---------- */
 const aiMsgs=$("#aiMsgs");let aiOpened=false;
