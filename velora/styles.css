@@ -384,3 +384,17 @@ table td{color:var(--ink)} th{color:#3f3a33}
 .filters label,.toolbar,.chip{color:var(--ink)} .chip{color:#fff}
 .tl{color:#4d463d}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #211c16;outline-offset:2px}
+
+/* theme cream + white 22 Dec (Ahmad): dark readable text lazmi */
+:root{--chalk:#f7efe0;--cream:#f7efe0;--white:#fff;--line:#ddd0b8}
+body{background:var(--cream);color:#211c16}
+header{background:rgba(247,239,224,.94)}
+.announce{background:#fff;color:#4d463d}
+.hero,.drawer,.ai-msgs,.msg .mini{background:var(--cream)}
+.search-overlay{background:rgba(247,239,224,.98)}
+.card,.panel,.filters,.review,.benefit,.editorial,.newsletter,footer,.modal-box,.search-results a,.hero-float,.hero-badge,.hero-arch{background:#fff}
+.cat div{background:linear-gradient(transparent,rgba(247,239,224,.97));color:#211c16}
+.card .ph,.gallery .main{background:var(--cream)}
+.newsletter input{background:var(--cream)}
+.skel{background:linear-gradient(100deg,#efe4cf 40%,#faf3e3 50%,#efe4cf 60%);background-size:200% 100%}
+.hero-word{-webkit-text-stroke:1px #d8c8a8}
