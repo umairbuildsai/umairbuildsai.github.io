@@ -23,10 +23,10 @@
       <a href="#/shop?sale=1" >Sale</a><a href="#/booking">Fit Studio</a>
     </nav>
     <div class="sp"></div>
-    <button class="iconbtn" id="searchBtn" aria-label="Search">⌕</button>
-    <button class="iconbtn" id="accountBtn" aria-label="Account">👤</button>
+    <button class="iconbtn" id="searchBtn" aria-label="Search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></button>
+    <button class="iconbtn" id="accountBtn" aria-label="Account"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.6-3.4 4.4-5 7.5-5s5.9 1.6 7.5 5"/></svg></button>
     <button class="iconbtn" id="wishBtn" aria-label="Wishlist">♡<span class="count" id="wishCount">0</span></button>
-    <button class="iconbtn" id="cartBtn" aria-label="Cart">🛍<span class="count" id="cartCount">0</span></button>
+    <button class="iconbtn" id="cartBtn" aria-label="Cart"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg><span class="count" id="cartCount">0</span></button>
   </div>
 </header>
 <main id="app"></main>
@@ -55,7 +55,7 @@
 
 <div class="search-overlay" id="searchOverlay">
   <button class="iconbtn" data-close style="color:#2b2620;position:absolute;top:24px;right:28px;font-size:28px">✕</button>
-  <div class="search-box"><span class="search-ic">⌕</span><input id="searchInput" placeholder="Search shoes, collections…" autocomplete="off"><button id="searchClear" aria-label="Clear search">✕</button></div>
+  <div class="search-box"><span class="search-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></span><input id="searchInput" placeholder="Search shoes, collections…" autocomplete="off"><button id="searchClear" aria-label="Clear search">✕</button></div>
   <p class="search-hint">Popular right now</p>
   <div style="max-width:900px;margin:18px auto 0;display:flex;gap:8px;flex-wrap:wrap" id="popularSearches"></div>
   <div class="search-results" id="searchResults"></div>

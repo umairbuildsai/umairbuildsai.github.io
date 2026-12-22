@@ -11,7 +11,7 @@ const PRODUCTS=[
   "reviews": 214,
   "colors": [
    "Chalk White",
-   "Obsidian",
+   "Charcoal",
    "Stone"
   ],
   "sizes": [
@@ -49,9 +49,9 @@ const PRODUCTS=[
   "rating": 4.9,
   "reviews": 168,
   "colors": [
-   "Obsidian / Lime",
+   "Charcoal / Stone",
    "Graphite",
-   "Signal Red"
+   "Clay"
   ],
   "sizes": [
    7,
@@ -123,7 +123,7 @@ const PRODUCTS=[
   "rating": 4.9,
   "reviews": 88,
   "colors": [
-   "Obsidian / Chalk",
+   "Charcoal / Chalk",
    "Bone"
   ],
   "sizes": [
@@ -195,7 +195,7 @@ const PRODUCTS=[
   "reviews": 203,
   "colors": [
    "Lilac / Chalk",
-   "Obsidian"
+   "Charcoal"
   ],
   "sizes": [
    5,
@@ -298,7 +298,7 @@ const PRODUCTS=[
   "rating": 4.8,
   "reviews": 57,
   "colors": [
-   "Lime / Navy",
+   "Stone / Navy",
    "Pink / Chalk"
   ],
   "sizes": [
@@ -332,7 +332,7 @@ const PRODUCTS=[
   "rating": 4.7,
   "reviews": 43,
   "colors": [
-   "Chalk / Sky",
+   "Chalk / Mist",
    "Stone"
   ],
   "sizes": [
@@ -368,8 +368,8 @@ const PRODUCTS=[
   "rating": 4.8,
   "reviews": 326,
   "colors": [
-   "Chalk / Lime",
-   "Obsidian",
+   "Chalk / Stone",
+   "Charcoal",
    "Sky"
   ],
   "sizes": [
@@ -408,8 +408,8 @@ const PRODUCTS=[
   "rating": 4.9,
   "reviews": 187,
   "colors": [
-   "Obsidian / Lime",
-   "Chalk / Red"
+   "Charcoal / Stone",
+   "Chalk / Clay"
   ],
   "sizes": [
    6,
@@ -447,8 +447,8 @@ const PRODUCTS=[
   "rating": 4.9,
   "reviews": 112,
   "colors": [
-   "Chalk / Lime",
-   "Obsidian"
+   "Chalk / Stone",
+   "Charcoal"
   ],
   "sizes": [
    6,
@@ -484,7 +484,7 @@ const PRODUCTS=[
   "rating": 4.7,
   "reviews": 79,
   "colors": [
-   "Signal Yellow",
+   "Sand",
    "Graphite"
   ],
   "sizes": [
@@ -593,7 +593,7 @@ const PRODUCTS=[
   "reviews": 231,
   "colors": [
    "Stone",
-   "Obsidian",
+   "Charcoal",
    "Chalk"
   ],
   "sizes": [
@@ -631,7 +631,7 @@ const PRODUCTS=[
   "rating": 4.8,
   "reviews": 47,
   "colors": [
-   "Obsidian / Chalk",
+   "Charcoal / Chalk",
    "Bone"
   ],
   "sizes": [
@@ -668,7 +668,7 @@ const PRODUCTS=[
   "reviews": 240,
   "colors": [
    "Chalk",
-   "Obsidian",
+   "Charcoal",
    "Mixed"
   ],
   "sizes": [
@@ -725,7 +725,7 @@ const PRODUCTS=[
   "rating": 4.7,
   "reviews": 134,
   "colors": [
-   "Obsidian",
+   "Charcoal",
    "Stone"
   ],
   "sizes": [
@@ -754,7 +754,7 @@ const PRODUCTS=[
   "rating": 4.8,
   "reviews": 66,
   "colors": [
-   "Obsidian",
+   "Charcoal",
    "Stone"
   ],
   "sizes": [
