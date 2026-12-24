@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiI+CiAgPHJlY3Qgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMjIiIGZpbGw9IiMwYjJlMjMiLz4KICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNlOGE5MWMiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KICAgIDxwYXRoIGQ9Ik0xNCAzMCBWMjAgYTYgNiAwIDAgMSA2LTYgaDEwIi8+CiAgICA8cGF0aCBkPSJNNjYgMTQgaDEwIGE2IDYgMCAwIDEgNiA2IHYxMCIvPgogICAgPHBhdGggZD0iTTgyIDY2IHYxMCBhNiA2IDAgMCAxLTYgNiBINjYiLz4KICAgIDxwYXRoIGQ9Ik0zMCA4MiBIMjAgYTYgNiAwIDAgMS02LTYgVjY2Ii8+CiAgPC9nPgogIDxnIHN0cm9rZT0iI2YzZWFkMiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPgogICAgPHBhdGggZD0iTTQyIDMwIEMzNiAyMiAzMSAxOSAyNiAxOCIvPgogICAgPHBhdGggZD0iTTU0IDMwIEM2MCAyMiA2NSAxOSA3MCAxOCIvPgogICAgPHBhdGggZD0iTTM4IDQ4IEwyNiA0MiIvPgogICAgPHBhdGggZD0iTTM3IDU4IEwyNCA1OCIvPgogICAgPHBhdGggZD0iTTM5IDY4IEwyOCA3NiIvPgogICAgPHBhdGggZD0iTTU4IDQ4IEw3MCA0MiIvPgogICAgPHBhdGggZD0iTTU5IDU4IEw3MiA1OCIvPgogICAgPHBhdGggZD0iTTU3IDY4IEw2OCA3NiIvPgogIDwvZz4KICA8ZWxsaXBzZSBjeD0iNDgiIGN5PSI1OCIgcng9IjExIiByeT0iMTciIGZpbGw9IiNlOGE5MWMiLz4KICA8Y2lyY2xlIGN4PSI0OCIgY3k9IjM2IiByPSI4IiBmaWxsPSIjZjNlYWQyIi8+CiAgPHBhdGggZD0iTTQ4IDQ0IFY3MyIgc3Ryb2tlPSIjMGIyZTIzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik00MCA1MiBoMTYgTTQwIDYyIGgxNiIgc3Ryb2tlPSIjMGIyZTIzIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIuNTUiLz4KPC9zdmc+Cg==" type="image/svg+xml" />
 <title>BugWise — Insect &amp; Spider Identifier | Identify. Understand. Stay Safe.</title>
-<meta name="description" content="BugWise identifies insects and spiders, checks danger, gives bite and sting first aid, safe removal guides, a 2,000+ species live library and a trained AI assistant." />
+<meta name="description" content="BugWise identifies insects and spiders from your photo with AI, checks danger, gives bite and sting first aid, safe removal guides, a 2,000+ species live library and a trained AI assistant." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -138,6 +138,14 @@ select,input[type="search"],textarea{width:100%;min-height:50px;padding:12px 14p
 .extra-q h4{color:#7a4d00;margin:0 0 8px;text-transform:none;letter-spacing:0;font-size:1rem}
 .extra-q .qopt{border-color:#cfdcc9;background:#f4f6f0;color:#14231b}
 .extra-q .qopt[aria-pressed="true"]{background:var(--green);color:var(--cream)}
+@keyframes scanBar{0%{width:8%}50%{width:84%}100%{width:8%}}
+.scan-progress{height:9px;background:#26493a;border-radius:999px;overflow:hidden;margin:18px 0}
+.scan-progress i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#7fb069,var(--amber2));animation:scanBar 2.2s ease-in-out infinite}
+.fallback-banner{background:#fff;color:#7a4d00;border-radius:12px;padding:12px 15px;font-weight:800;margin:0 0 14px;font-size:.92rem;line-height:1.45}
+.ai-text{color:#e3ecdd;margin:0;font-size:.96rem}
+.conf-unknown{background:#41634f;color:var(--cream)}
+.photo-wrap.is-scanning{outline:3px solid var(--amber2);outline-offset:2px}
+.scan-chip{position:absolute;left:12px;bottom:12px;background:rgba(8,30,22,.9);color:var(--amber2);border:1px solid var(--amber2);border-radius:999px;padding:7px 14px;font-weight:800;font-size:.85rem;animation:pulseRing 1.8s infinite}
 .emergency{background:var(--redsoft);border:1.5px solid var(--red);border-radius:var(--radius);padding:20px 22px;margin-bottom:22px}
 .emergency h3{margin:0 0 6px;color:var(--red);font-size:1.12rem}.emergency p{margin:0}
 .check{display:flex;gap:11px;align-items:flex-start;padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;font-weight:600;min-height:50px;transition:border-color .2s}
@@ -303,7 +311,7 @@ body{padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom
 <div>
 <p class="tagline">BugWise · Identify. Understand. Stay Safe.</p>
 <h1 class="serif">What bug<br>did you <em>find?</em></h1>
-<p class="lead">Photo first, then five quick taps. BugWise weighs legs, wings, size, pattern, habitat and country together — never colour alone — and shows three possible matches with honest confidence.</p>
+<p class="lead">Upload a photo and BugWise AI reads the creature itself — legs, wings, eyes and pattern — then tells you what it is, how confident it is, and whether to keep your distance. No photo? Five quick taps give an honest estimate.</p>
 <div class="hero-actions">
 <label class="btn btn-amber" style="cursor:pointer">📷 Upload a photo<input type="file" id="homeFile" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px" /></label>
 <button type="button" class="btn btn-ghost" data-nav="identify">◎ Identify my bug</button>
@@ -325,7 +333,7 @@ body{padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom
 </div></div>
 <main class="wrap">
 <div class="quickrow">
-<button type="button" class="quick reveal" data-nav="identify"><span class="q-ico" aria-hidden="true">◎</span><h2>Identify</h2><p>Photo + 5 quick taps. Three matches, why each fits.</p><div class="q-go">Start identifying →</div></button>
+<button type="button" class="quick reveal" data-nav="identify"><span class="q-ico" aria-hidden="true">◎</span><h2>Identify</h2><p>AI photo identification, with a 5-tap backup estimate.</p><div class="q-go">Start identifying →</div></button>
 <button type="button" class="quick reveal" data-nav="explore"><span class="q-ico" aria-hidden="true">▦</span><h2>Explore 2,000+</h2><p>Live species library with real photos, worldwide.</p><div class="q-go">Browse species →</div></button>
 <button type="button" class="quick reveal" data-nav="guides"><span class="q-ico" aria-hidden="true">✚</span><h2>Guides</h2><p>Bites, stings, safe removal, look-alikes, step by step.</p><div class="q-go">Open guides →</div></button>
 <button type="button" class="quick reveal" data-nav="safety"><span class="q-ico" aria-hidden="true">⚠</span><h2>Danger check</h2><p>Bitten or stung? Check urgency and first steps.</p><div class="q-go">Check danger →</div></button>
@@ -341,14 +349,14 @@ body{padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom
 <!-- ================= IDENTIFY ================= -->
 <div class="view" id="view-identify"><main class="wrap">
 <section style="padding-top:34px">
-<div class="sec-head"><p class="kicker">Insect &amp; spider identification</p><h2 class="serif">Identify in five taps</h2>
-<p>Photo first. Then tap what you see — the result updates instantly and weighs every feature together. Colour is only one small signal, never the decider. If evidence is weak, BugWise says so and asks one more question instead of guessing.</p></div>
+<div class="sec-head"><p class="kicker">Insect &amp; spider identification</p><h2 class="serif">Identify from your photo</h2>
+<p>Add a photo and BugWise AI analyses the creature directly — name, confidence, danger, bite or sting risk, what to do, and look-alikes. No photo, or the analysis fails? The five taps below give a clearly labelled estimate instead, and weak evidence gets no species name.</p></div>
 <div class="tool">
 <div class="panel">
-<h3>1 · Your photo</h3><p class="sub">Keep a safe distance. Clear, from above, a coin beside it for size.</p>
+<h3>1 · Your photo</h3><p class="sub">Keep a safe distance. Clear, from above, a coin beside it for size. Your photo is sent to the BugWise AI service for analysis.</p>
 <div class="dropzone" id="dropZone">
-<div class="photo-wrap" id="photoWrap" hidden><img id="bugPreview" alt="Your insect or spider photo" /><div class="scan-line" aria-hidden="true"></div><div class="scan-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
-<div class="dz-empty" id="dzEmpty"><div class="big" aria-hidden="true">◎</div><p style="margin:0 0 14px">Drop your photo here</p></div>
+<div class="photo-wrap" id="photoWrap" hidden><img id="bugPreview" alt="Your insect or spider photo" /><div class="scan-line" aria-hidden="true"></div><div class="scan-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="scan-chip" id="scanChip" hidden>◎ AI scanning your photo…</div></div>
+<div class="dz-empty" id="dzEmpty"><div class="big" aria-hidden="true">◎</div><p style="margin:0 0 14px">Drop your photo here — AI identifies it</p></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
 <label class="file-label">📷 Take a photo<input type="file" id="bugCamera" accept="image/*" capture="environment" /></label>
 <label class="file-label" style="background:var(--surface);color:var(--ink);border:1.5px solid var(--line)">Choose a photo<input type="file" id="bugFile" accept="image/*" /></label>
@@ -439,7 +447,7 @@ body{padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom
 </div>
 <section style="padding-top:40px"><div class="sec-head"><p class="kicker">Safety first</p><h2 class="serif">Three honest disclaimers</h2></div>
 <div class="guide-grid">
-<article class="guide"><h3>Identification disclaimer</h3><p>BugWise identifications are educated estimates from the features you select, not expert determinations. Look-alikes are common. Never handle a creature based only on a BugWise result.</p></article>
+<article class="guide"><h3>Identification disclaimer</h3><p>BugWise identifications are educated estimates — from your photo by AI, or from the features you select — not expert determinations. Look-alikes are common. Never handle a creature based only on a BugWise result.</p></article>
 <article class="guide"><h3>Medical disclaimer</h3><p>First-aid guidance is general information, not medical advice for your situation. BugWise never says a doctor is not needed. For worrying symptoms, seek care promptly or call emergency services.</p></article>
 <article class="guide"><h3>Removal disclaimer</h3><p>Removal guides are for identified, low-risk creatures only. Nests, infestations and dangerous species belong to licensed professionals.</p></article>
 </div></section>
@@ -475,7 +483,7 @@ body{padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom
 <p>Identification, the 2,000+ species library, guides, assistant and quiz stay free.</p></div>
 <div class="premium-grid">
 <article class="plan"><h3>BugWise Free</h3><div class="price">$0</div>
-<ul><li>Five-tap identification with three explained matches</li><li>2,000+ live species library with real photos</li><li>Animated first-aid and removal guides</li><li>AI assistant trained on BugWise content</li><li>Quiz, share cards and session collection</li></ul>
+<ul><li>AI photo identification, plus a five-tap backup estimate</li><li>2,000+ live species library with real photos</li><li>Animated first-aid and removal guides</li><li>AI assistant trained on BugWise content</li><li>Quiz, share cards and session collection</li></ul>
 <button type="button" class="btn btn-outline" data-nav="identify">Start identifying</button></article>
 <article class="plan pro"><span class="tag">Launching with live AI</span><h3>BugWise Premium</h3>
 <div class="price">$4.99 <small>/ month, cancel anytime</small></div>
@@ -521,8 +529,8 @@ body{padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom
 <footer><div class="wrap">
 <div class="f-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiI+CiAgPHJlY3Qgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMjIiIGZpbGw9IiMwYjJlMjMiLz4KICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNlOGE5MWMiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KICAgIDxwYXRoIGQ9Ik0xNCAzMCBWMjAgYTYgNiAwIDAgMSA2LTYgaDEwIi8+CiAgICA8cGF0aCBkPSJNNjYgMTQgaDEwIGE2IDYgMCAwIDEgNiA2IHYxMCIvPgogICAgPHBhdGggZD0iTTgyIDY2IHYxMCBhNiA2IDAgMCAxLTYgNiBINjYiLz4KICAgIDxwYXRoIGQ9Ik0zMCA4MiBIMjAgYTYgNiAwIDAgMS02LTYgVjY2Ii8+CiAgPC9nPgogIDxnIHN0cm9rZT0iI2YzZWFkMiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPgogICAgPHBhdGggZD0iTTQyIDMwIEMzNiAyMiAzMSAxOSAyNiAxOCIvPgogICAgPHBhdGggZD0iTTU0IDMwIEM2MCAyMiA2NSAxOSA3MCAxOCIvPgogICAgPHBhdGggZD0iTTM4IDQ4IEwyNiA0MiIvPgogICAgPHBhdGggZD0iTTM3IDU4IEwyNCA1OCIvPgogICAgPHBhdGggZD0iTTM5IDY4IEwyOCA3NiIvPgogICAgPHBhdGggZD0iTTU4IDQ4IEw3MCA0MiIvPgogICAgPHBhdGggZD0iTTU5IDU4IEw3MiA1OCIvPgogICAgPHBhdGggZD0iTTU3IDY4IEw2OCA3NiIvPgogIDwvZz4KICA8ZWxsaXBzZSBjeD0iNDgiIGN5PSI1OCIgcng9IjExIiByeT0iMTciIGZpbGw9IiNlOGE5MWMiLz4KICA8Y2lyY2xlIGN4PSI0OCIgY3k9IjM2IiByPSI4IiBmaWxsPSIjZjNlYWQyIi8+CiAgPHBhdGggZD0iTTQ4IDQ0IFY3MyIgc3Ryb2tlPSIjMGIyZTIzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik00MCA1MiBoMTYgTTQwIDYyIGgxNiIgc3Ryb2tlPSIjMGIyZTIzIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIuNTUiLz4KPC9zdmc+Cg==" alt="" />BugWise</div>
 <p class="f-tag">Identify. Understand. Stay Safe.</p>
-<p>The insect and spider identification site for the whole world: five-tap identification with explained matches, a 2,000+ live species library, animated safety guides and a trained AI assistant.</p>
-<p>Honest note: identification weighs the features you tap, not your photo pixels. Live AI photo identification connects with the BugWise backend — until then, your photo never leaves your device. Species data and photos: iNaturalist community, shown with attribution.</p>
+<p>The insect and spider identification site for the whole world: AI photo identification with confidence and safety guidance, a 2,000+ live species library, animated safety guides and a trained AI assistant.</p>
+<p>Honest note: with a photo, BugWise AI analyses the image itself and reports its confidence. Without a photo, the result is an estimate from the features you tap, labelled as such. AI can be wrong — never handle a creature based only on a BugWise result. Species data and photos: iNaturalist community, shown with attribution.</p>
 <div class="f-links">
 <button type="button" data-nav="identify">Identify</button>
 <button type="button" data-nav="explore">Explore</button>
@@ -786,6 +794,225 @@ var QUESTIONS=[
 ];
 var answers={legs:null,wings:null,size:null,colour:null,where:null};
 var photoSrc="",lastTop=null,lastConf="Low";
+/* ---------- real AI photo identification (n8n webhook) ---------- */
+var AI_ENDPOINT="https://umair212009.app.n8n.cloud/webhook/bugwise-identify";
+var aiState="idle",aiResult=null,aiError="",aiDismissed=false,lastPhotoFile=null,aiRequestSeq=0,scanTimer=null,scanningRendered=false,aiRenderedSeq=0;
+function cleanText(v){
+  if(v==null)return "";
+  if(Array.isArray(v))return v.map(cleanText).filter(Boolean).join("; ");
+  if(typeof v==="object")return cleanText(v.common_name||v.name||v.text||v.description||"");
+  /* BugWise never claims a creature is harmless, even if a result says so */
+  return String(v).replace(/\bharmless\b/gi,"not flagged as dangerous").trim();
+}
+function cleanList(v){
+  if(!v)return[];
+  if(Array.isArray(v))return v.map(function(x){
+    if(x&&typeof x==="object"){
+      var n=cleanText(x.common_name||x.name||""),s=cleanText(x.scientific_name||x.sci||"");
+      return n&&s?n+" ("+s+")":(n||s||cleanText(x));
+    }
+    return cleanText(x);
+  }).filter(Boolean);
+  return cleanText(v).split(/\n|;|•/).map(function(t){return t.replace(/^[-*\s]+/,"").trim()}).filter(Boolean);
+}
+function parseConfidence(v){
+  function fromPct(p){p=Math.max(0,Math.min(100,Math.round(p)));
+    return{label:p+"% confidence",level:p>=70?"High":p>=40?"Medium":"Low",pct:p}}
+  if(typeof v==="number"&&isFinite(v))return fromPct(v<=1?v*100:v);
+  if(typeof v==="string"){
+    var t=v.trim(),num=parseFloat(t);
+    if(/%/.test(t)&&isFinite(num))return fromPct(num);
+    if(isFinite(num)&&/^[0-9.]+$/.test(t))return fromPct(num<=1?num*100:num);
+    var low=t.toLowerCase();
+    var level=/\blow\b|uncertain|unsure/.test(low)?"Low":/\bhigh\b|very likely|certain/.test(low)?"High":/medium|moderate|likely/.test(low)?"Medium":"Unknown";
+    return{label:t.charAt(0).toUpperCase()+t.slice(1)+(/confiden/i.test(t)?"":" confidence"),level:level,pct:null};
+  }
+  return{label:"Confidence not provided",level:"Unknown",pct:null};
+}
+function parseDangerous(v){
+  if(typeof v==="boolean")return{flag:v,text:""};
+  if(typeof v==="string"){
+    var t=cleanText(v),low=t.toLowerCase();
+    var flag=/^(true|yes|dangerous|high)\b/.test(low)?true:/^(false|no|not|low|none)\b/.test(low)?false:null;
+    return{flag:flag,text:/^(true|false|yes|no)$/i.test(t)?"":t};
+  }
+  return{flag:null,text:""};
+}
+function unwrapAI(data){
+  var d=data,guard=0;
+  while(d&&guard++<6){
+    if(Array.isArray(d)){d=d[0];continue}
+    if(typeof d==="string"){
+      var t=d.trim().replace(/^```(?:json)?/i,"").replace(/```$/,"").trim();
+      try{d=JSON.parse(t);continue}catch(e){return null}
+    }
+    if(d&&typeof d==="object"){
+      if(d.common_name||d.scientific_name)return d;
+      var next=d.output||d.result||d.data||d.json||d.body||d.response;
+      if(next&&next!==d){d=next;continue}
+    }
+    break;
+  }
+  return(d&&typeof d==="object"&&(d.common_name||d.scientific_name))?d:null;
+}
+function normalizeAI(raw){
+  var dang=parseDangerous(raw.dangerous);
+  return{
+    common:cleanText(raw.common_name)||"Unidentified creature",
+    sci:cleanText(raw.scientific_name),
+    conf:parseConfidence(raw.confidence),
+    dangerousFlag:dang.flag,dangerousText:dang.text,
+    bite:cleanText(raw.bite_or_sting),
+    todo:cleanList(raw.what_to_do),
+    similar:cleanList(raw.similar_species),
+    features:cleanList(raw.visible_features)
+  };
+}
+function stopScanningUI(){
+  if(scanTimer){clearInterval(scanTimer);scanTimer=null}
+  scanningRendered=false;
+  var chip=$("scanChip");if(chip)chip.hidden=true;
+  var wrap=$("photoWrap");if(wrap)wrap.classList.remove("is-scanning");
+}
+function renderScanning(){
+  if(scanningRendered)return;
+  scanningRendered=true;
+  var chip=$("scanChip");if(chip)chip.hidden=false;
+  var wrap=$("photoWrap");if(wrap)wrap.classList.add("is-scanning");
+  $("idResult").innerHTML=
+    '<p class="r-label">AI photo identification · scanning</p>'+
+    '<h3 class="serif">Reading your photo…</h3>'+
+    '<p class="r-sub" id="scanStatus">Uploading your photo securely…</p>'+
+    '<span class="badge uncertain">◎ Scanning — do not touch it yet</span>'+
+    '<div class="scan-progress" aria-hidden="true"><i></i></div>'+
+    '<ul class="next-list"><li>Checking legs, wings, eyes and body shape</li>'+
+    '<li>Comparing against known insects and spiders</li>'+
+    '<li>Checking danger, bite or sting risk and look-alikes</li></ul>'+
+    '<p class="demo-note">Your photo is being analysed by the BugWise AI service. This usually takes a few seconds — a clear, close photo answers fastest and most accurately.</p>';
+  var msgs=["Uploading your photo securely…","Looking at legs, wings, eyes and body shape…","Comparing against known insects and spiders…","Checking danger, bite or sting risk and look-alikes…","Still working — clear photos answer fastest…"];
+  var mi=0;
+  if(scanTimer)clearInterval(scanTimer);
+  scanTimer=setInterval(function(){
+    mi=Math.min(mi+1,msgs.length-1);
+    var el=$("scanStatus");if(el)el.textContent=msgs[mi];
+  },2800);
+}
+function findCurated(common,sci){
+  var c=(common||"").toLowerCase(),s=(sci||"").toLowerCase();
+  for(var i=0;i<SP.length;i++){
+    if((s&&SP[i].sci.toLowerCase()===s)||(c&&SP[i].name.toLowerCase()===c))return SP[i];
+  }
+  return null;
+}
+function renderAIResult(){
+  if(aiRenderedSeq===aiRequestSeq)return;
+  aiRenderedSeq=aiRequestSeq;
+  var r=aiResult,low=r.conf.level==="Low";
+  var curated=findCurated(r.common,r.sci);
+  lastConf=r.conf.level==="Unknown"?"AI":r.conf.level;
+  lastTop=curated||{name:r.common,sci:r.sci||"Scientific name not provided",
+    risk:r.dangerousFlag===true?"High":r.dangerousFlag===false?"Low":"Moderate"};
+  var badge=r.dangerousFlag===true?'<span class="badge danger">⚠ Flagged as dangerous — keep your distance</span>':
+    r.dangerousFlag===false?'<span class="badge ok">Not flagged as dangerous — still do not handle it</span>':
+    '<span class="badge uncertain">⚠ Danger not confirmed — do not touch it yet</span>';
+  var todo=r.todo.length?r.todo:["Keep your distance and do not handle it.","Take another clear photo from above if it is safe to do so.","If you were bitten or stung, wash the area and open the Danger checker."];
+  $("idResult").innerHTML=
+    '<p class="r-label">AI photo result · '+esc(r.conf.label)+'</p>'+
+    (low?'<h3 class="serif">Not certain yet</h3><p class="r-sub">Closest AI possibility: <strong>'+esc(r.common)+'</strong>'+(r.sci?' · <span class="sci" style="color:#b9cbb4">'+esc(r.sci)+'</span>':"")+'<br>Confidence is low, so BugWise will not name it as fact. A clearer, closer photo from above usually settles it.</p>'
+        :'<h3 class="serif">'+esc(r.common)+'</h3><p class="r-sub">'+(r.sci?'<span class="sci" style="color:#b9cbb4">'+esc(r.sci)+'</span><br>':"")+'Identified from your photo by BugWise AI.</p>')+
+    badge+
+    (r.conf.pct!=null?'<div class="scorebar" style="margin-top:14px"><i style="width:'+r.conf.pct+'%"></i></div>':"")+
+    (r.features.length?'<h4>What the AI saw</h4><ul class="next-list">'+r.features.map(function(f){return "<li>"+esc(f)+"</li>"}).join("")+"</ul>":"")+
+    (r.dangerousText?'<h4>Danger</h4><p class="ai-text">'+esc(r.dangerousText)+"</p>":"")+
+    (r.bite?'<h4>Bite or sting</h4><p class="ai-text">'+esc(r.bite)+"</p>":"")+
+    '<h4>What to do</h4><ul class="next-list">'+todo.map(function(t){return "<li>"+esc(t)+"</li>"}).join("")+"</ul>"+
+    (r.similar.length?'<h4>Similar species — do not mix them up</h4><ul class="next-list">'+r.similar.map(function(s){return "<li>"+esc(s)+"</li>"}).join("")+"</ul>":"")+
+    '<div class="extra-q"><h4>⚠ Safety warning</h4><p style="margin:0;color:#3d4a40">AI identification can be wrong, especially with look-alikes. Never handle a creature based only on this result, and never assume it is safe. If you were bitten or stung, or symptoms are spreading, get medical help — trouble breathing or face swelling means emergency services now.</p></div>'+
+    '<div class="result-actions">'+
+    (curated&&!low?'<button type="button" class="btn btn-amber" id="aiSaveBtn">Save to collection</button>':"")+
+    (!low?'<button type="button" class="btn btn-ghost" id="aiShareBtn">Download share card</button>':"")+
+    '<button type="button" class="btn btn-ghost" id="aiCopyBtn">Copy result</button>'+
+    '<button type="button" class="btn btn-ghost" id="aiAgainBtn">Analyse photo again</button>'+
+    '<button type="button" class="btn btn-ghost" id="aiManualBtn">Use question estimate</button></div>'+
+    '<div class="toast" id="idToast" role="status"></div>'+
+    '<p class="demo-note"><strong>How this works:</strong> BugWise AI read your photo directly. Confidence is a guide, never a guarantee — when it is low, BugWise says so instead of naming a species as fact.</p>';
+  var save=$("aiSaveBtn");
+  if(save)save.addEventListener("click",function(){saveToCollection(curated,"AI identified");$("idToast").textContent=curated.name+" saved — see Collection."});
+  var share=$("aiShareBtn");
+  if(share)share.addEventListener("click",downloadCard);
+  $("aiCopyBtn").addEventListener("click",function(){
+    copyText((low?"BugWise AI is not certain yet — closest possibility: ":"I found a ")+r.common+(r.sci?" ("+r.sci+")":"")+" — "+r.conf.label+" — identified from my photo with BugWise. Identify. Understand. Stay Safe.","idToast");
+  });
+  $("aiAgainBtn").addEventListener("click",function(){if(lastPhotoFile)runAIIdentification(lastPhotoFile)});
+  $("aiManualBtn").addEventListener("click",function(){aiDismissed=true;aiRenderedSeq=0;identify()});
+}
+function prepareUpload(file){
+  return new Promise(function(resolve){
+    var original={blob:file,name:file.name||"bugwise-photo.jpg"};
+    if(!file||file.size<=2500000){resolve(original);return}
+    function done(blob){resolve(blob?{blob:blob,name:"bugwise-photo.jpg"}:original)}
+    function draw(src,w,h){
+      try{
+        var scale=Math.min(1,1600/Math.max(w,h));
+        var c=document.createElement("canvas");
+        c.width=Math.max(1,Math.round(w*scale));c.height=Math.max(1,Math.round(h*scale));
+        c.getContext("2d").drawImage(src,0,0,c.width,c.height);
+        if(c.toBlob)c.toBlob(done,"image/jpeg",0.85);else done(null);
+      }catch(e){done(null)}
+    }
+    function viaImage(){
+      var url=URL.createObjectURL(file),img=new Image();
+      img.onload=function(){draw(img,img.naturalWidth,img.naturalHeight);URL.revokeObjectURL(url)};
+      img.onerror=function(){URL.revokeObjectURL(url);done(null)};
+      img.src=url;
+    }
+    if(window.createImageBitmap){
+      try{
+        createImageBitmap(file).then(function(bmp){draw(bmp,bmp.width,bmp.height)},viaImage);
+      }catch(e){viaImage()}
+    }else viaImage();
+  });
+}
+function runAIIdentification(file){
+  var seq=++aiRequestSeq;
+  aiState="scanning";aiResult=null;aiError="";aiDismissed=false;aiRenderedSeq=0;scanningRendered=false;
+  identify();
+  var controller=window.AbortController?new AbortController():null;
+  var timeout=setTimeout(function(){if(controller)controller.abort()},90000);
+  prepareUpload(file).then(function(upload){
+    if(seq!==aiRequestSeq)return null;
+    var fd=new FormData();
+    fd.append("data",upload.blob,upload.name);
+    return fetch(AI_ENDPOINT,{method:"POST",body:fd,signal:controller?controller.signal:undefined});
+  }).then(function(res){
+    if(!res||seq!==aiRequestSeq)return null;
+    if(!res.ok)throw new Error("the identification service returned "+res.status);
+    return res.text();
+  }).then(function(text){
+    if(text==null||seq!==aiRequestSeq)return;
+    clearTimeout(timeout);
+    var data;try{data=JSON.parse(text)}catch(e){data=text}
+    var raw=unwrapAI(data);
+    if(!raw)throw new Error("the identification service sent an unexpected response");
+    aiResult=normalizeAI(raw);aiState="done";
+    stopScanningUI();identify();
+  }).catch(function(err){
+    clearTimeout(timeout);
+    if(seq!==aiRequestSeq)return;
+    aiState="failed";
+    aiError=err&&err.name==="AbortError"?"it timed out after 90 seconds":(err&&err.message?err.message:"a network error");
+    stopScanningUI();identify();
+  });
+}
+function handlePhoto(file){
+  if(!file)return;
+  if(file.type&&file.type.indexOf("image/")!==0){
+    aiState="failed";aiError="that file is not an image";aiDismissed=false;identify();return;
+  }
+  lastPhotoFile=file;
+  setPhoto(URL.createObjectURL(file));
+  runAIIdentification(file);
+}
 (function buildQuestions(){
   $("questions").innerHTML=QUESTIONS.map(function(q){
     return '<div class="qblock"><h4>'+esc(q.title)+'</h4><p>'+esc(q.hint)+'</p><div class="qopts" role="group" aria-label="'+esc(q.title)+'">'+
@@ -854,10 +1081,26 @@ function identify(){
   var ctx={legs:answers.legs,wings:answers.wings,size:answers.size,colour:answers.colour,where:answers.where,
     country:$("fCountry").value,bit:$("fBite").checked,many:$("fMany").checked};
   var answered=QUESTIONS.filter(function(q){return answers[q.key]}).length;
+  if((aiState==="scanning"||aiState==="done")&&!aiDismissed){
+    $("evidenceFill").style.width="100%";
+    $("evidenceText").textContent=aiState==="scanning"?"AI is analysing your photo — the question taps are an optional backup.":"AI photo result shown. The question taps remain as a backup estimate.";
+    if(aiState==="scanning")renderScanning();else renderAIResult();
+    return;
+  }
   $("evidenceFill").style.width=(answered/QUESTIONS.length*100)+"%";
-  $("evidenceText").textContent=answered===0?"Answer the taps above — more features, surer result.":
+  $("evidenceText").textContent=answered===0?"Answer the taps above — more features, surer result. Or add a photo for AI identification.":
     answered<3?answered+" of 5 features given — result is still uncertain.":
     answered<5?answered+" of 5 features given — getting sharper.":"All 5 features given — strongest possible match.";
+  var fallbackBanner=aiState==="failed"
+    ?"⚠ Photo analysis did not return ("+esc(aiError)+"). This is an estimate from your answers only — your photo was not analysed."
+    :aiState==="done"
+    ?"Estimate from your answers only — your photo was not used for this result."
+    :"Estimate from your answers only — no photo analysis. Add a photo above for AI identification.";
+  var showAiBtn=aiState==="done"?'<div style="margin:0 0 14px"><button type="button" class="btn btn-amber" id="showAiBtn" style="min-height:46px;padding:10px 20px">Show AI photo result</button></div>':"";
+  function wireShowAi(){
+    var b=$("showAiBtn");
+    if(b)b.addEventListener("click",function(){aiDismissed=false;aiRenderedSeq=0;identify()});
+  }
   var scored=SP.map(function(sp){return scoreSpecies(sp,ctx)}).sort(function(a,b){return b.score-a.score});
   var top3=scored.slice(0,3),top=top3[0];
   var lead=top.score-top3[1].score;
@@ -872,15 +1115,17 @@ function identify(){
   if(answered<3){
     var nq=QUESTIONS.filter(function(q){return !answers[q.key]})[0]||QUESTIONS[0];
     $("idResult").innerHTML=
+      '<p class="fallback-banner">'+fallbackBanner+'</p>'+showAiBtn+
       '<p class="r-label">Not enough evidence yet</p>'+
       '<h3 class="serif">BugWise will not guess</h3>'+
       '<p class="r-sub">'+answered+' of 5 features given. A name now would be a coin flip — colour alone never decides. Answer '+(3-answered)+' more quick tap'+(3-answered>1?"s":"")+' and the top 3 matches appear with why each fits.</p>'+
       '<span class="badge uncertain">⚠ Uncertain — do not touch it yet</span>'+
       '<div class="extra-q"><h4>Next question: '+esc(nq.title.replace(/^\d+ · /,""))+'</h4><p style="margin:0 0 10px;color:#52665a">'+esc(nq.hint)+'</p><div class="qopts">'+nq.opts.map(function(o){return '<button type="button" class="qopt" data-extra-q="'+nq.key+'" data-extra-v="'+o[0]+'">'+esc(o[1])+'</button>'}).join("")+'</div></div>'+
-      '<p class="demo-note"><strong>How this works:</strong> legs and body plan weigh most, wings/sting and habitat next, size after that, colour least. Your photo stays on your device; live AI photo identification connects with the BugWise backend.</p>';
+      '<p class="demo-note"><strong>How this estimate works:</strong> legs and body plan weigh most, wings/sting and habitat next, size after that, colour least. It does not read your photo — add one above for AI identification.</p>';
     Array.prototype.forEach.call($("idResult").querySelectorAll("[data-extra-q]"),function(b){
       b.addEventListener("click",function(){setAnswer(b.dataset.extraQ,b.dataset.extraV)});
     });
+    wireShowAi();
     return;
   }
   var uncertain=answered<3||lastConf==="Low"||lead<1.2;
@@ -894,9 +1139,14 @@ function identify(){
   }
   var pct=function(sc){return Math.max(4,Math.min(100,Math.round((sc+6)/22*100)))};
   $("idResult").innerHTML=
-    '<p class="r-label">'+(answered===0?"Waiting for your taps":uncertain?"Uncertain — best possibilities":"Most likely match")+' · '+lastConf+' confidence</p>'+
-    '<h3 class="serif">'+esc(top.sp.name)+'</h3>'+
-    '<p class="r-sub"><span class="sci" style="color:#b9cbb4">'+esc(top.sp.sci)+'</span> · '+esc(top.sp.size)+'<br>'+esc(top.sp.colour)+'. '+esc(top.sp.habitat)+'.</p>'+
+    '<p class="fallback-banner">'+fallbackBanner+'</p>'+showAiBtn+
+    '<p class="r-label">'+(uncertain?"Uncertain — best possibilities":"Most likely match")+' · '+lastConf+' confidence</p>'+
+    /* weak evidence never gets a species headline */
+    (uncertain
+      ?'<h3 class="serif">Not certain yet</h3>'+
+       '<p class="r-sub">Your answers point to a few possibilities, but the evidence is too weak to name one. The closest possibilities are below — answer one more question, or add a photo for AI identification.</p>'
+      :'<h3 class="serif">'+esc(top.sp.name)+'</h3>'+
+       '<p class="r-sub"><span class="sci" style="color:#b9cbb4">'+esc(top.sp.sci)+'</span> · '+esc(top.sp.size)+'<br>'+esc(top.sp.colour)+'. '+esc(top.sp.habitat)+'.</p>')+
     '<span class="badge'+(uncertain?" uncertain":danger?" danger":top.sp.risk==="Low"?" ok":"")+'">'+
       (answered===0?"Tap the features you see — 10 seconds":
        uncertain?"⚠ Uncertain — do not touch it yet":
@@ -915,37 +1165,50 @@ function identify(){
     }).join("")+'</ul>'+
     '<h4>What to do next</h4><ul class="next-list">'+
     (ctx.bit?'<li>Wash the area with soap and water; apply a cold pack.</li><li>Open the Danger checker — get medical help for spreading pain, swelling or fever.</li><li>Photograph from a distance; do not try to catch it.</li>'
+      :uncertain?'<li>Answer one more question above to sharpen the estimate.</li><li>Or add a clear photo — AI reads the creature directly.</li><li>Do not touch it until you are sure what it is.</li>'
       :'<li>Tap a match for the full profile: danger, first aid, safe removal.</li><li>Do not touch it until you are sure what it is.</li><li>Save it to your collection or download a share card.</li>')+
     '</ul><div class="result-actions">'+
-    '<button type="button" class="btn btn-amber" id="saveBtn">Save to collection</button>'+
-    '<button type="button" class="btn btn-ghost" id="shareBtn">Download share card</button>'+
-    '<button type="button" class="btn btn-ghost" id="copyBtn">Copy result</button></div>'+
+    (uncertain
+      ?'<button type="button" class="btn btn-amber" id="addPhotoBtn">Add a photo for AI ID</button>'+
+       '<button type="button" class="btn btn-ghost" id="copyBtn">Copy possibilities</button>'
+      :'<button type="button" class="btn btn-amber" id="saveBtn">Save to collection</button>'+
+       '<button type="button" class="btn btn-ghost" id="shareBtn">Download share card</button>'+
+       '<button type="button" class="btn btn-ghost" id="copyBtn">Copy result</button>')+
+    '</div>'+
     '<div class="toast" id="idToast" role="status"></div>'+
-    '<p class="demo-note"><strong>How this works:</strong> every feature is scored together — legs and body plan weigh most, colour least. Your photo stays on your device; live AI photo identification connects with the BugWise backend. Confidence is a guide, never a guarantee.</p>';
+    '<p class="demo-note"><strong>How this estimate works:</strong> every feature you tapped is scored together — legs and body plan weigh most, colour least. It does not read your photo. Confidence is a guide, never a guarantee.</p>';
   Array.prototype.forEach.call($("idResult").querySelectorAll("[data-open-sp]"),function(b){
     b.addEventListener("click",function(){openSpecies(SP[Number(b.dataset.openSp)])});
   });
   Array.prototype.forEach.call($("idResult").querySelectorAll("[data-extra-q]"),function(b){
     b.addEventListener("click",function(){setAnswer(b.dataset.extraQ,b.dataset.extraV)});
   });
-  $("saveBtn").addEventListener("click",function(){saveToCollection(top.sp,"Identified");$("idToast").textContent=top.sp.name+" saved — see Collection."});
-  $("shareBtn").addEventListener("click",downloadCard);
+  wireShowAi();
+  var saveB=$("saveBtn"),shareB=$("shareBtn"),addB=$("addPhotoBtn");
+  if(saveB)saveB.addEventListener("click",function(){saveToCollection(top.sp,"Identified");$("idToast").textContent=top.sp.name+" saved — see Collection."});
+  if(shareB)shareB.addEventListener("click",downloadCard);
+  if(addB)addB.addEventListener("click",function(){$("bugFile").click()});
   $("copyBtn").addEventListener("click",function(){
-    copyText("I found a "+top.sp.name+" ("+top.sp.sci+") — "+lastConf+" confidence — identified with BugWise. Identify. Understand. Stay Safe.","idToast");
+    copyText(uncertain
+      ?"BugWise is not certain yet. Closest possibilities from my answers: "+top3.map(function(m){return m.sp.name}).join(", ")+" — "+lastConf+" confidence. Identify. Understand. Stay Safe."
+      :"I found a "+top.sp.name+" ("+top.sp.sci+") — "+lastConf+" confidence — estimated with BugWise. Identify. Understand. Stay Safe.","idToast");
   });
 }
 ["fCountry","fBite","fMany"].forEach(function(id){$(id).addEventListener("change",identify)});
-function setPhoto(src){photoSrc=src;$("bugPreview").src=src;$("photoWrap").hidden=false;$("dzEmpty").hidden=true}
+function setPhoto(src){
+  if(photoSrc&&photoSrc.indexOf("blob:")===0)URL.revokeObjectURL(photoSrc);
+  photoSrc=src;$("bugPreview").src=src;$("photoWrap").hidden=false;$("dzEmpty").hidden=true;
+}
 function photoChosen(e){
   var f=e.target.files&&e.target.files[0];if(!f)return;
-  setPhoto(URL.createObjectURL(f));identify();
-  var t=$("idToast");if(t)t.textContent="Photo added with scanning frame. Now tap the 5 features — 10 seconds.";
+  handlePhoto(f);
+  e.target.value="";
 }
 $("bugFile").addEventListener("change",photoChosen);
 $("homeFile").addEventListener("change",function(e){
   var f=e.target.files&&e.target.files[0];if(!f)return;
-  showView("identify");setPhoto(URL.createObjectURL(f));identify();
-  var t=$("idToast");if(t)t.textContent="Photo added. Now tap the features — 10 seconds.";
+  showView("identify");handlePhoto(f);
+  e.target.value="";
 });
 $("bugCamera").addEventListener("change",photoChosen);
 var dz=$("dropZone");
@@ -953,7 +1216,7 @@ var dz=$("dropZone");
 ["dragleave","drop"].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.remove("drag")})});
 dz.addEventListener("drop",function(e){
   var f=e.dataTransfer.files&&e.dataTransfer.files[0];
-  if(f&&f.type.indexOf("image/")===0){setPhoto(URL.createObjectURL(f));identify()}
+  if(f)handlePhoto(f);
 });
 function wrapText(x,text,cx,y,maxW,lh){
   var words=text.split(" "),line="",lines=[];
@@ -1482,7 +1745,7 @@ function assistantAnswer(query){
     return "<p>Hello! I am the BugWise Assistant, trained on the BugWise species library, safety profiles and guides.</p><p>Ask me things like: <em>Is a black widow dangerous?</em> · <em>Bee vs wasp?</em> · <em>How do I remove a spider safely?</em> · <em>Dangerous insects in Pakistan?</em></p>";
   }
   if(/identify|what (is|bug|insect|spider) (is )?this|found a/.test(q)&&retrieve(query).docs.length===0){
-    return "<p>Use <strong>Identify</strong>: add a photo, then five quick taps — legs, wings/sting, size, colour pattern, habitat. BugWise scores every feature together (colour weighs least) and shows three matches with why each fits. If evidence is weak it says <em>uncertain</em> and asks one more question instead of guessing.</p><p>Tip: tell me the legs, size, colour and where you found it, and I will narrow it down here too.</p>";
+    return "<p>Use <strong>Identify</strong>: add a photo and BugWise AI reads the creature directly — name, confidence, danger, bite or sting risk, what to do and look-alikes. No photo? Five quick taps (legs, wings/sting, size, colour pattern, habitat) give a clearly labelled estimate, and weak evidence gets no species name.</p><p>Tip: tell me the legs, size, colour and where you found it, and I will narrow it down here too.</p>";
   }
   var r=retrieve(query);
   if(!r.docs.length&&!r.live.length){
@@ -1562,8 +1825,8 @@ addMsg("<p>Hello, I am the <strong>BugWise Assistant</strong> ✦</p><p>I retrie
 /* ================= LEGAL ================= */
 var LEGAL={
 terms:{title:"Terms & Conditions",html:
-"<h3>1. What BugWise is</h3><p>BugWise is an educational insect and spider identification website. It provides feature-based identification estimates, a species library, safety guides and an AI assistant that retrieves answers from BugWise content. By using BugWise you agree to these terms.</p>"+
-"<h3>2. Identification is an estimate</h3><p>Results are educated estimates from the features you select, scored across legs, wings, size, colour pattern, habitat and country. They are not expert determinations. Look-alikes exist in every group. Never handle, eat, release or destroy a creature based only on a BugWise result.</p>"+
+"<h3>1. What BugWise is</h3><p>BugWise is an educational insect and spider identification website. It provides AI photo identification, feature-based identification estimates, a species library, safety guides and an AI assistant that retrieves answers from BugWise content. By using BugWise you agree to these terms.</p>"+
+"<h3>2. Identification is an estimate</h3><p>Results are educated estimates: from your photo by an AI model, or from the features you select, scored across legs, wings, size, colour pattern, habitat and country. They are not expert determinations, and confidence figures are guides, not guarantees. Look-alikes exist in every group. Never handle, eat, release or destroy a creature based only on a BugWise result.</p>"+
 "<h3>3. No medical advice</h3><p>First-aid content is general information only and is not medical advice, diagnosis or treatment. BugWise never states that a doctor is not needed. For bites, stings or symptoms that worry you, seek qualified medical care or call emergency services. See the Medical Disclaimer.</p>"+
 "<h3>4. Safety and professionals</h3><p>Removal guides apply only to identified, low-risk creatures. Nests, infestations and dangerous species must be handled by licensed professionals. You are responsible for decisions you make based on BugWise content.</p>"+
 "<h3>5. Species data and photos</h3><p>Live species data and photos come from the iNaturalist community via its public API and belong to their respective observers and licensors. Attribution is shown on profiles. Wikipedia links lead to third-party content under its own licence.</p>"+
@@ -1572,11 +1835,11 @@ terms:{title:"Terms & Conditions",html:
 "<h3>8. Liability</h3><p>BugWise is provided “as is” without warranties. To the maximum extent permitted by law, BugWise is not liable for loss or injury arising from reliance on identification estimates or general first-aid information. Nothing in these terms limits liability that cannot legally be limited.</p>"+
 "<h3>9. Changes</h3><p>These terms may be updated as BugWise grows. The date at the top of the legal page shows the latest version. Continued use means acceptance of the updated terms.</p>"},
 privacy:{title:"Privacy Policy",html:
-"<h3>What we collect</h3><p>In this version, BugWise runs in your browser. Your identification photo stays on your device — it is displayed on screen and used for your share card, and is not uploaded. Your collection and cookie choice are kept for your session on your device.</p>"+
+"<h3>What we collect</h3><p>BugWise mostly runs in your browser. Your collection and cookie choice are kept for your session on your device. The one thing that leaves your device is a photo you choose to identify, described below.</p>"+
 "<h3>Live species data</h3><p>To load the species library, your browser requests data from the iNaturalist public API (api.inaturalist.org). That request includes standard technical information such as your IP address, handled under iNaturalist's own privacy policy. BugWise does not send your photo, answers or identity to iNaturalist.</p>"+
 "<h3>Assistant questions</h3><p>Assistant answers are retrieved from BugWise content and the loaded species library in your browser. Questions are not stored on a BugWise server in this version.</p>"+
 "<h3>Cookies and analytics</h3><p>Essential storage keeps the site working. Analytics cookies are used only with your consent via the cookie banner. See the Cookie Policy for details and choices.</p>"+
-"<h3>Future live AI identification</h3><p>When live AI photo identification launches, sending a photo for analysis will be explained clearly before anything is uploaded, including what is stored and for how long, and this policy will be updated first.</p>"+
+"<h3>AI photo identification</h3><p>When you add a photo in Identify, it is sent over HTTPS to the BugWise AI identification service, which processes the image with an AI model to produce your result. Only upload photos you are happy to have processed this way — avoid images showing people, documents or precise location details. If the analysis fails, BugWise falls back to a question-based estimate and says so on screen.</p>"+
 "<h3>Children</h3><p>BugWise is a general-audience educational site. Children should use it with an adult, especially around real creatures, bites and stings.</p>"+
 "<h3>Your rights</h3><p>Depending on your country, you may have rights to access, correct or delete personal data. As this version stores no account data on BugWise servers, most data is removed by closing the session or clearing site data in your browser.</p>"+
 "<h3>Contact</h3><p>Privacy questions can be raised through the BugWise website contact route shown on the site when available.</p>"},
@@ -1584,7 +1847,7 @@ cookies:{title:"Cookie Policy",html:
 "<h3>What cookies are</h3><p>Cookies and similar storage are small pieces of data a website keeps in your browser to remember choices and understand usage.</p>"+
 "<h3>Essential storage</h3><p>Needed for the site to function: remembering your cookie choice for the session, your collection during the session, and basic preferences. These cannot be switched off without breaking features, and they do not track you across other sites.</p>"+
 "<h3>Analytics cookies (consent only)</h3><p>With your consent, analytics cookies help us understand which species, guides and tools people use, so BugWise can improve. They are not used for advertising profiles. If you choose “Essential only”, analytics cookies are not set.</p>"+
-"<h3>Third-party requests</h3><p>Loading species data and photos contacts iNaturalist servers, and fonts load from Google Fonts. Those providers may set their own cookies under their own policies.</p>"+
+"<h3>Third-party requests</h3><p>Loading species data and photos contacts iNaturalist servers, fonts load from Google Fonts, and a photo you identify is processed by the BugWise AI identification service. Those providers may set their own cookies under their own policies.</p>"+
 "<h3>Your choice</h3><p>Use the cookie banner to accept all cookies or essential only. You can also clear site data in your browser settings at any time, which resets your choice and session collection.</p>"+
 "<div style='display:flex;gap:10px;flex-wrap:wrap;margin-top:16px'><button type='button' class='btn btn-green' id='legalCookieAccept'>Accept all cookies</button><button type='button' class='btn btn-outline' id='legalCookieDecline'>Essential only</button></div><p class='toast' id='legalCookieToast' role='status' style='color:var(--amber)'></p>"},
 medical:{title:"Medical Disclaimer",html:
