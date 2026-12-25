@@ -188,3 +188,15 @@ Exact price depends on scope and is agreed clearly before work starts. Most proj
 - [Backend and API Developer](https://umairbuildsai.github.io/solutions/backend-api-developer/): Backend and API development behind websites, apps and AI agents: databases, logins, payments flow and integrations.
 - [Mobile App Developer](https://umairbuildsai.github.io/solutions/mobile-app-developer/): Mobile app development for booking, ordering and customer service apps connected to your website and automation.
 - [AI Automation Agency](https://umairbuildsai.github.io/solutions/ai-automation-agency/): AI automation agency building agents, receptionists, WhatsApp systems and websites for service businesses worldwide, remote and text-first.
+
+## All services search pages
+- [Custom AI Agent](https://umairbuildsai.github.io/solutions/custom-ai-agent/): Full custom AI agent built around your business process, tools and approval rules, not a generic chatbot template.
+- [AI Content System](https://umairbuildsai.github.io/solutions/ai-content-system/): AI content system that turns one topic into research, script, caption, hashtags and image/video prompts, ready for your approval.
+- [AI Bookkeeping System](https://umairbuildsai.github.io/solutions/ai-bookkeeping-system/): AI bookkeeping system that matches invoices and payments, flags mismatches and prepares a clear summary for your accountant.
+- [Local Lead Finder with AI Scoring](https://umairbuildsai.github.io/solutions/local-lead-finder/): Local lead finder that finds businesses with weak online presence, scores them and saves hot leads to your sheet.
+- [Website Maintenance Service](https://umairbuildsai.github.io/solutions/website-maintenance/): Website maintenance: updates, fixes, speed and security checks, content changes and a monthly report in plain words.
+- [Virtual Assistant and Admin Support](https://umairbuildsai.github.io/solutions/virtual-assistant-admin/): Virtual assistant and admin support: email, bookings, spreadsheets, research and follow-ups handled accurately and on time.
+- [Data Entry Services](https://umairbuildsai.github.io/solutions/data-entry-services/): Accurate data entry, spreadsheet cleanup, list building and CRM updates with checks before delivery.
+- [Video Editing Services](https://umairbuildsai.github.io/solutions/video-editing-services/): Video editing for reels, ads and YouTube: clean cuts, captions, pacing and hooks that hold attention.
+- [Social Media Management](https://umairbuildsai.github.io/solutions/social-media-management/): Social media management: content plan, posts, captions and replies that keep your business looking open and trusted.
+- [AI Booking Agent](https://umairbuildsai.github.io/solutions/ai-booking-agent/): AI booking agent that checks availability, books appointments, sends reminders and handles rescheduling by chat or voice.
