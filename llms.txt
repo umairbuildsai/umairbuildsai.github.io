@@ -25,6 +25,13 @@
 - How fast can a project go live? Most small projects go live within 1 to 7 business days of starting; bigger systems are agreed clearly before work starts.
 - How do I contact Umair Builds AI? Email umairbuildsai@gmail.com or WhatsApp +92 329 0955410.
 
+## Free tools
+
+- [Free Online Tools](https://umairbuildsai.github.io/tools/): free browser tools by Umair Builds AI.
+- [Image Compressor and Converter](https://umairbuildsai.github.io/tools/image-compressor/): compress and convert JPG, PNG and WebP in the browser, no upload.
+- [QR Code Generator](https://umairbuildsai.github.io/tools/qr-code-generator/): create and download QR code PNG free.
+- [Word Counter and Case Converter](https://umairbuildsai.github.io/tools/word-counter/): count words and convert text case.
+
 ## Main pages
 
 - [Homepage](https://umairbuildsai.github.io/): AI Engineer and Agent Builder — services, sample demos, prices and contact.
