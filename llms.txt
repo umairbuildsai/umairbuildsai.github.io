@@ -159,3 +159,10 @@ Exact price depends on scope and is agreed clearly before work starts. Most proj
 - [Admin Panel Development](https://umairbuildsai.github.io/solutions/admin-panel-development/)
 - [CRM Automation](https://umairbuildsai.github.io/solutions/crm-automation/)
 - [AI Calling Agent Service](https://umairbuildsai.github.io/solutions/ai-calling-agent-service/)
+
+## Guides
+- https://umairbuildsai.github.io/blog/what-is-an-ai-agent-for-business/
+- https://umairbuildsai.github.io/blog/ai-receptionist-cost-and-benefits/
+- https://umairbuildsai.github.io/blog/n8n-automation-examples-for-business/
+- https://umairbuildsai.github.io/blog/whatsapp-automation-for-small-business/
+- https://umairbuildsai.github.io/blog/website-with-ai-assistant-benefits/
