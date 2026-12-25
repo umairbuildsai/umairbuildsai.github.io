@@ -160,3 +160,31 @@ Exact price depends on scope and is agreed clearly before work starts. Most proj
 - https://umairbuildsai.github.io/blog/n8n-automation-examples-for-business/
 - https://umairbuildsai.github.io/blog/whatsapp-automation-for-small-business/
 - https://umairbuildsai.github.io/blog/website-with-ai-assistant-benefits/
+
+## Search service pages
+- [Agentic AI Developer](https://umairbuildsai.github.io/solutions/agentic-ai-developer/): Hire an agentic AI developer who builds agents that plan, use tools, check their own work and complete multi-step business tasks.
+- [AI Automation Builder](https://umairbuildsai.github.io/solutions/ai-automation-builder/): An AI automation builder for businesses that want enquiries, bookings, invoices and follow-ups handled automatically.
+- [AI Agents for Business](https://umairbuildsai.github.io/solutions/ai-agents-for-business/): Practical AI agents for business: receptionist, sales, support, booking and follow-up agents built around your real services and prices.
+- [AI Agent Developer](https://umairbuildsai.github.io/solutions/ai-agent-developer/): AI agent developer building voice, chat and workflow agents on n8n with real testing, logs and human approval built in.
+- [Hire an AI Agent Builder](https://umairbuildsai.github.io/solutions/hire-ai-agent-builder/): Hire an AI agent builder remotely, by text and email, with a clear price agreed before work starts.
+- [n8n Developer](https://umairbuildsai.github.io/solutions/n8n-developer/): n8n developer for AI agents, WhatsApp automation, CRM sync, lead follow-up and business workflows that actually run.
+- [Hire an n8n Developer](https://umairbuildsai.github.io/solutions/hire-n8n-developer/): Hire an n8n developer to fix, build or scale your automation, with execution logs and honest limits stated upfront.
+- [Custom Website Development by Coding](https://umairbuildsai.github.io/solutions/custom-website-development/): Custom website development with real code, not only AI generation: fast, secure, mobile-first websites for businesses that sell.
+- [Website Developer for Business](https://umairbuildsai.github.io/solutions/website-developer-for-business/): A website developer for clinics, salons, trades, restaurants and stores that need bookings and enquiries, not just a pretty page.
+- [Meta Ads Expert](https://umairbuildsai.github.io/solutions/meta-ads-expert/): Meta Ads expert for Facebook and Instagram campaigns: offer, creative, audience and budget tested with clear reporting.
+- [Facebook Ads Management](https://umairbuildsai.github.io/solutions/facebook-ads-management/): Facebook Ads management for local services and online stores, with lead follow-up automation so clicks become conversations.
+- [Instagram Ads Management](https://umairbuildsai.github.io/solutions/instagram-ads-management/): Instagram ads that send people to WhatsApp, booking or your store, built around short video and clear offers.
+- [Telegram Ads Expert](https://umairbuildsai.github.io/solutions/telegram-ads-expert/): Telegram Ads setup and channel growth campaigns targeted by topic and channel quality, not random volume.
+- [GoHighLevel Expert](https://umairbuildsai.github.io/solutions/gohighlevel-expert/): GoHighLevel expert for CRM pipelines, automations, calendars, funnels and follow-up systems for agencies and local businesses.
+- [GoHighLevel Automation](https://umairbuildsai.github.io/solutions/gohighlevel-automation/): GoHighLevel automation for missed-call text-back, review requests, appointment reminders and lead nurture.
+- [AI Chatbot Developer](https://umairbuildsai.github.io/solutions/ai-chatbot-developer/): AI chatbot developer for websites and WhatsApp that answers from your real prices and services, and hands over to a human when unsure.
+- [Voice AI Agent](https://umairbuildsai.github.io/solutions/voice-ai-agent/): Voice AI agents that answer calls, qualify enquiries and book appointments with a natural voice, day and night.
+- [WhatsApp AI Agent](https://umairbuildsai.github.io/solutions/whatsapp-ai-agent/): WhatsApp AI agent that replies instantly, answers price and timing questions, books appointments and alerts you to hot leads.
+- [AI Customer Support Agent](https://umairbuildsai.github.io/solutions/ai-customer-support-agent/): AI customer support agent for email and chat that drafts or sends accurate replies and escalates angry or complex cases to you.
+- [AI Sales Agent](https://umairbuildsai.github.io/solutions/ai-sales-agent/): AI sales agent that qualifies leads, answers objections from your real offer, follows up and books sales conversations.
+- [AI Lead Qualification Agent](https://umairbuildsai.github.io/solutions/ai-lead-qualification-agent/): AI lead qualification agent that scores enquiries, filters time-wasters and alerts you only to leads worth your time.
+- [RAG AI Chatbot Trained on Your Business](https://umairbuildsai.github.io/solutions/rag-ai-chatbot/): RAG AI chatbot trained on your documents, prices and policies, so answers come from your business, not the internet.
+- [Python Automation Developer](https://umairbuildsai.github.io/solutions/python-automation-developer/): Python automation for data, reports, APIs and repetitive admin that spreadsheets and manual copying cannot keep up with.
+- [Backend and API Developer](https://umairbuildsai.github.io/solutions/backend-api-developer/): Backend and API development behind websites, apps and AI agents: databases, logins, payments flow and integrations.
+- [Mobile App Developer](https://umairbuildsai.github.io/solutions/mobile-app-developer/): Mobile app development for booking, ordering and customer service apps connected to your website and automation.
+- [AI Automation Agency](https://umairbuildsai.github.io/solutions/ai-automation-agency/): AI automation agency building agents, receptionists, WhatsApp systems and websites for service businesses worldwide, remote and text-first.
