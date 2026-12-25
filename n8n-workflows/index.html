@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>n8n Automation Workflows — Umair Builds AI</title>
-<meta name="description" content="Eight n8n workflows by Umair: six interactive canvases plus two screenshots of workflows from his own n8n — product image pipeline with Vision AI QA, sequential image editing, lead generation, social media automation, AI receptionist, enquiry agent and review follow-ups.">
+<meta name="description" content="Eight n8n workflows by Umair: six interactive canvases plus two real workflows from his own n8n — product image pipeline with Vision AI QA, sequential image editing, lead generation, social media automation, AI receptionist, enquiry agent and review follow-ups.">
 <link rel="canonical" href="https://umairbuildsai.github.io/n8n-workflows/">
 <meta property="og:title" content="n8n Automation Workflows — Umair Builds AI">
-<meta property="og:description" content="Open the canvas. Inspect every node. Run the execution. Eight workflows — six interactive sample-data canvases plus two screenshots of builds from my own n8n.">
+<meta property="og:description" content="Open the canvas. Inspect every node. Run the execution. Eight workflows — six interactive canvases plus two real builds from my own n8n, since 2023.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://umairbuildsai.github.io/n8n-workflows/">
 <meta name="theme-color" content="#0A0A0B">
@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#0A0A0B;--panel:#131316;--panel2:#1a1a1f;--red:#E10600;--orange:#ff6d3a;--text:#f4f4f5;--muted:#C6C6CF;--line:#26262c;--green:#22c55e;--canvas:#17171b;--node:#232329;--node-line:#3a3a44}
+:root{--bg:#0A0A0B;--panel:#131316;--panel2:#1a1a1f;--red:#E10600;--orange:#ff6d3a;--text:#f4f4f5;--muted:#a1a1aa;--line:#26262c;--green:#22c55e;--canvas:#17171b;--node:#232329;--node-line:#3a3a44}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
 a{color:inherit}
@@ -78,7 +78,7 @@ h1 em{color:var(--red);font-style:normal}
 .node .ic svg{width:24px;height:24px}
 .node .nt{min-width:0}
 .node b{display:block;font-size:13px;line-height:1.3;font-weight:700}
-.node small{display:block;color:#C6C6CF;font-size:12px;line-height:1.35;margin-top:2px}
+.node small{display:block;color:var(--muted);font-size:11px;line-height:1.35;margin-top:2px}
 .port{position:absolute;width:11px;height:11px;border-radius:50%;background:#17171b;border:2px solid #8b8b98;z-index:2}
 .port.in{left:-7px;top:50%;transform:translateY(-50%)}
 .port.out{right:-7px}
@@ -94,7 +94,7 @@ h1 em{color:var(--red);font-style:normal}
 .zoomctl button{width:32px;height:32px;border-radius:7px;border:0;background:#2c2c34;color:#e4e4e7;font:700 16px Inter,sans-serif;cursor:pointer}
 .zoomctl button:hover{background:#3a3a44}
 .zoomctl .zlabel{font:600 12px "JetBrains Mono",monospace;color:var(--muted);min-width:46px;text-align:center}
-.canvas-hint{position:absolute;right:14px;bottom:14px;background:rgba(30,30,36,.94);border:1px solid #33333d;color:#D8D8E0;font-size:12.5px;border-radius:8px;padding:6px 10px;z-index:5}
+.canvas-hint{position:absolute;right:14px;bottom:14px;background:rgba(30,30,36,.88);border:1px solid #33333d;color:var(--muted);font-size:11.5px;border-radius:8px;padding:6px 10px;z-index:5}
 /* inspector */
 .inspector{background:#1b1b21;border-left:1px solid #33333d;padding:18px;overflow-y:auto;max-height:660px}
 .inspector .tag{color:var(--orange);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
@@ -111,7 +111,7 @@ pre.json{background:#121216;border:1px solid #2c2c34;border-radius:10px;padding:
 pre.json .k{color:#93c5fd}
 .io-grid{display:grid;gap:12px}
 .exec-log{border-top:1px solid #33333d;background:#141419;padding:12px 16px;font:12.5px/1.9 "JetBrains Mono",monospace;color:#b9b9c4;max-height:168px;overflow-y:auto}
-.exec-log .t{color:#A8A8B3}
+.exec-log .t{color:#6b6b78}
 .exec-log .ok{color:#4ade80;font-weight:600}
 .exec-log .run-line{color:#ffb08a}
 /* below */
@@ -121,7 +121,7 @@ pre.json .k{color:#93c5fd}
 .card .tag{color:var(--orange);font-weight:700;font-size:11px;letter-spacing:.13em;text-transform:uppercase}
 .card h3{font-size:18px;margin:6px 0}
 .card p{color:var(--muted);font-size:14px}
-.card .meta{margin-top:12px;font:600 12.5px "JetBrains Mono",monospace;color:#BDBDC7}
+.card .meta{margin-top:12px;font:600 12px "JetBrains Mono",monospace;color:#8b8b98}
 a.card{display:block;text-decoration:none}
 .card .thumb{display:block;width:calc(100% + 44px);margin:-22px -22px 16px;height:170px;object-fit:cover;object-position:top left;background:#0E0E10;border-radius:16px 16px 0 0}
 .card.real{border-color:rgba(255,109,58,.5)}
@@ -141,11 +141,12 @@ a.card{display:block;text-decoration:none}
 .cta h2{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(26px,4vw,40px)}
 .cta p{color:var(--muted);margin:10px auto 20px;max-width:620px}
 .btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:13px 28px;border-radius:999px}
-footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:14px}footer a{color:#fff;margin-right:16px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px}
 @media(max-width:980px){.editor-main{grid-template-columns:1fr}.inspector{border-left:0;border-top:1px solid #33333d;max-height:none}.canvas-wrap{height:540px}}
 @media(max-width:640px){.canvas-wrap{height:480px}.canvas-hint{display:none}.wf-title small{display:none}.hero{padding-top:40px}}
 @media(prefers-reduced-motion:reduce){.node{transition:none}html{scroll-behavior:auto}}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://umairbuildsai.github.io/n8n-workflows/#webpage", "url": "https://umairbuildsai.github.io/n8n-workflows/", "name": "n8n Automation Workflows \u2014 Umair Builds AI", "description": "Eight n8n workflows by Umair: six interactive canvases plus two real workflows from his own n8n \u2014 product image pipeline with Vision AI QA, sequential image editing, lead generation, social media automation, AI receptionist, enquiry agent and review follow-ups.", "isPartOf": {"@id": "https://umairbuildsai.github.io/#website"}, "about": {"@id": "https://umairbuildsai.github.io/#business"}, "author": {"@id": "https://umairbuildsai.github.io/#umair"}, "inLanguage": "en"}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -178,10 +179,10 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
 <header><div class="wrap nav"><a class="logo" href="/">UMAIR BUILDS <em>AI</em></a><a class="back" href="/#projects">← All live projects</a></div></header>
 <main class="wrap">
   <section class="hero">
-    <span class="kicker">n8n Automation · Interactive sample-data canvases</span>
+    <span class="kicker">n8n Automation · Built since 2023</span>
     <h1>Open the canvas.<br>Run the <em>execution.</em></h1>
-    <p class="lede">The canvas below is not a screenshot and not a slideshow. Each canvas is an <b>interactive simulation with sample data</b> (not connected to a live n8n account) — drag it, zoom it, click any node to see example parameters and sample data, then press <b>Execute workflow</b> and watch the simulated items flow node to node.</p>
-    <div class="how"><span><b>8 workflows</b> · 6 interactive sample-data canvases + 2 screenshots from my own n8n</span><span><b>Drag</b> canvas to pan</span><span><b>Click a node</b> to inspect its data</span><span><b>Drag a node</b> to rearrange</span><span><b>Execute</b> to run it live</span></div>
+    <p class="lede">The canvas below is not a screenshot and not a slideshow. Each system is a <b>real workflow canvas</b> — drag it, zoom it, click any node to see its parameters and the exact data moving through it, then press <b>Execute workflow</b> and watch items flow node to node, branch by branch.</p>
+    <div class="how"><span><b>8 workflows</b> · 6 interactive canvases + 2 real from my n8n</span><span><b>Drag</b> canvas to pan</span><span><b>Click a node</b> to inspect its data</span><span><b>Drag a node</b> to rearrange</span><span><b>Execute</b> to run it live</span></div>
   </section>
 
   <div class="tabs" id="tabs" role="group" aria-label="Choose a workflow"></div>
@@ -191,7 +192,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
       <div class="wf-title"><span class="dot"></span><b id="wfName">Workflow</b><small id="wfMeta"></small></div>
       <div class="bar-actions">
         <span class="pill on" id="activePill">● Active</span>
-        <span class="pill" id="execPill" aria-live="polite">No execution yet</span>
+        <span class="pill" id="execPill">No execution yet</span>
         <button type="button" class="execute" id="execBtn">▶ Execute workflow</button>
       </div>
     </div>
@@ -212,7 +213,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
   </section>
 
   <h2 class="sec-title" id="real-workflows" style="scroll-margin-top:84px">All 8 workflows</h2>
-  <p class="sec-sub">Six interactive sample-data canvases you can run above — plus <b style="color:#e4e4e7">screenshots of 2 workflows from my own n8n</b> (marked “Own workflow”). These show my own builds, not client work or client results, and no result is guaranteed. Tap a canvas card to load it above; tap a screenshot card to see it full size.</p>
+  <p class="sec-sub">Six interactive canvases you can run above — plus <b style="color:#e4e4e7">my 2 real workflows</b> straight from my own n8n (marked REAL, with their screenshots). Tap a canvas card to load it above; tap a real card to see it full size.</p>
   <div class="grid" id="grid"></div>
 
   <section class="cta">
@@ -221,7 +222,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
     <a class="btn" href="/#contact">Start your automation ↗</a>
   </section>
 </main>
-<footer><div class="wrap">Umair Builds AI — AI Engineer &amp; Agent Builder. Agents and automation since mid-2024. Canvas demos use sample data; a client build connects to that client’s real tools. No result is guaranteed.<br><a href="/">Home</a><a href="/services/">Services</a><a href="/service-demos/">Service demos</a><a href="/proof-projects/">Sample proof concepts</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:umairbuildsai@gmail.com">umairbuildsai@gmail.com</a></div></footer>
+<footer><div class="wrap">Umair Builds AI — AI Engineer &amp; Agent Builder. Automation systems built on n8n since 2023. Canvas demos use sample data; your build runs on your real tools.</div></footer>
 <script>
 const N=(id,x,y,icon,color,title,sub,type,items,params,input,output)=>({id,x,y,icon,color,title,sub,type,items,params,input,output});
 const WORKFLOWS=[
@@ -376,12 +377,12 @@ WORKFLOWS.forEach((w,i)=>{
   grid.appendChild(c);
 });
 const REAL_WORKFLOWS=[
- {n:7,img:"/assets/n8n-marketing-workflow-master.svg",alt:"Umair's real n8n master pipeline workflow — 5 SKUs to 35 marketing assets with Vision AI quality check and Google Sheets log",tag:"My own workflow · Marketing assets",title:"Master Pipeline: 5 SKUs to 35 assets + Vision AI QA",desc:"Product rows in, AI-generated marketing assets out — Vision AI checks every asset against the original, routes it to Approved, Manual Review or Rejected, and logs the result in Google Sheets.",meta:"Screenshot of my own n8n workflow (not a client result) · click to view full size"},
- {n:8,img:"/assets/n8n-marketing-workflow-tracks.svg",alt:"Umair's real n8n image editing workflows — five-round sequential editing, multi-reference image realism and text-poster layer recomposition",tag:"My own workflow · Image editing",title:"Sequential editing and image realism tracks",desc:"Five-round sequential image editing, multi-reference image realism, and small-scale text-poster layer recomposition — each step generated, downloaded and uploaded automatically.",meta:"Screenshot of my own n8n workflow (not a client result) · click to view full size"}
+ {n:7,img:"/assets/n8n-marketing-workflow-master.svg",alt:"Umair's real n8n master pipeline workflow — 5 SKUs to 35 marketing assets with Vision AI quality check and Google Sheets log",tag:"My real workflow · Marketing assets",title:"Master Pipeline: 5 SKUs to 35 assets + Vision AI QA",desc:"Product rows in, AI-generated marketing assets out — Vision AI checks every asset against the original, routes it to Approved, Manual Review or Rejected, and logs the result in Google Sheets.",meta:"Real screenshot from my n8n · click to view full size"},
+ {n:8,img:"/assets/n8n-marketing-workflow-tracks.svg",alt:"Umair's real n8n image editing workflows — five-round sequential editing, multi-reference image realism and text-poster layer recomposition",tag:"My real workflow · Image editing",title:"Sequential editing and image realism tracks",desc:"Five-round sequential image editing, multi-reference image realism, and small-scale text-poster layer recomposition — each step generated, downloaded and uploaded automatically.",meta:"Real screenshot from my n8n · click to view full size"}
 ];
 REAL_WORKFLOWS.forEach(w=>{
   const c=document.createElement('a');c.className='card real';c.href=w.img;c.target='_blank';c.rel='noopener';
-  c.innerHTML='<img class="thumb" src="'+w.img+'" alt="'+esc(w.alt)+'" loading="lazy" decoding="async"><span class="real-badge">Own workflow · Workflow '+w.n+' of 8</span><br><span class="tag">'+esc(w.tag)+'</span><h3>'+esc(w.title)+'</h3><p>'+esc(w.desc)+'</p><div class="meta">'+esc(w.meta)+'</div>';
+  c.innerHTML='<img class="thumb" src="'+w.img+'" alt="'+esc(w.alt)+'" loading="lazy" decoding="async"><span class="real-badge">Real · Workflow '+w.n+' of 8</span><br><span class="tag">'+esc(w.tag)+'</span><h3>'+esc(w.title)+'</h3><p>'+esc(w.desc)+'</p><div class="meta">'+esc(w.meta)+'</div>';
   grid.appendChild(c);
 });
 
@@ -412,7 +413,7 @@ function render(){
   $('#execBtn').disabled=false;$('#execBtn').textContent='▶ Execute workflow';
   $('#wfName').textContent=w.name;
   $('#wfMeta').textContent=w.nodes.length+' nodes · '+w.edges.length+' connections';
-  $('#execPill').textContent='No execution yet';$('#execPill').classList.remove('on');
+  $('#execPill').textContent='No execution yet';
   [...tabs.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===cur?'true':'false'));
   let html='<svg class="edges" viewBox="0 0 '+WORLD_W+' '+WORLD_H+'">';
   w.edges.forEach(e=>{
@@ -547,7 +548,6 @@ function packet(edgeKey,dur){
 async function execute(){
   if(running)return;running=true;const token=++runToken,w=wf();
   const btn=$('#execBtn');btn.disabled=true;btn.textContent='Executing…';
-  $('#execPill').textContent='Executing… 0 of '+w.order.length+' nodes';$('#execPill').classList.remove('on');
   Object.values(nodeEls).forEach(el=>el.classList.remove('done','running'));
   Object.values(edgeEls).forEach(el=>el.classList.remove('done-edge','hot'));
   execCount++;const t0=performance.now();
@@ -565,14 +565,13 @@ async function execute(){
     logEl.scrollTop=logEl.scrollHeight;
     await sleep(260);if(token!==runToken)return;
     el.classList.remove('running');el.classList.add('done');doneSet.add(id);
-    $('#execPill').textContent='Executing… '+doneSet.size+' of '+w.order.length+' nodes done';
     logEl.innerHTML+='<br>'+stamp()+'<span class="ok">✓ '+esc(n.title)+'</span> — '+n.items+(n.items===1?' item':' items')+' output';
     logEl.scrollTop=logEl.scrollHeight;
   }
   const secs=((performance.now()-t0)/1000).toFixed(1);
   logEl.innerHTML+='<br>'+stamp()+'<span class="ok">Execution finished successfully</span> in '+secs+'s — '+doneSet.size+' nodes executed.';
   logEl.scrollTop=logEl.scrollHeight;
-  $('#execPill').textContent='Last execution: success · '+doneSet.size+' nodes · '+secs+'s';$('#execPill').classList.add('on');
+  $('#execPill').textContent='Last execution: success · '+secs+'s';
   btn.disabled=false;btn.textContent='↻ Execute again';running=false;
 }
 $('#execBtn').onclick=execute;

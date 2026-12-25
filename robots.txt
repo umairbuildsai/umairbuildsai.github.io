@@ -1,19 +1,77 @@
 User-agent: *
 Allow: /
+Disallow: /command-center/
 
 User-agent: GPTBot
 Allow: /
+Disallow: /command-center/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /command-center/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /command-center/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /command-center/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /command-center/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /command-center/
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /command-center/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /command-center/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /command-center/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /command-center/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /command-center/
+
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /command-center/
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /command-center/
+
+User-agent: CCBot
+Allow: /
+Disallow: /command-center/
+
+User-agent: cohere-ai
+Allow: /
+Disallow: /command-center/
+
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /command-center/
+
+User-agent: YouBot
+Allow: /
+Disallow: /command-center/
+
+User-agent: Bytespider
+Allow: /
+Disallow: /command-center/
 
 Sitemap: https://umairbuildsai.github.io/sitemap.xml

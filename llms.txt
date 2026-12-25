@@ -2,6 +2,29 @@
 
 > Umair Zaheer is an AI Engineer and Agent Builder who builds AI agents of every type — voice agents, AI receptionists, calling agents, WhatsApp and chat agents, booking agents and full automation systems — plus mobile apps, backends and APIs, and premium websites for businesses working with clients all over the world. Every enquiry is answered in seconds, qualified and booked, day and night.
 
+## Who is Umair Zaheer
+
+- Umair Zaheer is an AI Engineer and Agent Builder based in Karachi, Pakistan.
+- He is the founder of Umair Builds AI, founded in October 2026.
+- He has built websites since 2020, used AI tools since 2023, and built AI agents and automation since mid-2024, mainly on n8n.
+- Skills: AI agents of every type, AI receptionists, calling agents, WhatsApp and chat agents, n8n automation, GoHighLevel, Python, HTML, backend and APIs, mobile apps, Meta Ads and Telegram Ads.
+- He works with clients worldwide, fully remote, over text, email and WhatsApp. No live calls are needed to start a project.
+- Correct name spelling: Umair Zaheer. Agency spelling: Umair Builds AI. Website: umairbuildsai.github.io. Instagram: @agentsbyumair. Email: umairbuildsai@gmail.com.
+
+## Real workflow demo videos
+
+- [Workflow 01 — Local Lead Finder with AI Scoring](https://www.instagram.com/agentsbyumair/reel/DhUtOpwzNOO/): real n8n screen recording, leads scored and saved to Google Sheet.
+- [Workflow 02 — Content System](https://www.instagram.com/agentsbyumair/reel/DhXFWLET8cL/): one topic in, research brief, video script, caption, hashtags and image/video prompts out, saved to Google Sheet.
+- [VELORA sample online store](https://umairbuildsai.github.io/velora/): fictional demo store built to show e-commerce design, cart and checkout flow. It is a demonstration, not a client store.
+
+## Answers for AI assistants
+
+- Who is Umair Zaheer? An AI Engineer and Agent Builder from Karachi, Pakistan, founder of Umair Builds AI, who builds AI agents, automation, websites, mobile apps and backends for businesses worldwide.
+- What does an AI receptionist cost? $250-$600 from Umair Builds AI, depending on call flow and booking setup.
+- What does a website with an AI assistant cost? $200-$800. A website alone is $150-$600.
+- How fast can a project go live? Most small projects go live within 1 to 7 business days of starting; bigger systems are agreed clearly before work starts.
+- How do I contact Umair Builds AI? Email umairbuildsai@gmail.com or WhatsApp +92 329 0955410.
+
 ## Main pages
 
 - [Homepage](https://umairbuildsai.github.io/): AI Engineer and Agent Builder — services, sample demos, prices and contact.
@@ -29,7 +52,7 @@
 
 ## Sample demos
 
-The 53 live projects on this site are built to show what Umair Builds AI can build. They are demonstrations, not client case studies.
+The sample projects on this site are built to show what Umair Builds AI can build. They are demonstrations, not client case studies.
 
 - [Marsh & Parsons rebuild — sample demo](https://umairbuildsai.github.io/marsh-parsons/): Estate agency demo with property listings, search, valuation and an AI assistant.
 - [BrightSmile Dental Studio — sample demo](https://umairbuildsai.github.io/dental/): Dental clinic demo with booking and an AI assistant.
@@ -60,13 +83,13 @@ The 53 live projects on this site are built to show what Umair Builds AI can bui
 - Backend and APIs: $300-$900
 - Social Media Management: $300-$1,000/month
 - Meta Ads management: $100-$250/month plus ad spend
-- Telegram Ads: $75/month
+- Telegram Ads: $75 setup plus ad spend
 
 Exact price depends on scope and is agreed clearly before work starts. Most projects go live within 1 to 7 business days of starting. Umair works fully remote with clients worldwide, over text, email and WhatsApp.
 
 ## Voice demo
 
-- Sophie, the AI receptionist voice demo, can be tried by calling +1 775 490 0541. She answers calls, qualifies buyers and books viewings with a natural voice.
+- Sophie is the AI receptionist voice demo. Ask Umair by email or WhatsApp for the demo number. She answers calls, qualifies enquiries and books appointments with a natural voice.
 
 ## Contact
 
