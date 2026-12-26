@@ -660,6 +660,21 @@ section[id],div[id]{scroll-margin-top:92px}
 }
 @media(prefers-reduced-motion:reduce){.js-ready .reveal{opacity:1;transform:none}}
 @media(max-width:860px){.reel-hero{padding-top:14px}.reel-name{font-size:12.5vw;margin:6px 0 8px}.reel-role{font-size:22px}.reel-photo{width:min(260px,68vw)}.reel-grid{gap:10px}}
+/* mobile face first screen 26 Dec 2026: portrait under name/role within 844px */
+@media(max-width:640px){
+  .reel-hero{padding-top:10px}
+  .intro-top{flex-direction:column;gap:2px;margin-bottom:10px;font-size:9.5px;letter-spacing:.16em;line-height:1.5}
+  .reel-giant{top:142px;font-size:11.5vw;opacity:.55}
+  .reel-grid{padding-top:4px;gap:6px}
+  .reel-grid>div:first-child{display:contents}
+  .reel-hello{order:1;font-size:12px;letter-spacing:.26em;line-height:1.4}
+  .reel-name{order:2;font-size:11vw;line-height:.95;margin:2px 0 4px;white-space:nowrap}
+  .reel-role{order:3;font-size:20px;line-height:1.15;white-space:nowrap}
+  .reel-photo-wrap{order:4;margin:6px auto 0;width:100%}
+  .reel-photo{width:min(240px,62vw);height:min(320px,82vw);object-fit:cover;object-position:top center;opacity:1;animation:none}
+  .reel-copy,.intro-cta,.intro-links,.reel-world{order:5}
+  .reel-copy{margin-top:14px}
+}
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://umairbuildsai.github.io/#business", "name": "Umair Builds AI", "url": "https://umairbuildsai.github.io/", "logo": "https://umairbuildsai.github.io/favicon.png?v=3", "image": "https://umairbuildsai.github.io/og-image.jpg", "email": "umairbuildsai@gmail.com", "telephone": "+92 329 0955410", "priceRange": "$150–$3,000", "description": "AI agents, AI receptionists, calling agents, chatbots, automation, mobile apps, backend and APIs, and premium websites for businesses worldwide.", "founder": {"@id": "https://umairbuildsai.github.io/#umair"}, "areaServed": "Worldwide", "sameAs": ["https://www.facebook.com/umairbuildsai/", "https://www.instagram.com/agentsbyumair/",  "https://github.com/umairbuildsai", "https://contra.com/umairbuildsai"]}, {"@type": "Person", "@id": "https://umairbuildsai.github.io/#umair", "name": "Umair Zaheer", "jobTitle": "AI Engineer & Agent Builder", "description": "Umair Zaheer is an AI Engineer and Agent Builder based in Karachi, Pakistan, founder of Umair Builds AI (founded October 2026). He builds AI agents and automation on n8n, AI receptionists and calling agents, websites, mobile apps and backends for clients worldwide, working over text, email and WhatsApp.", "homeLocation": {"@type": "Place", "name": "Karachi, Pakistan"}, "url": "https://umairbuildsai.github.io/", "email": "umairbuildsai@gmail.com", "worksFor": {"@id": "https://umairbuildsai.github.io/#business"}, "knowsAbout": ["AI agents", "AI receptionists", "AI calling agents", "n8n automation", "GoHighLevel", "chatbots", "mobile apps", "backend and APIs", "Meta Ads", "websites"], "sameAs": ["https://www.instagram.com/agentsbyumair/",  "https://github.com/umairbuildsai"]}, {"@type": "WebSite", "@id": "https://umairbuildsai.github.io/#website", "url": "https://umairbuildsai.github.io/", "name": "Umair Builds AI", "publisher": {"@id": "https://umairbuildsai.github.io/#business"}, "inLanguage": "en"}]}
