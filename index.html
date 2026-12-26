@@ -1101,6 +1101,7 @@ a.chip{display:inline-flex;align-items:center;min-height:44px}
       <a class="btn btn-ghost" href="/blog/whatsapp-automation-for-small-business/">WhatsApp automation guide</a>
       <a class="btn btn-ghost" href="/blog/website-with-ai-assistant-benefits/">Website AI assistant benefits</a>
       <a class="btn btn-ghost" href="/blog/ai-assistant-filters-enquiries/">How an AI assistant filters enquiries</a>
+      <a class="btn btn-ghost" href="/blog/">All guides</a>
     </nav>
   </div>
 </section>
@@ -1188,8 +1189,9 @@ a.chip{display:inline-flex;align-items:center;min-height:44px}
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); }
-    }), {threshold:.12});
+    }), {threshold:0, rootMargin:"0px 0px 15% 0px"});
     items.forEach(el => io.observe(el));
+    setTimeout(() => items.forEach(el => el.classList.add("visible")), 3000);
   } else items.forEach(el => el.classList.add("visible"));
 
   /* Counters: show the final value immediately (no count-up, no wrong flash) */
@@ -1490,3 +1492,18 @@ apply('all');})();
 <script src="/assets/cookie-consent.js" defer></script>
 </body>
 </html>
+/* mobile fixes 26 Dec 2026 */
+html{scroll-padding-top:92px}
+section[id],div[id]{scroll-margin-top:92px}
+.js-ready .reveal{transition:opacity .45s var(--ease),transform .45s var(--ease)}
+#solutions-guides nav a{flex:1 1 300px;justify-content:flex-start;text-align:left}
+@media(max-width:860px){
+  .intro-top{flex-direction:column;gap:6px;margin-bottom:58px}
+  .reel-giant{top:148px}
+  .reel-grid{padding-top:40px}
+  .js-ready .reveal{transform:translateY(10px)}
+  #solutions-guides nav{gap:8px!important}
+  #solutions-guides nav a{flex:1 1 100%;min-height:48px}
+}
+@media(prefers-reduced-motion:reduce){.js-ready .reveal{opacity:1;transform:none}}
+

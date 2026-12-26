@@ -20,13 +20,16 @@
     var bar=document.createElement('div');
     bar.id='ubaCookie';bar.setAttribute('role','dialog');
     bar.setAttribute('aria-label','Cookie consent');
-    bar.style.cssText='position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:480px;margin:0 auto;background:#141416;color:#F4F2EE;border:1px solid #333338;border-top:3px solid #E10600;border-radius:14px;padding:14px 16px;font-family:Archivo,Arial,sans-serif;font-size:13.5px;line-height:1.5;box-shadow:0 18px 50px rgba(0,0,0,.55)';
-    bar.innerHTML='<strong style="display:block;font-size:15px;margin-bottom:6px">Cookies on this site</strong>'
-      +'Google Analytics cookies only load if you accept. Essential storage remembers this choice and your theme. '
+    var mob=window.innerWidth<=640;
+    bar.style.cssText=mob
+      ?'position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;background:#141416;color:#F4F2EE;border:1px solid #333338;border-top:3px solid #E10600;border-radius:12px;padding:10px 12px;font-family:Archivo,Arial,sans-serif;font-size:12.5px;line-height:1.4;box-shadow:0 18px 50px rgba(0,0,0,.55)'
+      :'position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:480px;margin:0 auto;background:#141416;color:#F4F2EE;border:1px solid #333338;border-top:3px solid #E10600;border-radius:14px;padding:14px 16px;font-family:Archivo,Arial,sans-serif;font-size:13.5px;line-height:1.5;box-shadow:0 18px 50px rgba(0,0,0,.55)';
+    bar.innerHTML='<strong style="display:block;font-size:'+(mob?'13px':'15px')+';margin-bottom:'+(mob?'2px':'6px')+'">Cookies on this site</strong>'
+      +(mob?'Analytics cookies only if you accept. ':'Google Analytics cookies only load if you accept. Essential storage remembers this choice and your theme. ')
       +'<a href="/privacy/" style="color:#FF8A80">Privacy Policy</a>'
-      +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">'
-      +'<button type="button" id="ubaCookieAccept" style="background:#E10600;color:#fff;border:0;border-radius:9px;padding:11px 22px;font-weight:700;font-size:14px;cursor:pointer;min-height:44px">Accept analytics</button>'
-      +'<button type="button" id="ubaCookieReject" style="background:transparent;color:#F4F2EE;border:1px solid #55555c;border-radius:9px;padding:11px 22px;font-weight:700;font-size:14px;cursor:pointer;min-height:44px">Reject</button>'
+      +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">'
+      +'<button type="button" id="ubaCookieAccept" style="background:#E10600;color:#fff;border:0;border-radius:9px;padding:10px 14px;font-weight:700;font-size:14px;cursor:pointer;min-height:44px;flex:1">Accept analytics</button>'
+      +'<button type="button" id="ubaCookieReject" style="background:transparent;color:#F4F2EE;border:1px solid #55555c;border-radius:9px;padding:10px 14px;font-weight:700;font-size:14px;cursor:pointer;min-height:44px;flex:1">Reject</button>'
       +'</div>';
     document.body.appendChild(bar);
     document.getElementById('ubaCookieAccept').addEventListener('click',function(){save('accepted');bar.remove();loadGA();});
