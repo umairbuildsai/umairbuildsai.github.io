@@ -8,7 +8,7 @@
   </url>
   <url>
     <loc>https://umairbuildsai.github.io/services/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -98,7 +98,7 @@
   </url>
   <url>
     <loc>https://umairbuildsai.github.io/blog/ai-assistant-filters-enquiries/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -140,29 +140,31 @@
   </url>
   <url>
     <loc>https://umairbuildsai.github.io/n8n-workflows/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://umairbuildsai.github.io/service-demos/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://umairbuildsai.github.io/proof-projects/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://umairbuildsai.github.io/privacy/</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://umairbuildsai.github.io/terms/</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
@@ -192,11 +194,11 @@
   <url><loc>https://umairbuildsai.github.io/solutions/crm-automation/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://umairbuildsai.github.io/solutions/ai-calling-agent-service/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://umairbuildsai.github.io/solutions/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://umairbuildsai.github.io/blog/what-is-an-ai-agent-for-business/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://umairbuildsai.github.io/blog/ai-receptionist-cost-and-benefits/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://umairbuildsai.github.io/blog/n8n-automation-examples-for-business/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://umairbuildsai.github.io/blog/whatsapp-automation-for-small-business/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://umairbuildsai.github.io/blog/website-with-ai-assistant-benefits/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://umairbuildsai.github.io/blog/what-is-an-ai-agent-for-business/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://umairbuildsai.github.io/blog/ai-receptionist-cost-and-benefits/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://umairbuildsai.github.io/blog/n8n-automation-examples-for-business/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://umairbuildsai.github.io/blog/whatsapp-automation-for-small-business/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://umairbuildsai.github.io/blog/website-with-ai-assistant-benefits/</loc><lastmod>2026-12-27</lastmod></url>
   <url>
     <loc>https://umairbuildsai.github.io/solutions/agentic-ai-developer/</loc>
     <lastmod>2026-12-27</lastmod>
@@ -413,5 +415,5 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-<url><loc>https://umairbuildsai.github.io/blog/</loc><lastmod>2026-12-26</lastmod></url>
+<url><loc>https://umairbuildsai.github.io/blog/</loc><lastmod>2026-12-27</lastmod></url>
 </urlset>
