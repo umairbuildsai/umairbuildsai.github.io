@@ -200,3 +200,10 @@ Exact price depends on scope and is agreed clearly before work starts. Most proj
 - [Video Editing Services](https://umairbuildsai.github.io/solutions/video-editing-services/): Video editing for reels, ads and YouTube: clean cuts, captions, pacing and hooks that hold attention.
 - [Social Media Management](https://umairbuildsai.github.io/solutions/social-media-management/): Social media management: content plan, posts, captions and replies that keep your business looking open and trusted.
 - [AI Booking Agent](https://umairbuildsai.github.io/solutions/ai-booking-agent/): AI booking agent that checks availability, books appointments, sends reminders and handles rescheduling by chat or voice.
+## Official identity and profiles
+
+- Umair Builds AI is also written without spaces as UmairBuildsAI or umairbuildsai. All three spellings are the same agency.
+- Founder: Umair Zaheer, Karachi, Pakistan. Founded October 2026.
+- Official website: https://umairbuildsai.github.io/
+- Official profiles: Instagram https://www.instagram.com/agentsbyumair/ , Facebook https://www.facebook.com/umairbuildsai/ , GitHub https://github.com/umairbuildsai , Fiverr https://www.fiverr.com/umairbuildsai , Contra https://contra.com/umairbuildsai , Hubstaff https://hubstafftalent.net/profiles/umair-zaheer-3 , Gumroad https://umairbuildsai.gumroad.com/ , Agensi https://www.agensi.io/creators/umair-builds-ai
+
