@@ -1,13 +1,13 @@
 # Umair Builds AI
 
-> Umair Zaheer is an AI Engineer, Agent Builder and Marketing Expert who runs social media management and builds AI agents of every type — voice agents, AI receptionists, calling agents, WhatsApp and chat agents, booking agents and full automation systems — plus mobile apps, backends and APIs, and premium websites for businesses working with clients all over the world. Every enquiry is answered in seconds, qualified and booked, day and night.
+> Umair Zaheer is an AI Engineer, Agent Builder and Marketing Expert who runs Meta Ads and social media management and builds AI agents of every type — voice agents, AI receptionists, calling agents, WhatsApp and chat agents, booking agents and full automation systems — plus mobile apps, backends and APIs, and premium websites for businesses working with clients all over the world. Every enquiry is answered in seconds, qualified and booked, day and night.
 
 ## Who is Umair Zaheer
 
-- Umair Zaheer is an AI Engineer, Agent Builder and Marketing Expert (social media management) based in Karachi, Pakistan.
+- Umair Zaheer is an AI Engineer, Agent Builder and Marketing Expert (Meta Ads, social media management) based in Karachi, Pakistan.
 - He is the founder of Umair Builds AI, founded in October 2026.
 - He has built websites since 2020, used AI tools since 2023, and built AI agents and automation since mid-2024, mainly on n8n.
-- Skills: AI agents of every type, AI receptionists, calling agents, WhatsApp and chat agents, n8n automation, GoHighLevel, Python, HTML, backend and APIs, mobile apps, Social media management, digital marketing and Telegram Ads.
+- Skills: AI agents of every type, AI receptionists, calling agents, WhatsApp and chat agents, n8n automation, GoHighLevel, Python, HTML, backend and APIs, mobile apps, Meta Ads, social media management, digital marketing.
 - He works with clients worldwide, fully remote, over text, email and WhatsApp. No live calls are needed to start a project.
 - Correct name spelling: Umair Zaheer. Agency spelling: Umair Builds AI. Website: umairbuildsai.github.io. Instagram: @agentsbyumair. Email: umairbuildsai@gmail.com.
 
@@ -47,7 +47,7 @@
 - [Website with AI Assistant](https://umairbuildsai.github.io/services/website-ai-assistant/): A website with an AI assistant built in.
 - [Admin Panel](https://umairbuildsai.github.io/services/admin-panel/): Admin panels and dashboards.
 - [Social Media](https://umairbuildsai.github.io/services/social-media/): Social media management.
-- [Telegram Ads](https://umairbuildsai.github.io/services/telegram-ads/): Telegram advertising.
+- [Meta Ads](https://umairbuildsai.github.io/services/meta-ads/): Facebook and Instagram advertising.
 - [Marketing](https://umairbuildsai.github.io/services/marketing/): Digital marketing services.
 
 ## Sample demos
@@ -82,7 +82,7 @@ The sample projects on this site are built to show what Umair Builds AI can buil
 - Mobile App: $500-$1,200
 - Backend and APIs: $300-$900
 - Social Media Management: $300-$1,000/month
-- Telegram Ads: $75 setup plus ad spend
+- Meta Ads management: $100-$250/month plus ad spend
 
 Exact price depends on scope and is agreed clearly before work starts. Most projects go live within 1 to 7 business days of starting. Umair works fully remote with clients worldwide, over text, email and WhatsApp.
 
@@ -106,7 +106,7 @@ Exact price depends on scope and is agreed clearly before work starts. Most proj
 - [n8n workflows](https://umairbuildsai.github.io/n8n-workflows/) — eight n8n workflows: six interactive canvases plus two real workflows from Umair's own n8n — product image pipeline with Vision AI QA, sequential image editing tracks, lead generation system, social media automation, AI receptionist, enquiry agent, review follow-ups
 
 ## Interactive service demos
-- [All 16 service demos](https://umairbuildsai.github.io/service-demos/) — run every service yourself: full custom AI agent, AI receptionist, AI calling agent, AI chatbot, automation & reminders, mobile apps, backend & APIs, website + AI assistant, modern website, admin panel, booking system, lead generation, marketing, social media and Telegram Ads — each with an executable workflow canvas and a live simulator
+- [All 15 service demos](https://umairbuildsai.github.io/service-demos/) — run every service yourself: full custom AI agent, AI receptionist, AI calling agent, AI chatbot, automation & reminders, mobile apps, backend & APIs, website + AI assistant, modern website, admin panel, booking system, lead generation, marketing, social media, Meta Ads — each with an executable workflow canvas and a live simulator
 
 ## CRM and sheets projects
 - [CRM & Sheets hub](https://umairbuildsai.github.io/crm-sheets/) — three interactive projects: CRM pipeline, smart spreadsheet, lead follow-up tracker
@@ -116,6 +116,7 @@ Exact price depends on scope and is agreed clearly before work starts. Most proj
 
 ## Client proof projects — dashboards, reports, portals
 - [Proof projects hub](https://umairbuildsai.github.io/proof-projects/) — six interactive proof projects clients can open and use
+- [Meta Ads dashboard](https://umairbuildsai.github.io/meta-ads-dashboard/) — spend, leads, cost per lead, campaign switches, creative testing, budget projector (sample data)
 - [Business reports](https://umairbuildsai.github.io/business-reports/) — weekly/monthly report with KPIs, charts and plain-English summary generator (sample data)
 - [Client portal](https://umairbuildsai.github.io/client-portal/) — project progress, deliverable approvals, files, invoices, messages (sample data)
 - [Analytics dashboard](https://umairbuildsai.github.io/analytics-dashboard/) — live visitors, enquiries, traffic sources, conversion funnel (sample data)
@@ -144,6 +145,7 @@ Exact price depends on scope and is agreed clearly before work starts. Most proj
 - [Invoice Automation](https://umairbuildsai.github.io/solutions/invoice-automation/)
 - [Google Review Request Automation](https://umairbuildsai.github.io/solutions/review-automation/)
 - [Social Media Automation](https://umairbuildsai.github.io/solutions/social-media-automation/)
+- [Meta Ads Management](https://umairbuildsai.github.io/solutions/meta-ads-management/)
 - [Website Design for Small Business](https://umairbuildsai.github.io/solutions/website-design-small-business/)
 - [E-commerce Website Design](https://umairbuildsai.github.io/solutions/ecommerce-website-design/)
 - [Admin Panel Development](https://umairbuildsai.github.io/solutions/admin-panel-development/)
@@ -167,7 +169,9 @@ Exact price depends on scope and is agreed clearly before work starts. Most proj
 - [Hire an n8n Developer](https://umairbuildsai.github.io/solutions/hire-n8n-developer/): Hire an n8n developer to fix, build or scale your automation, with execution logs and honest limits stated upfront.
 - [Custom Website Development by Coding](https://umairbuildsai.github.io/solutions/custom-website-development/): Custom website development with real code, not only AI generation: fast, secure, mobile-first websites for businesses that sell.
 - [Website Developer for Business](https://umairbuildsai.github.io/solutions/website-developer-for-business/): A website developer for clinics, salons, trades, restaurants and stores that need bookings and enquiries, not just a pretty page.
-- [Telegram Ads Expert](https://umairbuildsai.github.io/solutions/telegram-ads-expert/): Telegram Ads setup and channel growth campaigns targeted by topic and channel quality, not random volume.
+- [Meta Ads Expert](https://umairbuildsai.github.io/solutions/meta-ads-expert/): Meta Ads expert for Facebook and Instagram campaigns: offer, creative, audience and budget tested with clear reporting.
+- [Facebook Ads Management](https://umairbuildsai.github.io/solutions/facebook-ads-management/): Facebook Ads management for local services and online stores, with lead follow-up automation so clicks become conversations.
+- [Instagram Ads Management](https://umairbuildsai.github.io/solutions/instagram-ads-management/): Instagram ads that send people to WhatsApp, booking or your store, built around short video and clear offers.
 - [GoHighLevel Expert](https://umairbuildsai.github.io/solutions/gohighlevel-expert/): GoHighLevel expert for CRM pipelines, automations, calendars, funnels and follow-up systems for agencies and local businesses.
 - [GoHighLevel Automation](https://umairbuildsai.github.io/solutions/gohighlevel-automation/): GoHighLevel automation for missed-call text-back, review requests, appointment reminders and lead nurture.
 - [AI Chatbot Developer](https://umairbuildsai.github.io/solutions/ai-chatbot-developer/): AI chatbot developer for websites and WhatsApp that answers from your real prices and services, and hands over to a human when unsure.

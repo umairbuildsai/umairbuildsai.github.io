@@ -335,7 +335,7 @@ function pipelineEngine(){
 /* ---------- marketing / ads funnel ---------- */
 function funnelEngine(kind){
   const sim=$('#simBody');
-  const isMeta=kind==='meta',isTg=kind==='telegram';
+  const isMeta=kind==='meta';
   sim.innerHTML=`
   <label for="fB" style="font-weight:600;font-size:14.5px">Monthly budget: <span class="rangeval" id="fBv">$600</span></label>
   <input type="range" id="fB" min="150" max="3000" step="50" value="600">
@@ -349,14 +349,13 @@ function funnelEngine(kind){
     <div class="appcard"><b id="fRev" style="font-family:Anton,sans-serif;font-size:28px">—</b><br><span style="color:var(--muted);font-size:13px">potential revenue</span></div></div>
   <div id="fCreatives" style="margin-top:18px"></div>
   <div class="cta-row"><button class="btn orange" id="fLaunch">▶ Launch test campaign</button><span style="color:var(--muted);font-size:13.5px">Demo estimate only — real numbers depend on your market and offer.</span></div>`;
-  const creatives=isTg?[['Channel fit','Right niche channels, daily posting'],['Ad copy','Clear offer, one tap to join'],['Tracking','Views · clicks · joins reported']]
-    :isMeta?[['Angle A — Problem','“Missed calls = missed jobs”'],['Angle B — Offer','“Book online in 30 seconds”'],['Angle C — Proof','“4.9★ from local customers”'],['Angle D — Urgency','“3 slots left this week”']]
+  const creatives=isMeta?[['Angle A — Problem','“Missed calls = missed jobs”'],['Angle B — Offer','“Book online in 30 seconds”'],['Angle C — Proof','“4.9★ from local customers”'],['Angle D — Urgency','“3 slots left this week”']]
     :[['Strategy','Offer + audience defined first'],['Content batch','Posts, reels and ads created'],['Daily publishing','Every platform, best times'],['Scale winners','Budget moves to what works']];
   $('#fCreatives').innerHTML=creatives.map((c,i)=>`<div class="switchrow"><span><b>${esc(c[0])}</b> <span style="color:var(--muted)">— ${esc(c[1])}</span></span><span class="badge ${i===1?'green':'grey'}" data-creative="${i}">${i===1?'Winner':'Testing'}</span></div>`).join('');
   function calc(){
     const b=+$('#fB').value,j=+$('#fJ').value,r=+$('#fR').value;
     $('#fBv').textContent='$'+b;$('#fJv').textContent='$'+j;$('#fRv').textContent=r+' km';
-    const reach=Math.round(b*(isTg?95:62)*(0.7+r/40)),leads=Math.max(3,Math.round(b/(isTg?34:28)));
+    const reach=Math.round(b*62*(0.7+r/40)),leads=Math.max(3,Math.round(b/28));
     $('#fReach').textContent=reach.toLocaleString();$('#fLeads').textContent=leads;$('#fRev').textContent='$'+(leads*j).toLocaleString();
     setField('Est. leads/mo',leads);setField('Cost per lead','$'+Math.round(b/leads));
     renderChart([['Reach',reach/100],['Clicks',reach/9],['Leads',leads*8],['Booked',leads*5]]);
@@ -402,23 +401,6 @@ function socialEngine(){
     addRecord(['Weekend offer','8 versions','8 platforms','Live']);
     toast('All 8 scheduled at peak times');btn.textContent='✓ All 8 scheduled';
   };
-}
-/* ---------- telegram channels ---------- */
-function telegramEngine(){
-  const sim=$('#simBody');
-  const ch=[['Crypto Signals Daily','182K members',94,'55,036 views · 3,387 clicks'],['Trading Community EN','96K members',89,'50,722 views · 3,120 clicks'],
-  ['Business Growth Hub','54K members',82,'27,989 views · 1,031 clicks'],['Local Deals Channel','31K members',74,'New — testing']];
-  sim.innerHTML=`<div style="overflow-x:auto"><table><thead><tr><th>Channel</th><th>Audience</th><th>Fit score</th><th>Tracked results</th><th></th></tr></thead>
-  <tbody>${ch.map((c,i)=>`<tr><td><b>${esc(c[0])}</b></td><td>${esc(c[1])}</td>
-    <td><span class="badge ${c[2]>=85?'green':'amber'}">${c[2]}/100</span></td><td style="color:var(--muted)">${esc(c[3])}</td>
-    <td><button class="btn small ghost" data-post="${i}">Post ad</button></td></tr>`).join('')}</tbody></table></div>
-  <div class="note">Sample channels for the demo. Your real channels are matched to your niche, posted daily, and views, clicks and joins are reported with numbers you can verify.</div>
-  <div class="grid3"><div class="appcard"><b style="font-family:Anton,sans-serif;font-size:27px" id="tgViews">133,747</b><br><span style="color:var(--muted);font-size:13px">views tracked</span></div>
-  <div class="appcard"><b style="font-family:Anton,sans-serif;font-size:27px" id="tgClicks">7,538</b><br><span style="color:var(--muted);font-size:13px">clicks tracked</span></div>
-  <div class="appcard"><b style="font-family:Anton,sans-serif;font-size:27px" id="tgJoins">380</b><br><span style="color:var(--muted);font-size:13px">joins reported</span></div></div>`;
-  $$('[data-post]').forEach(b=>b.onclick=()=>{const c=ch[+b.dataset.post];b.textContent='✓ Posted';b.disabled=true;
-    feed('Ad posted in '+c[0]+' — tracking live',true);setField('Last channel',c[0]);
-    addRecord([c[0],'Daily ad','Tracking','Live']);toast('Ad live — views and clicks tracked')});
 }
 /* ---------- ROI calculator ---------- */
 function initROI(){
@@ -469,7 +451,6 @@ function initSimulator(){
   else if(w==='funnel')funnelEngine('marketing');
   else if(w==='meta')funnelEngine('meta');
   else if(w==='social')socialEngine();
-  else if(w==='telegram')telegramEngine();
 }
 document.addEventListener('DOMContentLoaded',()=>{
   animateCounters();initControls();initSimulator();initROI();renderRecords(false);renderChart(CFG.chart);
