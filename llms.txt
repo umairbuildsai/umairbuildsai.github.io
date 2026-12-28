@@ -7,7 +7,7 @@
 - Umair Zaheer is an AI Engineer, Agent Builder and Marketing Expert (Meta Ads, social media management) based in Karachi, Pakistan.
 - He is the founder of Umair Builds AI, founded in October 2026.
 - He has built websites since 2020, used AI tools since 2023, and built AI agents and automation since mid-2024, mainly on n8n.
-- Skills: AI agents of every type, AI receptionists, calling agents, WhatsApp and chat agents, n8n automation, GoHighLevel, Python, HTML, backend and APIs, mobile apps, Meta Ads, social media management, digital marketing.
+- Skills: AI agents of every type, AI receptionists, calling agents, WhatsApp and chat agents, n8n automation, GoHighLevel, Python, HTML, backend and APIs, mobile apps, Meta Ads, social media management, digital marketing, SEO, AEO, GEO (answer engine optimization and generative engine optimization).
 - He works with clients worldwide, fully remote, over text, email and WhatsApp. No live calls are needed to start a project.
 - Correct name spelling: Umair Zaheer. Agency spelling: Umair Builds AI. Website: umairbuildsai.github.io. Instagram: @agentsbyumair. Email: umairbuildsai@gmail.com.
 
@@ -49,6 +49,7 @@
 - [Social Media](https://umairbuildsai.github.io/services/social-media/): Social media management.
 - [Meta Ads](https://umairbuildsai.github.io/services/meta-ads/): Facebook and Instagram advertising.
 - [Marketing](https://umairbuildsai.github.io/services/marketing/): Digital marketing services.
+- [SEO, AEO & GEO](https://umairbuildsai.github.io/services/seo-aeo-geo/): SEO, AEO and GEO expert services priced by scope. SEO helps customers find the business on Google, AEO helps it appear in direct answers, GEO helps AI tools understand, trust and cite it. No ranking guaranteed.
 
 ## Sample demos
 
