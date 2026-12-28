@@ -704,6 +704,45 @@ body{background:radial-gradient(900px 600px at 80% 8%,rgba(251,146,60,.16),trans
 @keyframes walkSvc{to{transform:translateX(-50%)}}
 @media(max-width:860px){.reel-giant{top:205px;opacity:.4}.ahmad-card{width:min(340px,86vw)}.ahmad-frame .reel-photo{height:min(500px,118vw)}}
 @media(prefers-reduced-motion:reduce){.reel-giant .ae{animation:none;max-width:none}.walk-services .track{animation:none}}
+/* ---------- AI assistant makeover (28 Dec 2026) ---------- */
+#asstFab .fab-label{font-size:13px;padding:12px 16px;background:#07332F;border:1px solid rgba(251,146,60,.55);color:#FFF7ED}
+#asstFab .fab-btn{width:60px;height:60px;background:linear-gradient(135deg,#FB923C,#EA580C);border:2px solid rgba(255,255,255,.85);box-shadow:0 14px 38px rgba(234,88,12,.55)}
+#asstTeaser{border-radius:16px;background:#07332F;border:1px solid rgba(251,146,60,.65);font-size:14px;line-height:1.6;padding:16px 18px}
+#asstPanel{width:min(420px,calc(100vw - 28px));height:min(640px,calc(100dvh - 130px));background:#04201E;border:1px solid rgba(251,146,60,.65);border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.75)}
+.asst-head{gap:14px;background:linear-gradient(120deg,#06302B 0%,#0A3D37 55%,#EA580C 130%);padding:18px 20px;border-bottom:1px solid rgba(251,146,60,.5)}
+.asst-head .av{width:50px;height:50px;border:2px solid #FB923C;background:#04201E}
+.asst-head strong{font-size:18px}
+.asst-head small{font-size:13px;color:#FDBA74;opacity:1}
+.asst-head .x{width:44px;height:44px;border-radius:50%;background:rgba(251,146,60,.22);font-size:17px}
+.asst-head .x:hover{background:#EA580C}
+#asstMsgs{padding:18px;gap:12px;background:radial-gradient(120% 90% at 100% 0%,rgba(251,146,60,.14),transparent 55%),#04201E;scrollbar-width:thin;scrollbar-color:#EA580C #06302B}
+.a-msg{max-width:90%;padding:14px 16px;font-size:15.5px;line-height:1.65;border-radius:18px}
+.a-msg.agent{background:#0A3D37;border:1px solid rgba(45,212,191,.28);color:#FFF7ED;border-bottom-left-radius:4px}
+.a-msg.user{background:linear-gradient(135deg,#FB923C,#EA580C);color:#fff;border-bottom-right-radius:4px;font-weight:600}
+.a-msg.sys{background:rgba(251,146,60,.14);border:1px solid rgba(251,146,60,.6);font-size:13px;border-radius:14px}
+.a-msg a{color:#FDBA74;text-decoration:underline;text-underline-offset:3px}
+.a-typing{padding:14px 16px;background:#0A3D37;border:1px solid rgba(45,212,191,.28);border-radius:18px;border-bottom-left-radius:4px;margin:0 18px}
+.a-typing i{width:8px;height:8px;background:#FB923C}
+#asstChips{gap:9px;padding:14px 16px 4px;background:#04201E}
+#asstChips button{min-height:48px;border:1.5px solid #FB923C;background:rgba(251,146,60,.10);color:#FDBA74;border-radius:999px;padding:12px 17px;font-size:14px;font-weight:700}
+#asstChips button:hover,#asstChips button:focus-visible{background:#EA580C;border-color:#EA580C;color:#fff}
+.asst-form{gap:10px;padding:14px 16px;background:#04201E;border-top:1px solid rgba(45,212,191,.22)}
+.asst-form input{min-height:52px;background:#07332F;border:1.5px solid rgba(45,212,191,.4);border-radius:999px;color:#FFF7ED;padding:0 19px;font-size:16px}
+.asst-form input:focus{border-color:#FB923C}
+.asst-form button{min-height:52px;border-radius:999px;background:linear-gradient(135deg,#FB923C,#EA580C);padding:0 26px;font-size:15px}
+.asst-form button:hover{filter:brightness(1.08)}
+.asst-foot{padding:10px 16px 14px;background:#04201E;border-top:0;font-size:12px;color:#A7C4BE}
+html[data-theme="light"] #asstMsgs,html[data-theme="light"] #asstChips,html[data-theme="light"] .asst-form,html[data-theme="light"] .asst-foot{background:#FFF7ED}
+html[data-theme="light"] .a-msg.agent{background:#fff;border-color:#99D5CC;color:#04201E}
+html[data-theme="light"] .asst-form input{background:#fff;color:#04201E}
+html[data-theme="light"] #asstChips button{color:#C2410C}
+@media(max-width:760px){
+  #asstPanel{right:10px;bottom:calc(78px + env(safe-area-inset-bottom));width:calc(100vw - 20px);height:min(640px,calc(100dvh - 104px));border-radius:20px}
+  #asstFab .fab-btn{width:56px;height:56px}
+  .a-msg{font-size:15px;max-width:92%}
+  #asstChips button{flex:1 1 44%;font-size:13.5px;padding:12px 10px}
+  .asst-form button{padding:0 20px}
+}
 </style>
 </head>
 <body>
