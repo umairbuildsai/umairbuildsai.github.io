@@ -610,7 +610,7 @@ html[data-theme="light"] #asstChips button{color:#9A3412}
     <p class="crumbs reveal"><a href="/services/">Services</a> <span>/</span> Meta Ads</p>
     <span class="kicker reveal">Services</span>
     <h1 class="reveal">Meta Ads</h1>
-    <p class="lede reveal">Facebook and Instagram ads in your own area.</p>
+    <p class="lede reveal">Paid Facebook & Instagram ads that bring customers from your own area.</p>
     <p class="price-line reveal">$100–$250/month + ad spend</p>
     <p class="price-note reveal">Service fee. Ad spend is separate — you pay Meta directly.</p>
     <div class="hero-actions reveal">
@@ -626,7 +626,7 @@ html[data-theme="light"] #asstChips button{color:#9A3412}
     <div class="sec-head reveal">
       <span class="kicker">What it is</span>
       <h2>What it is</h2>
-      <p class="lede">Ads shown to people near you who are already looking for what you do. You pay Meta directly for ad spend.</p>
+      <p class="lede">Paid Meta advertising on Facebook and Instagram, shown to people in your area already looking for what you do. Organic posting is Social Media Management; the cross-channel strategy layer is Marketing.</p>
     </div>
   </div>
 </section>
@@ -1152,7 +1152,8 @@ sync();
 btn.addEventListener('click',function(){var light=document.documentElement.getAttribute('data-theme')==='light';var next=light?'dark':'light';document.documentElement.setAttribute('data-theme',next);try{localStorage.setItem('uba-theme',next);}catch(e){}var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',next==='light'?'#FFFFFF':'#0A0A0B');sync();});
 })();
 </script>
-<script src="/assets/cookie-consent.js" defer></script><style>
+<script src="/assets/cookie-consent.js" defer></script>
+<style>
 /* Full mobile + desktop audit fixes (28 Dec 2026) */
 @media(max-width:760px){
   /* services list: text div was placed in the 46px icon column (old nth-child rule) */
@@ -1176,5 +1177,6 @@ btn.addEventListener('click',function(){var light=document.documentElement.getAt
   .svc-ico{width:38px;height:38px}
   .svc-no{font-size:22px}
 }
-</style></body>
+</style>
+</body>
 </html>
