@@ -217,6 +217,32 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
     <div class="exec-log" id="execLog"><span class="t">[ready]</span> Pick a workflow and press Execute workflow. The execution log will appear here, node by node.</div>
   </section>
 
+
+<style>
+.watch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin:22px 0 8px}
+.watch-card{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.watch-card:hover{border-color:#FB923C}
+.watch-card img{width:100%;height:auto;display:block}
+.watch-in{padding:18px}
+.watch-tag{color:#FB923C;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.watch-in h3{margin:8px 0;font-size:20px;line-height:1.25}
+.watch-in p{color:var(--muted);margin:0 0 14px}
+.watch-try{color:#FB923C;font-weight:800}
+</style>
+  <h2 class="sec-title" id="watch-it-run" style="scroll-margin-top:84px">Watch it run</h2>
+  <p class="sec-sub">Real recordings of my n8n workflows, start to finish. Tap a card to watch.</p>
+  <div class="watch-grid">
+      <a class="watch-card" href="https://www.instagram.com/agentsbyumair/reel/DhUtOpwzNOO/" target="_blank" rel="noopener"><img src="/workflow-demos/01-local-lead-finder.svg" alt="Local Lead Finder with AI Scoring n8n workflow screen recording" loading="lazy" decoding="async" width="960" height="577"><div class="watch-in"><div class="watch-tag">Workflow 01 · Lead automation</div><h3>Local Lead Finder with AI Scoring</h3><p>Collects local leads, removes duplicates, scores every lead by quality and urgency, puts hot leads first and saves the result to Google Sheet automatically.</p><span class="watch-try">▶ Watch demo ↗</span></div></a>
+      <a class="watch-card" href="https://www.instagram.com/agentsbyumair/reel/DhXFWLET8cL/" target="_blank" rel="noopener"><img src="/workflow-demos/02-content-system.svg" alt="Content System n8n workflow screen recording" loading="lazy" decoding="async" width="960" height="577"><div class="watch-in"><div class="watch-tag">Workflow 02 · Content automation</div><h3>Content System</h3><p>One topic in — AI research brief, 30-second video script, caption with hashtags, image and video prompts out, with the full pack saved to Google Sheet.</p><span class="watch-try">▶ Watch demo ↗</span></div></a>
+      <a class="watch-card" href="https://www.instagram.com/agentsbyumair/reel/DhahsQgzcMw/" target="_blank" rel="noopener"><img src="/workflow-demos/03-bookkeeping.svg" alt="Bookkeeping System n8n workflow screen recording" loading="lazy" decoding="async" width="960" height="577"><div class="watch-in"><div class="watch-tag">Workflow 03 · Bookkeeping automation</div><h3>Bookkeeping System</h3><p>Real screen recording of the bookkeeping workflow running start to finish — records organised and saved automatically, no manual sheet work.</p><span class="watch-try">▶ Watch demo ↗</span></div></a>
+      <a class="watch-card" href="/n8n-workflows/#real-workflows"><img src="/workflow-demos/04a-teach-ai.svg" alt="Teach the AI Your Business n8n workflow screen recording" loading="lazy" decoding="async" width="960" height="577"><div class="watch-in"><div class="watch-tag">Workflow 04a · AI training</div><h3>Teach the AI Your Business</h3><p>Part 1: your business information is loaded and prepared so the AI answers from your real services, prices and FAQs — not guesses.</p><span class="watch-try">See workflow demos ↗</span></div></a>
+      <a class="watch-card" href="/n8n-workflows/#real-workflows"><img src="/workflow-demos/04b-chat-agent.svg" alt="AI Chat Agent n8n workflow screen recording" loading="lazy" decoding="async" width="960" height="577"><div class="watch-in"><div class="watch-tag">Workflow 04b · AI chat agent</div><h3>AI Chat Agent</h3><p>Part 2: the chat agent searches your business information, answers with the source, stays honest when unsure and logs every question.</p><span class="watch-try">See workflow demos ↗</span></div></a>
+      <a class="watch-card" href="/n8n-workflows/#real-workflows"><img src="/workflow-demos/05-gmail-support.svg" alt="Gmail Customer Support Agent n8n workflow screen recording" loading="lazy" decoding="async" width="960" height="577"><div class="watch-in"><div class="watch-tag">Workflow 05 · Support automation</div><h3>Gmail Customer Support Agent</h3><p>Customer emails read, drafted and routed automatically — routine support handled fast, anything sensitive handed to a human.</p><span class="watch-try">See workflow demos ↗</span></div></a>
+      <a class="watch-card" href="/n8n-workflows/#real-workflows"><img src="/workflow-demos/06-invoice-parser.svg" alt="Invoice Parser n8n workflow screen recording" loading="lazy" decoding="async" width="960" height="577"><div class="watch-in"><div class="watch-tag">Workflow 06 · Document automation</div><h3>Invoice Parser</h3><p>Invoices read automatically and the key details pulled into a sheet — no typing amounts, dates and suppliers by hand.</p><span class="watch-try">See workflow demos ↗</span></div></a>
+      <a class="watch-card" href="/n8n-workflows/#real-workflows"><img src="/workflow-demos/07-whatsapp.svg" alt="WhatsApp AI Agent n8n workflow screen recording" loading="lazy" decoding="async" width="960" height="577"><div class="watch-in"><div class="watch-tag">Workflow 07 · WhatsApp automation</div><h3>WhatsApp AI Agent</h3><p>WhatsApp enquiries answered day and night from your business information, with bookings and leads captured for follow-up.</p><span class="watch-try">See workflow demos ↗</span></div></a>
+      <a class="watch-card" href="/n8n-workflows/#real-workflows"><img src="/workflow-demos/08-missed-call.svg" alt="Missed-Call Text-Back + Lead Alert n8n workflow screen recording" loading="lazy" decoding="async" width="960" height="577"><div class="watch-in"><div class="watch-tag">Workflow 08 · Missed-call automation</div><h3>Missed-Call Text-Back + Lead Alert</h3><p>A missed call gets an instant text-back and the owner gets a lead alert with caller, need and urgency — no enquiry lost.</p><span class="watch-try">See workflow demos ↗</span></div></a>
+  </div>
+
   <h2 class="sec-title" id="real-workflows" style="scroll-margin-top:84px">All 12 workflow systems</h2>
   <p class="sec-sub">Six interactive canvases you can run above — plus <b style="color:#e4e4e7">my real built systems</b> from my own n8n. Tap a canvas card to load it above; tap a real card to see it full size.</p>
   <div class="grid" id="grid"></div>
