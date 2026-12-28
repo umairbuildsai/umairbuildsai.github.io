@@ -84,7 +84,7 @@ function render(){const d=data[cur];
  kVis.textContent=d.vis.toLocaleString();kVisD.textContent=d.visD;
  kEnq.textContent=d.enq;kEnqD.textContent=d.enqD;
  kConv.textContent=(d.enq/d.vis*100).toFixed(1)+"%";kChat.textContent=d.chat;
- const src=[["Google search",0.40],["Meta Ads",0.34],["Instagram",0.14],["Direct / referrals",0.12]];
+ const src=[["Google search",0.40],["Social Media",0.34],["Instagram",0.14],["Direct / referrals",0.12]];
  sources.innerHTML=src.map(s=>{const n=Math.round(d.vis*s[1]);
   return `<div class="row" style="display:block"><div style="display:flex;justify-content:space-between"><span>${s[0]}</span><b>${n.toLocaleString()} (${s[1]*100}%)</b></div><div class="bar"><i style="width:${s[1]*100/0.4}%"></i></div></div>`}).join("");
  const booked=Math.round(d.enq*0.48),chats=d.chat;
