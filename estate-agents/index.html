@@ -6,16 +6,16 @@
 <title>AI Receptionist for Estate Agents — Umair Builds AI</title>
 <meta name="description" content="An AI receptionist for estate agents: answers calls 24/7, qualifies buyers and tenants, books viewings into your calendar and logs every lead. Try the live voice demo.">
 <meta name="theme-color" content="#0A0A0B">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20112%20112'%3E%3Crect%20width='112'%20height='112'%20rx='22'%20fill='%23E10600'/%3E%3Cpath%20d='M24%2010%20V70%20A32%2032%200%200%200%2088%2070%20V10'%20fill='none'%20stroke='%23FFFFFF'%20stroke-width='22'%20stroke-linecap='square'/%3E%3Crect%20x='6'%20y='52'%20width='100'%20height='22'%20fill='%230A0A0B'%20transform='rotate(-38%2056%2063)'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20112%20112'%3E%3Crect%20width='112'%20height='112'%20rx='22'%20fill='%23FB923C'/%3E%3Cpath%20d='M24%2010%20V70%20A32%2032%200%200%200%2088%2070%20V10'%20fill='none'%20stroke='%23FFFFFF'%20stroke-width='22'%20stroke-linecap='square'/%3E%3Crect%20x='6'%20y='52'%20width='100'%20height='22'%20fill='%230A0A0B'%20transform='rotate(-38%2056%2063)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0A0A0B; --bg2:#101012; --panel:#141416; --panel2:#1A1A1D;
+  --bg:#04201E; --bg2:#06302B; --panel:#07332F; --panel2:#0A3D37;
   --ink:#F5F2EC; --ink2:#C9C4B8; --muted:#9A958A;
-  --red:#E10600; --red-dark:#A80500; --red-soft:#FF3B30;
-  --line:#26262A; --line2:#36363C;
+  --red:#FB923C; --red-dark:#EA580C; --red-soft:#FDBA74;
+  --line:#12463F; --line2:#36363C;
   --font-display:"Anton",Impact,sans-serif;
   --font-body:"Archivo",system-ui,-apple-system,sans-serif;
   --max:1180px; --ease:cubic-bezier(.22,.8,.24,1);
@@ -49,7 +49,7 @@ h1,h2,h3{font-family:var(--font-display);font-weight:400;letter-spacing:.01em;li
 
 /* hero */
 .hero{position:relative;padding:64px 0 72px;border-bottom:1px solid var(--line);overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(720px 420px at 88% -10%,rgba(225,6,0,.16),transparent 62%),radial-gradient(560px 380px at -10% 110%,rgba(225,6,0,.08),transparent 60%);pointer-events:none}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(720px 420px at 88% -10%,rgba(251,146,60,.16),transparent 62%),radial-gradient(560px 380px at -10% 110%,rgba(251,146,60,.08),transparent 60%);pointer-events:none}
 .hero-grid{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
 .greeting{margin:20px 0 0;font-size:15px;font-weight:700;color:var(--ink)}
 .greeting .g-name{color:var(--red-soft)}
@@ -101,10 +101,10 @@ h1,h2,h3{font-family:var(--font-display);font-weight:400;letter-spacing:.01em;li
 .proof-card:hover{border-color:var(--line2);transform:translateY(-3px)}
 .proof-media{height:210px;overflow:hidden;background:#000}
 .proof-media img{width:100%;height:100%;object-fit:cover}
-.proof-media.voice{display:flex;align-items:center;justify-content:center;background:radial-gradient(420px 220px at 50% 0%,rgba(225,6,0,.28),transparent 65%),#0D0D0F}
+.proof-media.voice{display:flex;align-items:center;justify-content:center;background:radial-gradient(420px 220px at 50% 0%,rgba(251,146,60,.28),transparent 65%),#0D0D0F}
 .proof-media.voice .wave{margin:0;height:84px}
 .proof-media.voice .wave i{width:6px}
-.proof-media.flow{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(420px 220px at 50% 0%,rgba(225,6,0,.18),transparent 65%),#0D0D0F;padding:24px}
+.proof-media.flow{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(420px 220px at 50% 0%,rgba(251,146,60,.18),transparent 65%),#0D0D0F;padding:24px}
 .flow-row{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
 .flow-row b{font-family:var(--font-display);font-weight:400;font-size:20px;color:#fff;letter-spacing:.04em}
 .flow-row .dot{width:8px;height:8px;background:var(--red);flex:none}
@@ -127,7 +127,7 @@ h1,h2,h3{font-family:var(--font-display);font-weight:400;letter-spacing:.01em;li
 /* cost */
 .cost-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .cost-card{border:1px solid var(--line);background:var(--panel);padding:32px}
-.cost-card.hot{border-color:var(--red);background:linear-gradient(165deg,rgba(225,6,0,.12),var(--panel) 55%)}
+.cost-card.hot{border-color:var(--red);background:linear-gradient(165deg,rgba(251,146,60,.12),var(--panel) 55%)}
 .cost-card h3{font-size:1.55rem;margin:0 0 20px}
 .cost-card.hot h3 em{font-style:normal;color:var(--red-soft)}
 .cost-card ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
@@ -157,7 +157,7 @@ h1,h2,h3{font-family:var(--font-display);font-weight:400;letter-spacing:.01em;li
 
 /* final cta + footer */
 .final{padding:92px 0;text-align:center;position:relative;overflow:hidden;border-top:1px solid var(--line)}
-.final::before{content:"";position:absolute;inset:0;background:radial-gradient(760px 400px at 50% 115%,rgba(225,6,0,.2),transparent 62%);pointer-events:none}
+.final::before{content:"";position:absolute;inset:0;background:radial-gradient(760px 400px at 50% 115%,rgba(251,146,60,.2),transparent 62%);pointer-events:none}
 .final .wrap{position:relative}
 .final h2{font-size:clamp(2.2rem,4.6vw,3.6rem);margin:18px auto 16px;max-width:820px}
 .final h2 em{font-style:normal;color:var(--red)}
@@ -245,7 +245,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px}
 <header class="site-header">
   <div class="wrap nav-bar">
     <a class="brand" href="https://umairbuildsai.github.io/" aria-label="Umair Builds AI — home">
-      <svg viewBox="0 0 640 120" role="img" aria-label="Umair Builds AI"><path d="M24 10 V70 A32 32 0 0 0 88 70 V10" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="square"/><rect x="6" y="54" width="100" height="18" fill="#E10600" transform="rotate(-38 56 63)"/><text x="132" y="80" font-family="Anton, 'Arial Narrow', sans-serif" font-size="56" letter-spacing="2" textLength="460" lengthAdjust="spacingAndGlyphs" fill="#FFFFFF">UMAIR BUILDS<tspan fill="#E10600"> AI</tspan></text></svg>
+      <svg viewBox="0 0 640 120" role="img" aria-label="Umair Builds AI"><path d="M24 10 V70 A32 32 0 0 0 88 70 V10" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="square"/><rect x="6" y="54" width="100" height="18" fill="#FB923C" transform="rotate(-38 56 63)"/><text x="132" y="80" font-family="Anton, 'Arial Narrow', sans-serif" font-size="56" letter-spacing="2" textLength="460" lengthAdjust="spacingAndGlyphs" fill="#FFFFFF">UMAIR BUILDS<tspan fill="#FB923C"> AI</tspan></text></svg>
     </a>
     <div class="nav-right">
       <span class="nav-tag">For estate agents</span>

@@ -11,7 +11,7 @@
 </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20112%20112%27%3E%3Crect%20width%3D%27112%27%20height%3D%27112%27%20rx%3D%2722%27%20fill%3D%27%23E10600%27%2F%3E%3Cpath%20d%3D%27M24%2010%20V70%20A32%2032%200%200%200%2088%2070%20V10%27%20fill%3D%27none%27%20stroke%3D%27%23FFFFFF%27%20stroke-width%3D%2722%27%20stroke-linecap%3D%27square%27%2F%3E%3Crect%20x%3D%276%27%20y%3D%2752%27%20width%3D%27100%27%20height%3D%2722%27%20fill%3D%27%230A0A0B%27%20transform%3D%27rotate%28-38%2056%2063%29%27%2F%3E%3C%2Fsvg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20112%20112%27%3E%3Crect%20width%3D%27112%27%20height%3D%27112%27%20rx%3D%2722%27%20fill%3D%27%23FB923C%27%2F%3E%3Cpath%20d%3D%27M24%2010%20V70%20A32%2032%200%200%200%2088%2070%20V10%27%20fill%3D%27none%27%20stroke%3D%27%23FFFFFF%27%20stroke-width%3D%2722%27%20stroke-linecap%3D%27square%27%2F%3E%3Crect%20x%3D%276%27%20y%3D%2752%27%20width%3D%27100%27%20height%3D%2722%27%20fill%3D%27%230A0A0B%27%20transform%3D%27rotate%28-38%2056%2063%29%27%2F%3E%3C%2Fsvg%3E">
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="theme-color" content="#0A0A0B" />
 <script>/* theme: apply saved choice before paint (no flash) */
@@ -55,10 +55,10 @@
     <style>
 /* ============ V3 — "NAPOLEON": dark, cinematic, heroic ============ */
 :root{
-  --bg:#0A0A0B; --bg2:#101012; --panel:#141416; --panel2:#1A1A1D;
+  --bg:#04201E; --bg2:#06302B; --panel:#07332F; --panel2:#0A3D37;
   --ink:#F5F2EC; --ink2:#C9C4B8; --muted:#8F8A80;
-  --red:#E10600; --red-dark:#A80500; --red-soft:#FF3B30;
-  --line:#26262A; --line2:#333338;
+  --red:#FB923C; --red-dark:#EA580C; --red-soft:#FDBA74;
+  --line:#12463F; --line2:#1B5A50;
   --font-display:"Anton",Impact,sans-serif;
   --font-body:"Archivo",system-ui,sans-serif;
   --max:1240px; --ease:cubic-bezier(.22,.8,.24,1);
@@ -96,8 +96,8 @@ p{color:var(--ink2)}
 #preloader .mark em{font-style:normal;color:var(--red)}
 #preloader small{color:var(--muted);font-size:11px;letter-spacing:.28em;text-transform:uppercase}
 /* ---------- header ---------- */
-.site-header{position:sticky;top:0;z-index:100;background:rgba(10,10,11,.82);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
-.site-header.scrolled{background:rgba(10,10,11,.96);border-bottom-color:var(--line)}
+.site-header{position:sticky;top:0;z-index:100;background:rgba(4,32,30,.85);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
+.site-header.scrolled{background:rgba(4,32,30,.96);border-bottom-color:var(--line)}
 .nav-bar{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}
 .brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;font-family:var(--font-display);font-size:21px;letter-spacing:.04em;text-transform:uppercase;line-height:1}
 .brand .sq{width:14px;height:14px;background:var(--red);flex:none}
@@ -155,7 +155,7 @@ p{color:var(--ink2)}
 .feat-list{display:flex;flex-direction:column}
 .feat-item{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:28px 0;border-top:1px solid var(--line)}
 .feat-item:last-child{border-bottom:1px solid var(--line)}
-.feat-ico{width:52px;height:52px;border:1px solid var(--red);background:rgba(225,6,0,.12);color:var(--red-soft);display:grid;place-items:center;font-weight:800;font-size:20px}
+.feat-ico{width:52px;height:52px;border:1px solid var(--red);background:rgba(251,146,60,.12);color:var(--red-soft);display:grid;place-items:center;font-weight:800;font-size:20px}
 .feat-item h3{margin:2px 0 6px;font-size:22px;text-transform:uppercase}
 .feat-item p{margin:0;font-size:15px}
 /* ---------- services — full-width rows ---------- */
@@ -261,7 +261,7 @@ p{color:var(--ink2)}
 .form-card{background:var(--panel);border:1px solid var(--line2);padding:32px}
 .form-card .btn{width:100%}
 .form-note{font-size:11px;color:var(--muted);margin:12px 0 0}
-.form-sent{display:none;margin-top:14px;padding:13px;border:1px solid var(--red);background:rgba(225,6,0,.12);font-size:13px;font-weight:600}
+.form-sent{display:none;margin-top:14px;padding:13px;border:1px solid var(--red);background:rgba(251,146,60,.12);font-size:13px;font-weight:600}
 .form-sent.show{display:block}
 /* ---------- footer ---------- */
 .site-footer{background:#000;padding:64px 0 30px;border-top:1px solid var(--line)}
@@ -290,7 +290,7 @@ p{color:var(--ink2)}
 /* ---------- floating AI assistant widget ---------- */
 #asstFab{position:fixed;right:22px;bottom:22px;z-index:500;display:flex;align-items:center;gap:12px;cursor:pointer;border:0;background:transparent;padding:0}
 #asstFab .fab-label{background:var(--panel);border:1px solid var(--line2);color:var(--ink);font-size:12px;font-weight:700;padding:10px 14px;border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,.5);transition:opacity .3s}
-#asstFab .fab-btn{position:relative;width:64px;height:64px;border-radius:50%;background:var(--red);border:2px solid #fff3;color:#fff;display:grid;place-items:center;box-shadow:0 10px 34px rgba(225,6,0,.55);transition:transform .2s var(--ease)}
+#asstFab .fab-btn{position:relative;width:64px;height:64px;border-radius:50%;background:var(--red);border:2px solid #fff3;color:#fff;display:grid;place-items:center;box-shadow:0 10px 34px rgba(251,146,60,.55);transition:transform .2s var(--ease)}
 #asstFab:hover .fab-btn{transform:scale(1.07)}
 #asstFab .fab-btn svg{width:30px;height:30px}
 #asstFab .fab-dot{position:absolute;top:2px;right:2px;width:14px;height:14px;border-radius:50%;background:#2ECC40;border:2px solid #0A0A0B}
@@ -310,7 +310,7 @@ p{color:var(--ink2)}
 .a-msg{max-width:88%;padding:11px 13px;font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
 .a-msg.agent{align-self:flex-start;background:var(--panel2);border:1px solid var(--line);color:var(--ink)}
 .a-msg.user{align-self:flex-end;background:var(--red);color:#fff}
-.a-msg.sys{align-self:center;max-width:96%;background:rgba(225,6,0,.12);border:1px solid var(--red);text-align:center;font-size:11px;color:var(--ink2)}
+.a-msg.sys{align-self:center;max-width:96%;background:rgba(251,146,60,.12);border:1px solid var(--red);text-align:center;font-size:11px;color:var(--ink2)}
 .a-msg a{color:var(--red-soft);font-weight:700}
 .a-typing{display:none;align-self:flex-start;gap:5px;padding:12px 14px;background:var(--panel2);border:1px solid var(--line)}
 .a-typing.show{display:flex}
@@ -343,7 +343,7 @@ p{color:var(--ink2)}
 @media(max-width:760px){
   .section{padding:78px 0}
   .statement h2{font-size:clamp(1.9rem,8.6vw,2.8rem)}
-  .nav-links{display:none;position:absolute;top:72px;left:0;right:0;background:#0A0A0B;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;padding:16px 20px 22px;gap:4px}
+  .nav-links{display:none;position:absolute;top:72px;left:0;right:0;background:#04201E;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;padding:16px 20px 22px;gap:4px}
   .nav-links.open{display:flex}
   .nav-links a{font-size:16px;padding:10px 0}
   .nav-links .btn{min-height:48px;margin-top:8px}
@@ -389,7 +389,7 @@ a.svc-card{color:inherit;text-decoration:none;display:block}
 .svc-price{color:var(--red-soft)!important;font-weight:800;font-size:16px!important;margin-top:16px!important}
 .svc-more{color:var(--ink)!important;font-weight:700;font-size:13px!important;margin-top:8px!important}
 .svc-card:hover{transform:translateY(-4px);border-color:var(--red)}
-.svc-card .ico{width:52px;height:52px;border:1px solid var(--red);background:rgba(225,6,0,.12);color:var(--red-soft);display:grid;place-items:center;margin-bottom:18px}
+.svc-card .ico{width:52px;height:52px;border:1px solid var(--red);background:rgba(251,146,60,.12);color:var(--red-soft);display:grid;place-items:center;margin-bottom:18px}
 .svc-card .ico svg{width:24px;height:24px}
 .svc-card h3{font-size:20px;margin:0 0 12px;text-transform:uppercase}
 .svc-card ul{list-style:none;margin:0;padding:0}
@@ -431,7 +431,7 @@ html[data-theme="light"] .theme-toggle .ico-moon{display:block}
 html[data-theme="light"]{
   --bg:#FFFFFF; --bg2:#F4F1EA; --panel:#FAF8F3; --panel2:#FFFFFF;
   --ink:#141310; --ink2:#3D3A33; --muted:#6E6A5F;
-  --red:#E10600; --red-dark:#A80500; --red-soft:#C40500;
+  --red:#FB923C; --red-dark:#EA580C; --red-soft:#EA580C;
   --line:#E4DFD3; --line2:#CFC8B8;
 }
 html[data-theme="light"] body{background:var(--bg);color:var(--ink)}
@@ -463,7 +463,7 @@ html[data-theme="light"] .foot-links a:hover{color:var(--red)}
 html[data-theme="light"] #asstMsgs,html[data-theme="light"] #asstChips,html[data-theme="light"] .asst-form,html[data-theme="light"] .asst-foot{background:var(--bg2)}
 html[data-theme="light"] .show-try{color:var(--ink)}
 html[data-theme="light"] .show-card.logo-card img{background:var(--bg2)}
-html[data-theme="light"] .wave{background:radial-gradient(circle at 50% 50%,rgba(225,6,0,.16),var(--bg2) 70%)}
+html[data-theme="light"] .wave{background:radial-gradient(circle at 50% 50%,rgba(251,146,60,.16),var(--bg2) 70%)}
 html[data-theme="light"] .stmt-sec .w{color:#D8D2C6}
 html[data-theme="light"] .stmt-sec .w.red{color:#F0BDB8}
 html[data-theme="light"] .stmt-sec.lit .w{color:var(--ink)}
@@ -474,9 +474,9 @@ html[data-theme="light"] .stmt-sec.lit .w.red{color:var(--red)}
 :root{--muted:#A8A296}
 .kicker{color:#FF6B63}
 .price-line{color:#FF6B63}
-.svc-price{display:inline-block;border:1px solid var(--red);border-radius:999px;padding:6px 12px;color:#FF6B63!important;background:rgba(225,6,0,.10);line-height:1.4}
-html[data-theme="light"] .kicker,html[data-theme="light"] .price-line{color:#B00400}
-html[data-theme="light"] .svc-price{color:#B00400!important;background:#FFF1F0}
+.svc-price{display:inline-block;border:1px solid var(--red);border-radius:999px;padding:6px 12px;color:#FF6B63!important;background:rgba(251,146,60,.10);line-height:1.4}
+html[data-theme="light"] .kicker,html[data-theme="light"] .price-line{color:#C2410C}
+html[data-theme="light"] .svc-price{color:#C2410C!important;background:#FFF1F0}
 .price-note{color:var(--ink2);font-size:15px;line-height:1.65;max-width:760px;margin:14px 0 0}
 .price-note strong{color:var(--ink)}
 .brand{min-height:48px}
@@ -505,7 +505,7 @@ html[data-theme="light"] .svc-price{color:#B00400!important;background:#FFF1F0}
   <body>
 <header class="site-header" id="siteHeader">
   <div class="wrap nav-bar">
-    <a class="brand" href="/" aria-label="Umair Builds AI — home"><svg class="logo-svg" viewBox="0 0 640 120" role="img" aria-label="Umair Builds AI"><path d="M24 10 V70 A32 32 0 0 0 88 70 V10" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="square"/><rect x="6" y="54" width="100" height="18" fill="#E10600" transform="rotate(-38 56 63)"/><text x="132" y="80" font-family="Anton, 'Arial Narrow', sans-serif" font-size="56" letter-spacing="2" textLength="460" lengthAdjust="spacingAndGlyphs" fill="#FFFFFF">UMAIR BUILDS<tspan fill="#E10600"> AI</tspan></text></svg></a>
+    <a class="brand" href="/" aria-label="Umair Builds AI — home"><svg class="logo-svg" viewBox="0 0 640 120" role="img" aria-label="Umair Builds AI"><path d="M24 10 V70 A32 32 0 0 0 88 70 V10" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="square"/><rect x="6" y="54" width="100" height="18" fill="#FB923C" transform="rotate(-38 56 63)"/><text x="132" y="80" font-family="Anton, 'Arial Narrow', sans-serif" font-size="56" letter-spacing="2" textLength="460" lengthAdjust="spacingAndGlyphs" fill="#FFFFFF">UMAIR BUILDS<tspan fill="#FB923C"> AI</tspan></text></svg></a>
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Light / dark theme"><svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
     <nav class="nav-links" id="navLinks" aria-label="Main navigation">
@@ -712,7 +712,7 @@ html[data-theme="light"] .svc-price{color:#B00400!important;background:#FFF1F0}
 </button>
 <div id="asstPanel" role="dialog" aria-label="AI Assistant chat">
   <div class="asst-head">
-    <span class="av"><svg viewBox="0 0 112 112" aria-hidden="true"><path d="M24 10 V70 A32 32 0 0 0 88 70 V10" fill="none" stroke="#FFFFFF" stroke-width="22"/><rect x="6" y="52" width="100" height="22" fill="#E10600" transform="rotate(-38 56 63)"/></svg></span>
+    <span class="av"><svg viewBox="0 0 112 112" aria-hidden="true"><path d="M24 10 V70 A32 32 0 0 0 88 70 V10" fill="none" stroke="#FFFFFF" stroke-width="22"/><rect x="6" y="52" width="100" height="22" fill="#FB923C" transform="rotate(-38 56 63)"/></svg></span>
     <div><strong>Umair's AI Assistant</strong><small>● Online — replies in seconds</small></div>
     <button class="x" id="asstClose" type="button" aria-label="Close chat">✕</button>
   </div>
