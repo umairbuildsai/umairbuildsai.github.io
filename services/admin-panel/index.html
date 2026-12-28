@@ -798,6 +798,26 @@ html[data-theme="light"] #asstChips button{color:#9A3412}
   </div>
 <a href="/privacy/" onclick="if(window.ubaCookieSettings){ubaCookieSettings();return false;}">Cookie settings</a></footer>
 
+<style>
+/* AI assistant compact (28 Dec 2026): logo removed, chota saaf, message area bara */
+#asstPanel{width:min(364px,calc(100vw - 24px));height:min(540px,calc(100dvh - 96px));right:12px;bottom:calc(76px + env(safe-area-inset-bottom));border-radius:18px}
+.asst-head{gap:8px;padding:11px 14px}
+.asst-head .av{display:none}
+.asst-head strong{font-size:15px}
+.asst-head small{font-size:11px;letter-spacing:.03em}
+.asst-head .x{width:32px;height:32px;font-size:15px;flex:none}
+#asstMsgs{flex:1 1 auto;min-height:0;padding:12px;gap:8px}
+.a-msg{max-width:90%;padding:9px 12px;font-size:13.5px;line-height:1.55;border-radius:13px}
+#asstChips{gap:6px;padding:8px 10px 2px}
+#asstChips button{min-height:32px;padding:6px 11px;font-size:12px}
+.asst-form{gap:7px;padding:10px}
+.asst-form input{min-height:40px;padding:9px 13px;font-size:14px}
+.asst-form button{min-height:40px;padding:0 17px;font-size:13.5px}
+.asst-foot{padding:6px 10px;font-size:10.5px}
+#asstFab .fab-btn{width:54px;height:54px}
+#asstFab .fab-btn svg{width:25px;height:25px}
+@media(max-width:640px){#asstPanel{width:calc(100vw - 20px);right:10px;height:min(540px,calc(100dvh - 92px))}}
+</style>
 <!-- ============ FLOATING AI ASSISTANT WIDGET ============ -->
 <div id="asstTeaser" role="status">Hi! Need a website or an AI agent for your business? Ask me — I reply in seconds.<button class="t-close" id="teaserClose" type="button" aria-label="Dismiss">✕</button></div>
 <button id="asstFab" type="button" aria-label="Open the AI assistant">
@@ -806,7 +826,6 @@ html[data-theme="light"] #asstChips button{color:#9A3412}
 </button>
 <div id="asstPanel" role="dialog" aria-label="AI Assistant chat">
   <div class="asst-head">
-    <span class="av"><svg viewBox="0 0 112 112" aria-hidden="true"><path d="M24 10 V70 A32 32 0 0 0 88 70 V10" fill="none" stroke="#FFFFFF" stroke-width="22"/><rect x="6" y="52" width="100" height="22" fill="#FB923C" transform="rotate(-38 56 63)"/></svg></span>
     <div><strong>Umair's AI Assistant</strong><small>● Online — replies in seconds</small></div>
     <button class="x" id="asstClose" type="button" aria-label="Close chat">✕</button>
   </div>
