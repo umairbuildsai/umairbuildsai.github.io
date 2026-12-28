@@ -1763,5 +1763,45 @@ apply('all');})();
   onScroll();
 })();
 </script>
+
+<style>
+/* Mobile fix pack 28 Dec 2026: overlap, chips, service rows */
+@media(max-width:860px){
+  /* giant outline word was overlapping the marketing line + frame on phones */
+  .reel-giant{display:none!important}
+  /* service rows: text was squeezed into the icon column */
+  .svc-row{grid-template-columns:38px 46px 1fr 28px!important;gap:10px;padding:22px 4px;align-items:start}
+  .svc-row>div:nth-child(3){grid-column:3!important;grid-row:1!important;min-width:0}
+  .svc-arrow{grid-column:4!important;grid-row:1!important}
+  .svc-row h3{font-size:1.35rem;line-height:1.15;overflow-wrap:break-word}
+  .svc-row p{overflow-wrap:break-word}
+  /* chips stay inside the screen and off the caption */
+  .reel-photo-wrap{overflow:visible}
+  a.chip{max-width:46vw;white-space:nowrap}
+  .chip.c1{top:3%;left:6px!important}
+  .chip.c2{top:26%;right:6px!important}
+  .chip.c8{top:46%!important;left:6px!important}
+  .chip.c7{top:56%!important;right:6px!important}
+  .chip.c3{bottom:25.5%;left:6px!important}
+  .chip[style*="top:64%"]{top:auto!important;bottom:25.5%;right:6px!important}
+  .chip.c4,.chip.c6{display:none!important} /* bottom chips overlapped pill+caption on phones; both services are in the pills below */
+  .ahmad-caption{padding:0 8px;line-height:1.45}
+  .ahmad-pill{font-size:13.5px;padding:10px 16px;bottom:14px;max-width:92%}
+  /* long words / emails never push the page sideways */
+  body{overflow-x:hidden}
+  p,a,h1,h2,h3,li{overflow-wrap:break-word}
+  img,video,iframe{max-width:100%}
+  table{display:block;overflow-x:auto}
+}
+@media(max-width:400px){
+  .reel-name{font-size:10.6vw}
+  .reel-role{font-size:18.5px}
+  .reel-role-sub{font-size:18px}
+  a.chip{font-size:9.5px;padding:6px 8px;letter-spacing:.06em}
+  .svc-row{grid-template-columns:32px 42px 1fr 24px!important;gap:8px}
+  .svc-ico{width:40px;height:40px}
+  .svc-no{font-size:22px}
+}
+</style>
 </body>
 </html>
