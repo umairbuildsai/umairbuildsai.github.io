@@ -1186,12 +1186,12 @@ html[data-theme="light"] #asstChips button{color:#9A3412}
       </div>
     </div>
     <div class="form-card reveal">
-      <form id="contactForm" action="https://formsubmit.co/9b9c3d032170d62d234dc7fb6b57ff3a" method="POST">
-        <input type="hidden" name="_subject" value="New enquiry — Umair Builds AI">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <input type="hidden" name="_next" value="https://umairbuildsai.com/?sent=1#contact">
+      <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="95468c71-0fc8-48a6-8b07-1aa3174e6f49">
+        <input type="hidden" name="subject" value="New enquiry — Umair Builds AI">
+        <input type="hidden" name="from_name" value="Umair Builds AI Website">
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="redirect" value="https://umairbuildsai.com/?sent=1#contact">
         <p class="form-note" style="margin:0 0 16px">Fields marked <span aria-hidden="true">*</span> are required.</p>
         <div class="field"><label for="fName">Your name *</label><input type="text" id="fName" name="name" required autocomplete="name" placeholder="e.g. Sarah Thompson"></div>
         <div class="field"><label for="fBusiness">Business name and type *</label><input type="text" id="fBusiness" name="business" required autocomplete="organization" placeholder="e.g. Thompson Estates — real estate agency"></div>
@@ -1230,7 +1230,7 @@ html[data-theme="light"] #asstChips button{color:#9A3412}
         <div class="field"><label for="fMessage">What do you need? *</label><textarea id="fMessage" name="message" required placeholder="e.g. I get rental enquiries on my website in the evenings and nobody replies until the next morning…"></textarea></div>
         <button class="btn" type="submit">Send <span class="arr">↗</span></button>
         <p class="form-note">This comes straight to me. I reply myself, usually within a day.</p>
-        <p class="form-note">Privacy: I use the details you send only to reply to your enquiry. This form is processed by FormSubmit. See the <a href="/privacy/">Privacy Policy</a>.</p>
+        <p class="form-note">Privacy: I use the details you send only to reply to your enquiry. This form is processed by Web3Forms. See the <a href="/privacy/">Privacy Policy</a>.</p>
         <div class="form-sent" id="formSent" role="status">✅ Thank you — your enquiry has been sent. I reply myself, usually within a day. Or email me at <a href="mailto:umairbuildsai@gmail.com">umairbuildsai@gmail.com</a>.</div>
         <div class="form-sent" id="formError" role="alert" style="border-color:#f87171;background:rgba(248,113,113,.12)">Sorry — the form could not send just now. Please email me directly at <a href="mailto:umairbuildsai@gmail.com">umairbuildsai@gmail.com</a> or message me on <a href="https://wa.me/923290955410" target="_blank" rel="noopener">WhatsApp</a>.</div>
       </form>
@@ -1390,9 +1390,9 @@ html[data-theme="light"] #asstChips button{color:#9A3412}
     if (m) { m.classList.add("show"); m.scrollIntoView({behavior:"smooth", block:"center"}); }
   }
 
-  /* Contact form: send in-page via FormSubmit AJAX so the visitor stays
-     here and sees the success message. Native POST + _next stays as the
-     no-JS fallback. */
+  /* Contact form: send in-page via Web3Forms AJAX so the visitor stays
+     here and sees the success message. Native POST + redirect stays as
+     the no-JS fallback. */
   const cForm = $("#contactForm");
   if (cForm) cForm.addEventListener("submit", async e => {
     e.preventDefault();
@@ -1406,7 +1406,7 @@ html[data-theme="light"] #asstChips button{color:#9A3412}
       const data = Object.fromEntries(new FormData(cForm).entries());
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), 25000);
-      const res = await fetch("https://formsubmit.co/ajax/9b9c3d032170d62d234dc7fb6b57ff3a", {
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: {"Content-Type": "application/json", "Accept": "application/json"},
         body: JSON.stringify(data),
