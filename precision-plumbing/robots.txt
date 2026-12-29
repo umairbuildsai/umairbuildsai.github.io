@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://umairbuildsai.github.io/precision-plumbing/sitemap.xml
+Sitemap: https://umairbuildsai.com/precision-plumbing/sitemap.xml

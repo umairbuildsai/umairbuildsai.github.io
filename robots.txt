@@ -74,4 +74,4 @@ User-agent: Bytespider
 Allow: /
 Disallow: /command-center/
 
-Sitemap: https://umairbuildsai.github.io/sitemap.xml
+Sitemap: https://umairbuildsai.com/sitemap.xml
