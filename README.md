@@ -1,6 +1,6 @@
 # Umair Builds AI — Website
 
-Live site: https://umairbuildsai.github.io/
+Live site: https://umairbuildsai.com/
 
 Premium website for Umair Builds AI: AI agents, AI receptionists, calling agents, WhatsApp/website agents, n8n automation, GoHighLevel workflows, booking systems, admin panels, websites, mobile apps, backend/APIs, Meta Ads.
 
@@ -15,7 +15,7 @@ Demo projects use sample data and are labelled as demos. They are not presented 
 
 ## Contact
 
-- Website: https://umairbuildsai.github.io/
+- Website: https://umairbuildsai.com/
 - Instagram: https://www.instagram.com/agentsbyumair/
 - LinkedIn: https://www.linkedin.com/in/umairbuildsai/
 - Facebook: https://www.facebook.com/umairbuildsai/

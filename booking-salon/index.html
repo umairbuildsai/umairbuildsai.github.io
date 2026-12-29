@@ -323,12 +323,12 @@ main .sub{font-size:15.5px}
    <div class="srow"><span>Deposit due today</span><b id="sum-deposit">—</b></div>
    <div class="srow"><span>Balance later</span><b id="sum-balance">—</b></div>
   </div>
-  <div class="hero-foot"><span>Open Tue–Sun · Closed Mondays</span><span>Demo by <a href="https://umairbuildsai.github.io/">Umair Builds AI</a></span></div>
+  <div class="hero-foot"><span>Open Tue–Sun · Closed Mondays</span><span>Demo by <a href="https://umairbuildsai.com/">Umair Builds AI</a></span></div>
  </div>
 </header>
 
 <main>
- <div class="toprow"><span class="pill">Interactive demo · sample business, prices &amp; availability — nothing is booked or charged</span><a href="https://umairbuildsai.github.io/">More demos →</a></div>
+ <div class="toprow"><span class="pill">Interactive demo · sample business, prices &amp; availability — nothing is booked or charged</span><a href="https://umairbuildsai.com/">More demos →</a></div>
  <div class="trust-strip"><div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg>Fixed prices, itemised before you book</div><div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg>Deposit credited in full to your bill</div><div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg>Free changes up to 24 hours before</div><div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg>No marketing messages, ever</div></div>
  <nav class="stepper" id="stepper" aria-label="Booking progress"></nav>
  <p class="step-label" id="stepLabel">Step 1 of 4</p>
@@ -424,7 +424,7 @@ main .sub{font-size:15.5px}
   <button class="btn ghost" id="backBtn" onclick="goBack()">← Back</button>
   <button class="btn grow" id="nextBtn" onclick="next()">Continue →</button>
  </div>
- <p class="foot">Booking system demo built by <a href="https://umairbuildsai.github.io/">Umair Builds AI</a> · Velvet Rose Salon is a sample business — sample names, prices and availability; no real bookings, payments or messages are sent, and refreshing resets the demo.</p>
+ <p class="foot">Booking system demo built by <a href="https://umairbuildsai.com/">Umair Builds AI</a> · Velvet Rose Salon is a sample business — sample names, prices and availability; no real bookings, payments or messages are sent, and refreshing resets the demo.</p>
 </main>
 </div>
 
@@ -815,7 +815,7 @@ function doCancel(){
    <h2>Booking cancelled</h2>
    <p class="dsub">Reference ${ref} has been cancelled, the time released and offered to the waitlist. ${dep?(dl&&dl>new Date()?'The '+money(dep)+' deposit would be refunded to the original card within 5–10 business days.':'Inside the '+P.freeHours+'-hour window the '+money(dep)+' deposit would be kept under this sample policy.'):'No deposit was taken.'} Demo only — nothing was ever really booked or charged.</p>
    <div class="done-actions"><button type="button" class="btn" onclick="restart()">Book a new time</button>
-   <a class="btn ghost" href="https://umairbuildsai.github.io/">See more demos</a></div>`;
+   <a class="btn ghost" href="https://umairbuildsai.com/">See more demos</a></div>`;
   renderCalendar(); renderSlots(); sync();
   toast('Booking cancelled — the slot is free again.');
 }
