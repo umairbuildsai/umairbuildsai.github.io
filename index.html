@@ -98,7 +98,9 @@ p{color:var(--ink2)}
 .brand .logo-svg{height:28px;width:auto;display:block}
 .brand em{font-style:normal;color:var(--red)}
 .nav-links{display:flex;align-items:center;gap:28px}
-.nav-links a{text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--ink2)}
+.nav-links a{text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--ink2);white-space:nowrap}
+@media(max-width:1180px){.nav-bar{gap:12px}.nav-links{gap:16px}.nav-links a{font-size:12.5px}.brand .logo-svg{height:24px}}
+@media(max-width:1020px){.nav-links{display:none;position:absolute;top:72px;left:0;right:0;background:#04201E;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;padding:16px 20px 22px;gap:4px}.nav-links.open{display:flex}.nav-links a{font-size:16px;padding:10px 0;width:100%}.nav-links .btn{min-height:48px;margin-top:8px}.nav-bar .menu-toggle{display:flex}html[data-theme="light"] .nav-links{background:#FFFFFF}}
 .nav-links a:hover{color:#fff}
 .menu-toggle{display:none;width:46px;height:46px;border:1px solid var(--line2);background:transparent;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
 .menu-toggle span{display:block;width:20px;height:2px;background:var(--ink)}
@@ -848,6 +850,7 @@ html[data-theme="light"] #asstChips button{color:#9A3412}
       <a href="#projects">Projects</a>
       <a href="#how">How it works</a>
       <a href="#about">About Umair</a>
+      <a href="#certificates">Certificates</a>
       <a href="#faq">FAQ</a>
       <a class="btn" style="min-height:44px;padding:0 18px" href="#contact">Get a free demo</a>
     </nav>
