@@ -1,0 +1,89 @@
+/* Site animations — 30 Dec 2026. Theme 5 Teal Orange, layout/content unchanged.
+   1 button press · 2 tab indicator · 3 number counter · 4 expanding cards
+   5 magnetic buttons (desktop) · 6 mouse spotlight (desktop)
+   7 slide-direction sections · 8 animated sorting (demo filter FLIP) */
+
+/* 1 — Button press: scale is independent of transform, so magnetic
+   buttons keep their pull while still pressing in. */
+.btn,.try-chip,.show-try,.watch-try,.demo-filter button,.nav-links a{
+  transition:scale .13s ease,background .2s,color .2s,border-color .2s,transform .25s cubic-bezier(.22,1,.36,1);
+}
+.btn:active,.try-chip:active,.show-try:active,.watch-try:active,
+.demo-filter button:active,.nav-links a:active{scale:.955}
+
+/* 2 — Tab indicator: sliding pill behind the active demo-filter tab.
+   JS adds .has-indicator; without JS the original active style stays. */
+.demo-filter{position:relative}
+.demo-filter .tab-indicator{
+  position:absolute;top:0;left:0;height:0;width:0;border-radius:999px;
+  background:var(--red,#FB923C);z-index:0;pointer-events:none;opacity:0;
+  transition:transform .38s cubic-bezier(.22,1,.36,1),width .38s cubic-bezier(.22,1,.36,1),opacity .2s;
+}
+.demo-filter.has-indicator button{position:relative;z-index:1}
+.demo-filter.has-indicator button[aria-pressed="true"]{background:transparent;border-color:transparent}
+
+/* 3 — Number counter: tabular digits so counting never jitters width. */
+.count{font-variant-numeric:tabular-nums}
+
+/* 4 — Expanding cards (hover devices only) + 6 spotlight layer. */
+.show-card,.svc-card,.watch-card,.feat-card{position:relative}
+.svc-card,.watch-card,.feat-card{overflow:hidden}
+@media(hover:hover) and (pointer:fine){
+  .show-card,.svc-card,.watch-card,.feat-card{
+    transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .25s,box-shadow .35s;
+  }
+  .show-card:hover,.svc-card:hover,.watch-card:hover,.feat-card:hover,
+  .js-ready .stagger.visible>.show-card:hover,.js-ready .stagger.visible>.feat-card:hover{
+    transform:translateY(-6px) scale(1.015);transition-delay:0s;
+    box-shadow:0 18px 44px rgba(4,32,30,.55),0 0 0 1px rgba(251,146,60,.35);
+  }
+  .show-card img,.watch-card img{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+  .show-card:hover img,.watch-card:hover img{transform:scale(1.045)}
+  /* service rows expand sideways, arrow slides */
+  .svc-row{transition:background .25s,color .25s,padding .3s cubic-bezier(.22,1,.36,1)}
+  .svc-row:hover{padding-left:22px}
+  .svc-arrow{transition:transform .3s cubic-bezier(.22,1,.36,1)}
+  .svc-row:hover .svc-arrow{transform:translateX(6px)}
+  /* 6 — Mouse spotlight: teal/orange glow follows the cursor on cards. */
+  .show-card::after,.svc-card::after,.watch-card::after,.feat-card::after{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:0;z-index:2;
+    background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),
+      rgba(251,146,60,.16),rgba(20,184,166,.10) 42%,transparent 68%);
+    transition:opacity .3s;
+  }
+  .show-card:hover::after,.svc-card:hover::after,
+  .watch-card:hover::after,.feat-card:hover::after{opacity:1}
+}
+
+/* 5 — Magnetic buttons: JS translates, this gives the spring back. */
+.btn.magnetic{will-change:transform}
+
+/* 7 — Slide direction: blocks enter from alternating sides on scroll.
+   Classes are added by JS only, so no-JS visitors see everything. */
+.slide-in{opacity:0;transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1)}
+html body .slide-in.from-left:not(.in){opacity:0;transform:translateX(-34px)}
+html body .slide-in.from-right:not(.in){opacity:0;transform:translateX(34px)}
+html body .slide-in.in{opacity:1;transform:translateX(0)}
+@media(max-width:760px){
+  html body .slide-in.from-left:not(.in){transform:translateX(-16px)}
+  html body .slide-in.from-right:not(.in){transform:translateX(16px)}
+  .slide-in{transition-duration:.45s}
+}
+
+/* 8 — Animated sorting: FLIP transforms are set inline by JS;
+   newly shown cards fade/scale in via this class. */
+.show-card.flip-in{animation:cardIn .42s cubic-bezier(.22,1,.36,1)}
+@keyframes cardIn{from{opacity:0;transform:scale(.94) translateY(10px)}to{opacity:1;transform:none}}
+
+/* Reduced motion: everything instant, nothing moves. */
+@media(prefers-reduced-motion:reduce){
+  .btn,.try-chip,.show-try,.watch-try,.demo-filter button,.nav-links a,
+  .demo-filter .tab-indicator,.show-card,.svc-card,.watch-card,.feat-card,
+  .svc-row,.svc-arrow,.slide-in{transition:none!important}
+  .btn:active,.try-chip:active,.show-try:active,.watch-try:active,
+  .demo-filter button:active,.nav-links a:active{scale:none}
+  .show-card:hover,.svc-card:hover,.watch-card:hover,.feat-card:hover{transform:none;box-shadow:none}
+  .show-card::after,.svc-card::after,.watch-card::after,.feat-card::after{display:none}
+  .slide-in{opacity:1;transform:none}
+  .show-card.flip-in{animation:none}
+}
