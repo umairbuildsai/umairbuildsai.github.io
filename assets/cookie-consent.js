@@ -28,7 +28,7 @@
       +(mob?'Analytics cookies only if you accept. ':'Google Analytics cookies only load if you accept. Essential storage remembers this choice and your theme. ')
       +'<a href="/privacy/" style="color:#FF8A80">Privacy Policy</a>'
       +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">'
-      +'<button type="button" id="ubaCookieAccept" style="background:#FB923C;color:#fff;border:0;border-radius:9px;padding:10px 14px;font-weight:700;font-size:14px;cursor:pointer;min-height:44px;flex:1">Accept analytics</button>'
+      +'<button type="button" id="ubaCookieAccept" style="background:#FB923C;color:#04201E;border:0;border-radius:9px;padding:10px 14px;font-weight:700;font-size:14px;cursor:pointer;min-height:44px;flex:1">Accept analytics</button>'
       +'<button type="button" id="ubaCookieReject" style="background:transparent;color:#F4F2EE;border:1px solid #55555c;border-radius:9px;padding:10px 14px;font-weight:700;font-size:14px;cursor:pointer;min-height:44px;flex:1">Reject</button>'
       +'</div>';
     document.body.appendChild(bar);
