@@ -435,7 +435,7 @@ p{color:var(--ink2)}
 
 /* hero v3: reel layout - left intro, giant word behind, skill chips */
 .reel-hero{position:relative;padding:26px 0 10px;overflow:hidden;background:radial-gradient(50% 55% at 72% 40%,rgba(251,146,60,.22),transparent 65%)}
-.reel-giant{position:absolute;top:52px;left:0;width:100%;text-align:center;box-sizing:border-box;padding:0 12px;font-family:var(--font-display);font-size:clamp(44px,13.4vw,200px);line-height:.9;white-space:nowrap;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px rgba(251,146,60,.75);z-index:0;pointer-events:none;animation:introFade 1.1s .1s both}
+.reel-giant{position:absolute;top:52px;left:0;width:100%;text-align:center;box-sizing:border-box;padding:0 12px;font-family:var(--font-display);font-size:clamp(40px,11.2vw,170px);line-height:.9;white-space:nowrap;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px rgba(251,146,60,.75);z-index:0;pointer-events:none;animation:introFade 1.1s .1s both}
 .reel-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;padding-top:clamp(70px,11vw,150px)}
 .reel-hello{font-size:15px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--ink2)}
 .reel-name{font-weight:400;font-family:var(--font-display);font-size:clamp(58px,7.6vw,118px);line-height:.95;text-transform:uppercase;margin:10px 0 14px}
@@ -456,7 +456,7 @@ a.chip.red:hover,a.chip.red:focus-visible{background:#F97316;border-color:#F9731
 @keyframes chipFloat{from{transform:translateY(-5px)}to{transform:translateY(7px)}}
 .reel-world{display:flex;gap:14px;align-items:center;margin-top:26px;font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 .reel-world i{width:9px;height:9px;border-radius:50%;background:var(--red);flex:none;box-shadow:0 0 0 6px rgba(251,146,60,.18)}
-@media(max-width:860px){.reel-grid{grid-template-columns:1fr;padding-top:30px;text-align:left;gap:18px}.reel-grid>div:first-child{display:contents}.reel-hello,.reel-name,.reel-role{order:1}.reel-photo-wrap{order:2;margin:2px auto 0;width:100%}.reel-copy,.intro-cta,.intro-links,.reel-world{order:3}.reel-giant{font-size:12.9vw;top:64px}.chip.c5{display:none}.chip.c1{top:5%;left:0}.reel-photo{width:min(300px,76vw);opacity:1;animation:introZoom 8s ease-in-out infinite alternate}}
+@media(max-width:860px){.reel-grid{grid-template-columns:1fr;padding-top:30px;text-align:left;gap:18px}.reel-grid>div:first-child{display:contents}.reel-hello,.reel-name,.reel-role{order:1}.reel-photo-wrap{order:2;margin:2px auto 0;width:100%}.reel-copy,.intro-cta,.intro-links,.reel-world{order:3}.reel-giant{font-size:11vw;top:64px}.chip.c5{display:none}.chip.c1{top:5%;left:0}.reel-photo{width:min(300px,76vw);opacity:1;animation:introZoom 8s ease-in-out infinite alternate}}
 
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -681,7 +681,7 @@ section[id],div[id]{scroll-margin-top:92px}
 @media(max-width:640px){
   .reel-hero{padding-top:10px}
   .intro-top{flex-direction:column;gap:2px;margin-bottom:10px;font-size:9.5px;letter-spacing:.16em;line-height:1.5}
-  .reel-giant{top:196px;font-size:11.5vw;opacity:.45}
+  .reel-giant{top:196px;font-size:10.8vw;opacity:.45}
   .reel-grid{padding-top:4px;gap:6px}
   .reel-grid>div:first-child{display:contents}
   .reel-hello{order:1;font-size:12px;letter-spacing:.26em;line-height:1.4}
@@ -704,7 +704,7 @@ body{background:radial-gradient(900px 600px at 80% 8%,rgba(251,146,60,.16),trans
 .reel-giant{-webkit-text-stroke:2px rgba(251,146,60,.85)}
 .reel-giant .ae{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:top;animation:aeType 2.6s steps(11) .3s both}
 .reel-giant .ae-cur{display:inline-block;width:.09em;height:.78em;background:#FB923C;vertical-align:-.05em;margin-left:.04em;animation:aeBlink .7s steps(1) infinite}
-@keyframes aeType{from{max-width:0}to{max-width:11ch}}
+@keyframes aeType{from{max-width:0}to{max-width:12.5ch}}
 @keyframes aeBlink{50%{opacity:0}}
 .ahmad-card{position:relative;width:min(408px,86vw);margin:0 auto}
 .ahmad-frame{position:relative;border:2px solid rgba(251,146,60,.34);border-radius:24px;overflow:hidden;background:#07332F;box-shadow:0 28px 70px rgba(0,0,0,.5),0 0 60px rgba(251,146,60,.28)}
@@ -1037,7 +1037,7 @@ html[data-theme="light"] #asstChips button{color:#9A3412}
     <div class="sec-head reveal">
       <span class="kicker">Live demos</span>
       <h2>Do not take my word. <em>Try it.</em></h2>
-      <p class="lede">25 demos here. Open one and use it yourself. My n8n workflow recordings are on the <a href="/n8n-workflows/#watch-it-run" style="color:#FB923C;font-weight:800">n8n workflows page ↗</a>.</p>
+      <p class="lede">25 of my 53 demos are here. Open one and use it yourself. My n8n workflow recordings are on the <a href="/n8n-workflows/#watch-it-run" style="color:#FB923C;font-weight:800">n8n workflows page ↗</a>.</p>
     </div>
     <div class="demo-filter" role="group" aria-label="Filter demos">
       <button type="button" data-filter="all" aria-pressed="true">All (25)</button>
@@ -1045,7 +1045,7 @@ html[data-theme="light"] #asstChips button{color:#9A3412}
       <button type="button" data-filter="admin" aria-pressed="false">Admin (6)</button>
       <button type="button" data-filter="booking" aria-pressed="false">Booking (14)</button>
       <button type="button" data-filter="ai" aria-pressed="false">AI (16)</button>
-      <span class="filter-count" id="filterCount" aria-live="polite">25 of 25 demos</span>
+      <span class="filter-count" id="filterCount" aria-live="polite">25 of 25 shown here</span>
     </div>
     <div class="show-grid stagger" id="demoGrid">
       <a class="show-card big" data-category="websites ai" href="https://umairbuildsai.com/marsh-parsons/" target="_blank" rel="noopener"><img src="/listing-1.webp" alt="Marsh &amp; Parsons property listing" loading="lazy" decoding="async" width="900" height="600"><div class="show-in"><div class="show-tag">Estate agency · London — Marsh &amp; Parsons</div><h3>Buyers qualified, viewings booked</h3><p>Property listings with search, valuation and an AI assistant that qualifies buyers.</p><span class="show-try">Try live demo ↗</span></div></a>
@@ -1514,7 +1514,7 @@ html[data-theme="light"] #asstChips button{color:#9A3412}
     {id:"data", name:"Data Entry", keys:["data entry","spreadsheet","excel"], min:10, max:50, monthly:false, fiverr:"https://www.fiverr.com/umairbuildsai/do-fast-and-accurate-data-entry-in-excel-or-google-sheets", detail:"Fast, accurate data entry in Excel or Google Sheets.", scopeQ:"How much data is it, and in Excel or Google Sheets?"},
     {id:"va", name:"Virtual Assistant", keys:["virtual assistant"], min:10, max:75, monthly:false, fiverr:"https://www.fiverr.com/umairbuildsai/be-your-virtual-assistant-for-admin-and-daily-business-tasks", detail:"Admin and daily business tasks handled remotely.", scopeQ:"What tasks should Umair handle for you?"}
   ];
-  const PRICE_LIST = "Here are Umair's exact price ranges:\n• Website: $150–$600\n• Website + AI Assistant: $200–$800\n• AI Receptionist: $250–$600\n• AI Calling Agent: $350–$1,200\n• Custom AI Agent: $1,000–$3,000\n• AI Chatbot: $150–$400\n• Automation: $150–$400\n• Admin Panel: $200–$500\n• Booking System: $100–$250\n• Mobile App: $500–$1,200\n• Backend & APIs: $300–$900\n• Social Media: $300–$1,000/month\n• Meta Ads: $100–$250/month + ad spend\n• SEO, AEO & GEO: price agreed by scope\n• Maintenance: 10% of the project price per month\nThe exact price inside a range depends on scope and is agreed before work starts. [See all services](/services/)";
+  const PRICE_LIST = "Here are Umair's exact price ranges:\n• Website: $150–$600\n• Website + AI Assistant: $200–$800\n• AI Receptionist: $250–$600\n• AI Calling Agent: $350–$1,200\n• Custom AI Agent: $1,000–$3,000\n• AI Chatbot: $150–$400\n• Automation: $150–$400\n• Admin Panel: $200–$500\n• Booking System: $100–$250\n• Mobile App: $500–$1,200\n• Backend & APIs: $300–$900\n• Social Media: $300–$1,000/month\n• Meta Ads: $100–$250/month + ad spend\n• SEO, AEO & GEO: price agreed by scope\n• Maintenance: $250–$300/month after the main price\nThe exact price inside a range depends on scope and is agreed before work starts. [See all services](/services/)";
   const EMAIL = "umairbuildsai@gmail.com";
   const PHONE = "+92 329 0955410";
   const WA_URL = "https://wa.me/923290955410";
@@ -1617,7 +1617,7 @@ html[data-theme="light"] #asstChips button{color:#9A3412}
       line = sv.name + ": " + rangeText(sv) + ". " + sv.detail + " [Order on Fiverr](" + sv.fiverr + ")." + contactLine;
     } else {
       line = sv.name + ": " + rangeText(sv) + ". " + sv.detail +
-        " Optional maintenance after launch is 10% of the project price per month." + contactLine + detailLink;
+        " Optional maintenance after launch is $250–$300/month, after the main price." + contactLine + detailLink;
     }
     await say(line);
     await say(sv.scopeQ, 450);
@@ -1648,7 +1648,7 @@ html[data-theme="light"] #asstChips button{color:#9A3412}
         workChips(); busy = false; return;
       }
       if (/\bmaintenance\b/.test(low) && !findService(text.replace(/maintenance/gi, ""))) {
-        await say("Maintenance: 10% of the project price per month, after launch. It covers updates, fixes and small changes. Which service do you need maintained — or shall I show you all prices?");
+        await say("Maintenance: $250–$300/month after the main price, after launch. It covers updates, fixes and small changes. Which service do you need maintained — or shall I show you all prices?");
         workChips(); busy = false; return;
       }
       if (priceIntent && /\b(all|list|every|services)\b/.test(low) && !findService(text)) {
@@ -1703,7 +1703,7 @@ html[data-theme="light"] #asstChips button{color:#9A3412}
     const sv = findService(text);
     if (sv) { await quoteService(sv); busy = false; return; }
     if (/\bai agent\b/.test(low)) {
-      await say("Agent prices depend on the type:\n• AI Receptionist: $250–$600\n• AI Calling Agent: $350–$1,200\n• AI Chatbot: $150–$400\n• Automation: $150–$400\n• Custom AI Agent: $1,000–$3,000\n• Maintenance: 10% of the project price per month\nWhich type do you need?");
+      await say("Agent prices depend on the type:\n• AI Receptionist: $250–$600\n• AI Calling Agent: $350–$1,200\n• AI Chatbot: $150–$400\n• Automation: $150–$400\n• Custom AI Agent: $1,000–$3,000\n• Maintenance: $250–$300/month after the main price\nWhich type do you need?");
       renderChips([
         {label:"AI Receptionist", value:"I need an AI receptionist. What does it cost?"},
         {label:"Custom AI Agent", value:"I need a custom AI agent. What does it cost?"},
@@ -1759,7 +1759,7 @@ var count=document.getElementById('filterCount');
 function apply(f){var shown=0;cards.forEach(function(c){var on=f==='all'||(' '+c.getAttribute('data-category')+' ').indexOf(' '+f+' ')>-1;c.style.display=on?'':'none';if(on)shown++;});
 grid.classList.toggle('filtered',f!=='all');grid.classList.add('visible');
 btns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-filter')===f?'true':'false');});
-if(count)count.textContent=shown+' of '+cards.length+' demos';}
+if(count)count.textContent=shown+' of '+cards.length+' shown here';}
 btns.forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-filter'));});});
 apply('all');})();
 </script>
