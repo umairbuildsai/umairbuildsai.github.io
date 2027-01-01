@@ -371,14 +371,14 @@ const SECTIONS=[['command','◉','Command Center'],['analytics','📈','Analytic
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const awaiting=()=>records.filter(r=>/awaiting|sent|seen/i.test(r.status)).length;
 const replies=()=>records.filter(r=>/REPLIED|replied|interested|active conversation/i.test(r.status)).length;
-const daysLeft=()=>Math.max(0,Math.ceil((new Date('2026-12-31T00:00:00+05:00')-Date.now())/864e5));
+const daysLeft=()=>Math.max(0,Math.ceil((new Date('2027-01-31T00:00:00+05:00')-Date.now())/864e5));
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
 function tag(s){const c=/REPLIED|replied|interested|active|VERIFIED/i.test(s)?'g':/BLOCK|BOUNC|DECLINED|not interested|dropped/i.test(s)?'r':/held|unconfirmed|pending/i.test(s)?'a':'b';return `<span class="tag ${c}">${esc(s)}</span>`}
 function bars(obj){const m=Math.max(...Object.values(obj));return Object.entries(obj).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="bar-row"><span>${esc(k)}</span><div class="track"><div class="fill" data-w="${v/m*100}" style="--w:${v/m*100}%"></div></div><b>${v}</b></div>`).join('')}
 function countBy(f){const o={};records.forEach(r=>o[f(r)]=(o[f(r)]||0)+1);return o}
 function table(list){return `<div class="card reveal" style="overflow-x:auto;padding:8px"><table><thead><tr><th>Name</th><th>Category</th><th>Channel / Date</th><th>Status</th><th>Next</th></tr></thead><tbody>${list.map(r=>`<tr class="row" onclick="showDetail(${records.indexOf(r)})"><td><b>${esc(r.name)}</b>${r.reply?`<br><small>${esc(r.reply)}</small>`:''}</td><td>${esc(r.category)}</td><td>${esc(r.channel)}<br><small>${esc(r.date)}</small></td><td>${tag(r.status)}</td><td>${esc(r.next_action)}</td></tr>`).join('')||'<tr><td colspan=5>No records</td></tr>'}</tbody></table></div>`}
 function cards(list,fn){return `<div class="grid">${list.map((x,i)=>`<div class="card reveal" style="transition-delay:${Math.min(i,8)*60}ms">${fn(x)}</div>`).join('')}</div>`}
-function gauge(){const p=11.18/1000;return `<svg viewBox="0 0 220 130" style="width:100%"><path d="M20 115 A90 90 0 0 1 200 115" fill="none" stroke="var(--panel2)" stroke-width="18" stroke-linecap="round"/><path d="M20 115 A90 90 0 0 1 200 115" fill="none" stroke="var(--red)" stroke-width="18" stroke-linecap="round" class="gauge-arc" stroke-dasharray="283" stroke-dashoffset="${283-283*p}"><animate attributeName="stroke-dashoffset" from="283" to="${283-283*p}" dur="1.4s" fill="freeze"/></path><text x="110" y="92" text-anchor="middle" font-family="Sora" font-size="33" fill="var(--txt)">$11.18 owed</text><text x="110" y="116" text-anchor="middle" font-size="12" fill="var(--mut)">of $1,000 · ${daysLeft()} days left</text></svg>`}
+function gauge(){const p=0/1000;return `<svg viewBox="0 0 220 130" style="width:100%"><path d="M20 115 A90 90 0 0 1 200 115" fill="none" stroke="var(--panel2)" stroke-width="18" stroke-linecap="round"/><path d="M20 115 A90 90 0 0 1 200 115" fill="none" stroke="var(--red)" stroke-width="18" stroke-linecap="round" class="gauge-arc" stroke-dasharray="283" stroke-dashoffset="${283-283*p}"><animate attributeName="stroke-dashoffset" from="283" to="${283-283*p}" dur="1.4s" fill="freeze"/></path><text x="110" y="92" text-anchor="middle" font-family="Sora" font-size="33" fill="var(--txt)">$0 collected</text><text x="110" y="116" text-anchor="middle" font-size="12" fill="var(--mut)">of $1,000 January · ${daysLeft()} days left</text></svg>`}
 function donut(){const o=countBy(r=>r.category);const entries=Object.entries(o).sort((a,b)=>b[1]-a[1]);
 const cols=['#e10600','#38bdf8','#22c55e','#f59e0b','#a78bfa','#f472b6','#94a3b8','#fb7185','#34d399','#facc15','#60a5fa','#e879f9','#a3a3a3','#f87171','#2dd4bf'];
 const total=records.length,R=78,C=2*Math.PI*R;let acc=0;
@@ -432,7 +432,7 @@ analytics(){const sent=records.filter(r=>/sent|awaiting|seen|REPLIED|replied/i.t
  <div class="card kpi reveal"><span>Blocked / bounced</span><b data-count="${blocked}">0</b>${spark([2,3,3,4,4,blocked],'#f59e0b')}<em>never resend these</em></div>
  <div class="card kpi reveal"><span>Held reserve</span><b data-count="${held}">0</b>${spark([6,6,6,6,6,held],'#a78bfa')}<em>B2B decision 18 Dec</em></div>
  <div class="card kpi reveal"><span>Paid conversion</span><b>0%</b>${spark([0,0,0,0,0,0],'#22c55e')}<em>$11.18 owed, collected $0 known</em></div>
- <div class="card kpi reveal"><span>Goal countdown</span><b data-count="${daysLeft()}">0</b>${spark([20,19,18,17,16,daysLeft()],'#f472b6')}<em>days to 31 Dec · $11.18 owed / $1,000</em></div></div>
+ <div class="card kpi reveal"><span>Goal countdown</span><b data-count="${daysLeft()}">0</b>${spark([20,19,18,17,16,daysLeft()],'#f472b6')}<em>days to 31 Jan · $0 collected / $1,000 January</em></div></div>
  <div class="grid2">
  <div class="card reveal"><h3>Daily records timeline</h3>${lineChart()}<p class="sub">Dated records per day. Aggregate early cold-email record counted once, so early volume is understated.</p></div>
  <div class="card reveal"><h3>Activity heatmap</h3>${heatmap()}</div>
@@ -452,7 +452,7 @@ analytics(){const sent=records.filter(r=>/sent|awaiting|seen|REPLIED|replied/i.t
  <div class="card reveal"><h3>Social stats (check-time only)</h3>${DATA.social.slice(0,6).map(s=>`<div class="bar-row"><span>${esc(s.platform)}</span><span class="sub">${esc(s.stats||'unknown')}</span><b>•</b></div>`).join('')}<p class="sub">Views unknown where platform did not show them. Not estimated.</p></div>
  <div class="card reveal"><h3>Risk meters</h3>${meter('Business Gmail',90,'#e10600')}${meter('WhatsApp',85,'#e10600')}${meter('Sophie credits',80,'#f59e0b')}${meter('Instagram',45,'#f59e0b')}${meter('Google Business',10,'#22c55e')}${meter('Hubstaff',15,'#22c55e')}
  <p class="sub">Judgement meters from recorded account status, not platform scores.</p></div>
- <div class="card reveal"><h3>Revenue goal progress</h3>${gauge()}${meter('Collected',0,'#22c55e')}${meter('Time used in December',Math.round((31-daysLeft())/31*100),'#38bdf8')}</div>
+ <div class="card reveal"><h3>Revenue goal progress</h3>${gauge()}${meter('Collected',0,'#22c55e')}${meter('Time used in January',Math.round((31-daysLeft())/31*100),'#38bdf8')}</div>
  </div>`},
 
 command(){const sent=records.filter(r=>/sent|awaiting|seen|REPLIED|replied/i.test(r.status)).length;return `
@@ -461,14 +461,14 @@ command(){const sent=records.filter(r=>/sent|awaiting|seen|REPLIED|replied/i.tes
 <div class="tools"><button class="btn red" onclick="go('actions')">Next actions →</button><button class="btn" onclick="go('crm')">Open CRM</button><button class="btn" onclick="exportCSV()">Export CSV</button></div></div>
 <div class="ticker"><div>${'<span><b>$11.18</b> owed, $0 collected known</span><span><b>records</b> live count</span><span><b>Agensi</b> 623 live / 630 total</span><span><b>GBP</b> verified</span><span><b>Gumroad</b> 10 tools, 9 reels scheduled</span><span><b>umairbuildsai.com</b> live HTTPS</span><span><b>Next</b> Shutter Studio reply watch</span>'.repeat(2)}</div></div>
 <div class="kpis">
-<div class="card kpi reveal"><span>Collected</span><b data-count="11" data-pre="$">$11.18 owed</b><em>2 Agensi sales, $15.99 gross, not yet paid</em></div>
-<div class="card kpi reveal"><span>Days left</span><b data-count="${daysLeft()}">0</b><em>December deadline</em></div>
+<div class="card kpi reveal"><span>Collected January</span><b>$0 collected</b><em>January collected $0. Alag note: $11.18 owed Agensi, not yet paid</em></div>
+<div class="card kpi reveal"><span>Days left</span><b data-count="${daysLeft()}">0</b><em>January deadline 31 Jan</em></div>
 <div class="card kpi reveal"><span>Outreach records</span><b data-count="${records.length}">0</b><em>${awaiting()} awaiting / sent</em></div>
 <div class="card kpi reveal"><span>Genuine replies</span><b data-count="${replies()}">0</b><em>Praise · Taskdesk · Centre Point</em></div>
 <div class="card kpi reveal"><span>Projects live</span><b data-count="16">0</b><em>services live, demos sample-labelled</em></div>
 <div class="card kpi reveal"><span>Agensi live</span><b>623</b><em>630 total · 6,704 views · 12 uses · 11 pending</em></div></div>
 <div class="grid2">
-<div class="card reveal"><h3>Revenue target gauge</h3>${gauge()}<p class="sub">Honest: $11.18 owed, collected $0 known. Payout check 5 Jan.</p></div>
+<div class="card reveal"><h3>Revenue target gauge</h3>${gauge()}<p class="sub">Honest: January collected $0 of $1,000, 30 days left. Alag note: $11.18 owed, payout check 5 Jan.</p></div>
 <div class="card reveal"><h3>Outreach funnel</h3><div class="funnel">
 <div class="fstep" style="width:100%">Records ${records.length}</div>
 <div class="fstep" style="width:86%;opacity:.88">Contacted / sent ${sent}</div>
@@ -530,7 +530,7 @@ accounts(){return `<div class="eyebrow">Protect the accounts first</div><h2>Acco
 ${cards(DATA.accounts,a=>`<h3>${esc(a.account)}</h3><p class="sub" style="margin:10px 0">${esc(a.status)}</p>${tag('risk: '+a.risk)}`)}
 <div class="card reveal" style="margin-top:14px"><h3>Schedules</h3>${DATA.schedules.map(s=>`<div class="bar-row"><span>${esc(s.job)}</span><span class="sub">${esc(s.time)}</span><b>•</b></div>`).join('')}</div>`},
 goals(){return `<div class="eyebrow">Countdown live</div><h2>Goals & <span>Deadlines</span></h2>
-<div class="kpis"><div class="card kpi reveal"><span>December target</span><b>$1,000</b><em>${daysLeft()} days left · owed $11.18, collected $0 known</em></div>
+<div class="kpis"><div class="card kpi reveal"><span>January target</span><b>$1,000</b><em>${daysLeft()} days left · collected $0, owed $11.18 alag</em></div>
 <div class="card kpi reveal"><span>Monthly after</span><b style="font-size:30px">$800–3,000</b><em>extra per month</em></div>
 <div class="card kpi reveal"><span>Hours worked</span><b data-count="0">0</b><em>unknown, not updated since 16 Dec</em></div></div>
 <div class="card reveal"><h3>Deadlines</h3><div class="timeline">${DATA.goals.deadlines.map(d=>`<div class="tl"><b>${esc(d.item)}</b><br><span class="sub">${esc(d.date)}</span></div>`).join('')}</div>
@@ -592,7 +592,7 @@ graphs(){const sent=records.filter(r=>/sent|awaiting|seen|REPLIED|replied/i.test
  <div class="gx-kpi reveal"><span>Genuine replies</span><b data-count="${rep}">0</b>${spark([1,1,2,2,3,rep],'#22c55e')}<em>${sent?Math.round(rep/sent*100):0}% reply rate</em></div>
  <div class="gx-kpi reveal"><span>Platforms tracked</span><b data-count="${DATA.platforms.length}">0</b>${spark([17,19,21,23,24,DATA.platforms.length],'#a78bfa')}<em>client-finding sites</em></div>
  <div class="gx-kpi reveal"><span>Money owed</span><b>$11.18 owed</b>${spark([0,0,0,0,5.59,11.18],'#22c55e')}<em>Agensi 2 sales, payout baqi</em></div>
- <div class="gx-kpi reveal"><span>Days to $1,000</span><b data-count="${daysLeft()}">0</b>${spark([20,18,16,14,12,daysLeft()],'#f472b6')}<em>31 Dec deadline</em></div></div>
+ <div class="gx-kpi reveal"><span>Days to $1,000</span><b data-count="${daysLeft()}">0</b>${spark([20,18,16,14,12,daysLeft()],'#f472b6')}<em>31 Jan deadline</em></div></div>
  <div class="grid2">
  <div class="gx-card reveal gx-wide"><h3>Records timeline — area chart</h3>${lineChart()}<p class="sub">Roz ke dated records. Line draw hoti hai, points hover par exact count dete hain.</p></div>
  <div class="gx-card reveal"><h3>Roz ka kaam — bar chart</h3><div class="gx-bars">${dates.slice(-10).map((x,i)=>`<div class="gx-bar" data-tip="${x[0]}: ${x[1]} records"><b>${x[1]}</b><i style="height:${Math.max(6,x[1]/Math.max(...daily,1)*100)}%;animation-delay:${i*80}ms"></i><small>${x[0].slice(8)}</small></div>`).join('')}</div><p class="sub">Aakhri 10 dated din (December ki tareekh neeche). Bar upar uthta hai animation ke saath.</p></div>
@@ -608,7 +608,7 @@ graphs(){const sent=records.filter(r=>/sent|awaiting|seen|REPLIED|replied/i.test
  <div class="fstep" style="width:30%;opacity:.52">2 sales · $11.18 owed, collected $0 known</div></div>
  <p class="sub" style="margin-top:14px">2 Agensi sales, $15.99 gross. Collected abhi $0 known hai, sach yahi hai.</p></div>
  <div class="gx-card reveal gx-wide"><h3>Progress rings</h3><div class="gx-ring-wrap">
- ${ring(Math.round(11.18/1000*100),'$1,000 goal','$11.18 owed / $1,000','#22c55e')}
+ ${ring(0,'$1,000 January goal','$0 collected / $1,000','#22c55e')}
  ${ring(Math.round(623/630*100),'Agensi listings','623 live / 630 total','#e10600')}
  ${ring(Math.round(205/550*100),'Whop listings','205 live / 550 packs','#38bdf8')}
  ${ring(Math.round(205/550*100),'Contra listings','205 live / 550 packs','#a78bfa')}
@@ -621,9 +621,9 @@ graphs(){const sent=records.filter(r=>/sent|awaiting|seen|REPLIED|replied/i.test
  ${prog('Contra live',205/550*100,'205 / 550','USDC payout linked','#a78bfa')}
  ${prog('Getly live',1/10*100,'1 live · 9 pending','review ka intezaar, wallet baqi','#22c55e')}
  </div>
- <div class="gx-card reveal"><h3>December goal progress</h3>
- ${prog('Paisa owed',11.18/1000*100,'$11.18','$988.82 baqi, payout check 5 Jan','#22c55e')}
- ${prog('December time guzra',(31-daysLeft())/31*100,(31-daysLeft())+' / 31 din',daysLeft()+' din baqi hain','#38bdf8')}
+ <div class="gx-card reveal"><h3>January goal progress</h3>
+ ${prog('January collected',0,'$0','$1,000 baqi, owed $11.18 alag note, payout check 5 Jan','#22c55e')}
+ ${prog('January time guzra',(31-daysLeft())/31*100,(31-daysLeft())+' / 31 din',daysLeft()+' din baqi hain','#38bdf8')}
  ${prog('Follow-up cap aaj',5/8*100,'5 / 8','agle Seymour Green, 2 block par auto-pause','#f59e0b')}
  ${prog('Blocked / bounced',blocked/records.length*100,blocked+' records','inhein kabhi dobara nahi bhejna','#e10600')}
  </div>
